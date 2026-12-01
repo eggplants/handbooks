@@ -12,8 +12,8 @@ importers:
         specifier: ^2.0.2
         version: 2.0.2
       honkit:
-        specifier: ^7.0.0
-        version: 7.0.0
+        specifier: ^7.0.1
+        version: 7.0.1
       honkit-plugin-handbooks:
         specifier: link:plugins/handbooks
         version: link:plugins/handbooks
@@ -34,30 +34,30 @@ packages:
     resolution: {integrity: sha512-tIPRHo1T2SFmAm+j77cDsj0RuaszP7xJxsaVTTAF5CwKyTbazw9TnIVlpIWM5yWfIWAWcAZy92RcnPgMJwny1w==}
     engines: {node: '>=8.11', npm: '>=5.0.0', yarn: '>=1.1.0'}
 
-  '@honkit/asciidoc@7.0.0':
-    resolution: {integrity: sha512-DdPT18cmquZB1s2DehWBKPFLFLGiofIIxGUf3Jf2mdDeYLTAMQLE5u0j8VtNTZVMLSDnorRmJQlEko7Nn2EP/w==}
+  '@honkit/asciidoc@7.0.1':
+    resolution: {integrity: sha512-Lk2oboBMkS5Q/7OGW6SoJ6salDWcy7EXGL7km1C04zRsrHgK5tCdCamqGli9mTNUANazdY1L7jiGEyfIh8NCJQ==}
 
-  '@honkit/honkit-plugin-fontsettings@7.0.0':
-    resolution: {integrity: sha512-xgxwqKntIQY6woh8guHdA6959aTyG/SROD/gtxmKMfr9WMiozu/iW3MSIt5Eze8N7oet3JXx51IZvSDjXQcQOQ==}
+  '@honkit/honkit-plugin-fontsettings@7.0.1':
+    resolution: {integrity: sha512-QtmEmpsf8xqH2bVRf9+KH0gGxVCxv4wdGQg7Rv4u1APSKJeLRShEYJyPZWOf42r6fg4HzSznpBikYsAYiXfuSA==}
     engines: {gitbook: '>=2.4.0'}
 
-  '@honkit/honkit-plugin-highlight@7.0.0':
-    resolution: {integrity: sha512-tw/sjZt7gYWjvTzQLdJt7ZlwfU3D3qodV2O3ETrU7mh4sao+ZwCaGkiRzbFctZcchrZCfmkuk9CdTy1JD4cnKA==}
+  '@honkit/honkit-plugin-highlight@7.0.1':
+    resolution: {integrity: sha512-94dQxQ9lWPS5EgUMB0vQmm1RlwfGj0/6jbBepbrKH8AMpKrJ3P0uAuTi2gnw52dKYygPjESpUG6KOsWLMcE1+A==}
     engines: {gitbook: '>=2.4.0'}
 
-  '@honkit/honkit-plugin-lunr@7.0.0':
-    resolution: {integrity: sha512-KDecKO9+AikSAv3K5BvudryOpeBx3MtTlAGp6+oY1/aKt44UnT12pHqmWzE32dJuQOmotsUKteRAfdOx18ZyPw==}
+  '@honkit/honkit-plugin-lunr@7.0.1':
+    resolution: {integrity: sha512-xc1l7JJ8CzFaFm8B+1dQUsBZDE/kmw0lr0F1vd12hLGs3MxdjggtPrfseVz9uia4t+xVQb2PCO1nUiSWFm0oLg==}
     engines: {gitbook: '>=3.0.0-pre.0'}
 
-  '@honkit/honkit-plugin-theme-default@7.0.0':
-    resolution: {integrity: sha512-sbi/sAZKIFi/hP3PI38bfuqnWlT6Qiv4VNamZjZZaF+psXI38U+txu3ns3gaLqwz/t+ppRFHmdZjcqrGFP0GBg==}
+  '@honkit/honkit-plugin-theme-default@7.0.1':
+    resolution: {integrity: sha512-uHbL/fbZk0PQU77mZ8oOmGRZ8updUu14o8OWfguh963sZKp51fanjUKztgfg/LxB9HRYptPFVttWVRNvtLGB2Q==}
     engines: {gitbook: '>=3.0.0'}
 
-  '@honkit/html@7.0.0':
-    resolution: {integrity: sha512-YIUepDFfKiFXljvmJ/mLy5P+b8APuoknz2iqyzqdbmH7I0n26fmrw14lNtzIJGPRgrHp1eSj0Fy66MtMxdIVxQ==}
+  '@honkit/html@7.0.1':
+    resolution: {integrity: sha512-TkX7PrkeE8T7L9uFnUBCo1Xxlp8BYBGaxpJPeeApOcjwYqXIp+GF9KLZtkifqmVi88ipSX4ivV9V0J81DgRakg==}
 
-  '@honkit/markdown-legacy@7.0.0':
-    resolution: {integrity: sha512-YIJo6A5JdPg0ye4IY136DKEi7eFxkpq/Rv5Rcg6aCllIVLTrYcOQTuBNR58OuqMtNzYa0kt10Ba9MuKLJDdPlA==}
+  '@honkit/markdown-legacy@7.0.1':
+    resolution: {integrity: sha512-fvQ96oF70k9vJ3ICfRaxklMDUobmy8VYtPDldOvZvNSDPTz+qTe+PeP0R/TT9zf58+OJBHVlCDJ5o9hsskM70Q==}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -447,8 +447,8 @@ packages:
     resolution: {integrity: sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==}
     engines: {node: '>=12.0.0'}
 
-  honkit@7.0.0:
-    resolution: {integrity: sha512-vGrB75JmDhCjRkdmK2Y+lKiBjpBSgS08d/6Utm+F5NBQwFc8QTSFdfgI4ay8Xkcs4FIDSVTiZREIfKY8TbUqnQ==}
+  honkit@7.0.1:
+    resolution: {integrity: sha512-AvnMH0R6mZB5haqVYz1hfzZ5ZCmfz+tLEY3dcBoc/YHxAdsaM9OrRiQF7QlM65uxHOCOdGiHdf7ut5oW1FWcfg==}
     hasBin: true
 
   html-entities@1.2.0:
@@ -901,32 +901,32 @@ snapshots:
       asciidoctor-opal-runtime: 0.3.4
       unxhr: 1.2.0
 
-  '@honkit/asciidoc@7.0.0':
+  '@honkit/asciidoc@7.0.1':
     dependencies:
-      '@honkit/html': 7.0.0
+      '@honkit/html': 7.0.1
       asciidoctor: 2.2.9
 
-  '@honkit/honkit-plugin-fontsettings@7.0.0': {}
+  '@honkit/honkit-plugin-fontsettings@7.0.1': {}
 
-  '@honkit/honkit-plugin-highlight@7.0.0':
+  '@honkit/honkit-plugin-highlight@7.0.1':
     dependencies:
       highlight.js: 11.12.0
 
-  '@honkit/honkit-plugin-lunr@7.0.0':
+  '@honkit/honkit-plugin-lunr@7.0.1':
     dependencies:
       html-entities: 1.2.0
       lunr: 0.5.12
 
-  '@honkit/honkit-plugin-theme-default@7.0.0': {}
+  '@honkit/honkit-plugin-theme-default@7.0.1': {}
 
-  '@honkit/html@7.0.0':
+  '@honkit/html@7.0.1':
     dependencies:
       cheerio: 1.2.0
       lodash: 4.18.1
 
-  '@honkit/markdown-legacy@7.0.0':
+  '@honkit/markdown-legacy@7.0.1':
     dependencies:
-      '@honkit/html': 7.0.0
+      '@honkit/html': 7.0.1
       kramed: 0.5.6
       lodash: 4.18.1
 
@@ -1334,15 +1334,15 @@ snapshots:
 
   highlight.js@11.12.0: {}
 
-  honkit@7.0.0:
+  honkit@7.0.1:
     dependencies:
-      '@honkit/asciidoc': 7.0.0
-      '@honkit/honkit-plugin-fontsettings': 7.0.0
-      '@honkit/honkit-plugin-highlight': 7.0.0
-      '@honkit/honkit-plugin-lunr': 7.0.0
-      '@honkit/honkit-plugin-theme-default': 7.0.0
-      '@honkit/html': 7.0.0
-      '@honkit/markdown-legacy': 7.0.0
+      '@honkit/asciidoc': 7.0.1
+      '@honkit/honkit-plugin-fontsettings': 7.0.1
+      '@honkit/honkit-plugin-highlight': 7.0.1
+      '@honkit/honkit-plugin-lunr': 7.0.1
+      '@honkit/honkit-plugin-theme-default': 7.0.1
+      '@honkit/html': 7.0.1
+      '@honkit/markdown-legacy': 7.0.1
       bash-color: 0.0.4
       cheerio: 1.2.0
       chokidar: 3.6.0
