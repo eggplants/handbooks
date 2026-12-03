@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">処理の時点の名前</title>
+  <desc id="desc">左から右への時間軸に、pre_process、after_filter、video、before_dl、post_process、after_move の六つの時点が並ぶ。video は --print の既定、after_move は --exec の既定である。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2.5}
+    .ghost{fill:#f3efe6;stroke:#d8d0c0;stroke-width:2;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="236" rx="20"/>
+  <path class="line" d="M30 110H694"/>
+  <circle cx="118" cy="110" r="10" fill="#ffffff" stroke="#b0b0b0" stroke-width="3"/>
+  <text class="t m" x="118" y="146" font-size="14" text-anchor="middle">pre_process</text>
+  <circle cx="222" cy="110" r="10" fill="#ffffff" stroke="#b0b0b0" stroke-width="3"/>
+  <path class="line" d="M222 124V156"/>
+  <text class="t m" x="222" y="172" font-size="14" text-anchor="middle">after_filter</text>
+  <circle cx="326" cy="110" r="10" fill="#3f7bdc" stroke="#3f7bdc" stroke-width="3"/>
+  <text class="t m b" x="326" y="146" font-size="14" text-anchor="middle">video</text>
+  <circle cx="430" cy="110" r="10" fill="#ffffff" stroke="#b0b0b0" stroke-width="3"/>
+  <path class="line" d="M430 124V156"/>
+  <text class="t m" x="430" y="172" font-size="14" text-anchor="middle">before_dl</text>
+  <circle cx="534" cy="110" r="10" fill="#ffffff" stroke="#b0b0b0" stroke-width="3"/>
+  <text class="t m" x="534" y="146" font-size="14" text-anchor="middle">post_process</text>
+  <circle cx="638" cy="110" r="10" fill="#2f9e6e" stroke="#2f9e6e" stroke-width="3"/>
+  <path class="line" d="M638 124V156"/>
+  <text class="t m b" x="638" y="172" font-size="14" text-anchor="middle">after_move</text>
+  <text class="t mute" x="72.0" y="86" font-size="13" text-anchor="middle">抽出</text>
+  <text class="t mute" x="170.0" y="86" font-size="13" text-anchor="middle">条件で絞る</text>
+  <text class="t mute" x="274.0" y="86" font-size="13" text-anchor="middle">形式を選ぶ</text>
+  <text class="t mute" x="482.0" y="86" font-size="13" text-anchor="middle">ダウンロード</text>
+  <text class="t mute" x="586.0" y="86" font-size="13" text-anchor="middle">後処理と移動</text>
+  <text class="t" x="326" y="46" font-size="13" text-anchor="middle">--print の既定</text>
+  <path class="line" d="M326 54V94"/>
+  <text class="t" x="638" y="46" font-size="13" text-anchor="middle">--exec の既定</text>
+  <path class="line" d="M638 54V94"/>
+  <text class="t mute" x="360" y="214" font-size="13" text-anchor="middle">このあと、動画一本の終わりに after_video、再生リストの終わりに playlist がある</text>
+</svg>
