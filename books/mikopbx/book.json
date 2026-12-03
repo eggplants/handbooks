@@ -1,0 +1,14 @@
+{
+  "title": "MikoPBX handbook",
+  "description": "Unofficial MikoPBX Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/mikopbx/Core"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}

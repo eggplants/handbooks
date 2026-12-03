@@ -1,0 +1,16 @@
+.markdown-section img[src$=".svg"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+}
+
+.markdown-section img[src$=".png"],
+.markdown-section img[src$=".jpg"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}

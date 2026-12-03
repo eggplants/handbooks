@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">MikoPBX の中の三つの部分</title>
+  <desc id="desc">管理者のブラウザが管理画面につながり、管理画面は設定をデータベースに保存する。データベースから設定ファイルが生成されて Asterisk に渡り、Asterisk が電話機と外線のあいだの通話をつなぐ。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+    .phone{fill:#ffffff;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .thin{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 6;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="356" rx="20"/>
+  <rect class="white" x="28" y="96" width="110" height="84" rx="12"/>
+  <rect x="28" y="96" width="110" height="22" rx="12" fill="#e9eef5"/>
+  <rect x="28" y="108" width="110" height="10" fill="#e9eef5"/>
+  <circle cx="42" cy="107" r="4" fill="#c5cfdc"/><circle cx="56" cy="107" r="4" fill="#c5cfdc"/>
+  <rect x="42" y="130" width="82" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="42" y="144" width="64" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="42" y="158" width="82" height="8" rx="4" fill="#d6e2f0"/>
+  <text class="t mute" x="83" y="206" font-size="14" text-anchor="middle">管理者のブラウザ</text>
+  <rect class="zone" x="176" y="40" width="404" height="216" rx="16"/>
+  <text class="t b" x="378" y="66" font-size="17" text-anchor="middle">MikoPBX</text>
+  <rect class="white" x="196" y="96" width="104" height="84" rx="12"/>
+  <text class="t b" x="248" y="132" font-size="16" text-anchor="middle">管理画面</text>
+  <text class="t mute" x="248" y="156" font-size="12" text-anchor="middle">Nginx と PHP</text>
+  <ellipse cx="378" cy="104" rx="42" ry="12" fill="#ffd98a" stroke="#d9a43a" stroke-width="3"/>
+  <path d="M336 104v64a42 12 0 0 0 84 0v-64" fill="#ffd98a" stroke="#d9a43a" stroke-width="3"/>
+  <ellipse cx="378" cy="104" rx="42" ry="12" fill="#ffe7b0" stroke="#d9a43a" stroke-width="3"/>
+  <text class="t b" x="378" y="150" font-size="15" text-anchor="middle">設定</text>
+  <text class="t mute" x="378" y="206" font-size="13" text-anchor="middle">データベース</text>
+  <rect class="white" x="456" y="96" width="104" height="84" rx="12"/>
+  <text class="t b" x="508" y="132" font-size="16" text-anchor="middle">Asterisk</text>
+  <text class="t mute" x="508" y="156" font-size="12" text-anchor="middle">通話をつなぐ</text>
+  <path class="arrow" d="M142 138H190"/>
+  <path class="arrow" d="M304 138H330"/>
+  <path class="arrowg" d="M424 138H450"/>
+  <text class="t green b" x="438" y="234" font-size="13" text-anchor="middle">設定ファイルを生成</text>
+  <path d="M438 222V146" fill="none" stroke="#2f9e6e" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <rect class="phone" x="442" y="290" width="56" height="32" rx="6"/>
+  <rect class="phone" x="438" y="278" width="64" height="14" rx="7"/>
+  <rect x="454" y="300" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect x="454" y="310" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect class="phone" x="518" y="290" width="56" height="32" rx="6"/>
+  <rect class="phone" x="514" y="278" width="64" height="14" rx="7"/>
+  <rect x="530" y="300" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect x="530" y="310" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <text class="t mute" x="508" y="344" font-size="14" text-anchor="middle">電話機</text>
+  <path class="thin" d="M478 272V262"/>
+  <path class="thin" d="M538 272V262"/>
+  <circle class="cloud" cx="628.4" cy="137.4" r="16.2"/>
+  <circle class="cloud" cx="650" cy="124.8" r="22.5"/>
+  <circle class="cloud" cx="673.4" cy="137.4" r="16.2"/>
+  <rect class="cloud" x="628.4" y="135.6" width="45.0" height="18.0"/>
+  <text class="t b" x="650" y="180" font-size="15" text-anchor="middle">外線</text>
+  <text class="t mute" x="650" y="200" font-size="12" text-anchor="middle">プロバイダー</text>
+  <path class="arrow" d="M564 138H610"/>
+</svg>
