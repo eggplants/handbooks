@@ -1,0 +1,14 @@
+{
+  "title": "mise handbook",
+  "description": "Unofficial mise Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/jdx/mise"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}

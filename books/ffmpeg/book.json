@@ -1,0 +1,14 @@
+{
+  "title": "FFmpeg handbook",
+  "description": "Unofficial FFmpeg Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://ffmpeg.org"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
