@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">ばらばらの設定と mise.toml</title>
+  <desc id="desc">左は .nvmrc、.env、Makefile など道具ごとに分かれた設定ファイル。右はツール、環境変数、タスクを一つにまとめた mise.toml。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <g transform="rotate(-6 104.0 82)">
+    <rect class="white" x="50" y="52" width="108" height="60" rx="10"/>
+    <text class="t m" x="104.0" y="89" font-size="15" text-anchor="middle">.nvmrc</text>
+  </g>
+  <g transform="rotate(5 232.0 70)">
+    <rect class="white" x="178" y="40" width="108" height="60" rx="10"/>
+    <text class="t m" x="232.0" y="77" font-size="15" text-anchor="middle">.env</text>
+  </g>
+  <g transform="rotate(4 118.0 180)">
+    <rect class="white" x="64" y="150" width="108" height="60" rx="10"/>
+    <text class="t m" x="118.0" y="187" font-size="15" text-anchor="middle">Makefile</text>
+  </g>
+  <g transform="rotate(-4 251.0 188)">
+    <rect class="white" x="176" y="158" width="150" height="60" rx="10"/>
+    <text class="t m" x="251.0" y="195" font-size="15" text-anchor="middle">.python-version</text>
+  </g>
+  <text class="t mute" x="170" y="268" font-size="16" text-anchor="middle">道具ごとに別々の設定</text>
+  <path class="arrow" d="M352 135H410"/>
+  <rect class="white" x="450" y="34" width="200" height="196" rx="12"/>
+  <text class="t m b" x="550.0" y="60" font-size="15" text-anchor="middle">mise.toml</text>
+  <rect class="blue" x="464" y="74" width="172" height="30" rx="8"/>
+  <text class="t m" x="550.0" y="95" font-size="15" text-anchor="middle">[tools]</text>
+  <rect class="green" x="464" y="112" width="172" height="30" rx="8"/>
+  <text class="t m" x="550.0" y="133" font-size="15" text-anchor="middle">[env]</text>
+  <rect class="soft" x="464" y="150" width="172" height="30" rx="8"/>
+  <text class="t m" x="550.0" y="171" font-size="15" text-anchor="middle">[tasks]</text>
+  <text class="t mute" x="550" y="268" font-size="16" text-anchor="middle">一つのファイルに集まる</text>
+</svg>

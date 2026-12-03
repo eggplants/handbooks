@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">レジストリとバックエンド</title>
+  <desc id="desc">短い名前 ripgrep がレジストリで aqua:BurntSushi/ripgrep に変わり、aqua バックエンドがリリースからツールを取得する。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="256" rx="20"/>
+  <rect class="blue" x="28" y="98" width="112" height="56" rx="14"/>
+  <text class="t m b" x="84" y="133" font-size="16" text-anchor="middle">ripgrep</text>
+  <text class="t mute" x="84" y="180" font-size="14" text-anchor="middle">短い名前</text>
+  <path class="arrow" d="M150 126H186"/>
+  <rect class="white" x="196" y="86" width="150" height="80" rx="12"/>
+  <rect class="soft" x="212" y="102" width="118" height="10" rx="5"/>
+  <rect class="soft" x="212" y="122" width="118" height="10" rx="5"/>
+  <rect class="soft" x="212" y="142" width="118" height="10" rx="5"/>
+  <text class="t mute" x="271" y="192" font-size="14" text-anchor="middle">レジストリ</text>
+  <path class="arrow" d="M356 126H392"/>
+  <rect class="green" x="402" y="98" width="150" height="56" rx="14"/>
+  <text class="t m" x="477" y="122" font-size="13" text-anchor="middle">aqua:</text>
+  <text class="t m b" x="477" y="142" font-size="12" text-anchor="middle">BurntSushi/ripgrep</text>
+  <text class="t mute" x="477" y="180" font-size="14" text-anchor="middle">バックエンド付きの名前</text>
+  <path class="arrow" d="M562 126H598"/>
+  <circle class="cloud" cx="635.2" cy="117.4" r="15.3"/>
+  <circle class="cloud" cx="655" cy="106.6" r="20.7"/>
+  <circle class="cloud" cx="675.7" cy="117.4" r="15.3"/>
+  <rect class="cloud" x="635.2" y="115.6" width="40.5" height="17.1"/>
+  <text class="t mute" x="655" y="180" font-size="14" text-anchor="middle">リリースから取得</text>
+  <text class="t mute" x="360" y="232" font-size="16" text-anchor="middle">名前を引いて、取得元を決める</text>
+</svg>
