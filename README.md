@@ -8,6 +8,7 @@
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
 | [mise handbook](books/mise/) | [jdx/mise](https://github.com/jdx/mise) |
 | [pnpm handbook](books/pnpm/) | [pnpm/pnpm](https://github.com/pnpm/pnpm) |
+| [yt-dlp handbook](books/yt-dlp/) | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
 <!-- handbooks:end -->
 
 ## Development
