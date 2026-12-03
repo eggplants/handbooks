@@ -20,3 +20,8 @@ mise run serve ghq
 mise run build
 mise run preview
 ```
+
+## License
+
+The handbooks in [`books/`](books/), their text and figures, are licensed under
+[CC BY 4.0](LICENSE).
