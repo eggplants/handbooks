@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">バージョンが決まるまで</title>
+  <desc id="desc">指定 24 は、ロックファイルの記録、インストール済みのバージョン、バックエンドへの問い合わせの順に調べられ、24.22.3 のような一つのバージョンに決まる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="252" rx="20"/>
+  <rect class="blue" x="22" y="96" width="100" height="64" rx="14"/>
+  <text class="t m" x="72" y="124" font-size="14" text-anchor="middle">node</text>
+  <text class="t m b" x="72" y="146" font-size="17" text-anchor="middle">&quot;24&quot;</text>
+  <text class="t mute" x="72" y="186" font-size="14" text-anchor="middle">指定</text>
+  <rect class="white" x="158" y="96" width="124" height="64" rx="12"/>
+  <text class="t m b" x="220" y="123" font-size="15" text-anchor="middle">mise.lock</text>
+  <text class="t mute" x="220" y="146" font-size="13" text-anchor="middle">記録がある?</text>
+  <text class="t b" x="220" y="84" font-size="15" text-anchor="middle">1</text>
+  <path class="arrow" d="M128 128H148"/>
+  <rect class="white" x="310" y="96" width="124" height="64" rx="12"/>
+  <text class="t m b" x="372" y="123" font-size="15" text-anchor="middle">installs/</text>
+  <text class="t mute" x="372" y="146" font-size="13" text-anchor="middle">入っている?</text>
+  <text class="t b" x="372" y="84" font-size="15" text-anchor="middle">2</text>
+  <path class="arrow" d="M280 128H300"/>
+  <rect class="white" x="462" y="96" width="124" height="64" rx="12"/>
+  <text class="t b" x="524" y="123" font-size="15" text-anchor="middle">バックエンド</text>
+  <text class="t mute" x="524" y="146" font-size="13" text-anchor="middle">問い合わせる</text>
+  <text class="t b" x="524" y="84" font-size="15" text-anchor="middle">3</text>
+  <path class="arrow" d="M432 128H452"/>
+  <path class="arrow" d="M592 128H610"/>
+  <rect class="green" x="614" y="96" width="88" height="64" rx="14"/>
+  <text class="t m b" x="658" y="134" font-size="15" text-anchor="middle">24.22.3</text>
+  <text class="t mute" x="658" y="186" font-size="14" text-anchor="middle">決まる</text>
+  <text class="t mute" x="360" y="226" font-size="16" text-anchor="middle">先に見つかったところで決まる</text>
+</svg>
