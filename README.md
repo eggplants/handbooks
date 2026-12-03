@@ -6,6 +6,7 @@
 | Handbook | Project |
 |---|---|
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
+| [pnpm handbook](books/pnpm/) | [pnpm/pnpm](https://github.com/pnpm/pnpm) |
 <!-- handbooks:end -->
 
 ## Development
@@ -19,3 +20,8 @@ mise run serve ghq
 mise run build
 mise run preview
 ```
+
+## License
+
+The handbooks in [`books/`](books/), their text and figures, are licensed under
+[CC BY 4.0](LICENSE).
