@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">範囲とロックファイルとレジストリ</title>
+  <desc id="desc">chalk のバージョンを左から右へ並べた数直線。package.json の範囲 ^4.1.0 は 4.1.0 から 5.0.0 未満まで。ロックファイルは 4.1.0 を記録している。pnpm install は 4.1.0 のまま、pnpm update は範囲の中の 4.1.2 へ、pnpm update --latest は 6.0.1 へ動かす。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .paleg{fill:#e3f4ea;stroke:#2f9e6e;stroke-width:2}
+    .grey{fill:#f1f1f1;stroke:#c8c8c8;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ab)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ag)}
+    .hard{fill:none;stroke:#3f7bdc;stroke-width:2.5;stroke-dasharray:6 5}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 60 76">
+      <path d="M4 4h36l16 16v52H4z" fill="#ffffff" stroke="#bdbdbd" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M40 4v16h16" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="12" y="32" width="34" height="5" rx="2.5" fill="#d6e2f0"/>
+      <rect x="12" y="44" width="34" height="5" rx="2.5" fill="#d6e2f0"/>
+      <rect x="12" y="56" width="24" height="5" rx="2.5" fill="#d6e2f0"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <path class="line" d="M60 170H670"/>
+  <circle cx="110" cy="170" r="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="3"/>
+  <text class="t m" x="110" y="202" font-size="15" text-anchor="middle">4.1.0</text>
+  <circle cx="220" cy="170" r="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="3"/>
+  <text class="t m" x="220" y="202" font-size="15" text-anchor="middle">4.1.2</text>
+  <circle cx="420" cy="170" r="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="3"/>
+  <text class="t m" x="420" y="202" font-size="15" text-anchor="middle">5.6.2</text>
+  <circle cx="600" cy="170" r="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="3"/>
+  <text class="t m" x="600" y="202" font-size="15" text-anchor="middle">6.0.1</text>
+  <circle cx="110" cy="170" r="11" fill="#ffd98a" stroke="#d9a43a" stroke-width="3"/>
+  <path class="arrowb" d="M112 156C130 118 196 118 214 152"/>
+  <text class="t m blue" x="165" y="102" font-size="14" text-anchor="middle">pnpm update</text>
+  <path class="arrowg" d="M104 154C150 30 520 30 596 152"/>
+  <text class="t m green" x="360" y="48" font-size="14" text-anchor="middle">pnpm update --latest</text>
+  <rect class="pale" x="86" y="218" width="196" height="16" rx="8"/>
+  <text class="t" x="184" y="262" font-size="14" text-anchor="middle">package.json の範囲 ^4.1.0</text>
+  <circle cx="430" cy="250" r="9" fill="#ffd98a" stroke="#d9a43a" stroke-width="3"/>
+  <text class="t" x="446" y="248" font-size="14" text-anchor="start">ロックファイルの記録</text>
+  <text class="t mute" x="446" y="270" font-size="13" text-anchor="start">pnpm install はここのまま</text>
+</svg>

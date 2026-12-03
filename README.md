@@ -6,6 +6,7 @@
 | Handbook | Project |
 |---|---|
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
+| [pnpm handbook](books/pnpm/) | [pnpm/pnpm](https://github.com/pnpm/pnpm) |
 <!-- handbooks:end -->
 
 ## Development
