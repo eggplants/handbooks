@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img" aria-labelledby="title desc">
+  <title id="title">NAT の内側にいる MikoPBX が相手に伝えるアドレス</title>
+  <desc id="desc">外の相手と MikoPBX のあいだにルーターがある。MikoPBX が内側のアドレス 192.168.1.10 を伝えると外の相手は音声を送れない。外側のアドレス 203.0.113.10 を伝えると、ルーターが MikoPBX に転送して音声が届く。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+    .phone{fill:#ffffff;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .thin{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 6;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="312" rx="20"/>
+  <circle class="cloud" cx="62.0" cy="126.0" r="18.0"/>
+  <circle class="cloud" cx="86" cy="112.0" r="25.0"/>
+  <circle class="cloud" cx="112.0" cy="126.0" r="18.0"/>
+  <rect class="cloud" x="62.0" y="124.0" width="50.0" height="20.0"/>
+  <text class="t b" x="86" y="168" font-size="14" text-anchor="middle">外の相手</text>
+  <rect class="pale" x="250" y="76" width="120" height="88" rx="12"/>
+  <text class="t b" x="310" y="112" font-size="15" text-anchor="middle">ルーター</text>
+  <text class="t mute" x="310" y="136" font-size="12" text-anchor="middle">NAT</text>
+  <text class="t m" x="310" y="184" font-size="12" text-anchor="middle">外側 203.0.113.10</text>
+  <rect class="zone" x="520" y="76" width="150" height="88" rx="12"/>
+  <text class="t b" x="595" y="112" font-size="15" text-anchor="middle">MikoPBX</text>
+  <text class="t m" x="595" y="136" font-size="12" text-anchor="middle">192.168.1.10</text>
+  <path class="arrow" d="M240 120H140"/>
+  <path class="arrow" d="M512 120H378"/>
+  <text class="t mute" x="446" y="106" font-size="12" text-anchor="middle">内側</text>
+  <text class="t mute" x="190" y="106" font-size="12" text-anchor="middle">インターネット</text>
+  <rect class="white" x="60" y="232" width="290" height="62" rx="12"/>
+  <text class="t" x="205" y="258" font-size="13" text-anchor="middle">「音声は 192.168.1.10 へ」</text>
+  <text class="t b" style="fill:#c0392b" x="205" y="280" font-size="12" text-anchor="middle">外の相手は送れない</text>
+  <rect class="white" x="370" y="232" width="290" height="62" rx="12"/>
+  <text class="t" x="515" y="258" font-size="13" text-anchor="middle">「音声は 203.0.113.10 へ」</text>
+  <text class="t green b" x="515" y="280" font-size="12" text-anchor="middle">ルーターが MikoPBX に転送する</text>
+  <text class="t mute" x="205" y="222" font-size="12" text-anchor="middle">外側のアドレスを教えていないとき</text>
+  <text class="t mute" x="515" y="222" font-size="12" text-anchor="middle">外側のアドレスを教えたとき</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" width="720" height="286" role="img" aria-labelledby="title desc">
+  <title id="title">IVR メニューでの振り分け</title>
+  <desc id="desc">発信者が IVR メニュー 2020 にかけると音声案内が流れる。1 を押すとキュー 2010 に、2 を押すと従業員 206 につながり、何も押さなければデフォルト番号の 204 につながる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+    .phone{fill:#ffffff;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .thin{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 6;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="282" rx="20"/>
+  <rect class="phone" x="42" y="140" width="56" height="32" rx="6"/>
+  <rect class="phone" x="38" y="128" width="64" height="14" rx="7"/>
+  <rect x="54" y="150" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect x="54" y="160" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <text class="t mute" x="70" y="200" font-size="13" text-anchor="middle">発信者</text>
+  <path class="arrow" d="M112 150H170"/>
+  <rect class="zone" x="180" y="96" width="150" height="108" rx="16"/>
+  <text class="t m b" x="255" y="132" font-size="18" text-anchor="middle">2020</text>
+  <text class="t b" x="255" y="156" font-size="14" text-anchor="middle">IVR メニュー</text>
+  <text class="t mute" x="255" y="182" font-size="12" text-anchor="middle">音声案内が流れる</text>
+  <path class="arrowb" d="M336 126C390 110 400 74 448 70"/>
+  <text class="t m b blue" x="388" y="76" font-size="18" text-anchor="middle">1</text>
+  <path class="arrowb" d="M336 150H448"/>
+  <text class="t m b blue" x="388" y="140" font-size="18" text-anchor="middle">2</text>
+  <path class="thin" d="M336 174C390 190 400 226 448 230"/>
+  <text class="t mute" x="378" y="240" font-size="12" text-anchor="middle">何も押さない</text>
+  <rect class="white" x="458" y="44" width="200" height="52" rx="12"/>
+  <text class="t b" x="558" y="66" font-size="15" text-anchor="middle">キュー 2010</text>
+  <text class="t mute" x="558" y="86" font-size="12" text-anchor="middle">サポート窓口</text>
+  <rect class="white" x="458" y="124" width="200" height="52" rx="12"/>
+  <text class="t b" x="558" y="146" font-size="15" text-anchor="middle">従業員 206</text>
+  <text class="t mute" x="558" y="166" font-size="12" text-anchor="middle">Carol</text>
+  <rect class="white" x="458" y="204" width="200" height="52" rx="12"/>
+  <text class="t b" x="558" y="226" font-size="15" text-anchor="middle">デフォルト番号 204</text>
+  <text class="t mute" x="558" y="246" font-size="12" text-anchor="middle">Alice</text>
+</svg>
