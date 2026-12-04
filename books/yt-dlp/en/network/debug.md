@@ -2,7 +2,7 @@
 
 An error appeared. The message is a single line, and it is hard to tell what is wrong. Before you start searching the web, have yt-dlp print a detailed log. With `-v` (`--verbose`), yt-dlp prints its own environment and every detail of what it is doing. The cause often shows up in the first ten lines or so.
 
-## Read the first ten lines
+## Read the first 11 lines
 
 ```console
 $ yt-dlp -v -s 'https://www.youtube.com/watch?v=SkVqJ1SGeL0' 2>&1 | head -11
