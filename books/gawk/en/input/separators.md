@@ -34,12 +34,14 @@ c
 The default of `RS` is a newline. Set it to a single character, and that character becomes the record separator.
 
 ```console
-$ printf 'a,b;c\n' | gawk -v RS=';' '{ print NR ": " $0 }'
+$ printf 'a,b;c\n' | gawk -v RS=';' '{ print NR ": " $0 } END { print "end" }'
 1: a,b
 2: c
+
+end
 ```
 
-**The last record keeps its trailing newline.** In this example, the record `c` consists of `c` and a newline, and `print` adds another newline, so one extra blank line appears.
+**The last record keeps its trailing newline.** In this example, the record `c` consists of `c` and a newline, and `print` adds another newline, so one extra blank line appears before the `end` that `END` prints.
 
 If you set `RS` to an empty string, gawk enters "paragraph mode," in which blank lines separate records. In this mode, newlines also separate fields, in addition to `FS`.
 

@@ -16,7 +16,7 @@ carol	development	28
 dave	sales	39
 ```
 
-Because `1` is always true and the action is omitted, `print` runs. For lines you do not want to keep in the rewritten file, do not run `print`.
+Because `1` is always true and the action is omitted, `print` runs. Only the lines you `print` remain in the file, so to drop a line, do not run `print` for it.
 
 ## `inplace::suffix`: keep a backup
 

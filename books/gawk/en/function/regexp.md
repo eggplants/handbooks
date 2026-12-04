@@ -1,6 +1,6 @@
 # `match` / `gensub` / `patsplit`: extract the results of a regular expression
 
-You want to rearrange the date `2026-12-04` in a log into `04/12/2026`. `sub()`, which replaces part of a string, cannot reuse parts of the original string. For jobs such as extracting parts and rearranging them, use the third argument of `match()` and `gensub()`, both of which gawk provides.
+You want to rearrange the date `2026-12-04` in a log into `04/12/2026`. `sub()`, which replaces part of a string, can reuse only the whole match (as `&`), not the parts you group with parentheses. For jobs such as extracting parts and rearranging them, use the third argument of `match()` and `gensub()`, both of which gawk provides.
 
 ## `sub()` / `gsub()`: replace
 

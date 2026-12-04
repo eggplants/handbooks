@@ -12,7 +12,7 @@ $ gawk '{ count[$1]++ } END { for (ip in count) print ip, count[ip] }' access.lo
 
 `count[$1]++` creates the element if it does not exist yet, treats it as 0, and adds 1. `for (key in array)` visits every key of the array, one at a time.
 
-**The order in which `for (key in array)` visits the keys is not defined.** It changes from one run to the next, or from one gawk version to another. When the order matters, pass the output to `sort` or use `PROCINFO["sorted_in"]`, described on the next page.
+**The order in which `for (key in array)` visits the keys is not guaranteed.** It can change with the order in which the elements were added, or with the gawk version. When the order matters, pass the output to `sort` or use `PROCINFO["sorted_in"]`, described on the next page.
 
 ## Testing whether an element exists: `in`
 

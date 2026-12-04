@@ -44,7 +44,7 @@ The examples were run in a directory that holds the files below. All of them are
 | File | Contents |
 |---|---|
 | `access.log` | Web server access log (8 lines) |
-| `sales.csv` | Sales CSV with a header (6 lines) |
+| `sales.csv` | Sales CSV with a header (1 header line and 6 data lines) |
 | `staff.txt` | Space-separated table of name, hourly wage, and overtime hours |
 | `words.txt` | A short English text (3 lines) |
 | `matrix.txt` | A table of numbers, 2 rows by 3 columns |
