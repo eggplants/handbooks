@@ -28,11 +28,11 @@ ssb   cv25519/3A691A761387B86A 2026-12-04 [E]
       EA6EA41F891BECA0D1765E673A691A761387B86A
 ```
 
-You write the expiration date as a number and a unit, such as `2y` (2 years), `6m` (6 months) or `30d` (30 days). A date such as `2027-12-31` also works. If you pass `never`, the key has no expiration date. You can change it later, as explained in [`--quick-set-expire`: extend the expiration date](expire.md).
+You write the expiration date as a number and a unit, such as `2y` (2 years), `6m` (6 months) or `30d` (30 days). A date such as `2027-12-31` also works. If you pass `never`, the key has no expiration date. You can also change the expiration date after you create the key. [`--quick-set-expire`: extend the expiration date](expire.md) explains how.
 
 ## Choosing the algorithm
 
-You pass the algorithm as a name such as `default`, `rsa3072`, `rsa4096`, `ed25519` or `cv25519`. The names mean the following.
+You pass the algorithm as a name such as `default`, `rsa3072`, `rsa4096` or `ed25519`. The names mean the following.
 
 | Argument | Key that is created |
 |---|---|

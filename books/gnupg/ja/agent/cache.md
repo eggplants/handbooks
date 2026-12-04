@@ -46,13 +46,14 @@ OK
 $ echo 'default-cache-ttl 1' >> ~/.gnupg/gpg-agent.conf
 $ gpgconf --reload gpg-agent
 $ gpg --batch --pinentry-mode loopback --passphrase 'secret' --sign --output hello2.sig hello.txt
+$ sleep 3
 $ gpg-connect-agent 'keyinfo --list' /bye
 S KEYINFO BC765FD6550461F605E84B4B8583DCB71A1CC478 D - - - P - - -
 S KEYINFO C95B8E8D54C2A725CEE962EB4FEEEB1E4456BC59 D - - - P - - -
 OK
 ```
 
-3 秒たつと、`P` の前の欄が `-` に戻った。次に署名するときは、またパスフレーズを尋ねられる。
+署名してから `sleep 3` で 3 秒待つと、`P` の前の欄が `-` に戻った。次に署名するときは、またパスフレーズを尋ねられる。
 
 ## 覚えたパスフレーズを今すぐ忘れさせる
 

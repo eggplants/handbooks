@@ -46,13 +46,14 @@ Set the remembering time to 1 second and try it. After writing the configuration
 $ echo 'default-cache-ttl 1' >> ~/.gnupg/gpg-agent.conf
 $ gpgconf --reload gpg-agent
 $ gpg --batch --pinentry-mode loopback --passphrase 'secret' --sign --output hello2.sig hello.txt
+$ sleep 3
 $ gpg-connect-agent 'keyinfo --list' /bye
 S KEYINFO BC765FD6550461F605E84B4B8583DCB71A1CC478 D - - - P - - -
 S KEYINFO C95B8E8D54C2A725CEE962EB4FEEEB1E4456BC59 D - - - P - - -
 OK
 ```
 
-After 3 seconds, the field before `P` went back to `-`. The next time you sign, you are asked for the passphrase again.
+After signing and waiting 3 seconds with `sleep 3`, the field before `P` went back to `-`. The next time you sign, you are asked for the passphrase again.
 
 ## Making it forget a remembered passphrase right now
 

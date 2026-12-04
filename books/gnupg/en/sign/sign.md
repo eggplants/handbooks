@@ -111,4 +111,8 @@ gpg:                issuer "alice@example.com"
 gpg: Good signature from "alice <alice@example.com>" [ultimate]
 ```
 
-The signature made without `-u` came from the newly created key. **To avoid signing with an unintended key, when you have several secret keys, decide which key to use with `default-key` in `gpg.conf` or with `-u`.**
+The signature made without `-u` came from the original key, not from the newly created one. `gpg` automatically picks the first key that can be used to sign, going through the keyring in order. A key without a secret key, an expired key and a revoked key cannot be used to sign. The `gpg -K` listing is in keyring order too.
+
+A `keyboxd` keyring is ordered by the fingerprint of the primary key, not by the order in which the keys were created. Whether a newly created key comes before the original one depends on its fingerprint, so the result can change each time you create a key. In the traditional `pubring.kbx`, keys are in the order they were added.
+
+**To avoid signing with an unintended key, when you have several secret keys, decide which key to use with `default-key` in `gpg.conf` or with `-u`.**
