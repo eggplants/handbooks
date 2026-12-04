@@ -1,0 +1,37 @@
+diff --git a/index.js b/index.js
+index 25485f857ed0df0c2ae8e0e96b08e3f4b85c94bb..fb7dd5a7a0d94d8c55a72458fde15b3a77597845 100755
+--- a/index.js
++++ b/index.js
+@@ -2,8 +2,10 @@ var Entities = require('html-entities').AllHtmlEntities;
+ 
+ var Html = new Entities();
+ 
+-// Map of Lunr ref to document
+-var documentsStore = {};
++// Map of Lunr ref to document. HonKit builds the languages of a multilingual book at the same
++// time, and every language book has pages with the same URLs (index.html, ...), so each
++// language book (identified by its output folder) keeps its own map.
++var documentsStores = {};
+ 
+ module.exports = {
+     book: {
+@@ -48,7 +50,9 @@ module.exports = {
+                 body: text
+             };
+ 
+-            documentsStore[doc.url] = doc;
++            var root = this.output.root();
++            documentsStores[root] = documentsStores[root] || {};
++            documentsStores[root][doc.url] = doc;
+ 
+             return page;
+         },
+@@ -58,7 +62,7 @@ module.exports = {
+             if (this.output.name != 'website') return;
+ 
+             this.log.debug.ln('write search index');
+-            return this.output.writeFile('search_plus_index.json', JSON.stringify(documentsStore));
++            return this.output.writeFile('search_plus_index.json', JSON.stringify(documentsStores[this.output.root()] || {}));
+         }
+     }
+ };

@@ -4,13 +4,16 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  gitbook-plugin-search-pro: 3bd5a3855b90b1cea3ebfd5cb00578b2bbf099c0dcc8b6355537c591e6406a9b
+
 importers:
 
   .:
     devDependencies:
       gitbook-plugin-search-pro:
         specifier: ^2.0.2
-        version: 2.0.2
+        version: 2.0.2(patch_hash=3bd5a3855b90b1cea3ebfd5cb00578b2bbf099c0dcc8b6355537c591e6406a9b)
       honkit:
         specifier: ^7.0.1
         version: 7.0.1
@@ -1301,7 +1304,7 @@ snapshots:
 
   gitbook-plugin-livereload@0.0.1: {}
 
-  gitbook-plugin-search-pro@2.0.2:
+  gitbook-plugin-search-pro@2.0.2(patch_hash=3bd5a3855b90b1cea3ebfd5cb00578b2bbf099c0dcc8b6355537c591e6406a9b):
     dependencies:
       html-entities: 1.2.0
 

@@ -1,2 +1,4 @@
 # Nothing newer than this is installed, as with minimum_release_age in mise.toml
 minimumReleaseAge: 10080
+patchedDependencies:
+  gitbook-plugin-search-pro: patches/gitbook-plugin-search-pro.patch
