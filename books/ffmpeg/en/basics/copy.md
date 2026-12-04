@@ -15,7 +15,7 @@ $ ffmpeg -v error -stats -i input.mp4 -c copy copied.mkv
 frame=  300 fps=0.0 q=-1.0 Lsize=    3968KiB time=00:00:10.00 bitrate=3249.0kbits/s speed=1.56e+03x elapsed=0:00:00.00
 ```
 
-The `speed` field near the end of the line shows how fast the work ran, as a multiple of playback speed. `e+03` is notation for multiplying by 1000, and stream copy ran at around 2000 times playback speed. Re-encoding took more than a second for a 10-second video, while stream copy finished in an instant. The numbers change every time you run it, but the difference in orders of magnitude does not.
+The `speed` field near the end of the line shows how fast the work ran, as a multiple of playback speed. `e+03` is notation for multiplying by 1000, and stream copy ran at more than 1500 times playback speed. Re-encoding took about two seconds for a 10-second video, while stream copy finished in an instant. The numbers change every time you run it, but the difference in orders of magnitude does not.
 
 Besides speed, stream copy has another advantage: it causes no degradation. H.264 and AAC throw away a little of the original information each time they compress. Copying packets discards nothing, so the content is identical to the input.
 

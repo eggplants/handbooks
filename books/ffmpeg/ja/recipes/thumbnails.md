@@ -59,7 +59,7 @@ $ ffmpeg -v error -i input.mp4 -vf "fps=1,scale=320:-2,drawtext=text='%{pts\:hms
 
 ### 動画の長さに合わせる
 
-コマの数を決めておき、動画の長さに合わせて間隔を変えたいことが多い。長さをコマの数で割って、`fps` に渡す。次の例はどんな長さの動画からも 4×3 の 12 コマを作る。
+コマの数を決めておき、動画の長さに合わせて間隔を変えたいことが多い。コマの数を長さで割って、`fps` に渡す。次の例はどんな長さの動画からも 4×3 の 12 コマを作る。
 
 ```console
 $ d=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 input.mp4); ffmpeg -v error -i input.mp4 -vf "fps=12/$d,scale=320:-2,tile=4x3" -frames:v 1 -update 1 sheet3.png

@@ -59,7 +59,7 @@ $ ffmpeg -v error -i input.mp4 -vf "fps=1,scale=320:-2,drawtext=text='%{pts\:hms
 
 ### Fit the length of the video
 
-Often you want to fix the number of frames and vary the interval to suit the length of the video. Divide the length by the number of frames and pass the result to `fps`. The following example makes 12 frames, 4×3, from a video of any length.
+Often you want to fix the number of frames and vary the interval to suit the length of the video. Divide the number of frames by the length and pass the result to `fps`. The following example makes 12 frames, 4×3, from a video of any length.
 
 ```console
 $ d=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 input.mp4); ffmpeg -v error -i input.mp4 -vf "fps=12/$d,scale=320:-2,tile=4x3" -frames:v 1 -update 1 sheet3.png
