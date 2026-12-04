@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">What is inside the home directory ~/.gnupg</title>
+  <desc id="desc">Configuration files, key data, the trust database, revocation certificates and the sockets of the daemons are kept in the home directory.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="426" rx="20"/>
+  <text class="t m b" x="40" y="46" font-size="20" text-anchor="start">~/.gnupg/</text>
+  <rect x="70" y="70" width="610" height="34" rx="8" fill="#dce9ff" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="93" font-size="16" text-anchor="start">gpg.conf</text>
+  <text class="t" x="660" y="93" font-size="15" text-anchor="end">gpg settings</text>
+  <rect x="70" y="108" width="610" height="34" rx="8" fill="#dce9ff" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="131" font-size="16" text-anchor="start">gpg-agent.conf</text>
+  <text class="t" x="660" y="131" font-size="15" text-anchor="end">gpg-agent settings</text>
+  <rect x="70" y="146" width="610" height="34" rx="8" fill="#dce9ff" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="169" font-size="16" text-anchor="start">dirmngr.conf</text>
+  <text class="t" x="660" y="169" font-size="15" text-anchor="end">dirmngr settings</text>
+  <rect x="70" y="184" width="610" height="34" rx="8" fill="#dce9ff" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="207" font-size="16" text-anchor="start">common.conf</text>
+  <text class="t" x="660" y="207" font-size="15" text-anchor="end">shared settings</text>
+  <rect x="70" y="222" width="610" height="34" rx="8" fill="#dff3ea" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="245" font-size="16" text-anchor="start">public-keys.d/</text>
+  <text class="t" x="660" y="245" font-size="15" text-anchor="end">public key database</text>
+  <rect x="70" y="260" width="610" height="34" rx="8" fill="#dff3ea" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="283" font-size="16" text-anchor="start">private-keys-v1.d/</text>
+  <text class="t" x="660" y="283" font-size="15" text-anchor="end">secret keys</text>
+  <rect x="70" y="298" width="610" height="34" rx="8" fill="#fff0cc" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="321" font-size="16" text-anchor="start">trustdb.gpg</text>
+  <text class="t" x="660" y="321" font-size="15" text-anchor="end">trust database</text>
+  <rect x="70" y="336" width="610" height="34" rx="8" fill="#fff0cc" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="359" font-size="16" text-anchor="start">openpgp-revocs.d/</text>
+  <text class="t" x="660" y="359" font-size="15" text-anchor="end">revocation certificates</text>
+  <rect x="70" y="374" width="610" height="34" rx="8" fill="#f0f0f0" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="88" y="397" font-size="16" text-anchor="start">S.gpg-agent and others</text>
+  <text class="t" x="660" y="397" font-size="15" text-anchor="end">daemon sockets</text>
+  <path d="M52 62V398" stroke="#d9a43a" stroke-width="4" stroke-linecap="round"/>
+</svg>

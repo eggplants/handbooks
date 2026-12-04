@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">Using a gpg-agent key from ssh</title>
+  <desc id="desc">ssh asks gpg-agent to sign through the socket named by SSH_AUTH_SOCK. The key can be a file or a key on a smartcard.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="286" rx="20"/>
+  <rect x="30" y="90" width="130" height="86" rx="14" fill="#dce9ff" stroke="#3f7bdc" stroke-width="3"/>
+  <text class="t m b" x="95" y="128" font-size="22" text-anchor="middle">ssh</text>
+  <text class="t mute" x="95" y="156" font-size="13" text-anchor="middle">server login</text>
+  <path class="arrow" d="M174 133H270"/>
+  <text class="t m mute" x="222" y="118" font-size="11" text-anchor="middle">SSH_AUTH_SOCK</text>
+  <rect x="284" y="80" width="170" height="106" rx="14" fill="#dff3ea" stroke="#2f9e6e" stroke-width="3"/>
+  <text class="t m b" x="369" y="118" font-size="19" text-anchor="middle">gpg-agent</text>
+  <text class="t mute" x="369" y="146" font-size="13" text-anchor="middle">acts as the</text>
+  <text class="t mute" x="369" y="166" font-size="13" text-anchor="middle">SSH agent</text>
+  <path class="arrow" d="M468 108H540"/>
+  <path class="arrow" d="M468 160H540"/>
+  <rect x="552" y="70" width="140" height="56" rx="14" fill="#ffffff" stroke="#cfcfcf" stroke-width="2"/>
+  <g transform="translate(578,98) scale(0.7)"><circle cx="0" cy="0" r="12" fill="none" stroke="#2f9e6e" stroke-width="5"/><path d="M12 0H44M34 0v10M44 0v14" fill="none" stroke="#2f9e6e" stroke-width="5" stroke-linecap="round"/></g>
+  <text class="t" x="650" y="104" font-size="14" text-anchor="middle">Key file</text>
+  <rect x="552" y="142" width="140" height="56" rx="14" fill="#fffaf0" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t b" x="622" y="166" font-size="14" text-anchor="middle">Smartcard</text>
+  <text class="t m mute" x="622" y="186" font-size="11" text-anchor="middle">via scdaemon</text>
+  <text class="t mute" x="360" y="250" font-size="15" text-anchor="middle">Give the authentication subkey the Use-for-ssh attribute</text>
+</svg>

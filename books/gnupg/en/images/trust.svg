@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">Chain of trust</title>
+  <desc id="desc">If Alice trusts Bob, whom she has signed, then Carol's key, which Bob has signed, also becomes valid.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="306" rx="20"/>
+  <rect x="30" y="60" width="180" height="100" rx="14" fill="#dff3ea" stroke="#2f9e6e" stroke-width="3"/>
+  <text class="t b" x="120" y="98" font-size="18" text-anchor="middle">Alice (you)</text>
+  <text class="t m mute" x="120" y="130" font-size="15" text-anchor="middle">ultimate</text>
+  <rect x="270" y="60" width="180" height="100" rx="14" fill="#dce9ff" stroke="#3f7bdc" stroke-width="3"/>
+  <text class="t b" x="360" y="98" font-size="18" text-anchor="middle">Bob</text>
+  <text class="t mute" x="360" y="130" font-size="15" text-anchor="middle">full, trusted</text>
+  <rect x="510" y="60" width="180" height="100" rx="14" fill="#fffaf0" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t b" x="600" y="98" font-size="18" text-anchor="middle">Carol</text>
+  <text class="t mute" x="600" y="130" font-size="15" text-anchor="middle">full (via chain)</text>
+  <path class="arrow" d="M214 110H262"/>
+  <path class="arrow" d="M454 110H502"/>
+  <text class="t mute" x="240" y="48" font-size="14" text-anchor="middle">signs</text>
+  <text class="t mute" x="480" y="48" font-size="14" text-anchor="middle">signs</text>
+  <text class="t" x="360" y="214" font-size="16" text-anchor="middle">A key you signed is valid, and so is a key signed by someone you trust</text>
+  <text class="t mute" x="360" y="246" font-size="16" text-anchor="middle">A key signed by someone you do not trust does not become valid</text>
+</svg>
