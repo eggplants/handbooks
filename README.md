@@ -10,6 +10,7 @@
 | [MikoPBX handbook](books/mikopbx/) | [mikopbx/Core](https://github.com/mikopbx/Core) |
 | [mise handbook](books/mise/) | [jdx/mise](https://github.com/jdx/mise) |
 | [pnpm handbook](books/pnpm/) | [pnpm/pnpm](https://github.com/pnpm/pnpm) |
+| [sed handbook](books/sed/) | [GNU sed](https://www.gnu.org/software/sed/) |
 | [yt-dlp handbook](books/yt-dlp/) | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
 <!-- handbooks:end -->
 
