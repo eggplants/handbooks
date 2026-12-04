@@ -1,0 +1,3 @@
+{
+  "description": "Using pnpm, which keeps dependencies in a single store and builds a strict node_modules"
+}

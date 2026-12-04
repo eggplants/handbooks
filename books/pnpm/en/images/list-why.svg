@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">pnpm list and pnpm why</title>
+  <desc id="desc">A tree of dependencies running from hello to chalk and debug, and from there to supports-color and has-flag. pnpm list walks down from the project, and pnpm why has-flag walks up from has-flag.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .paleg{fill:#e3f4ea;stroke:#2f9e6e;stroke-width:2}
+    .grey{fill:#f1f1f1;stroke:#c8c8c8;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ab)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ag)}
+    .hard{fill:none;stroke:#3f7bdc;stroke-width:2.5;stroke-dasharray:6 5}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 60 76">
+      <path d="M4 4h36l16 16v52H4z" fill="#ffffff" stroke="#bdbdbd" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M40 4v16h16" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="12" y="32" width="34" height="5" rx="2.5" fill="#d6e2f0"/>
+      <rect x="12" y="44" width="34" height="5" rx="2.5" fill="#d6e2f0"/>
+      <rect x="12" y="56" width="24" height="5" rx="2.5" fill="#d6e2f0"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <path class="line" d="M360 67L250 103"/>
+  <path class="line" d="M360 67L470 103"/>
+  <path class="line" d="M250 137L360 173"/>
+  <path class="line" d="M470 137L360 173"/>
+  <path class="line" d="M360 207L360 238"/>
+  <rect class="pale" x="305.0" y="33" width="110" height="34" rx="10"/>
+  <text class="t m b" x="360.0" y="55.04" font-size="14" text-anchor="middle">hello</text>
+  <rect class="white" x="195.0" y="103" width="110" height="34" rx="10"/>
+  <text class="t m b" x="250.0" y="125.04" font-size="14" text-anchor="middle">chalk</text>
+  <rect class="white" x="415.0" y="103" width="110" height="34" rx="10"/>
+  <text class="t m b" x="470.0" y="125.04" font-size="14" text-anchor="middle">debug</text>
+  <rect class="white" x="285.0" y="173" width="150" height="34" rx="10"/>
+  <text class="t m b" x="360.0" y="195.04" font-size="14" text-anchor="middle">supports-color</text>
+  <rect class="white" x="305.0" y="238" width="110" height="34" rx="10"/>
+  <text class="t m b" x="360.0" y="260.04" font-size="14" text-anchor="middle">has-flag</text>
+  <path class="arrowb" d="M110 50V250"/>
+  <text class="t m blue" x="96" y="150" font-size="15" text-anchor="end">pnpm list</text>
+  <path class="arrowg" d="M610 250V50"/>
+  <text class="t m green" x="626" y="140" font-size="15" text-anchor="start">pnpm why</text>
+  <text class="t m green" x="626" y="162" font-size="15" text-anchor="start">has-flag</text>
+</svg>

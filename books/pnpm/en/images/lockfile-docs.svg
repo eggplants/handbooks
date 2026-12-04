@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">The two documents of pnpm-lock.yaml</title>
+  <desc id="desc">pnpm-lock.yaml consists of two YAML documents separated by ---. The first document records the version of pnpm itself and the config dependencies, and the second records the project's dependencies.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .paleg{fill:#e3f4ea;stroke:#2f9e6e;stroke-width:2}
+    .grey{fill:#f1f1f1;stroke:#c8c8c8;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ab)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ag)}
+    .hard{fill:none;stroke:#3f7bdc;stroke-width:2.5;stroke-dasharray:6 5}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 60 76">
+      <path d="M4 4h36l16 16v52H4z" fill="#ffffff" stroke="#bdbdbd" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M40 4v16h16" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="12" y="32" width="34" height="5" rx="2.5" fill="#d6e2f0"/>
+      <rect x="12" y="44" width="34" height="5" rx="2.5" fill="#d6e2f0"/>
+      <rect x="12" y="56" width="24" height="5" rx="2.5" fill="#d6e2f0"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+
+  <rect class="card" x="2" y="2" width="716" height="286" rx="20"/>
+
+  <rect class="white" x="200" y="30" width="320" height="236" rx="12"/>
+  <text class="t m mute" x="220" y="58" font-size="15" text-anchor="start">---</text>
+  <rect class="grey" x="220" y="68" width="280" height="70" rx="8"/>
+  <text class="t m" x="360" y="98" font-size="14" text-anchor="middle">packageManagerDependencies</text>
+  <text class="t m" x="360" y="122" font-size="14" text-anchor="middle">configDependencies</text>
+  <text class="t m mute" x="220" y="166" font-size="15" text-anchor="start">---</text>
+  <rect class="pale" x="220" y="176" width="280" height="76" rx="8"/>
+  <text class="t m" x="360" y="206" font-size="14" text-anchor="middle">importers</text>
+  <text class="t m" x="360" y="230" font-size="14" text-anchor="middle">packages / snapshots</text>
+  <text class="t b" x="110" y="100" font-size="15" text-anchor="middle">Version of</text>
+  <text class="t b" x="110" y="122" font-size="15" text-anchor="middle">pnpm itself</text>
+  <text class="t b" x="615" y="206" font-size="15" text-anchor="middle">The project's</text>
+  <text class="t b" x="615" y="228" font-size="15" text-anchor="middle">dependencies</text>
+  <path class="arrow" d="M168 108H212"/>
+  <path class="arrow" d="M556 214H510"/>
+</svg>
