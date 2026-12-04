@@ -40,6 +40,8 @@ $ ghq get github.com/urfave/cli/v3
        git clone --recursive https://github.com/urfave/cli /home/alice/ghq/github.com/urfave/cli
 ```
 
+最初の `clone` の行には、引数からそのまま組み立てた取得元と置き場所が出る。そのあとで ghq が実際のリポジトリを決めるので、`git clone` の行の取得元と置き場所は `/v3` の付かない `github.com/urfave/cli` になり、クローンは `~/ghq/github.com/urfave/cli` に置かれる。
+
 ## Git のサブモジュール
 
 `ghq get` は、サブモジュールを親のリポジトリの中にクローンする。サブモジュールの開発にも加わるなら、親の中とは別に、ルートの下に独立したクローンがあったほうが扱いやすい。

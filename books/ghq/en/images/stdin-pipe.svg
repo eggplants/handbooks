@@ -39,7 +39,7 @@
   <!-- ghq get -P -->
   <rect class="host" x="326" y="114" width="150" height="52" rx="14"/>
   <text class="t m b th" x="401" y="146" font-size="18" text-anchor="middle">ghq get -P</text>
-  <text class="t mute" x="401" y="194" font-size="13" text-anchor="middle">6 at a time</text>
+  <text class="t mute" x="401" y="194" font-size="13" text-anchor="middle">up to 6 at a time</text>
 
   <!-- fan out -->
   <path class="arrow" d="M482 132C510 120 512 84 530 84"/>

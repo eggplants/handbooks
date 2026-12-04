@@ -40,6 +40,8 @@ $ ghq get github.com/urfave/cli/v3
        git clone --recursive https://github.com/urfave/cli /home/alice/ghq/github.com/urfave/cli
 ```
 
+The first `clone` line shows the source and location built directly from the argument. ghq then determines the actual repository, so the source and location on the `git clone` line are `github.com/urfave/cli` without `/v3`, and the clone ends up at `~/ghq/github.com/urfave/cli`.
+
 ## Git submodules
 
 `ghq get` clones submodules inside the parent repository. If you also take part in developing a submodule, it is easier to work with a separate, independent clone under the root, apart from the one inside the parent.
