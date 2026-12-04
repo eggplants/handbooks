@@ -5,6 +5,7 @@
 <!-- handbooks:start -->
 | Handbook | Project |
 |---|---|
+| [coreutils handbook](books/coreutils/) | [coreutils/coreutils](https://github.com/coreutils/coreutils) |
 | [FFmpeg handbook](books/ffmpeg/) | [ffmpeg.org](https://ffmpeg.org) |
 | [gawk handbook](books/gawk/) | [savannah.gnu.org/projects/gawk](https://savannah.gnu.org/projects/gawk) |
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |

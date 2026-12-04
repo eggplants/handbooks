@@ -1,0 +1,14 @@
+{
+  "title": "coreutils handbook",
+  "description": "Unofficial coreutils Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/coreutils/coreutils"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}

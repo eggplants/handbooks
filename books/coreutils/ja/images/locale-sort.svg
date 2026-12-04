@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">ロケールで変わる並び</title>
+  <desc id="desc">同じ六つの文字を sort すると、C ロケールではバイト順、en_US.UTF-8 では記号が先で大小の文字が近くに並ぶ。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3e8;stroke:#2f9e6e;stroke-width:3}
+    .gray{fill:#eef0f3;stroke:#b0b0b0;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .x{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="226" rx="20"/>
+<text class="t m b" x="190" y="50" font-size="20" text-anchor="middle" >LC_ALL=C</text>
+<text class="t m b" x="530" y="50" font-size="20" text-anchor="middle" >LC_ALL=en_US.UTF-8</text>
+<rect class="blue" x="30" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="53" y="112" font-size="22" text-anchor="middle" >1</text>
+<rect class="blue" x="82" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="105" y="112" font-size="22" text-anchor="middle" >A</text>
+<rect class="blue" x="134" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="157" y="112" font-size="22" text-anchor="middle" >B</text>
+<rect class="blue" x="186" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="209" y="112" font-size="22" text-anchor="middle" >_</text>
+<rect class="blue" x="238" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="261" y="112" font-size="22" text-anchor="middle" >a</text>
+<rect class="blue" x="290" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="313" y="112" font-size="22" text-anchor="middle" >b</text>
+<rect class="green" x="396" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="419" y="112" font-size="22" text-anchor="middle" >_</text>
+<rect class="green" x="448" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="471" y="112" font-size="22" text-anchor="middle" >1</text>
+<rect class="green" x="500" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="523" y="112" font-size="22" text-anchor="middle" >a</text>
+<rect class="green" x="552" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="575" y="112" font-size="22" text-anchor="middle" >A</text>
+<rect class="green" x="604" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="627" y="112" font-size="22" text-anchor="middle" >b</text>
+<rect class="green" x="656" y="76" width="46" height="56" rx="10"/>
+<text class="t m b" x="679" y="112" font-size="22" text-anchor="middle" >B</text>
+<text class="t mute" x="190" y="164" font-size="16" text-anchor="middle" >文字コードの順（バイト順）</text>
+<text class="t mute" x="530" y="164" font-size="15" text-anchor="middle" >同じ文字の大文字と小文字が隣り合う</text>
+<text class="t mute" x="360" y="208" font-size="15" text-anchor="middle" >同じ入力 b B a A _ 1 を sort した結果</text>
+</svg>
