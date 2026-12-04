@@ -4,7 +4,7 @@ Packages on the npm registry are sometimes hijacked. A maintainer's account is s
 
 By default, pnpm puts three gates at the places where such incidents are likely to happen.
 
-![In the flow of an installation, pnpm checks the time since publication and the publisher's trust when it chooses a version, and after fetching, it runs only the build scripts that have been allowed](../images/guards.svg)
+![In the flow of an installation, pnpm checks the time since publication, the publisher's trust, and the sources of transitive dependencies when it chooses a version, and after fetching, it runs only the build scripts that have been allowed](../images/guards.svg)
 
 | Gate | What it stops | Setting | Default |
 |---|---|---|---|

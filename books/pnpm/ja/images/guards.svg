@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
   <title id="title">インストールの流れと三つの関門</title>
-  <desc id="desc">レジストリからバージョンを選ぶときに、公開からの日数（minimumReleaseAge）と依存の依存の取得元（blockExoticSubdeps）を確かめる。取ってきたあと、ビルドスクリプトは allowBuilds で許可したものだけを実行する。</desc>
+  <desc id="desc">レジストリからバージョンを選ぶときに、公開からの日数（minimumReleaseAge）、公開者の信頼（trustPolicy。既定では無効）、依存の依存の取得元（blockExoticSubdeps）を確かめる。取ってきたあと、ビルドスクリプトは allowBuilds で許可したものだけを実行する。</desc>
   <style>
     .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
     .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}

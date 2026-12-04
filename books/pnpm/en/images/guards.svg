@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
   <title id="title">The installation flow and three gates</title>
-  <desc id="desc">When a version is chosen from the registry, the time since publication (minimumReleaseAge) and the sources of transitive dependencies (blockExoticSubdeps) are checked. After fetching, only the build scripts allowed by allowBuilds run.</desc>
+  <desc id="desc">When a version is chosen from the registry, the time since publication (minimumReleaseAge), the trust in the publisher (trustPolicy, off by default), and the sources of transitive dependencies (blockExoticSubdeps) are checked. After fetching, only the build scripts allowed by allowBuilds run.</desc>
   <style>
     .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
     .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
