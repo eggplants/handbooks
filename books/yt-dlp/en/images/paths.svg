@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" role="img" aria-labelledby="title desc">
+  <title id="title">Where temporary and finished files go</title>
+  <desc id="desc">A .part file being downloaded sits in the temp directory on the left, and moves to the home directory on the right when it finishes. Inside home is a thumbs directory for thumbnails.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2.5}
+    .ghost{fill:#f3efe6;stroke:#d8d0c0;stroke-width:2;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="258" rx="20"/>
+  <rect class="ghost" x="30" y="60" width="220" height="170" rx="16"/>
+  <text class="t m b" x="140" y="46" font-size="16" text-anchor="middle">temp:~/tmp</text>
+  <path class="white" d="M112 102a6 6 0 0 1 6-6h36l14 14v50a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6z"/>
+  <path d="M154 96v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m" x="140" y="190" font-size="14" text-anchor="middle">….part</text>
+  <text class="t mute" x="140" y="214" font-size="14" text-anchor="middle">Downloading</text>
+  <path class="arrow" d="M262 145H352"/>
+  <text class="t mute" x="307" y="128" font-size="13" text-anchor="middle">When finished</text>
+  <rect class="white" x="366" y="60" width="326" height="170" rx="16"/>
+  <text class="t m b" x="529" y="46" font-size="16" text-anchor="middle">home: ~/Videos</text>
+  <path class="white" d="M398 102a6 6 0 0 1 6-6h36l14 14v50a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6z"/>
+  <path d="M440 96v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t" x="426" y="190" font-size="14" text-anchor="middle">video.mp4</text>
+  <use href="#folder" class="folder" x="520" y="92" width="130" height="98"/>
+  <path class="white" d="M566 134a6 6 0 0 1 6-6h14l14 14v24a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6z"/>
+  <path d="M586 128v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m" x="585" y="214" font-size="14" text-anchor="middle">thumbnail:thumbs</text>
+</svg>

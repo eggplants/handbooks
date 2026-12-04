@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">Pass a URL and get a file on your machine</title>
+  <desc id="desc">On the left are URLs from three video sites, in the center is yt-dlp, and on the right is a folder holding video, audio, and subtitle files, connected by arrows.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2.5}
+    .ghost{fill:#f3efe6;stroke:#d8d0c0;stroke-width:2;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="286" rx="20"/>
+  <rect class="white" x="30" y="50" width="236" height="40" rx="20"/>
+  <text class="t m" x="148" y="76" font-size="15" text-anchor="middle">youtube.com/watch?v=…</text>
+  <path class="arrow" d="M276 70C300 70 300 128 322 128"/>
+  <rect class="white" x="30" y="108" width="236" height="40" rx="20"/>
+  <text class="t m" x="148" y="134" font-size="15" text-anchor="middle">archive.org/details/…</text>
+  <path class="arrow" d="M276 128C300 128 300 128 322 128"/>
+  <rect class="white" x="30" y="166" width="236" height="40" rx="20"/>
+  <text class="t m" x="148" y="192" font-size="15" text-anchor="middle">…/playlist?list=…</text>
+  <path class="arrow" d="M276 186C300 186 300 128 322 128"/>
+  <rect class="blue" x="332" y="88" width="130" height="80" rx="16"/>
+  <text class="t m b" x="397" y="137" font-size="24" text-anchor="middle">yt-dlp</text>
+  <path class="arrow" d="M474 128H528"/>
+  <use href="#folder" class="folder" x="546" y="52" width="150" height="114"/>
+  <path class="white" d="M566 118a6 6 0 0 1 6-6h14l14 14v24a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6z"/>
+  <path d="M586 112v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <path class="white" d="M606 118a6 6 0 0 1 6-6h14l14 14v24a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6z"/>
+  <path d="M626 112v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <path class="white" d="M646 118a6 6 0 0 1 6-6h14l14 14v24a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6z"/>
+  <path d="M666 112v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t mute" x="148" y="258" font-size="16" text-anchor="middle">URL</text>
+  <text class="t mute" x="397" y="258" font-size="16" text-anchor="middle">Select a format and download</text>
+  <text class="t mute" x="621" y="258" font-size="16" text-anchor="middle">Local files</text>
+  <text class="t" x="621" y="200" font-size="14" text-anchor="middle">Video  Audio  Subtitles</text>
+</svg>

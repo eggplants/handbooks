@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 318" width="720" height="318" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to work with part of a video</title>
+  <desc id="desc">Three timelines are lined up. --download-sections downloads only the specified section. --split-chapters splits by chapter. --remove-chapters removes a part and joins the rest.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2.5}
+    .ghost{fill:#f3efe6;stroke:#d8d0c0;stroke-width:2;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="314" rx="20"/>
+  <text class="t m b" x="30" y="62" font-size="15" text-anchor="start">--download-sections</text>
+  <text class="t mute" x="30" y="84" font-size="14" text-anchor="start">Take only a section</text>
+  <rect class="ghost" x="250" y="46" width="132" height="34" rx="8"/>
+  <rect class="blue" x="386" y="46" width="92" height="34" rx="8"/>
+  <rect class="ghost" x="483" y="46" width="207" height="34" rx="8"/>
+  <text class="t m b" x="30" y="148" font-size="15" text-anchor="start">--split-chapters</text>
+  <text class="t mute" x="30" y="170" font-size="14" text-anchor="start">Split by chapter</text>
+  <rect class="blue" x="250" y="132" width="88" height="34" rx="8"/>
+  <rect class="blue" x="347" y="132" width="123" height="34" rx="8"/>
+  <rect class="blue" x="479" y="132" width="114" height="34" rx="8"/>
+  <rect class="blue" x="602" y="132" width="88" height="34" rx="8"/>
+  <text class="t m b" x="30" y="234" font-size="15" text-anchor="start">--remove-chapters</text>
+  <text class="t mute" x="30" y="256" font-size="14" text-anchor="start">Remove a part</text>
+  <rect class="blue" x="250" y="218" width="185" height="34" rx="8"/>
+  <rect class="ghost" x="439" y="218" width="75" height="34" rx="8"/>
+  <rect class="blue" x="518" y="218" width="172" height="34" rx="8"/>
+  <text class="t mute" x="476.6" y="274" font-size="13" text-anchor="middle">Remove</text>
+  <text class="t mute" x="432.6" y="30" font-size="13" text-anchor="middle">Download</text>
+  <text class="t m mute" x="250" y="300" font-size="12" text-anchor="start">0:00</text>
+  <text class="t mute" x="690" y="300" font-size="12" text-anchor="end">End</text>
+</svg>

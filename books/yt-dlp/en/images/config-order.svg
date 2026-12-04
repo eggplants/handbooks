@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306" role="img" aria-labelledby="title desc">
+  <title id="title">Priority of configuration</title>
+  <desc id="desc">From the top, five rows are lined up: command line, portable, home, user, and system. The higher a row, the higher its priority.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2.5}
+    .ghost{fill:#f3efe6;stroke:#d8d0c0;stroke-width:2;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="302" rx="20"/>
+  <rect class="blue" x="120" y="30" width="560" height="40" rx="10"/>
+  <text class="t b" x="140" y="56" font-size="16" text-anchor="start">Command line</text>
+  <text class="t m" x="300" y="56" font-size="14" text-anchor="start">yt-dlp -S res:480 …</text>
+  <rect class="white" x="120" y="80" width="560" height="40" rx="10"/>
+  <text class="t b" x="140" y="106" font-size="16" text-anchor="start">Portable</text>
+  <text class="t" x="300" y="106" font-size="14" text-anchor="start">yt-dlp.conf next to the executable</text>
+  <rect class="white" x="120" y="130" width="560" height="40" rx="10"/>
+  <text class="t b" x="140" y="156" font-size="16" text-anchor="start">Home</text>
+  <text class="t" x="300" y="156" font-size="14" text-anchor="start">yt-dlp.conf in the destination</text>
+  <rect class="white" x="120" y="180" width="560" height="40" rx="10"/>
+  <text class="t b" x="140" y="206" font-size="16" text-anchor="start">User</text>
+  <text class="t m" x="300" y="206" font-size="14" text-anchor="start">~/.config/yt-dlp/config</text>
+  <rect class="white" x="120" y="230" width="560" height="40" rx="10"/>
+  <text class="t b" x="140" y="256" font-size="16" text-anchor="start">System</text>
+  <text class="t m" x="300" y="256" font-size="14" text-anchor="start">/etc/yt-dlp.conf</text>
+  <path class="arrow" d="M70 262V44"/>
+  <text class="t mute" x="70" y="290" font-size="13" text-anchor="middle">Weak</text>
+  <text class="t mute" x="70" y="26" font-size="13" text-anchor="middle">Strong</text>
+</svg>

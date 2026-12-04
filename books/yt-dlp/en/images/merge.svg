@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" width="720" height="326" role="img" aria-labelledby="title desc">
+  <title id="title">Download video and audio separately, then merge them</title>
+  <desc id="desc">In the top row, a video-only format and an audio-only format are merged by ffmpeg into a 1080p video file. In the bottom row, a 360p format that already has video and audio together is saved as it is.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2.5}
+    .ghost{fill:#f3efe6;stroke:#d8d0c0;stroke-width:2;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="322" rx="20"/>
+  <rect class="blue" x="34" y="40" width="200" height="64" rx="14"/>
+  <text class="t b" x="134" y="66" font-size="16" text-anchor="middle">Video-only format</text>
+  <text class="t m" x="134" y="90" font-size="14" text-anchor="middle">399  mp4  1080p</text>
+  <rect class="green" x="34" y="124" width="200" height="64" rx="14"/>
+  <text class="t b" x="134" y="150" font-size="16" text-anchor="middle">Audio-only format</text>
+  <text class="t m" x="134" y="174" font-size="14" text-anchor="middle">251  webm</text>
+  <path class="arrow" d="M244 72C290 72 290 104 326 108"/>
+  <path class="arrow" d="M244 156C290 156 290 124 326 120"/>
+  <rect class="white" x="338" y="82" width="150" height="64" rx="14"/>
+  <text class="t" x="413" y="110" font-size="15" text-anchor="middle">Merge</text>
+  <text class="t" x="413" y="132" font-size="15" text-anchor="middle">with ffmpeg</text>
+  <path class="arrow" d="M498 114H560"/>
+  <path class="white" d="M578 80a6 6 0 0 1 6-6h44l14 14v60a6 6 0 0 1-6 6h-52a6 6 0 0 1-6-6z"/>
+  <path d="M628 74v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t b" x="610" y="178" font-size="15" text-anchor="middle">1080p video</text>
+  <path class="line" d="M34 214H686"/>
+  <rect class="white" x="34" y="236" width="200" height="64" rx="14"/>
+  <text class="t b" x="134" y="262" font-size="16" text-anchor="middle">Combined format</text>
+  <text class="t m" x="134" y="286" font-size="14" text-anchor="middle">18  mp4  360p</text>
+  <path class="arrow" d="M244 268H560"/>
+  <path class="white" d="M586 246a6 6 0 0 1 6-6h28l14 14v40a6 6 0 0 1-6 6h-36a6 6 0 0 1-6-6z"/>
+  <path d="M620 240v14h14" fill="none" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t mute" x="404" y="258" font-size="14" text-anchor="middle">Saved as is</text>
+</svg>
