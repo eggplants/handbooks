@@ -44,6 +44,8 @@ cd
 
 Only the line that contains `a` was printed with a `!` added. Because `T` has no label, a line where the substitution did not succeed jumps to the end of the cycle and is printed as it is.
 
-## Labels in a block
+## Where a label name ends
 
-A label name takes everything up to the end of the line as its name. Following a label with `;` and more commands, as in `:a;N;$!ba`, is a GNU sed extension. In POSIX sed and BSD sed, a label must be followed by a newline or an `-e` boundary. Write a script that must be portable as `-e ':a' -e 'N' -e '$!ba'`.
+In GNU sed, a label name ends at `;`, a space or tab, `}`, `#`, or the end of the line. So you can follow a label with `;` and another command, as in `:a;N;$!ba`, and put a `}` right after it, as in `/x/{b end}`. These are GNU sed extensions.
+
+POSIX sed does not let you follow `:`, `b`, or `t` with `;` and another command. BSD sed reads everything up to the end of the line as the label name, so a `;` or `}` after a label becomes part of the name. In a script that must be portable, put a newline or an `-e` boundary after a label, as in `-e ':a' -e 'N' -e '$!ba'`.

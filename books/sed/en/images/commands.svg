@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384" role="img" aria-labelledby="title desc">
   <title id="title">Roles of sed commands</title>
-  <desc id="desc">The commands are divided into four roles: printing and deleting, adding and replacing lines, reading and writing files, and flow control.</desc>
+  <desc id="desc">The commands are divided into eight roles: printing and deleting, adding and replacing lines, reading and writing files, quitting, displaying information, multiple lines and working buffers, flow control, and other commands.</desc>
   <style>
     .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
     .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
@@ -20,22 +20,37 @@
     <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
   </defs>
 
-  <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
-  <rect class="white" x="30" y="36" width="324" height="120" rx="14" />
-  <text class="t b" x="192" y="76" font-size="19" text-anchor="middle">Printing and deleting</text>
-  <rect class="white" x="52" y="98" width="280" height="40" rx="10" />
-  <text class="t m b" x="192" y="126" font-size="20" text-anchor="middle">p  P  d  D</text>
-  <rect class="white" x="366" y="36" width="324" height="120" rx="14" />
-  <text class="t b" x="528" y="76" font-size="19" text-anchor="middle">Adding and replacing lines</text>
-  <rect class="blue" x="388" y="98" width="280" height="40" rx="10" />
-  <text class="t m b" x="528" y="126" font-size="20" text-anchor="middle">a  i  c  y  s</text>
-  <rect class="white" x="30" y="176" width="324" height="120" rx="14" />
-  <text class="t b" x="192" y="216" font-size="19" text-anchor="middle">Reading and writing files</text>
-  <rect class="white" x="52" y="238" width="280" height="40" rx="10" />
-  <text class="t m b" x="192" y="266" font-size="20" text-anchor="middle">r  R  w  W</text>
-  <rect class="white" x="366" y="176" width="324" height="120" rx="14" />
-  <text class="t b" x="528" y="216" font-size="19" text-anchor="middle">Flow control</text>
-  <rect class="white" x="388" y="238" width="280" height="40" rx="10" />
-  <text class="t m b" x="528" y="266" font-size="20" text-anchor="middle">b  t  T  q  Q  { }</text>
-  <text class="t" x="360" y="322" font-size="1" text-anchor="middle"></text>
+  <rect class="card" x="2" y="2" width="716" height="380" rx="20"/>
+  <rect class="white" x="20" y="22" width="332" height="76" rx="14" />
+  <text class="t b" x="186" y="48" font-size="16" text-anchor="middle">Printing and deleting</text>
+  <rect class="white" x="42" y="58" width="288" height="30" rx="10" />
+  <text class="t m b" x="186" y="79" font-size="18" text-anchor="middle">p  P  d  D</text>
+  <rect class="white" x="368" y="22" width="332" height="76" rx="14" />
+  <text class="t b" x="534" y="48" font-size="16" text-anchor="middle">Adding and replacing lines</text>
+  <rect class="blue" x="390" y="58" width="288" height="30" rx="10" />
+  <text class="t m b" x="534" y="79" font-size="18" text-anchor="middle">a  i  c  y  s</text>
+  <rect class="white" x="20" y="110" width="332" height="76" rx="14" />
+  <text class="t b" x="186" y="136" font-size="16" text-anchor="middle">Reading and writing files</text>
+  <rect class="white" x="42" y="146" width="288" height="30" rx="10" />
+  <text class="t m b" x="186" y="167" font-size="18" text-anchor="middle">r  R  w  W</text>
+  <rect class="white" x="368" y="110" width="332" height="76" rx="14" />
+  <text class="t b" x="534" y="136" font-size="16" text-anchor="middle">Quitting</text>
+  <rect class="white" x="390" y="146" width="288" height="30" rx="10" />
+  <text class="t m b" x="534" y="167" font-size="18" text-anchor="middle">q  Q</text>
+  <rect class="white" x="20" y="198" width="332" height="76" rx="14" />
+  <text class="t b" x="186" y="224" font-size="16" text-anchor="middle">Displaying information</text>
+  <rect class="white" x="42" y="234" width="288" height="30" rx="10" />
+  <text class="t m b" x="186" y="255" font-size="18" text-anchor="middle">=  l  F</text>
+  <rect class="white" x="368" y="198" width="332" height="76" rx="14" />
+  <text class="t b" x="534" y="224" font-size="16" text-anchor="middle">Multiple lines and working buffers</text>
+  <rect class="white" x="390" y="234" width="288" height="30" rx="10" />
+  <text class="t m b" x="534" y="255" font-size="18" text-anchor="middle">n  N  h  H  g  G  x</text>
+  <rect class="white" x="20" y="286" width="332" height="76" rx="14" />
+  <text class="t b" x="186" y="312" font-size="16" text-anchor="middle">Flow control</text>
+  <rect class="white" x="42" y="322" width="288" height="30" rx="10" />
+  <text class="t m b" x="186" y="343" font-size="18" text-anchor="middle">b  t  T  :label  { }</text>
+  <rect class="white" x="368" y="286" width="332" height="76" rx="14" />
+  <text class="t b" x="534" y="312" font-size="16" text-anchor="middle">Other</text>
+  <rect class="white" x="390" y="322" width="288" height="30" rx="10" />
+  <text class="t m b" x="534" y="343" font-size="18" text-anchor="middle">e  z  #</text>
 </svg>

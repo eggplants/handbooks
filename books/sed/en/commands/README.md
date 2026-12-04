@@ -2,7 +2,7 @@
 
 So far, you have used `s`, `p`, and `d`. The commands of sed fall into the following groups by role.
 
-![The sed commands are divided into four roles: printing and deleting, adding and replacing lines, reading and writing files, and flow control.](../images/commands.svg)
+![The sed commands are divided into eight roles: printing and deleting, adding and replacing lines, reading and writing files, quitting, displaying information, multiple lines and working buffers, flow control, and other commands.](../images/commands.svg)
 
 | Role | Commands |
 |---|---|
@@ -19,7 +19,7 @@ So far, you have used `s`, `p`, and `d`. The commands of sed fall into the follo
 
 ## Where a command ends
 
-A command ends at a newline or a `;`. However, commands that take a string, such as `a`, `i`, `c`, `r`, `R`, `w`, `W`, `e`, and `:label`, take everything up to the end of the line as their argument, so you cannot end them with `;` or `}`.
+A command ends at a newline or a `;`. However, commands that take a string, such as `a`, `i`, `c`, `r`, `R`, `w`, `W`, and `e`, take everything up to the end of the line as their argument, so you cannot end them with `;` or `}`.
 
 ```console
 $ seq 3 | sed -n '2{p;p}'

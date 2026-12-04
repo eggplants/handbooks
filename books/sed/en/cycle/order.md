@@ -56,6 +56,6 @@ END-OF-CYCLE:
 heLLo
 ```
 
-`SED PROGRAM:` at the top is the script as sed interpreted it. `/x/d` has been normalized to `/x/ d`, with the address and the command separated. `INPUT:` shows which line was read, `PATTERN:` shows the pattern space at that point, and `COMMAND:` shows the command about to run. After the final `END-OF-CYCLE:`, the result of autoprint appears. When `s` matches, `MATCHED REGEX REGISTERS` shows the matched range (`2-3` means from the second character up to just before the third) and the matched string.
+`SED PROGRAM:` at the top is the script as sed interpreted it. `/x/d` has been normalized to `/x/ d`, with the address and the command separated. `INPUT:` shows which line was read, `PATTERN:` shows the pattern space at that point, and `COMMAND:` shows the command about to run. After the final `END-OF-CYCLE:`, the result of autoprint appears. When `s` matches, `MATCHED REGEX REGISTERS` shows the matched range (`2-3` runs from byte position 2, counting from 0, up to just before position 3, so it is the `l` at the third character) and the matched string.
 
 `END-OF-CYCLE:` follows `COMMAND: /x/ d` because the pattern space contains no `x`, so `d` did not run.

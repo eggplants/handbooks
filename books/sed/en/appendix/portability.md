@@ -54,4 +54,4 @@ On the last line, GNU sed's `N` prints the pattern space and exits. POSIX specif
 
 ## Where a label ends
 
-GNU sed lets you end a label name with `;`, as in `:a;N;$!ba`. In POSIX, a label name runs to the end of the line, so separate it with `-e` or a newline.
+GNU sed lets you end a label name with `;`, as in `:a;N;$!ba`. POSIX sed does not let you follow `:`, `b`, or `t` with `;` and another command, and BSD sed reads a label name up to the end of the line. So separate the label from what follows with `-e` or a newline.

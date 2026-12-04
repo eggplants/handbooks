@@ -14,7 +14,7 @@ log_level=info
 
 `^port=` matches `port=` at the start of the line, and `.*` replaces everything to the end of the line. You can rewrite the value without knowing the original one. `-i.bak` kept the original file.
 
-## Add a line if the value is not found
+## Add a line if the key is missing
 
 `s` does nothing when no line matches. To add the line at the end when the key is missing, first check with `grep -q` whether it exists.
 
