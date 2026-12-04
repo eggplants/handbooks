@@ -42,7 +42,7 @@ PJSIP/204-00000011                                               s@ivr-2020:11  
 
 With "Allow dialing any internal extension" turned on, a caller can press an extension number such as `204` during the announcement and connect directly to the person they want. This is convenient for business contacts who know the extension of the person in charge.
 
-When you turn it on, make sure the digits assigned in the menu do not overlap with the first digit of the extension numbers. If a menu assigns a destination to 1 and you also use extensions that begin with `1`, it is ambiguous whether pressing 1 takes the destination immediately or waits for more digits. If you keep extensions in the 200s and the menu digits at 1 and 2, as in this book's examples, they do not overlap.
+However, when you turn it on, it takes 2 seconds from pressing a menu digit to moving to the destination. MikoPBX accepts every number of the same length as the employees' extensions as an extension number entered by the caller, so after each digit it waits to see whether more digits follow. Even if no extension begins with `1`, the wait after pressing 1 is the same. For a menu that should respond immediately, leave this setting off.
 
 ## Chain menus
 

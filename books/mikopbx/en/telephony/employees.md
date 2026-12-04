@@ -39,7 +39,7 @@ Open "Advanced settings" below the "General settings" tab, and the items that re
 
 | Item | Contents |
 |---|---|
-| Transport Protocol | The connection method the phone uses. Choose from UDP, TCP, and TLS |
+| Transport Protocol | The connection method the phone uses. Choose from `udp,tcp` (automatic choice between UDP and TCP; the default), `udp`, and `tcp`. TLS is deprecated and not offered. To connect over TLS, set the phone's username to "number-TLS", such as `204-TLS` |
 | Network filter | Limits the sources from which this extension can register to the subnets defined in the firewall |
 | Record all employee calls | Whether to record this employee's calls. It matters when recording is enabled in the global settings |
 | Accept multiple simultaneous calls | Whether to ring for the next incoming call even during a call. With the default, off, a call that arrives during a call is treated as busy and goes to the destination for when the employee is busy |

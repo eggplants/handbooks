@@ -10,7 +10,7 @@ MikoPBX defends in three layers.
 | Brute-force blocking | Intrusion protection | Blocks addresses that keep failing authentication, for a set time |
 | Authentication | Extensions, General settings | The passwords of extensions and of the web interface |
 
-In every layer, the basis for the decision is the source IP address. Here lies a pitfall when you run MikoPBX under Docker.
+The firewall and intrusion protection base their decisions on the source IP address. Here lies a pitfall when you run MikoPBX under Docker.
 
 ![On a bridge network, every connection to the web interface appears to come from the Docker gateway; on the host network, the real source is visible](../images/docker-network.svg)
 

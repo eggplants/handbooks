@@ -1,6 +1,6 @@
 # PBX update: replace the image
 
-New versions of MikoPBX are released a few times a month. They include not only added features but also security fixes, which matter for a PBX exposed to the Internet.
+New versions of MikoPBX do not come out at regular intervals. In 2026, the gap between versions was sometimes a few days and sometimes two months. New versions include not only added features but also security fixes, which matter for a PBX exposed to the Internet.
 
 A MikoPBX installed on a physical or virtual machine fetches and installs a new version from "PBX update" in the web interface. Under Docker, this screen has no update button. It shows the following notice instead.
 

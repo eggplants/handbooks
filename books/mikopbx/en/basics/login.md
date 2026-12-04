@@ -14,7 +14,7 @@ If you log in with `admin` as the password, you are taken to the "WEB interface 
 
 ![Logging in with the default password leads to a screen that asks you to change it](../images/screen-password-default.jpg)
 
-Enter the new password in "Password" and "Re-enter password", and press "Save". MikoPBX rates the strength of the password you enter and rejects simple ones, such as those that appear in a dictionary. For example, if you enter `password123`, it shows "This password is too common and easily guessable." together with suggestions for improvement, such as making it at least 12 characters long or including uppercase letters and symbols.
+Enter the new password in "Password" and "Re-enter password", and press "Save". MikoPBX rates the strength of the password you enter and rejects simple ones, such as those that appear in a dictionary. For example, if you enter `password123`, the warning "This password is too common and easily guessable." appears below the field. Make the password at least 8 characters long, and include uppercase letters, lowercase letters, and digits.
 
 **While the default password is in use, any attempt to open another screen sends you back to this tab.** Anyone who can log in to the web interface can do everything from viewing the passwords of extensions to wiping all settings, so MikoPBX does not let you continue configuring with the default password.
 

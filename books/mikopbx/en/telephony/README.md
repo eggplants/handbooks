@@ -4,7 +4,7 @@ Everything you can call in MikoPBX has a number, and that is not true only of pe
 
 ![Employees, queues, IVR menus, conferences, and applications each have a number](../images/numbers.svg)
 
-What you create from the "Telephony" menu corresponds to the following five kinds of numbers.
+Of the following five kinds of numbers, you create four from the "Telephony" menu. Dialplan applications are the exception: you create them from the [Modules](../modules/README.md) menu.
 
 | Kind | Example number | What happens when you dial it |
 |---|---|---|
