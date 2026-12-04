@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Containers and streams</title>
+  <desc id="desc">A single file serves as the box (the container), and streams of video, audio, and subtitles sit side by side inside it. Each stream is compressed with a codec.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .ghost{fill:#ffffff;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .garrow{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahg)}
+    .barrow{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahb)}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <rect class="white" x="150" y="30" width="420" height="214" rx="18"/>
+  <text class="t m b" x="174" y="62" font-size="18">movie.mkv</text>
+  <text class="t mute" x="546" y="62" font-size="14" text-anchor="end">Container (the box)</text>
+  <rect class="blue" x="174" y="80" width="372" height="42" rx="10"/>
+  <text class="t b" x="192" y="107" font-size="16">Video</text>
+  <text class="t m" x="528" y="107" font-size="15" text-anchor="end">h264</text>
+  <rect class="green" x="174" y="132" width="372" height="42" rx="10"/>
+  <text class="t b" x="192" y="159" font-size="16">Audio</text>
+  <text class="t m" x="528" y="159" font-size="15" text-anchor="end">aac</text>
+  <rect class="soft" x="174" y="184" width="372" height="42" rx="10"/>
+  <text class="t b" x="192" y="211" font-size="16">Subtitles</text>
+  <text class="t m" x="528" y="211" font-size="15" text-anchor="end">subrip</text>
+  <text class="t mute" x="90" y="159" font-size="14" text-anchor="middle">Streams</text>
+  <path class="line" d="M132 84V222"/>
+  <text class="t mute" x="634" y="159" font-size="14" text-anchor="middle">Codecs</text>
+  <path class="line" d="M588 84V222"/>
+  <text class="t mute" x="360" y="276" font-size="16" text-anchor="middle">The container and the compression of each stream are chosen separately</text>
+</svg>

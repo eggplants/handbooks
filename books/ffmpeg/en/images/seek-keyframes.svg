@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Keyframes and where a cut starts</title>
+  <desc id="desc">The 10-second video has keyframes at 0 and 8.33 seconds. Cutting from the 4-second mark, re-encoding starts at 4 seconds, while -c copy starts at the preceding keyframe, 0 seconds.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .ghost{fill:#ffffff;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .garrow{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahg)}
+    .barrow{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahb)}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <path class="line" d="M80 96H640"/>
+  <g stroke="#b0b0b0" stroke-width="2">
+  <path d="M136 88V104"/><path d="M192 88V104"/><path d="M248 88V104"/><path d="M304 88V104"/><path d="M360 88V104"/><path d="M416 88V104"/><path d="M472 88V104"/><path d="M528 88V104"/><path d="M584 88V104"/><path d="M640 88V104"/>
+  </g>
+  <rect x="74" y="66" width="12" height="60" rx="4" fill="#3f7bdc"/>
+  <rect x="541" y="66" width="12" height="60" rx="4" fill="#3f7bdc"/>
+  <text class="t b" x="80" y="52" font-size="14" text-anchor="middle" style="fill:#3f7bdc">Keyframe</text>
+  <text class="t b" x="547" y="52" font-size="14" text-anchor="middle" style="fill:#3f7bdc">Keyframe</text>
+  <text class="t m mute" x="80" y="146" font-size="13" text-anchor="middle">0</text>
+  <text class="t m mute" x="304" y="146" font-size="13" text-anchor="middle">4</text>
+  <text class="t m mute" x="472" y="146" font-size="13" text-anchor="middle">7</text>
+  <text class="t m mute" x="547" y="146" font-size="13" text-anchor="middle">8.33</text>
+  <text class="t m mute" x="640" y="146" font-size="13" text-anchor="middle">10 s</text>
+  <path d="M304 62V112" stroke="#2f9e6e" stroke-width="3" stroke-dasharray="5 4"/>
+  <text class="t m b" x="304" y="52" font-size="15" text-anchor="middle" style="fill:#2f9e6e">-ss 4</text>
+  <rect class="green" x="304" y="170" width="168" height="34" rx="8"/>
+  <text class="t" x="292" y="193" font-size="15" text-anchor="end">Re-encode: from the specified position</text>
+  <rect class="blue" x="80" y="222" width="392" height="34" rx="8"/>
+  <text class="t m b" x="96" y="245" font-size="15">-c copy</text>
+  <text class="t" x="170" y="245" font-size="15">: from the preceding keyframe</text>
+</svg>

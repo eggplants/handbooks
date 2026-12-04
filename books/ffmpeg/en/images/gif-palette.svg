@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">Make a palette, then make the GIF</title>
+  <desc id="desc">palettegen builds a 256-color palette from the video, and paletteuse uses that palette to replace the video's colors with GIF colors.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .ghost{fill:#ffffff;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .garrow{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahg)}
+    .barrow{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahb)}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="286" rx="20"/>
+  <rect class="white" x="36" y="112" width="120" height="64" rx="12"/>
+  <text class="t b" x="96" y="150" font-size="16" text-anchor="middle">Video</text>
+  <path class="arrow" d="M164 130C200 130 200 84 236 84"/>
+  <rect class="green" x="246" y="56" width="150" height="56" rx="12"/>
+  <text class="t m b" x="321" y="90" font-size="16" text-anchor="middle">palettegen</text>
+  <path class="arrow" d="M404 84C440 84 440 108 468 124"/>
+  <text class="t mute" x="321" y="138" font-size="13" text-anchor="middle">Picks the 256 most-used colors</text>
+  <path class="arrow" d="M164 160C300 200 380 190 470 164"/>
+  <rect class="green" x="478" y="116" width="150" height="56" rx="12"/>
+  <text class="t m b" x="553" y="150" font-size="16" text-anchor="middle">paletteuse</text>
+  <path class="arrow" d="M553 180V206"/>
+  <rect class="blue" x="498" y="214" width="110" height="46" rx="12"/>
+  <text class="t m b" x="553" y="243" font-size="16" text-anchor="middle">out.gif</text>
+  <text class="t mute" x="300" y="222" font-size="13" text-anchor="middle">Replaces the video's colors with the palette's</text>
+  <g>
+  <rect x="436" y="52" width="14" height="14" fill="#3f7bdc"/><rect x="450" y="52" width="14" height="14" fill="#2f9e6e"/><rect x="464" y="52" width="14" height="14" fill="#ffd98a"/><rect x="478" y="52" width="14" height="14" fill="#d9a43a"/>
+  <rect x="436" y="66" width="14" height="14" fill="#dce9ff"/><rect x="450" y="66" width="14" height="14" fill="#dff3ea"/><rect x="464" y="66" width="14" height="14" fill="#7d7d7d"/><rect x="478" y="66" width="14" height="14" fill="#3b3b3b"/>
+  </g>
+  <text class="t mute" x="502" y="71" font-size="13">Palette</text>
+</svg>

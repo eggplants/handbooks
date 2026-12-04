@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Re-encoding and stream copy</title>
+  <desc id="desc">Re-encoding passes packets through a decoder and an encoder. With -c copy, packets go from the demuxer to the muxer as they are.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .ghost{fill:#ffffff;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .garrow{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahg)}
+    .barrow{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ahb)}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <text class="t b" x="40" y="62" font-size="17">Re-encode</text>
+  <rect class="white" x="40" y="80" width="120" height="56" rx="12"/>
+  <text class="t m b" x="100" y="114" font-size="15" text-anchor="middle">demuxer</text>
+  <path class="arrow" d="M168 108H206"/>
+  <rect class="blue" x="214" y="80" width="120" height="56" rx="12"/>
+  <text class="t m b" x="274" y="114" font-size="15" text-anchor="middle">decoder</text>
+  <path class="arrow" d="M342 108H380"/>
+  <rect class="blue" x="388" y="80" width="120" height="56" rx="12"/>
+  <text class="t m b" x="448" y="114" font-size="15" text-anchor="middle">encoder</text>
+  <path class="arrow" d="M516 108H554"/>
+  <rect class="white" x="562" y="80" width="120" height="56" rx="12"/>
+  <text class="t m b" x="622" y="114" font-size="15" text-anchor="middle">muxer</text>
+  <text class="t mute" x="361" y="158" font-size="14" text-anchor="middle">Slow, and picture and sound quality drop slightly</text>
+  <text class="t m b" x="40" y="202" font-size="17">-c copy</text>
+  <rect class="white" x="40" y="218" width="120" height="56" rx="12"/>
+  <text class="t m b" x="100" y="252" font-size="15" text-anchor="middle">demuxer</text>
+  <path class="garrow" d="M168 246H554"/>
+  <rect class="white" x="562" y="218" width="120" height="56" rx="12"/>
+  <text class="t m b" x="622" y="252" font-size="15" text-anchor="middle">muxer</text>
+  <text class="t mute" x="361" y="234" font-size="14" text-anchor="middle">Packets pass through as they are. Fast, with no loss</text>
+</svg>
