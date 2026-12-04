@@ -9,6 +9,7 @@ module.exports = {
   website: {
     assets: "./assets",
     js: ["handbooks.js"],
+    css: ["handbooks.css"],
   },
   hooks: {
     // The language selection page lists each language with its own

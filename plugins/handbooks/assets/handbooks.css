@@ -1,0 +1,7 @@
+/* English titles are longer than Japanese ones. The default theme cuts a title that does not
+   fit the sidebar with an ellipsis; let it wrap instead, so that the whole title can be read. */
+.book-summary ul.summary li a,
+.book-summary ul.summary li span {
+  white-space: normal;
+  line-height: 1.35;
+}
