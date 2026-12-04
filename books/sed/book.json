@@ -1,0 +1,14 @@
+{
+  "title": "sed handbook",
+  "description": "Unofficial sed Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://www.gnu.org/software/sed/"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
