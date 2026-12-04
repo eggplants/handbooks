@@ -5,6 +5,7 @@
 <!-- handbooks:start -->
 | Handbook | Project |
 |---|---|
+| [coreutils handbook](books/coreutils/) | [coreutils/coreutils](https://github.com/coreutils/coreutils) |
 | [FFmpeg handbook](books/ffmpeg/) | [ffmpeg.org](https://ffmpeg.org) |
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
 | [MikoPBX handbook](books/mikopbx/) | [mikopbx/Core](https://github.com/mikopbx/Core) |

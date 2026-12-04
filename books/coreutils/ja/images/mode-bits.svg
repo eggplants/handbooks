@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 244" width="720" height="244" role="img" aria-labelledby="title desc">
+  <title id="title">権限の 9 ビットと 8 進数</title>
+  <desc id="desc">所有者、グループ、その他の三組それぞれが、読む 4、書く 2、実行する 1 の合計で一桁の数になり、755 は rwxr-xr-x を表す。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3e8;stroke:#2f9e6e;stroke-width:3}
+    .gray{fill:#eef0f3;stroke:#b0b0b0;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .x{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="240" rx="20"/>
+<text class="t b" x="150" y="40" font-size="17" text-anchor="middle" >所有者 u</text>
+<rect class="green" x="66" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="92" y="90" font-size="22" text-anchor="middle" >r</text>
+<text class="t m mute" x="92" y="128" font-size="14" text-anchor="middle" >4</text>
+<rect class="green" x="124" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="150" y="90" font-size="22" text-anchor="middle" >w</text>
+<text class="t m mute" x="150" y="128" font-size="14" text-anchor="middle" >2</text>
+<rect class="green" x="182" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="208" y="90" font-size="22" text-anchor="middle" >x</text>
+<text class="t m mute" x="208" y="128" font-size="14" text-anchor="middle" >1</text>
+<text class="t m b" x="150" y="176" font-size="34" text-anchor="middle" >7</text>
+<text class="t b" x="360" y="40" font-size="17" text-anchor="middle" >グループ g</text>
+<rect class="green" x="276" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="302" y="90" font-size="22" text-anchor="middle" >r</text>
+<text class="t m mute" x="302" y="128" font-size="14" text-anchor="middle" >4</text>
+<rect class="gray" x="334" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="360" y="90" font-size="22" text-anchor="middle" >-</text>
+<text class="t m mute" x="360" y="128" font-size="14" text-anchor="middle" >2</text>
+<rect class="green" x="392" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="418" y="90" font-size="22" text-anchor="middle" >x</text>
+<text class="t m mute" x="418" y="128" font-size="14" text-anchor="middle" >1</text>
+<text class="t m b" x="360" y="176" font-size="34" text-anchor="middle" >5</text>
+<text class="t b" x="570" y="40" font-size="17" text-anchor="middle" >その他 o</text>
+<rect class="green" x="486" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="512" y="90" font-size="22" text-anchor="middle" >r</text>
+<text class="t m mute" x="512" y="128" font-size="14" text-anchor="middle" >4</text>
+<rect class="gray" x="544" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="570" y="90" font-size="22" text-anchor="middle" >-</text>
+<text class="t m mute" x="570" y="128" font-size="14" text-anchor="middle" >2</text>
+<rect class="green" x="602" y="56" width="52" height="52" rx="10"/>
+<text class="t m b" x="628" y="90" font-size="22" text-anchor="middle" >x</text>
+<text class="t m mute" x="628" y="128" font-size="14" text-anchor="middle" >1</text>
+<text class="t m b" x="570" y="176" font-size="34" text-anchor="middle" >5</text>
+<text class="t mute" x="360" y="222" font-size="16" text-anchor="middle" >755 = rwxr-xr-x。r は 4、w は 2、x は 1 で、足して 1 桁</text>
+</svg>
