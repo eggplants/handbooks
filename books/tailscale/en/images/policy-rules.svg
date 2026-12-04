@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="title desc">
+  <title id="title">Policy rules</title>
+  <desc id="desc">grants lists the sender, receiver, and port as a triple, one line at a time. Traffic that is listed passes, and traffic that is not listed does not.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .nodeb{fill:#dce9ff;stroke:#9db9e6;stroke-width:2}
+    .nodeg{fill:#d7f0e4;stroke:#8cc9aa;stroke-width:2}
+    .nodey{fill:#ffe9b8;stroke:#d9a43a;stroke-width:2}
+    .noder{fill:#fbdcdc;stroke:#d98a8a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .bluel{fill:none;stroke:#3f7bdc;stroke-width:5;stroke-linecap:round}
+    .greenl{fill:none;stroke:#2f9e6e;stroke-width:5;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round}
+    .redl{fill:none;stroke:#d95a5a;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="342" rx="20"/>
+  <text class="t mute" x="110" y="52" font-size="16" text-anchor="middle">Sender</text>
+  <text class="t mute" x="360" y="52" font-size="16" text-anchor="middle">Receiver</text>
+  <text class="t mute" x="600" y="52" font-size="16" text-anchor="middle">Port</text>
+  <rect class="white" x="30" y="70" width="660" height="62" rx="12"/>
+  <rect class="nodeb" x="52" y="82" width="120" height="38" rx="8"/>
+  <text class="t m" x="112" y="107" font-size="17" text-anchor="middle">alice@</text>
+  <path class="arrow" d="M180 101H282"/>
+  <rect class="nodeg" x="290" y="82" width="140" height="38" rx="8"/>
+  <text class="t m" x="360" y="107" font-size="16" text-anchor="middle">tag:server</text>
+  <rect class="nodey" x="550" y="82" width="80" height="38" rx="8"/>
+  <text class="t m" x="590" y="107" font-size="16" text-anchor="middle">8080</text>
+  <path d="M650 101l7 8l13 -15" fill="none" stroke="#2f9e6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="white" x="30" y="150" width="660" height="62" rx="12"/>
+  <rect class="nodeb" x="52" y="162" width="120" height="38" rx="8"/>
+  <text class="t m" x="112" y="187" font-size="17" text-anchor="middle">alice@</text>
+  <path class="arrow" d="M180 181H282"/>
+  <rect class="nodeg" x="290" y="162" width="140" height="38" rx="8"/>
+  <text class="t m" x="360" y="187" font-size="16" text-anchor="middle">tag:server</text>
+  <rect class="nodey" x="550" y="162" width="80" height="38" rx="8"/>
+  <text class="t m" x="590" y="187" font-size="16" text-anchor="middle">22</text>
+  <path d="M650 181l7 8l13 -15" fill="none" stroke="#2f9e6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="white" x="30" y="230" width="660" height="62" rx="12"/>
+  <rect class="nodeb" x="52" y="242" width="120" height="38" rx="8"/>
+  <text class="t m" x="112" y="267" font-size="17" text-anchor="middle">alice@</text>
+  <path class="arrow" d="M180 261H282"/>
+  <rect class="nodeg" x="290" y="242" width="140" height="38" rx="8"/>
+  <text class="t m" x="360" y="267" font-size="16" text-anchor="middle">tag:server</text>
+  <rect class="noder" x="550" y="242" width="80" height="38" rx="8"/>
+  <text class="t m" x="590" y="267" font-size="16" text-anchor="middle">9090</text>
+  <path d="M651 252L669 270M669 252L651 270" stroke="#d95a5a" stroke-width="5" stroke-linecap="round"/>
+  <text class="t mute" x="360" y="322" font-size="14" text-anchor="middle">Only traffic listed in grants passes; anything else gets no response</text>
+</svg>

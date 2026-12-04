@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Opening a port versus joining a tailnet</title>
+  <desc id="desc">Left: a port is opened on the router and accepts connections from all over the world. Right: devices join a tailnet and connect to each other over encrypted traffic.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .nodeb{fill:#dce9ff;stroke:#9db9e6;stroke-width:2}
+    .nodeg{fill:#d7f0e4;stroke:#8cc9aa;stroke-width:2}
+    .nodey{fill:#ffe9b8;stroke:#d9a43a;stroke-width:2}
+    .noder{fill:#fbdcdc;stroke:#d98a8a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .bluel{fill:none;stroke:#3f7bdc;stroke-width:5;stroke-linecap:round}
+    .greenl{fill:none;stroke:#2f9e6e;stroke-width:5;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round}
+    .redl{fill:none;stroke:#d95a5a;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <rect class="white" x="22" y="22" width="330" height="256" rx="16"/>
+  <rect class="white" x="368" y="22" width="330" height="256" rx="16"/>
+  <text class="t b" x="187" y="54" font-size="19" text-anchor="middle">Open a port</text>
+  <text class="t b" x="533" y="54" font-size="19" text-anchor="middle">Join a tailnet</text>
+  <circle class="nodey" cx="56" cy="130" r="17"/>
+  <circle class="nodey" cx="78" cy="118" r="23"/>
+  <circle class="nodey" cx="102" cy="130" r="17"/>
+  <rect class="nodey" x="56" y="128" width="46" height="19" stroke="none"/>
+  <text class="t mute" x="78" y="172" font-size="14" text-anchor="middle">The world</text>
+  <path class="arrow" d="M118 122H168"/>
+  <text class="t mute m" x="143" y="108" font-size="13" text-anchor="middle">tcp/22</text>
+  <rect class="noder" x="172" y="98" width="56" height="46" rx="8"/>
+  <text class="t b" x="200" y="126" font-size="16" text-anchor="middle">Hole</text>
+  <text class="t mute" x="200" y="164" font-size="14" text-anchor="middle">Router</text>
+  <path class="arrow" d="M234 122H258"/>
+  <rect class="nodeg" x="256" y="86" width="84" height="68" rx="10"/>
+  <rect x="268" y="94" width="60" height="14" rx="4" fill="#ffffff" stroke="#8cc9aa" stroke-width="1.5"/>
+  <rect x="268" y="114" width="60" height="14" rx="4" fill="#ffffff" stroke="#8cc9aa" stroke-width="1.5"/>
+  <rect x="268" y="134" width="60" height="14" rx="4" fill="#ffffff" stroke="#8cc9aa" stroke-width="1.5"/>
+  <text class="t mute m" x="298" y="172" font-size="14" text-anchor="middle">server</text>
+  <text class="t" x="187" y="232" font-size="16" text-anchor="middle">Anyone can try to connect</text>
+  <text class="t mute" x="187" y="256" font-size="14" text-anchor="middle">Brute-force attacks arrive</text>
+  <rect class="nodeb" x="407" y="88" width="90" height="56" rx="8"/>
+  <rect x="394" y="144" width="116" height="10" rx="5" fill="#9db9e6"/>
+  <text class="t b m" x="452" y="121" font-size="16" text-anchor="middle">laptop</text>
+  <path class="bluel" d="M514 118H574"/>
+  <rect x="535" y="95" width="18" height="14" rx="3" fill="#2f9e6e"/>
+  <path d="M539 95v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#2f9e6e" stroke-width="3"/>
+  <text class="t mute" x="544" y="146" font-size="13" text-anchor="middle">Encrypted</text>
+  <rect class="nodeg" x="580" y="86" width="84" height="68" rx="10"/>
+  <rect x="592" y="94" width="60" height="14" rx="4" fill="#ffffff" stroke="#8cc9aa" stroke-width="1.5"/>
+  <rect x="592" y="114" width="60" height="14" rx="4" fill="#ffffff" stroke="#8cc9aa" stroke-width="1.5"/>
+  <rect x="592" y="134" width="60" height="14" rx="4" fill="#ffffff" stroke="#8cc9aa" stroke-width="1.5"/>
+  <text class="t mute m" x="622" y="172" font-size="14" text-anchor="middle">server</text>
+  <rect class="nodeb" x="470" y="190" width="150" height="30" rx="8"/>
+  <text class="t" x="545" y="211" font-size="13" text-anchor="middle">Router stays closed</text>
+  <text class="t" x="533" y="244" font-size="16" text-anchor="middle">Only tailnet devices connect</text>
+  <text class="t mute" x="533" y="266" font-size="14" text-anchor="middle">Same address on any network</text>
+</svg>
