@@ -61,8 +61,8 @@ Unknown - Caminandes 3： Llamigos.webm
 | `名前+数`、`名前-数` | 数値に足す、引く | `%(playlist_index+100)d` |
 | `名前>書式` | 日付や時間を `strftime` の書式で整える | `%(upload_date>%Y-%m-%d)s` |
 | `名前1,名前2` | 最初に値のあるフィールドを使う | `%(release_date,upload_date)s` |
-| `名前&文字列` | 値があるときに、その文字列に置き換える | `%(playlist_index&{} - \|)s` |
-| `名前\|文字列` | 値がないときに、その文字列を使う | `%(uploader\|Unknown)s` |
+| `名前&文字列` | 値があるときに、その文字列に置き換える | <code>%(playlist_index&amp;{} - &#124;)s</code> |
+| <code>名前&#124;文字列</code> | 値がないときに、その文字列を使う | <code>%(uploader&#124;Unknown)s</code> |
 
 いくつかを組み合わせた例を挙げる。
 

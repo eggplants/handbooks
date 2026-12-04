@@ -3,3 +3,7 @@
 # MD014: the books keep the `$` prompt to tell commands from their output
 disable = ["MD013", "MD014"]
 exclude = ["refs", "node_modules", "_site", "_book"]
+
+# MD033: HonKit reads \| in a table cell as a cell break, so a cell that shows a | is written with <code>
+[MD033]
+allowed-elements = ["code"]

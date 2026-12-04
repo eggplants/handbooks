@@ -28,7 +28,7 @@ $ gawk '$7 !~ /\.html$/ { print $7 }' access.log
 | `[[:digit:]]` | 文字クラス（`alpha`、`upper`、`space` など） |
 | `*`、`+`、`?` | 直前を 0 回以上、1 回以上、0 回か 1 回 |
 | `{n,m}` | 直前を n 回以上 m 回以下 |
-| `a\|b` | a か b |
+| <code>a&#124;b</code> | a か b |
 | `( )` | まとめる |
 
 ## `gawk` の拡張
