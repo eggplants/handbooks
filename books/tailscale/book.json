@@ -1,0 +1,14 @@
+{
+  "title": "tailscale handbook",
+  "description": "Unofficial tailscale Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/tailscale/tailscale"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
