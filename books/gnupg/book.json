@@ -1,0 +1,14 @@
+{
+  "title": "GnuPG handbook",
+  "description": "Unofficial GnuPG Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/gpg/gnupg"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
