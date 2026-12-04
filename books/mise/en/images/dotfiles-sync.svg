@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" width="720" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">Sharing between machines</title>
+  <desc id="desc">laptop and desktop exchange the history of tracked files through the setup repository: they send it with mise dot sync and receive it with mise dot pull.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="260" rx="20"/>
+  <rect class="blue" x="40" y="90" width="150" height="70" rx="12"/>
+  <text class="t m b" x="115" y="122" font-size="17" text-anchor="middle">laptop</text>
+  <text class="t m" x="115" y="146" font-size="13" text-anchor="middle">~/.bashrc</text>
+  <rect class="blue" x="530" y="90" width="150" height="70" rx="12"/>
+  <text class="t m b" x="605" y="122" font-size="17" text-anchor="middle">desktop</text>
+  <text class="t m" x="605" y="146" font-size="13" text-anchor="middle">~/.bashrc</text>
+  <circle class="cloud" cx="327.0" cy="121.0" r="25.5"/>
+  <circle class="cloud" cx="360" cy="103.0" r="34.5"/>
+  <circle class="cloud" cx="394.5" cy="121.0" r="25.5"/>
+  <rect class="cloud" x="327.0" y="118.0" width="67.5" height="28.5"/>
+  <text class="t m b" x="360" y="124" font-size="14" text-anchor="middle">setup.git</text>
+  <text class="t mute" x="360" y="190" font-size="15" text-anchor="middle">Setup repository</text>
+  <path class="arrow" d="M202 110H298"/>
+  <path class="arrow" d="M298 142H202"/>
+  <path class="arrow" d="M518 110H422"/>
+  <path class="arrow" d="M422 142H518"/>
+  <text class="t m" x="250" y="98" font-size="14" text-anchor="middle">sync</text>
+  <text class="t m" x="250" y="166" font-size="14" text-anchor="middle">pull</text>
+  <text class="t m" x="470" y="98" font-size="14" text-anchor="middle">sync</text>
+  <text class="t m" x="470" y="166" font-size="14" text-anchor="middle">pull</text>
+  <text class="t mute" x="360" y="238" font-size="15" text-anchor="middle">Send saved history and receive the other machine's changes</text>
+</svg>

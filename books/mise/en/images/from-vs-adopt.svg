@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" width="720" height="326" role="img" aria-labelledby="title desc">
+  <title id="title">--from and --adopt</title>
+  <desc id="desc">--from fetches the repository into bootstrap-repo and applies it, leaving your own global config unchanged. --adopt makes the repository's contents the machine's own config.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="322" rx="20"/>
+  <text class="t m b" x="40" y="46" font-size="18" text-anchor="start">--from</text>
+  <text class="t mute" x="118" y="46" font-size="14" text-anchor="start">Borrow and apply</text>
+  <circle class="cloud" cx="80.2" cy="109.4" r="15.3"/>
+  <circle class="cloud" cx="100" cy="98.6" r="20.7"/>
+  <circle class="cloud" cx="120.7" cy="109.4" r="15.3"/>
+  <rect class="cloud" x="80.2" y="107.6" width="40.5" height="17.1"/>
+  <text class="t mute" x="100" y="150" font-size="13" text-anchor="middle">Repository</text>
+  <path class="arrow" d="M160 104H232"/>
+  <use href="#folder" class="folder" x="246" y="74" width="76" height="58"/>
+  <text class="t m" x="284" y="150" font-size="13" text-anchor="middle">bootstrap-repo</text>
+  <path class="arrow" d="M336 104H408"/>
+  <text class="t mute" x="372" y="92" font-size="13" text-anchor="middle">Apply</text>
+  <rect class="white" x="422" y="74" width="258" height="60" rx="12"/>
+  <text class="t b" x="551" y="100" font-size="15" text-anchor="middle">This machine</text>
+  <text class="t mute" x="551" y="122" font-size="13" text-anchor="middle">Your own config stays as it is</text>
+  <path class="dash" d="M40 172H680"/>
+  <text class="t m b" x="40" y="208" font-size="18" text-anchor="start">--adopt</text>
+  <text class="t mute" x="128" y="208" font-size="14" text-anchor="start">Make it your own config</text>
+  <circle class="cloud" cx="80.2" cy="267.4" r="15.3"/>
+  <circle class="cloud" cx="100" cy="256.6" r="20.7"/>
+  <circle class="cloud" cx="120.7" cy="267.4" r="15.3"/>
+  <rect class="cloud" x="80.2" y="265.6" width="40.5" height="17.1"/>
+  <text class="t mute" x="100" y="308" font-size="13" text-anchor="middle">Repository</text>
+  <path class="arrow" d="M160 262H408"/>
+  <rect class="green" x="422" y="232" width="258" height="60" rx="12"/>
+  <text class="t m b" x="551" y="258" font-size="14" text-anchor="middle">~/.config/mise</text>
+  <text class="t mute" x="551" y="280" font-size="13" text-anchor="middle">Becomes the repository's contents</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">The five sections of mise.toml</title>
+  <desc id="desc">[tools], [env], and [tasks] set up the state you wrote for the project; [dotfiles] and [bootstrap] set it up for the whole machine.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:2}
+    .soft{fill:#d6e2f0}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="266" rx="20"/>
+  <rect class="blue" x="36" y="118" width="120" height="70" rx="12"/>
+  <text class="t m b" x="96.0" y="150" font-size="15" text-anchor="middle">[tools]</text>
+  <text class="t" x="96.0" y="174" font-size="14" text-anchor="middle">Tools</text>
+  <rect class="blue" x="168" y="118" width="120" height="70" rx="12"/>
+  <text class="t m b" x="228.0" y="150" font-size="15" text-anchor="middle">[env]</text>
+  <text class="t" x="228.0" y="174" font-size="14" text-anchor="middle">Env variables</text>
+  <rect class="blue" x="300" y="118" width="120" height="70" rx="12"/>
+  <text class="t m b" x="360.0" y="150" font-size="15" text-anchor="middle">[tasks]</text>
+  <text class="t" x="360.0" y="174" font-size="14" text-anchor="middle">Tasks</text>
+  <rect class="green" x="432" y="118" width="120" height="70" rx="12"/>
+  <text class="t m b" x="492.0" y="150" font-size="15" text-anchor="middle">[dotfiles]</text>
+  <text class="t" x="492.0" y="174" font-size="14" text-anchor="middle">Config files</text>
+  <rect class="green" x="564" y="118" width="120" height="70" rx="12"/>
+  <text class="t m b" x="624.0" y="150" font-size="15" text-anchor="middle">[bootstrap]</text>
+  <text class="t" x="624.0" y="174" font-size="14" text-anchor="middle">Packages, etc.</text>
+  <path class="line" d="M36 96V84H420V96"/>
+  <text class="t b" x="228.0" y="66" font-size="17" text-anchor="middle">Set up for the project</text>
+  <path class="line" d="M432 96V84H684V96"/>
+  <text class="t b" x="558.0" y="66" font-size="17" text-anchor="middle">Set up for the machine</text>
+  <text class="t mute" x="360" y="236" font-size="16" text-anchor="middle">Each one brings your machine in line with the state you wrote</text>
+</svg>
