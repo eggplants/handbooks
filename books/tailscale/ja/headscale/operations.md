@@ -77,4 +77,4 @@ PostgreSQL を使っているなら、PostgreSQL の手順でデータベース�
 5. 設定ファイルを、新しいバージョンの `config-example.yaml` と比べて更新する
 6. headscale を起動する
 
-クライアントのバージョンにも、下限がある。起動時のログに、`Clients with a lower minimum version will be rejected` として、拒むクライアントの最小のバージョンが出る。
+クライアントのバージョンにも、下限がある。起動時のログに、`Clients with a lower minimum version will be rejected` というメッセージと、受け付ける最小のバージョン（`minimum_version`）が出る。それより古いクライアントは拒まれる。

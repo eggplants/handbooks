@@ -77,4 +77,4 @@ Each upgrade runs a database migration. **Always upgrade one version at a time, 
 5. Compare your configuration file with the `config-example.yaml` of the new version and update it
 6. Start headscale
 
-Client versions have a lower limit too. The startup log shows the minimum client version, in the message `Clients with a lower minimum version will be rejected`.
+Client versions have a lower limit too. The startup log shows the message `Clients with a lower minimum version will be rejected` together with the minimum version that is accepted (`minimum_version`). Older clients are rejected.

@@ -40,4 +40,4 @@ error looking up IP of "server": lookup server on 100.100.100.100:53: no such ho
 
 どのノードにも届かなくなる。**`grants` を空にすると、ノードは互いの一覧からも消える。** この状態からポリシーを足して、許す通信を一つずつ増やしていく。
 
-この章では通信を許す `grants`、サーバーに役割を持たせるタグ、SSH のルール、経路の自動承認を扱う。headscale が対応していない機能（端末の状態を条件にする `postures` など）は、`headscale` のドキュメントの Limitations にまとまっている。
+この章では通信を許す `grants`、サーバーに役割を持たせるタグ、SSH のルール、経路の自動承認を扱う。headscale が対応していない機能（端末の状態を条件にする `postures` など）は、headscale のドキュメントの Limitations にまとまっている。

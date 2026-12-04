@@ -77,4 +77,4 @@ webclient                      false
 | `--shields-up` | Refuse all connections from other nodes |
 | `--operator` | The Unix user who can operate without `sudo` |
 
-The flags that only `up` accepts (`--login-server`, `--auth-key`, `--force-reauth`, and others) are settings that relate to logging in. The full list is in [`tailscale` command reference](../appendix/cli.md).
+The flags that only `up` accepts (`--login-server`, `--auth-key`, `--force-reauth`, and others) are settings that relate to logging in. The full list of flags is shown by `tailscale up --help`.

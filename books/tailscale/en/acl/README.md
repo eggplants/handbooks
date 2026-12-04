@@ -40,4 +40,4 @@ error looking up IP of "server": lookup server on 100.100.100.100:53: no such ho
 
 No node can reach any other. **With an empty `grants`, nodes also disappear from each other's lists.** From this state, add policy to allow traffic one rule at a time.
 
-This chapter covers `grants`, which allow traffic; tags, which give servers a role; SSH rules; and automatic route approval. The features headscale does not support (such as `postures`, which makes the state of a device a condition) are listed under Limitations in the `headscale` documentation.
+This chapter covers `grants`, which allow traffic; tags, which give servers a role; SSH rules; and automatic route approval. The features headscale does not support (such as `postures`, which makes the state of a device a condition) are listed under Limitations in the headscale documentation.

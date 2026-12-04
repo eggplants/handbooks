@@ -77,4 +77,4 @@ webclient                      false
 | `--shields-up` | ほかのノードからの接続をすべて拒む |
 | `--operator` | `sudo` なしで操作できる Unix ユーザー |
 
-`up` だけが受け付けるフラグ（`--login-server`、`--auth-key`、`--force-reauth` など）は、ログインに関わる設定である。全体の一覧は[「`tailscale` コマンド一覧」](../appendix/cli.md)にある。
+`up` だけが受け付けるフラグ（`--login-server`、`--auth-key`、`--force-reauth` など）は、ログインに関わる設定である。フラグの全体の一覧は、`tailscale up --help` で見られる。
