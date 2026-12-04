@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">Five kinds of things that have numbers</title>
+  <desc id="desc">As parties you can call from an extension's phone, employee 204, call queue 2010, IVR menu 2020, conference 1111, and application 10003246 are shown, and each has a number.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+    .phone{fill:#ffffff;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .thin{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 6;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="252" rx="20"/>
+  <rect class="phone" x="42" y="130" width="56" height="32" rx="6"/>
+  <rect class="phone" x="38" y="118" width="64" height="14" rx="7"/>
+  <rect x="54" y="140" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect x="54" y="150" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <text class="t mute" x="70" y="190" font-size="13" text-anchor="middle">Extension phone</text>
+  <path class="arrow" d="M112 140H150"/>
+  <rect class="white" x="160" y="82" width="100" height="116" rx="12"/>
+  <text class="t m b blue" x="210" y="124" font-size="17" text-anchor="middle">204</text>
+  <text class="t b" x="210" y="152" font-size="14" text-anchor="middle">Employee</text>
+  <text class="t mute" x="210" y="176" font-size="12" text-anchor="middle">Phone rings</text>
+  <rect class="white" x="270" y="82" width="100" height="116" rx="12"/>
+  <text class="t m b blue" x="320" y="124" font-size="17" text-anchor="middle">2010</text>
+  <text class="t b" x="320" y="152" font-size="14" text-anchor="middle">Call queue</text>
+  <text class="t mute" x="320" y="176" font-size="12" text-anchor="middle">Rings in turn</text>
+  <rect class="white" x="380" y="82" width="100" height="116" rx="12"/>
+  <text class="t m b blue" x="430" y="124" font-size="17" text-anchor="middle">2020</text>
+  <text class="t b" x="430" y="152" font-size="14" text-anchor="middle">IVR menu</text>
+  <text class="t mute" x="430" y="176" font-size="12" text-anchor="middle">Routes callers</text>
+  <rect class="white" x="490" y="82" width="100" height="116" rx="12"/>
+  <text class="t m b blue" x="540" y="124" font-size="17" text-anchor="middle">1111</text>
+  <text class="t b" x="540" y="152" font-size="14" text-anchor="middle">Conference</text>
+  <text class="t mute" x="540" y="176" font-size="12" text-anchor="middle">Everyone talks</text>
+  <rect class="white" x="600" y="82" width="100" height="116" rx="12"/>
+  <text class="t m b blue" x="650" y="124" font-size="14" text-anchor="middle">10003246</text>
+  <text class="t b" x="650" y="152" font-size="14" text-anchor="middle">Application</text>
+  <text class="t mute" x="650" y="176" font-size="12" text-anchor="middle">Custom logic</text>
+  <text class="t b" x="410" y="52" font-size="16" text-anchor="middle">Everything you can call has a number</text>
+  <text class="t mute" x="410" y="232" font-size="13" text-anchor="middle">Any kind of number can be a forwarding or routing destination</text>
+</svg>

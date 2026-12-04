@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" width="720" height="296" role="img" aria-labelledby="title desc">
+  <title id="title">Flow of a call between extensions</title>
+  <desc id="desc">The phones at 204 and 205 each register with MikoPBX. When 204 dials 205, MikoPBX rings 205, and the call record and the recording are kept in MikoPBX.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+    .phone{fill:#ffffff;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .thin{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 6;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="292" rx="20"/>
+  <rect class="phone" x="68" y="110" width="56" height="32" rx="6"/>
+  <rect class="phone" x="64" y="98" width="64" height="14" rx="7"/>
+  <rect x="80" y="120" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect x="80" y="130" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <text class="t m b" x="96" y="170" font-size="18" text-anchor="middle">204</text>
+  <text class="t mute" x="96" y="192" font-size="14" text-anchor="middle">Alice</text>
+  <rect class="phone" x="596" y="110" width="56" height="32" rx="6"/>
+  <rect class="phone" x="592" y="98" width="64" height="14" rx="7"/>
+  <rect x="608" y="120" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect x="608" y="130" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <text class="t m b" x="624" y="170" font-size="18" text-anchor="middle">205</text>
+  <text class="t mute" x="624" y="192" font-size="14" text-anchor="middle">Bob</text>
+  <rect class="zone" x="290" y="70" width="140" height="100" rx="16"/>
+  <text class="t b" x="360" y="116" font-size="17" text-anchor="middle">MikoPBX</text>
+  <text class="t mute" x="360" y="142" font-size="12" text-anchor="middle">Number-to-phone map</text>
+  <path class="thin" d="M140 104H282"/>
+  <text class="t mute" x="212" y="92" font-size="13" text-anchor="middle">Register</text>
+  <path class="thin" d="M580 104H438"/>
+  <text class="t mute" x="508" y="92" font-size="13" text-anchor="middle">Register</text>
+  <path class="arrowb" d="M140 138H282"/>
+  <text class="t blue b" x="212" y="162" font-size="13" text-anchor="middle">Dial 205</text>
+  <path class="arrowb" d="M438 138H580"/>
+  <text class="t blue b" x="508" y="162" font-size="13" text-anchor="middle">Ring</text>
+  <path class="arrowg" d="M360 176V212"/>
+  <rect class="white" x="255" y="220" width="210" height="52" rx="12"/>
+  <text class="t green b" x="360" y="244" font-size="14" text-anchor="middle">Call history and recordings</text>
+  <text class="t mute" x="360" y="262" font-size="12" text-anchor="middle">Who, to whom, when</text>
+</svg>

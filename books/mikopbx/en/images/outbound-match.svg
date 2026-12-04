@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" role="img" aria-labelledby="title desc">
+  <title id="title">Matching and number conversion in an outgoing route</title>
+  <desc id="desc">The number 9501 dialed from extension 204 matches the condition "starts with 9, then 3 more digits", has its first digit removed, and is handed to the provider as 501.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pale{fill:#d6e2f0}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:2;stroke-dasharray:6 6}
+    .phone{fill:#ffffff;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .thin{fill:none;stroke:#b0b0b0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 6;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="258" rx="20"/>
+  <rect class="phone" x="38" y="120" width="56" height="32" rx="6"/>
+  <rect class="phone" x="34" y="108" width="64" height="14" rx="7"/>
+  <rect x="50" y="130" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <rect x="50" y="140" width="32" height="5" rx="2.5" fill="#d6e2f0"/>
+  <text class="t m mute" x="66" y="180" font-size="14" text-anchor="middle">204</text>
+  <text class="t m b" x="150" y="114" font-size="20" text-anchor="middle">9501</text>
+  <path class="arrow" d="M116 130H190"/>
+  <rect class="zone" x="200" y="60" width="190" height="140" rx="16"/>
+  <text class="t b" x="295" y="88" font-size="15" text-anchor="middle">Outgoing route</text>
+  <rect class="white" x="216" y="102" width="158" height="38" rx="12"/>
+  <text class="t" x="295" y="120" font-size="12" text-anchor="middle">9 followed by 3 digits</text>
+  <text class="t green b" x="295" y="134" font-size="12" text-anchor="middle">Condition matches</text>
+  <rect class="white" x="216" y="150" width="158" height="38" rx="12"/>
+  <text class="t" x="295" y="168" font-size="12" text-anchor="middle">Remove first digit</text>
+  <text class="t blue b" x="295" y="182" font-size="12" text-anchor="middle">Transform number</text>
+  <path class="arrowb" d="M396 130H474"/>
+  <text class="t m b blue" x="436" y="114" font-size="20" text-anchor="middle">501</text>
+  <circle class="cloud" cx="533.6" cy="128.6" r="19.8"/>
+  <circle class="cloud" cx="560" cy="113.2" r="27.5"/>
+  <circle class="cloud" cx="588.6" cy="128.6" r="19.8"/>
+  <rect class="cloud" x="533.6" y="126.4" width="55.0" height="22.0"/>
+  <text class="t b" x="560" y="176" font-size="14" text-anchor="middle">Provider</text>
+  <text class="t mute" x="360" y="236" font-size="13" text-anchor="middle">A number that does not match goes to the next rule</text>
+</svg>
