@@ -57,25 +57,28 @@ $ ls -l big.bin | numfmt --field=5 --to=iec
 
 ## uutils では
 
-単位のオプションはおおむね同じに動く。違うのは `--block-size` の表示と、環境変数の読み方である。
+単位のオプションはおおむね同じに動く。違うのは `--block-size` の表示と、環境変数の読み方である。GNU は `df -BM` の表示に `M` を付けた `64M` と出し、`BLOCK_SIZE=K` でも `65536K` と出す。
 
 ```console
 $ df -BM --output=size .
 1M-blocks
       64M
+$ BLOCK_SIZE=K df --output=size .
+1K-blocks
+   65536K
+$ ls -l --block-size=K big.bin
+-rw-r--r-- 1 alice alice 2930K Nov  3 09:00 big.bin
+```
+
+uutils は、同じコマンドで単位を付けない `64`、`65536` を出す。`ls -l --block-size=K` の `2930K` も、`2930` になる。大きさを表す数を読み取るスクリプトは、この違いに注意する。
+
+```console
 $ df -BM --output=size .
 1M-blocks
        64
 $ BLOCK_SIZE=K df --output=size .
 1K-blocks
-   65536K
-$ BLOCK_SIZE=K df --output=size .
-1K-blocks
     65536
-$ ls -l --block-size=K big.bin
--rw-r--r-- 1 alice alice 2930K Nov  3 09:00 big.bin
 $ ls -l --block-size=K big.bin
 -rw-r--r-- 1 alice alice 2930 Nov  3 09:00 big.bin
 ```
-
-GNU は `df -BM` の表示に `M` を付けた `64M` と出し、`BLOCK_SIZE=K` でも `65536K` と出す。uutils は単位を付けない `64`、`65536` を出す。大きさを表す数を読み取るスクリプトは、この違いに注意する。

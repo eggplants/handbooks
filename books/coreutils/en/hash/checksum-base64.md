@@ -103,7 +103,7 @@ $ printf 'hello' | basenc --base2msbf
 
 ## In uutils
 
-Files that are not in the list and mismatches are handled the same way; only the order of the two warnings that `-c` prints at the end (the number of files that could not be read, and the number that did not match) is reversed.
+Files that are in the list but do not exist, and mismatches, are handled the same way; only the order of the two warnings that `-c` prints at the end (the number of files that could not be read, and the number that did not match) is reversed.
 
 ```console
 $ sha256sum a.txt

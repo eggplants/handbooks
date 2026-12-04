@@ -34,7 +34,7 @@ b
 	d
 ```
 
-`comm` compares two sorted files and prints the lines found in only one file in the left column, the lines found in only the other file in the right column, and the common lines in the middle. With the same input, uppercase `B` comes before `a` under `LC_ALL=C`, and after `b` under `en_US.UTF-8`. Run the `sort` that precedes `comm` or `join` under the same locale as well, so that the order matches.
+`comm` compares two sorted files and prints the lines found only in the first file in column 1, the lines found only in the second file in column 2, and the lines found in both in column 3. In the example above, the only line found in both is `c`, and it appears in column 3. With the same input, uppercase `B` comes before `a` under `LC_ALL=C`, and after `b` under `en_US.UTF-8`. Run the `sort` that precedes `comm` or `join` under the same locale as well, so that the order matches.
 
 ## Character count and byte count
 
@@ -58,22 +58,22 @@ C C.utf8 POSIX en_US.utf8 ja_JP.utf8
 
 ## In uutils
 
-When you set a locale, the resulting order may not match between GNU and uutils. With `ja_JP.UTF-8`, GNU gave the same byte order as `C`, and uutils gave the same order as `en_US.UTF-8`.
+When you set a locale, the resulting order may not match between GNU and uutils. With `ja_JP.UTF-8`, GNU sorts in the same byte order as `C`. `sort --debug` first prints which collation rules it used, and GNU names `C.UTF-8`.
 
 ```console
 $ LC_ALL=ja_JP.UTF-8 sort w.txt | tr '\n' ' '
 1 A B _ a b 
+$ sort --debug w.txt 2>&1 | head -n 1
+sort: text ordering performed using ‘C.UTF-8’ sorting rules
+```
+
+With the same `ja_JP.UTF-8`, uutils gives the same order as `en_US.UTF-8`, and it names `und.UTF-8` as its collation rules.
+
+```console
 $ LC_ALL=ja_JP.UTF-8 sort w.txt | tr '\n' ' '
 _ 1 a A b B 
 $ LC_ALL=en_US.UTF-8 sort w.txt | tr '\n' ' '
 _ 1 a A b B 
-```
-
-`sort --debug` first prints which collation rules it used. GNU names `C.UTF-8`, and uutils names `und.UTF-8`.
-
-```console
-$ sort --debug w.txt 2>&1 | head -n 1
-sort: text ordering performed using ‘C.UTF-8’ sorting rules
 $ sort --debug w.txt 2>&1 | head -n 1
 sort: text ordering performed using ‘und.UTF-8’ sorting rules
 ```

@@ -60,7 +60,7 @@ chown: changing ownership of 'run.sh': Operation not permitted
 
 `chown USER:GROUP` changes the owner and the group together, and `chgrp` changes only the group. The combinations of `-R` with `-h`, `-H`, and `-L` were covered in [`-H` / `-L` / `-P`: symbolic link handling](../common/symlinks.md).
 
-**An ordinary user cannot change the owner of a `root` file.** The last example above (`chown root`) fails for lack of permission.
+**An ordinary user cannot change the owner of a file to a different user, even for their own file.** The last example above (`chown root`) tries to hand the user's own file over to `root` and fails for lack of permission.
 
 ## In uutils
 

@@ -9,7 +9,7 @@ uutils のプロジェクトは README で「GNU との違いはバグとして�
 | 項目 | GNU 9.12 | uutils 0.13.0 |
 |---|---|---|
 | 実行ファイル | コマンドごとに別々 | `coreutils` という 1 つ（マルチコールバイナリ）。シンボリックリンクの名前でも呼べる |
-| 既定のビルドで入るコマンド | 102 個。`arch`、`hostname`、`kill`、`uptime`、`chcon`、`runcon` は入らない | 107 個。`arch`、`hostname`、`kill`、`more`、`uptime` を含む。`chcon` と `runcon` はSELinux の追加の準備が要る |
+| 既定のビルドで入るコマンド | 102 個。`arch`、`coreutils`、`hostname`、`kill`、`uptime`、`chcon`、`runcon` は入らない | 107 個。`arch`、`hostname`、`kill`、`more`、`uptime` を含む。`chcon` と `runcon` はSELinux の追加の準備が要る |
 | ライセンス | GPLv3 以降 | MIT |
 | 実装言語 | C（gnulib を併用） | Rust |
 

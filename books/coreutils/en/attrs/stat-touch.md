@@ -25,7 +25,13 @@ $ touch new.txt; stat -c '%s' new.txt
 0
 $ touch -d '2026-11-03 09:00:00' new.txt; stat -c '%y' new.txt
 2026-11-03 09:00:00.000000000 +0000
-$ touch -d '2026-11-03 09:00:00' -r proj/Makefile new.txt
+$ touch -r proj/Makefile new.txt; stat -c '%y' new.txt
+2026-11-02 12:30:00.000000000 +0000
+$ touch -d '2 days ago' -r proj/Makefile new.txt; stat -c '%y' new.txt
+2026-10-31 12:30:00.000000000 +0000
+$ touch -t 202611030900 -r proj/Makefile new.txt
+touch: cannot specify times from more than one source
+Try 'touch --help' for more information.
 $ touch -d '2 days ago' new.txt; test new.txt -nt proj/Makefile && echo newer || echo older
 newer
 $ touch -c nosuch; ls nosuch
@@ -34,7 +40,7 @@ $ touch -a -d '2026-11-03 09:00:00' new.txt; stat -c '%x' new.txt
 2026-11-03 09:00:00.000000000 +0000
 ```
 
-`touch FILE` creates an empty file if it does not exist, and sets the modification time to now if it does. `-d` also accepts natural phrasing such as `2 days ago`. `-t` takes `[[CC]YY]MMDDhhmm[.ss]`, and `-r FILE` copies the times of another file. `-d`, `-t`, and `-r` cannot be given together. `-c` does not create the file. `-a` changes only the access time, and `-m` changes only the modification time.
+`touch FILE` creates an empty file if it does not exist, and sets the modification time to now if it does. `-d` also accepts natural phrasing such as `2 days ago`. `-t` takes `[[CC]YY]MMDDhhmm[.ss]`, and `-r FILE` copies the times of another file. `-t` cannot be given together with `-d` or `-r`, and fails as in the example above. `-d` and `-r` can be given together, and a relative time in `-d` such as `2 days ago` is counted from the time of the `-r` file instead of from now. `-c` does not create the file. `-a` changes only the access time, and `-m` changes only the modification time.
 
 ## Comparing which file is newer
 
@@ -47,13 +53,17 @@ util.c is newer
 
 ## In uutils
 
-The errors differ when `-d`, `-t`, and `-r` are given together. GNU prints `cannot specify times from more than one source` on one line, and uutils prints a multi-line message that explains the argument combination.
+The errors differ when `-t` is given together with `-d` or `-r`. As in the example above, GNU prints `cannot specify times from more than one source` on one line and adds `Try 'touch --help' for more information.` after it. uutils prints a multi-line message that explains the argument combination. The `-d` and `-r` combination and `stat` give the same output as GNU.
 
 ```console
-$ touch -d '2026-11-03 09:00:00' -r proj/Makefile new.txt
+$ touch -t 202611030900 -r proj/Makefile new.txt
+error: the argument '-t <STAMP>' cannot be used with '--reference <FILE>'
+
+For more information, try '--help'.
+$ touch -d '2 days ago' -r proj/Makefile new.txt; stat -c '%y' new.txt
+2026-10-31 12:30:00.000000000 +0000
 $ stat -c '%n %s %a %U' proj/Makefile
 proj/Makefile 38 644 alice
-$ touch -d '2 days ago' new2.txt; test new2.txt -ot proj/Makefile && echo older
 $ stat -f -c '%T' .
 tmpfs
 ```

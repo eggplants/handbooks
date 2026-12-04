@@ -13,8 +13,8 @@ Development takes place on Savannah at <https://savannah.gnu.org/git/?group=core
 Not all 109 programs are installed by `./configure && make install`.
 
 ```console
-$ ls /usr/local/bin | wc -l
-103
+$ ls /usr/local/bin | grep -vx coreutils | wc -l
+102
 $ ls /usr/local/bin/arch /usr/local/bin/hostname /usr/local/bin/kill /usr/local/bin/uptime
 ls: cannot access '/usr/local/bin/arch': No such file or directory
 ls: cannot access '/usr/local/bin/hostname': No such file or directory
@@ -22,7 +22,7 @@ ls: cannot access '/usr/local/bin/kill': No such file or directory
 ls: cannot access '/usr/local/bin/uptime': No such file or directory
 ```
 
-Five of them, `arch`, `coreutils`, `hostname`, `kill`, and `uptime`, are neither built nor installed by default. The source file `build-aux/gen-lists-of-programs.sh` lists them as `disabled_by_default_progs`. To install them, pass an option such as `./configure --enable-install-program=arch,hostname,kill,uptime`. In addition, `chcon` and `runcon` are not installed in environments without SELinux support. The GNU examples in this book were run with this default build, too.
+Five of them, `arch`, `coreutils`, `hostname`, `kill`, and `uptime`, are neither built nor installed by default. The source file `build-aux/gen-lists-of-programs.sh` lists them as `disabled_by_default_progs`. To install them, pass an option such as `./configure --enable-install-program=arch,hostname,kill,uptime`. In addition, `chcon` and `runcon` are not installed in environments without SELinux support. Subtracting the seven that are not installed from 109 leaves 102, the number counted above. `grep -vx coreutils` leaves out `/usr/local/bin/coreutils`, which GNU did not install; in this book's environment it is the uutils executable (covered at the end of this chapter). The GNU examples in this book were run with this default build, too.
 
 ## gnulib: shared portability code
 

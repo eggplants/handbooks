@@ -13,8 +13,8 @@ GNU Core Utilities は、ファイルとシェルとテキストを扱う基本�
 109 個のすべてが `./configure && make install` で入るわけではない。
 
 ```console
-$ ls /usr/local/bin | wc -l
-103
+$ ls /usr/local/bin | grep -vx coreutils | wc -l
+102
 $ ls /usr/local/bin/arch /usr/local/bin/hostname /usr/local/bin/kill /usr/local/bin/uptime
 ls: cannot access '/usr/local/bin/arch': No such file or directory
 ls: cannot access '/usr/local/bin/hostname': No such file or directory
@@ -22,7 +22,7 @@ ls: cannot access '/usr/local/bin/kill': No such file or directory
 ls: cannot access '/usr/local/bin/uptime': No such file or directory
 ```
 
-`arch`、`coreutils`、`hostname`、`kill`、`uptime` の五つは、既定では作られも入りもしない。ソースの `build-aux/gen-lists-of-programs.sh` が `disabled_by_default_progs` として挙げているものである。入れたいときは、`./configure --enable-install-program=arch,hostname,kill,uptime` のように指定する。このほか、SELinux に対応していない環境では `chcon` と `runcon` も入らない。本書の GNU の例もこの既定のビルドで動かしている。
+`arch`、`coreutils`、`hostname`、`kill`、`uptime` の五つは、既定では作られも入りもしない。ソースの `build-aux/gen-lists-of-programs.sh` が `disabled_by_default_progs` として挙げているものである。入れたいときは、`./configure --enable-install-program=arch,hostname,kill,uptime` のように指定する。このほか、SELinux に対応していない環境では `chcon` と `runcon` も入らない。109 個から、入らない七つを引いた 102 個が、上で数えた数である。`grep -vx coreutils` で除いた `/usr/local/bin/coreutils` は、GNU が入れたものではなく、本書の環境に置いてある uutils の実行ファイルである（この章の最後で触れる）。本書の GNU の例もこの既定のビルドで動かしている。
 
 ## gnulib: 共有される移植性のコード
 

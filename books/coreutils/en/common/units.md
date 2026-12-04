@@ -57,25 +57,28 @@ $ ls -l big.bin | numfmt --field=5 --to=iec
 
 ## In uutils
 
-The unit options mostly work the same way. What differs is the display with `--block-size` and the way environment variables are read.
+The unit options mostly work the same way. What differs is the display with `--block-size` and the way environment variables are read. GNU prints `64M`, with the `M` attached, for `df -BM`, and `65536K` for `BLOCK_SIZE=K`.
 
 ```console
 $ df -BM --output=size .
 1M-blocks
       64M
+$ BLOCK_SIZE=K df --output=size .
+1K-blocks
+   65536K
+$ ls -l --block-size=K big.bin
+-rw-r--r-- 1 alice alice 2930K Nov  3 09:00 big.bin
+```
+
+For the same commands, uutils prints `64` and `65536`, without units. The `2930K` of `ls -l --block-size=K` also becomes `2930`. A script that reads size values should watch out for this difference.
+
+```console
 $ df -BM --output=size .
 1M-blocks
        64
 $ BLOCK_SIZE=K df --output=size .
 1K-blocks
-   65536K
-$ BLOCK_SIZE=K df --output=size .
-1K-blocks
     65536
-$ ls -l --block-size=K big.bin
--rw-r--r-- 1 alice alice 2930K Nov  3 09:00 big.bin
 $ ls -l --block-size=K big.bin
 -rw-r--r-- 1 alice alice 2930 Nov  3 09:00 big.bin
 ```
-
-GNU prints `64M`, with the `M` attached, for `df -BM`, and `65536K` for `BLOCK_SIZE=K`. uutils prints `64` and `65536`, without units. A script that reads size values should watch out for this difference.

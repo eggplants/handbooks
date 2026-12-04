@@ -25,7 +25,13 @@ $ touch new.txt; stat -c '%s' new.txt
 0
 $ touch -d '2026-11-03 09:00:00' new.txt; stat -c '%y' new.txt
 2026-11-03 09:00:00.000000000 +0000
-$ touch -d '2026-11-03 09:00:00' -r proj/Makefile new.txt
+$ touch -r proj/Makefile new.txt; stat -c '%y' new.txt
+2026-11-02 12:30:00.000000000 +0000
+$ touch -d '2 days ago' -r proj/Makefile new.txt; stat -c '%y' new.txt
+2026-10-31 12:30:00.000000000 +0000
+$ touch -t 202611030900 -r proj/Makefile new.txt
+touch: cannot specify times from more than one source
+Try 'touch --help' for more information.
 $ touch -d '2 days ago' new.txt; test new.txt -nt proj/Makefile && echo newer || echo older
 newer
 $ touch -c nosuch; ls nosuch
@@ -34,7 +40,7 @@ $ touch -a -d '2026-11-03 09:00:00' new.txt; stat -c '%x' new.txt
 2026-11-03 09:00:00.000000000 +0000
 ```
 
-`touch FILE` はファイルがなければ空で作り、あれば更新時刻を今にする。`-d` は`2 days ago` のような自然な書き方も受け付ける。`-t` は `[[CC]YY]MMDDhhmm[.ss]`、`-r FILE` は他のファイルの時刻に合わせる。`-d`、`-t`、`-r` は同時には指定できない。`-c` はファイルを作らない。`-a` はアクセス時刻だけ、`-m` は更新時刻だけを変える。
+`touch FILE` はファイルがなければ空で作り、あれば更新時刻を今にする。`-d` は`2 days ago` のような自然な書き方も受け付ける。`-t` は `[[CC]YY]MMDDhhmm[.ss]`、`-r FILE` は他のファイルの時刻に合わせる。`-t` は `-d` や `-r` と同時には指定できず、上の例のように失敗する。`-d` と `-r` は同時に指定できて、`-d` の `2 days ago` のような相対的な指定は、今ではなく `-r` のファイルの時刻から数える。`-c` はファイルを作らない。`-a` はアクセス時刻だけ、`-m` は更新時刻だけを変える。
 
 ## ファイルの新しさを比べる
 
@@ -47,13 +53,17 @@ util.c is newer
 
 ## uutils では
 
-`-d`、`-t`、`-r` を同時に指定したときのエラーの出し方が違う。GNU は 1 行で `cannot specify times from more than one source` と出し、uutils は引数の組み合わせを説明する複数行のメッセージを出す。
+`-t` を `-d` や `-r` と同時に指定したときのエラーの出し方が違う。GNU は、上の例のとおり、`cannot specify times from more than one source` の 1 行に `Try 'touch --help' for more information.` を添えて出す。uutils は引数の組み合わせを説明する複数行のメッセージを出す。`-d` と `-r` の組み合わせや `stat` は、GNU と同じ出力になる。
 
 ```console
-$ touch -d '2026-11-03 09:00:00' -r proj/Makefile new.txt
+$ touch -t 202611030900 -r proj/Makefile new.txt
+error: the argument '-t <STAMP>' cannot be used with '--reference <FILE>'
+
+For more information, try '--help'.
+$ touch -d '2 days ago' -r proj/Makefile new.txt; stat -c '%y' new.txt
+2026-10-31 12:30:00.000000000 +0000
 $ stat -c '%n %s %a %U' proj/Makefile
 proj/Makefile 38 644 alice
-$ touch -d '2 days ago' new2.txt; test new2.txt -ot proj/Makefile && echo older
 $ stat -f -c '%T' .
 tmpfs
 ```

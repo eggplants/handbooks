@@ -23,8 +23,8 @@
     <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
   </defs>
   <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
-<text class="t b" x="130" y="40" font-size="16" text-anchor="middle" >コマンドラインの link</text>
-<text class="t b" x="360" y="40" font-size="16" text-anchor="middle" >途中で出会った inner</text>
+<text class="t b" x="215" y="40" font-size="16" text-anchor="middle" >コマンドラインの link</text>
+<text class="t b" x="465" y="40" font-size="16" text-anchor="middle" >途中で出会った inner</text>
 <text class="t" x="80" y="40" font-size="1" text-anchor="middle" ></text>
 <rect class="gray" x="24" y="62" width="60" height="56" rx="12"/>
 <text class="t m b" x="54" y="98" font-size="22" text-anchor="middle" >-P</text>

@@ -17,7 +17,7 @@ docs
 src
 ```
 
-With no arguments, `ls` lists the contents of the current directory; with arguments, it lists the files and the contents of the directories you name. The list is in name order. Output to a terminal is arranged in several columns, and output to a pipe or `>` is printed one name per line. The examples in this book capture the output through a pipe, so they show one name per line. `-l` adds the file type and permissions, link count, owner, size, and modification time.
+With no arguments, `ls` lists the contents of the current directory; with arguments, it lists the files and the contents of the directories you name. The list is in name order. Output to a terminal is arranged in several columns, and output to a pipe or `>` is printed one name per line. The examples in this book capture the output through a pipe, so they show one name per line. `-l` adds the file type and permissions, link count, owner, group, size, and modification time.
 
 ```console
 $ cat proj/README.md

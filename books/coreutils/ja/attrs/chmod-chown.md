@@ -60,7 +60,7 @@ chown: changing ownership of 'run.sh': Operation not permitted
 
 `chown USER:GROUP` で所有者とグループを同時に、`chgrp` でグループだけを変える。`-R` と `-h`、`-H`、`-L` の組み合わせは[「`-H` / `-L` / `-P`: シンボリックリンクの扱い」](../common/symlinks.md)で見た。
 
-**`root` のファイルの所有者を、一般ユーザーが変えることはできない。** 上の最後の例（`chown root`）は、権限がなくて失敗する。
+**一般のユーザーは、自分のファイルでも、所有者を別のユーザーに変えられない。** 上の最後の例（`chown root`）は、自分のファイルを `root` に渡そうとして、権限がなくて失敗する。
 
 ## uutils では
 

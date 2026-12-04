@@ -9,7 +9,7 @@ The uutils project states in its README that differences from GNU are treated as
 | Item | GNU 9.12 | uutils 0.13.0 |
 |---|---|---|
 | Executable | A separate executable for each command | A single executable named `coreutils` (a multi-call binary). It can also be invoked by the names of symbolic links |
-| Commands in the default build | 102. `arch`, `hostname`, `kill`, `uptime`, `chcon`, and `runcon` are not installed | 107, including `arch`, `hostname`, `kill`, `more`, and `uptime`. `chcon` and `runcon` need additional SELinux setup |
+| Commands in the default build | 102. `arch`, `coreutils`, `hostname`, `kill`, `uptime`, `chcon`, and `runcon` are not installed | 107, including `arch`, `hostname`, `kill`, `more`, and `uptime`. `chcon` and `runcon` need additional SELinux setup |
 | License | GPLv3 or later | MIT |
 | Implementation language | C (with gnulib) | Rust |
 
