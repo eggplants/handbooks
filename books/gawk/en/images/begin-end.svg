@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">BEGIN and END</title>
+  <desc id="desc">BEGIN runs once before the input is read, and END runs once after it has been read.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .hl{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .hg{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah);marker-start:url(#ah)}
+    .line{stroke:#b0b0b0;stroke-width:3;fill:none;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="266" rx="20"/>
+  <rect class="hl" x="20" y="60" width="130" height="100" rx="12"/>
+  <text class="t m b blue" x="85" y="100" font-size="20" text-anchor="middle" >BEGIN</text>
+  <text class="t mute" x="85" y="132" font-size="14" text-anchor="middle" >Once before input</text>
+  <rect class="white" x="190" y="78" width="54" height="64" rx="8"/>
+  <text class="t m" x="217" y="116" font-size="17" text-anchor="middle" >1</text>
+  <rect class="white" x="256" y="78" width="54" height="64" rx="8"/>
+  <text class="t m" x="283" y="116" font-size="17" text-anchor="middle" >2</text>
+  <rect class="white" x="322" y="78" width="54" height="64" rx="8"/>
+  <text class="t m" x="349" y="116" font-size="17" text-anchor="middle" >3</text>
+  <rect class="white" x="388" y="78" width="54" height="64" rx="8"/>
+  <text class="t m" x="415" y="116" font-size="17" text-anchor="middle" >4</text>
+  <rect class="white" x="454" y="78" width="54" height="64" rx="8"/>
+  <text class="t m" x="481" y="116" font-size="17" text-anchor="middle" >5</text>
+  <text class="t mute" x="355" y="172" font-size="14" text-anchor="middle" >Each line (patterns and actions run repeatedly)</text>
+  <rect class="hg" x="540" y="60" width="160" height="100" rx="12"/>
+  <text class="t m b green" x="620" y="100" font-size="20" text-anchor="middle" >END</text>
+  <text class="t mute" x="620" y="132" font-size="14" text-anchor="middle" >Once after input</text>
+  <path class="arrow" d="M156 110H184"/>
+  <path class="arrow" d="M526 110H536"/>
+  <text class="t m" x="360" y="220" font-size="15" text-anchor="middle" >{ n++; total += $3 }  →  END { print n, total }</text>
+  <text class="t mute" x="360" y="246" font-size="15" text-anchor="middle" >Accumulate in variables for each line, print in END</text>
+</svg>
