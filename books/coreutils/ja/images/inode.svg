@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">名前と i ノードとデータ</title>
+  <desc id="desc">複数の名前が同じ i ノードを指し、i ノードがデータを指す。ln は名前を増やし、mv は名前を付け替える。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3e8;stroke:#2f9e6e;stroke-width:3}
+    .gray{fill:#eef0f3;stroke:#b0b0b0;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .x{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="236" rx="20"/>
+<text class="t b" x="110" y="40" font-size="16" text-anchor="middle" >名前</text>
+<text class="t b" x="360" y="40" font-size="16" text-anchor="middle" >i ノード（属性）</text>
+<text class="t b" x="610" y="40" font-size="16" text-anchor="middle" >データ</text>
+<rect class="blue" x="30" y="60" width="160" height="48" rx="12"/>
+<text class="t m b" x="110" y="92" font-size="17" text-anchor="middle" >access.log</text>
+<rect class="blue" x="30" y="128" width="160" height="48" rx="12"/>
+<text class="t m b" x="110" y="160" font-size="17" text-anchor="middle" >hard.log</text>
+<rect class="white" x="270" y="76" width="180" height="86" rx="12"/>
+<text class="t b" x="360" y="108" font-size="18" text-anchor="middle" >i ノード 2</text>
+<text class="t mute" x="360" y="134" font-size="14" text-anchor="middle" >権限・所有者・時刻</text>
+<rect class="green" x="530" y="76" width="160" height="86" rx="12"/>
+<text class="t b" x="610" y="126" font-size="20" text-anchor="middle" >中身</text>
+<path class="arrowb" d="M194 84L266 108"/>
+<path class="arrowb" d="M194 152L266 130"/>
+<path class="arrowg" d="M454 119H526"/>
+<text class="t mute" x="360" y="214" font-size="16" text-anchor="middle" >ln は名前を 1 つ増やす。mv は名前を付け替えるだけで、中身は動かない</text>
+</svg>

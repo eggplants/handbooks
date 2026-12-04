@@ -1,0 +1,14 @@
+{
+  "title": "gawk handbook",
+  "description": "Unofficial gawk Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://savannah.gnu.org/projects/gawk"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}

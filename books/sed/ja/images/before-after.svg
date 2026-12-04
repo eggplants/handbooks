@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">エディターで一台ずつ直す作業と、sed で流す作業</title>
+  <desc id="desc">左は設定ファイルを一台ずつ開いて直す作業、右は規則を一つ書いて全部のファイルに流す作業を示す。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#d8f0e4;stroke:#2f9e6e;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <text class="t b" x="180" y="44" font-size="19" text-anchor="middle">エディターで一台ずつ</text>
+  <text class="t b" x="540" y="44" font-size="19" text-anchor="middle">sed に規則を渡して流す</text>
+  <path d="M360 30V270" stroke="#e0d3b8" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect class="white" x="60" y="70" width="120" height="46" rx="8" />
+  <text class="t m" x="120" y="100" font-size="15" text-anchor="middle">port=8080</text>
+  <text class="t mute" x="210" y="100" font-size="15" text-anchor="start">→ 開く、直す、保存</text>
+  <rect class="white" x="60" y="132" width="120" height="46" rx="8" />
+  <text class="t m" x="120" y="162" font-size="15" text-anchor="middle">port=8080</text>
+  <text class="t mute" x="210" y="162" font-size="15" text-anchor="start">→ 開く、直す、保存</text>
+  <rect class="white" x="60" y="194" width="120" height="46" rx="8" />
+  <text class="t m" x="120" y="224" font-size="15" text-anchor="middle">port=8080</text>
+  <text class="t mute" x="210" y="224" font-size="15" text-anchor="start">→ 開く、直す、保存</text>
+  <text class="t mute" x="180" y="276" font-size="16" text-anchor="middle">30 台なら 30 回</text>
+  <rect class="blue" x="395" y="96" width="150" height="56" rx="10" />
+  <text class="t m b" x="470" y="132" font-size="17" text-anchor="middle">s/8080/9090/</text>
+  <text class="t mute" x="470" y="176" font-size="16" text-anchor="middle">規則は一つ</text>
+  <path class="arrowb" d="M548 124H590"/>
+  <rect class="green" x="600" y="70" width="100" height="46" rx="8" />
+  <text class="t m" x="650" y="100" font-size="15" text-anchor="middle">port=9090</text>
+  <rect class="green" x="600" y="132" width="100" height="46" rx="8" />
+  <text class="t m" x="650" y="162" font-size="15" text-anchor="middle">port=9090</text>
+  <rect class="green" x="600" y="194" width="100" height="46" rx="8" />
+  <text class="t m" x="650" y="224" font-size="15" text-anchor="middle">port=9090</text>
+  <text class="t mute" x="540" y="276" font-size="16" text-anchor="middle">30 台でも 1 回</text>
+</svg>

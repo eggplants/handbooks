@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">gpg、gpg-agent、pinentry の役割</title>
+  <desc id="desc">gpg は署名や復号を gpg-agent に頼み、gpg-agent は秘密鍵を持つ。パスフレーズが要るときだけ pinentry で利用者に尋ねる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <rect x="30" y="100" width="150" height="90" rx="14" fill="#dce9ff" stroke="#3f7bdc" stroke-width="3"/>
+  <text class="t m b" x="105" y="140" font-size="22" text-anchor="middle">gpg</text>
+  <text class="t mute" x="105" y="168" font-size="13" text-anchor="middle">署名・復号を頼む</text>
+  <path class="arrow" d="M194 130H264"/>
+  <path class="arrow" d="M264 164H194"/>
+  <rect x="276" y="70" width="190" height="150" rx="14" fill="#dff3ea" stroke="#2f9e6e" stroke-width="3"/>
+  <text class="t m b" x="371" y="108" font-size="20" text-anchor="middle">gpg-agent</text>
+  <g transform="translate(330,140) scale(0.9)"><circle cx="0" cy="0" r="12" fill="none" stroke="#2f9e6e" stroke-width="5"/><path d="M12 0H44M34 0v10M44 0v14" fill="none" stroke="#2f9e6e" stroke-width="5" stroke-linecap="round"/></g>
+  <text class="t mute" x="371" y="196" font-size="12" text-anchor="middle">秘密鍵と覚えたパスフレーズ</text>
+  <text class="t mute" x="229" y="118" font-size="12" text-anchor="middle">依頼</text>
+  <text class="t mute" x="229" y="190" font-size="12" text-anchor="middle">結果</text>
+  <path class="arrow" d="M480 145H536"/>
+  <rect x="548" y="100" width="140" height="90" rx="14" fill="#fffaf0" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t m b" x="618" y="140" font-size="19" text-anchor="middle">pinentry</text>
+  <text class="t mute" x="618" y="168" font-size="12" text-anchor="middle">パスフレーズを尋ねる</text>
+  <text class="t mute" x="508" y="128" font-size="12" text-anchor="middle">必要な</text>
+  <text class="t mute" x="508" y="172" font-size="12" text-anchor="middle">ときだけ</text>
+  <text class="t mute" x="360" y="266" font-size="15" text-anchor="middle">一度入力したパスフレーズは、gpg-agent が一定時間覚えている</text>
+</svg>

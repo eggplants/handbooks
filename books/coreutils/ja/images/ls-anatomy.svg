@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 244" width="720" height="244" role="img" aria-labelledby="title desc">
+  <title id="title">ls -l の 1 行</title>
+  <desc id="desc">ls -l の 1 行は、種類と権限、リンク数、所有者、グループ、サイズ、更新時刻、名前の順に並ぶ。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3e8;stroke:#2f9e6e;stroke-width:3}
+    .gray{fill:#eef0f3;stroke:#b0b0b0;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .x{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="240" rx="20"/>
+<rect class="white" x="24" y="70" width="672" height="50" rx="12"/>
+<text class="t m b" x="360" y="103" font-size="19" text-anchor="middle" >-rw-r--r-- 1 alice alice 957 Nov  3 09:26 access.log</text>
+<path class="arrow" d="M120 170V126"/>
+<text class="t" x="120" y="196" font-size="14" text-anchor="middle" >種類と権限</text>
+<path class="arrow" d="M194 196V126"/>
+<text class="t" x="194" y="222" font-size="14" text-anchor="middle" >リンク数</text>
+<path class="arrow" d="M240 170V126"/>
+<text class="t" x="240" y="196" font-size="14" text-anchor="middle" >所有者</text>
+<path class="arrow" d="M309 196V126"/>
+<text class="t" x="309" y="222" font-size="14" text-anchor="middle" >グループ</text>
+<path class="arrow" d="M366 170V126"/>
+<text class="t" x="366" y="196" font-size="14" text-anchor="middle" >サイズ</text>
+<path class="arrow" d="M463 196V126"/>
+<text class="t" x="463" y="222" font-size="14" text-anchor="middle" >更新時刻</text>
+<path class="arrow" d="M600 170V126"/>
+<text class="t" x="600" y="196" font-size="14" text-anchor="middle" >名前</text>
+<text class="t b" x="360" y="48" font-size="18" text-anchor="middle" >ls -l の 1 行</text>
+</svg>
