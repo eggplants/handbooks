@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" role="img" aria-labelledby="title desc">
+  <title id="title">tailscale は tailscaled への窓口</title>
+  <desc id="desc">tailscale コマンドは Unix ドメインソケットで tailscaled に頼み、tailscaled がコントロールサーバー、相手の端末、仮想インターフェースを扱う。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .nodeb{fill:#dce9ff;stroke:#9db9e6;stroke-width:2}
+    .nodeg{fill:#d7f0e4;stroke:#8cc9aa;stroke-width:2}
+    .nodey{fill:#ffe9b8;stroke:#d9a43a;stroke-width:2}
+    .noder{fill:#fbdcdc;stroke:#d98a8a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .bluel{fill:none;stroke:#3f7bdc;stroke-width:5;stroke-linecap:round}
+    .greenl{fill:none;stroke:#2f9e6e;stroke-width:5;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round}
+    .redl{fill:none;stroke:#d95a5a;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="258" rx="20"/>
+  <rect class="white" x="30" y="100" width="170" height="64" rx="12"/>
+  <text class="t b m" x="115" y="140" font-size="20" text-anchor="middle">tailscale</text>
+  <path class="arrow" d="M205 132H270"/>
+  <text class="t mute" x="238" y="118" font-size="13" text-anchor="middle">ソケット</text>
+  <rect class="nodeg" x="274" y="60" width="190" height="144" rx="14"/>
+  <text class="t b m" x="369" y="96" font-size="20" text-anchor="middle">tailscaled</text>
+  <text class="t" x="369" y="128" font-size="14" text-anchor="middle">暗号化・NAT 越え</text>
+  <text class="t" x="369" y="152" font-size="14" text-anchor="middle">経路と DNS の設定</text>
+  <text class="t" x="369" y="176" font-size="14" text-anchor="middle">状態の保存</text>
+  <path class="arrow" d="M470 90L540 62"/>
+  <path class="arrow" d="M470 132H540"/>
+  <path class="arrow" d="M470 176L540 204"/>
+  <rect class="nodey" x="544" y="38" width="150" height="50" rx="10"/>
+  <text class="t" x="619" y="70" font-size="13" text-anchor="middle">コントロールサーバー</text>
+  <rect class="nodeb" x="544" y="108" width="150" height="50" rx="10"/>
+  <text class="t" x="619" y="140" font-size="15" text-anchor="middle">相手の端末</text>
+  <rect class="white" x="544" y="180" width="150" height="50" rx="10"/>
+  <text class="t m" x="619" y="211" font-size="15" text-anchor="middle">tailscale0</text>
+  <text class="t mute" x="115" y="190" font-size="15" text-anchor="middle">窓口</text>
+  <text class="t mute" x="369" y="240" font-size="14" text-anchor="middle">ログインの結果は tailscaled の状態に残る</text>
+</svg>

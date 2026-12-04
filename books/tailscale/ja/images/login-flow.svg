@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" height="332" role="img" aria-labelledby="title desc">
+  <title id="title">ノードが tailnet に参加する二つの方法</title>
+  <desc id="desc">auth key は、ノードが鍵を渡して、そのまま参加する。Web 認証は、ノードが表示した URL の要求を、管理者が承認して参加する。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .nodeb{fill:#dce9ff;stroke:#9db9e6;stroke-width:2}
+    .nodeg{fill:#d7f0e4;stroke:#8cc9aa;stroke-width:2}
+    .nodey{fill:#ffe9b8;stroke:#d9a43a;stroke-width:2}
+    .noder{fill:#fbdcdc;stroke:#d98a8a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .bluel{fill:none;stroke:#3f7bdc;stroke-width:5;stroke-linecap:round}
+    .greenl{fill:none;stroke:#2f9e6e;stroke-width:5;stroke-linecap:round}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round}
+    .redl{fill:none;stroke:#d95a5a;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="328" rx="20"/>
+  <text class="t b m" x="40" y="52" font-size="20" text-anchor="start">auth key</text>
+  <rect class="nodeb" x="125" y="78" width="90" height="56" rx="8"/>
+  <rect x="112" y="134" width="116" height="10" rx="5" fill="#9db9e6"/>
+  <text class="t b m" x="170" y="111" font-size="16" text-anchor="middle">ノード</text>
+  <path class="arrow" d="M240 104H350"/>
+  <text class="t mute" x="295" y="90" font-size="14" text-anchor="middle">鍵を渡す</text>
+  <rect class="nodey" x="354" y="76" width="150" height="56" rx="12"/>
+  <text class="t b m" x="429" y="110" font-size="17" text-anchor="middle">headscale</text>
+  <path class="arrow" d="M508 104H600"/>
+  <rect class="nodeg" x="604" y="80" width="90" height="48" rx="12"/>
+  <text class="t b" x="649" y="110" font-size="17" text-anchor="middle">参加</text>
+  <path class="dash" d="M40 172H680"/>
+  <text class="t b" x="40" y="212" font-size="20" text-anchor="start">Web 認証</text>
+  <rect class="nodeb" x="65" y="238" width="90" height="56" rx="8"/>
+  <rect x="52" y="294" width="116" height="10" rx="5" fill="#9db9e6"/>
+  <text class="t b m" x="110" y="271" font-size="16" text-anchor="middle">ノード</text>
+  <path class="arrow" d="M170 262H238"/>
+  <text class="t mute m" x="204" y="248" font-size="13" text-anchor="middle">URL</text>
+  <rect class="nodey" x="242" y="240" width="130" height="50" rx="12"/>
+  <text class="t b m" x="307" y="272" font-size="15" text-anchor="middle">headscale</text>
+  <path class="arrow" d="M377 265H440"/>
+  <text class="t mute" x="408" y="250" font-size="13" text-anchor="middle">待つ</text>
+  <rect class="white" x="444" y="238" width="130" height="54" rx="12"/>
+  <text class="t" x="509" y="262" font-size="14" text-anchor="middle">管理者が</text>
+  <text class="t" x="509" y="282" font-size="14" text-anchor="middle">承認する</text>
+  <path class="arrow" d="M578 265H620"/>
+  <rect class="nodeg" x="624" y="242" width="70" height="46" rx="12"/>
+  <text class="t b" x="659" y="272" font-size="16" text-anchor="middle">参加</text>
+</svg>
