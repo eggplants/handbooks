@@ -6,6 +6,7 @@
 | Handbook | Project |
 |---|---|
 | [FFmpeg handbook](books/ffmpeg/) | [ffmpeg.org](https://ffmpeg.org) |
+| [gawk handbook](books/gawk/) | [savannah.gnu.org/projects/gawk](https://savannah.gnu.org/projects/gawk) |
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
 | [MikoPBX handbook](books/mikopbx/) | [mikopbx/Core](https://github.com/mikopbx/Core) |
 | [mise handbook](books/mise/) | [jdx/mise](https://github.com/jdx/mise) |
