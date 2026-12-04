@@ -60,7 +60,7 @@ description = "Check TOML formatting and lint against the mise schema with tombi
 run = ["tombi format --check", "tombi lint --error-on-warnings"]
 
 [tasks."lint:actions"]
-description = "Lint the GitHub Actions workflows with actionlint (and shellcheck)"
+description = "Lint the GitHub Actions workflows with actionlint"
 run = "actionlint .github/workflows/*.yml"
 
 [tasks.pre-commit]
