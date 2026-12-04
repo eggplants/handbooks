@@ -155,7 +155,7 @@ shell     bashrc          bash ~/.bashrc activate     applied
 tools     node@24         24.22.3                     installed
 ```
 
-Since you track `~/.config/mise`, this file goes into the history. Save it and send it to the origin.
+This configuration tracks `~/.config/mise`, and this file itself is inside it, so it goes into the history. Save it and send it to the origin.
 
 ```console
 $ mise dot save

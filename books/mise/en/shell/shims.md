@@ -24,7 +24,7 @@ $ readlink ~/.local/share/mise/shims/node
 
 Every shim is a symbolic link to the `mise` executable. When `mise` is called under the name `node`, it reads the config of the current directory, decides which version to use, sets the variables from `[env]`, and then runs the real `node`.
 
-Shims are created per tool, not per version. Which version runs is decided each time the shim is called.
+Shims are created per command, not per version. Which version runs is decided each time the shim is called.
 
 ## Putting the shim directory on `PATH`
 

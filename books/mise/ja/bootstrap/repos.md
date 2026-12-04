@@ -155,7 +155,7 @@ shell     bashrc          bash ~/.bashrc activate     applied
 tools     node@24         24.22.3                     installed
 ```
 
-このファイルは `~/.config/mise` を追跡しているので、履歴に入る。保存して、オリジンに送っておく。
+この設定は `~/.config/mise` を追跡の対象にしていて、このファイル自身もその中にあるので、履歴に入る。保存して、オリジンに送っておく。
 
 ```console
 $ mise dot save
