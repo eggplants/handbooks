@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Pattern space and hold space</title>
+  <desc id="desc">Each input line enters the pattern space. The hold space persists across cycles. h and H move data from the pattern space to the hold space, g and G move it from the hold space to the pattern space, and x swaps the two.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#d8f0e4;stroke:#2f9e6e;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+
+  <rect class="card" x="2" y="2" width="716" height="336" rx="20"/>
+  <text class="t mute" x="60" y="60" font-size="15" text-anchor="middle">Input</text>
+  <path class="arrow" d="M95 90H150"/>
+  <rect class="blue" x="160" y="40" width="400" height="90" rx="14" />
+  <text class="t b" x="180" y="72" font-size="17" text-anchor="start">Pattern space</text>
+  <text class="t mute" x="180" y="106" font-size="15" text-anchor="start">The line just read (replaced every cycle)</text>
+  <path class="arrow" d="M572 90H640"/>
+  <text class="t mute" x="668" y="60" font-size="15" text-anchor="middle">Output</text>
+  <rect class="green" x="160" y="210" width="400" height="90" rx="14" />
+  <text class="t b" x="180" y="242" font-size="17" text-anchor="start">Hold space</text>
+  <text class="t mute" x="180" y="276" font-size="15" text-anchor="start">Where lines are kept (persists across cycles)</text>
+  <path class="arrowg" d="M250 136V204"/>
+  <text class="t m b" x="238" y="176" font-size="18" text-anchor="end">h  H</text>
+  <text class="t mute" x="238" y="196" font-size="13" text-anchor="end">Overwrite / append</text>
+  <path class="arrowb" d="M470 204V136"/>
+  <text class="t m b" x="482" y="170" font-size="18" text-anchor="start">g  G</text>
+  <text class="t mute" x="482" y="190" font-size="13" text-anchor="start">Overwrite / append</text>
+  <text class="t m b" x="360" y="176" font-size="20" text-anchor="middle">x</text>
+  <text class="t mute" x="360" y="198" font-size="13" text-anchor="middle">Swap</text>
+</svg>

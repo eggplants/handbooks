@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">The cycle sed repeats for each line</title>
+  <desc id="desc">sed reads one line from the input into the pattern space, runs the script from top to bottom, prints the pattern space, and returns for the next line.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2}
+    .green{fill:#d8f0e4;stroke:#2f9e6e;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+
+  <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
+  <rect class="white" x="30" y="40" width="200" height="96" rx="14" />
+  <text class="t b" x="130" y="82" font-size="20" text-anchor="middle">① Read a line</text>
+  <text class="t mute" x="130" y="114" font-size="14" text-anchor="middle">Input → pattern space</text>
+  <path class="arrow" d="M238 88H258"/>
+  <rect class="blue" x="262" y="40" width="200" height="96" rx="14" />
+  <text class="t b" x="362" y="82" font-size="20" text-anchor="middle">② Run</text>
+  <text class="t mute" x="362" y="114" font-size="14" text-anchor="middle">Commands, top to bottom</text>
+  <path class="arrow" d="M470 88H490"/>
+  <rect class="white" x="494" y="40" width="200" height="96" rx="14" />
+  <text class="t b" x="594" y="82" font-size="20" text-anchor="middle">③ Print</text>
+  <text class="t mute" x="594" y="114" font-size="14" text-anchor="middle">Not printed with -n</text>
+  <path class="arrow" d="M562 140V186H130V142" />
+  <text class="t mute" x="346" y="176" font-size="15" text-anchor="middle">If input remains, go to the next line</text>
+  <rect class="white" x="30" y="214" width="660" height="84" rx="12" />
+  <text class="t b" x="60" y="244" font-size="16" text-anchor="start">Pattern space</text>
+  <text class="t m" x="60" y="278" font-size="17" text-anchor="start">hello world</text>
+  <text class="t m mute" x="290" y="278" font-size="15" text-anchor="start">→ s/hello/HELLO/ →</text>
+  <rect class="green" x="480" y="258" width="190" height="30" rx="8" />
+  <text class="t m" x="575" y="279" font-size="17" text-anchor="middle">HELLO world</text>
+</svg>
