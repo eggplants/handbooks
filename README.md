@@ -7,6 +7,7 @@
 |---|---|
 | [FFmpeg handbook](books/ffmpeg/) | [ffmpeg.org](https://ffmpeg.org) |
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
+| [GnuPG handbook](books/gnupg/) | [gpg/gnupg](https://github.com/gpg/gnupg) |
 | [MikoPBX handbook](books/mikopbx/) | [mikopbx/Core](https://github.com/mikopbx/Core) |
 | [mise handbook](books/mise/) | [jdx/mise](https://github.com/jdx/mise) |
 | [pnpm handbook](books/pnpm/) | [pnpm/pnpm](https://github.com/pnpm/pnpm) |

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">失効証明書の取り込み</title>
+  <desc id="desc">鍵を作った持ち主の失効証明書を相手の鍵束に取り込むと、その鍵は revoked と表示され、暗号化の宛先に使えなくなる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="286" rx="20"/>
+  <rect x="30" y="60" width="180" height="100" rx="14" fill="#dce9ff" stroke="#3f7bdc" stroke-width="3"/>
+  <g transform="translate(80,100) scale(1.0)"><circle cx="0" cy="0" r="12" fill="none" stroke="#3f7bdc" stroke-width="5"/><path d="M12 0H44M34 0v10M44 0v14" fill="none" stroke="#3f7bdc" stroke-width="5" stroke-linecap="round"/></g>
+  <text class="t b" x="120" y="146" font-size="15" text-anchor="middle">アリスの公開鍵</text>
+  <rect x="30" y="184" width="180" height="70" rx="14" fill="#fff0cc" stroke="#d9a43a" stroke-width="2"/>
+  <text class="t b" x="120" y="214" font-size="16" text-anchor="middle">失効証明書</text>
+  <text class="t m mute" x="120" y="238" font-size="13" text-anchor="middle">.rev ファイル</text>
+  <path class="arrow" d="M226 110H330"/>
+  <path class="arrow" d="M226 218C 280 218 300 160 330 140"/>
+  <text class="t m mute" x="280" y="86" font-size="14" text-anchor="middle">--import</text>
+  <rect x="344" y="50" width="170" height="130" rx="14" fill="#ffffff" stroke="#cfcfcf" stroke-width="2"/>
+  <text class="t b mute" x="429" y="80" font-size="15" text-anchor="middle">ボブの鍵束</text>
+  <rect x="358" y="96" width="142" height="62" rx="10" fill="#ffe3e3" stroke="#e08a8a" stroke-width="2"/>
+  <text class="t m b" x="429" y="122" font-size="16" text-anchor="middle">alice</text>
+  <text class="t m" x="429" y="146" font-size="15" text-anchor="middle">[revoked]</text>
+  <path class="arrow" d="M530 110H590"/>
+  <rect x="600" y="70" width="90" height="80" rx="14" fill="#ffe3e3" stroke="#e08a8a" stroke-width="2"/>
+  <text class="t b" x="645" y="104" font-size="15" text-anchor="middle">暗号化</text>
+  <text class="t b" x="645" y="128" font-size="15" text-anchor="middle">できない</text>
+</svg>
