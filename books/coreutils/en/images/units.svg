@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 274" width="720" height="274" role="img" aria-labelledby="title desc">
+  <title id="title">Size units</title>
+  <desc id="desc">For the same 3000000-byte file, -h divides by 1024 and prints 2.9M, while --si divides by 1000 and prints 3.0M.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3e8;stroke:#2f9e6e;stroke-width:3}
+    .gray{fill:#eef0f3;stroke:#b0b0b0;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .x{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="270" rx="20"/>
+<text class="t b" x="360" y="44" font-size="19" text-anchor="middle" >Size of the same file</text>
+<rect class="gray" x="60" y="64" width="600" height="40" rx="12"/>
+<text class="t m b" x="360" y="92" font-size="19" text-anchor="middle" >3000000 bytes</text>
+<path class="arrow" d="M200 128V146"/>
+<rect class="blue" x="40" y="150" width="300" height="100" rx="12"/>
+<text class="t m b" x="190" y="184" font-size="22" text-anchor="middle" >-h</text>
+<text class="t" x="190" y="212" font-size="17" text-anchor="middle" >Divide by 1024 → 2.9M</text>
+<text class="t m mute" x="190" y="236" font-size="15" text-anchor="middle" >K M G</text>
+<rect class="green" x="380" y="150" width="300" height="100" rx="12"/>
+<text class="t m b" x="530" y="184" font-size="22" text-anchor="middle" >--si</text>
+<text class="t" x="530" y="212" font-size="17" text-anchor="middle" >Divide by 1000 → 3.0M</text>
+<text class="t m mute" x="530" y="236" font-size="15" text-anchor="middle" >k M G</text>
+<path class="arrow" d="M520 128V146"/>
+</svg>

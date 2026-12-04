@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" role="img" aria-labelledby="title desc">
+  <title id="title">Hard links and symbolic links</title>
+  <desc id="desc">A hard link is another name for the same inode. A symbolic link is a small file that points to another name.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3e8;stroke:#2f9e6e;stroke-width:3}
+    .gray{fill:#eef0f3;stroke:#b0b0b0;stroke-width:2}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-dasharray:8 6}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .x{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="258" rx="20"/>
+<text class="t b" x="180" y="40" font-size="18" text-anchor="middle" >Hard link: <tspan class="m">ln</tspan></text>
+<text class="t b" x="540" y="40" font-size="18" text-anchor="middle" >Symbolic link: <tspan class="m">ln -s</tspan></text>
+<rect class="blue" x="30" y="62" width="130" height="44" rx="12"/>
+<text class="t m b" x="95" y="90" font-size="16" text-anchor="middle" >orig.txt</text>
+<rect class="blue" x="30" y="124" width="130" height="44" rx="12"/>
+<text class="t m b" x="95" y="152" font-size="16" text-anchor="middle" >hard.txt</text>
+<rect class="white" x="210" y="84" width="120" height="64" rx="12"/>
+<text class="t b" x="270" y="122" font-size="16" text-anchor="middle" >Inode</text>
+<path class="arrowb" d="M164 84L206 102"/>
+<path class="arrowb" d="M164 146L206 130"/>
+<text class="t mute" x="180" y="204" font-size="15" text-anchor="middle" >Delete either name and the contents remain</text>
+<rect class="blue" x="390" y="62" width="130" height="44" rx="12"/>
+<text class="t m b" x="455" y="90" font-size="16" text-anchor="middle" >soft.txt</text>
+<rect class="blue" x="570" y="62" width="130" height="44" rx="12"/>
+<text class="t m b" x="635" y="90" font-size="16" text-anchor="middle" >orig.txt</text>
+<rect class="white" x="570" y="142" width="130" height="64" rx="12"/>
+<text class="t b" x="635" y="180" font-size="16" text-anchor="middle" >Inode</text>
+<path class="arrowb" d="M524 84H566"/>
+<path class="arrowb" d="M635 110V138"/>
+<text class="t mute" x="530" y="236" font-size="14" text-anchor="middle" >Stores only a path; breaks if the original is deleted</text>
+</svg>
