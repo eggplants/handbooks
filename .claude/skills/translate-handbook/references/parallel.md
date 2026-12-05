@@ -79,5 +79,6 @@ $ pnpm install --frozen-lockfile && rumdl check . && node scripts/build.mjs
 
 ## 6. 終わったら
 
+- 担当者の訳語表（`$S/glossary.tsv`）を、`glossaries/<id>.tsv` の形式にそろえて置く（`glossaries/README.md`）。ja を直して英語版に反映するときに、同じ訳語を使うためである。
 - 担当者の「原本で見つけたこと」を、ja の指摘として一つのファイルにまとめ、ユーザーに渡す。ja を直すかどうかは、ユーザーが決める。直すときは、同じ内容の英語のページも直す。
 - コミット、push、プルリクエストは、ユーザーが承認したときだけ行う。ブランチは本ごと（`translate-<id>-en`）に分け、共有の修正は別のプルリクエストにする。共有の修正を先に入れる。

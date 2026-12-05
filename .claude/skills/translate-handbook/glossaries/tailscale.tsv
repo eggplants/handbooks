@@ -1,0 +1,124 @@
+# Tailscale handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## Headings (ja H1 / SUMMARY entry -> en)
+はじめに	Introduction
+第 1 部 イントロダクション	Part 1: Getting started
+イントロダクション	Overview
+Tailscale とはなにか	What Tailscale is
+動作環境	Requirements
+Tailscale の導入	Installing Tailscale
+基本的な使い方	Basic usage
+`tailscale up`: tailnet に参加する	`tailscale up`: join a tailnet
+`tailscale status` / `tailscale ip`: 仲間と IP アドレスを調べる	`tailscale status` / `tailscale ip`: list peers and look up IP addresses
+`tailscale ping`: 通信の経路を確かめる	`tailscale ping`: check the connection path
+第 2 部 クライアントの使い方	Part 2: Using the client
+`tailscaled` と `tailscale` の関係	The relationship between `tailscaled` and `tailscale`
+ログインの方法	Login methods
+`tailscale up` / `tailscale set`: 設定を変える	`tailscale up` / `tailscale set`: change settings
+MagicDNS: 名前で呼ぶ	MagicDNS: address nodes by name
+`tailscale file`: ファイルを送る	`tailscale file`: send files
+`tailscale serve`: ポートを tailnet に公開する	`tailscale serve`: expose a port to the tailnet
+`tailscale nc` / `tailscale whois`: 接続と相手を調べる	`tailscale nc` / `tailscale whois`: connect to a peer and identify it
+サブネットルーター: LAN をつなぐ	Subnet routers: connect a LAN
+exit node: 通信をまとめて中継する	Exit nodes: send all traffic through one node
+`tailscale ssh`: 鍵なしで SSH する	`tailscale ssh`: SSH without keys
+`--tun=userspace-networking`: root なしで動かす	`--tun=userspace-networking`: run without root
+困ったときの調べ方	Troubleshooting
+`headscale` では動かない機能	Features that do not work with `headscale`
+第 3 部 アクセス制御	Part 3: Access control
+ポリシーが tailnet を決める	The policy controls the tailnet
+grants: 通信を許可する	grants: allow traffic
+タグ: サーバーに役割をつける	Tags: give servers a role
+`ssh` ルール: 誰がどのユーザーで入れるか	`ssh` rules: who can log in as which user
+`autoApprovers`: ルートを自動で承認する	`autoApprovers`: approve routes automatically
+第 4 部 headscale	Part 4: headscale
+`headscale` とはなにか	What `headscale` is
+`headscale` の導入	Installing `headscale`
+`config.yaml`: 設定ファイル	`config.yaml`: the configuration file
+`headscale users` / `headscale nodes`: ユーザーとノードを管理する	`headscale users` / `headscale nodes`: manage users and nodes
+ノードの登録: Web 認証と auth key	Registering nodes: web authentication and auth keys
+ルートの承認	Approving routes
+DNS の設定	DNS settings
+DERP: 中継サーバー	DERP: relay servers
+OIDC でログインする	Logging in with OIDC
+運用: バックアップ、API、アップグレード	Operations: backups, the API, and upgrades
+第 5 部 レシピ	Part 5: Recipes
+自宅のサーバーに外から SSH で入る	SSH into a home server from outside
+Web サービスを特定の人にだけ見せる	Show a web service only to specific people
+コンテナを tailnet に参加させる	Add a container to a tailnet
+`tailscale status --json` を `jq` で読む	Read `tailscale status --json` with `jq`
+付録	Appendix
+`tailscale` コマンド一覧	`tailscale` command reference
+`tailscaled` のフラグと環境変数	`tailscaled` flags and environment variables
+## Terms
+tailnet	tailnet
+ノード	node
+peer	peer
+端末	device
+コントロールサーバー	control server
+SaaS	SaaS (Tailscale's hosted service)
+Tailscale 社	Tailscale Inc. (or "the company")
+tailscale / tailscaled を合わせて	Tailscale (the product)
+常駐する	run in the background (daemon)
+デーモン	daemon
+窓口	front end (CLI) / resolver (DNS at 100.100.100.100)
+参加する / 参加させる	join / add (to the tailnet)
+登録する	register
+承認する	approve
+失効させる	expire
+広告する	advertise (routes)
+経路 (広告するもの)	route
+経路 (通信の通り道)	path (direct path / DERP path)
+中継する	relay
+直接つながる	connect directly
+ポリシー	policy
+規則	rule
+許可する	allow
+拒む	reject / refuse
+タグ	tag
+タグ付きノード / tagged ノード	tagged node
+personal ノード	personal node
+所有者	owner
+auth key	auth key
+Web 認証	web authentication
+再認証	reauthenticate
+ログイン	log in (verb) / login (noun)
+一時的なノード	ephemeral node
+ユーザー空間モード	userspace mode
+サブネットルーター	subnet router
+exit node	exit node
+名前を引く	resolve / look up a name
+割り当てる	assign
+配る / 配布する	distribute / hand out
+反映する	apply (a change takes effect)
+実行例	example
+出力	output
+本書の環境	the environment used in this book
+## Placeholders in inline code (ja -> en)
+<シェル>	<shell>
+<ユーザー名>	<username>
+<設定名>	<setting>
+<ホスト> <ポート>	<host> <port>
+<ユーザー>@<ノード>	<user>@<node>
+<バージョン>	<version>
+<名前>	<name>
+<接頭辞>	<prefix>
+<ユーザー>	<user>
+<headscale の URL>	<headscale URL>
+<tailnet 名>.ts.net	<tailnet name>.ts.net
+<ノード名>.<base_domain>	<node name>.<base_domain>
+https://<headscale のアドレス>/oidc/callback	https://<headscale address>/oidc/callback
+<地域コード>	<region code>
+## Console lines with Japanese (ja -> en)
+終了コード: N	exit code: N
+laptop から server: %{http_code}	laptop to server: %{http_code}
+server から laptop: %{http_code}	server to laptop: %{http_code}
+明日の会議は 10 時から	Tomorrow's meeting is at 10 a.m.
+社内の管理画面	Internal admin console
+# ~/.ssh/config に書く	# Put this in ~/.ssh/config
+## Other decisions
+第 1 部 イントロダクション / 章 イントロダクション	Part 1: Getting started / Overview
+窓口 (tailscale)	front end
+窓口 (100.100.100.100 の DNS)	resolver
+使う側のノード	the node that uses them
+経路 (通信の通り道)	path
+経路 (広告するもの)	route

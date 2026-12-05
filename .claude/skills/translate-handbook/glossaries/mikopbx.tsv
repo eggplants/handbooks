@@ -1,0 +1,67 @@
+# MikoPBX handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+はじめに	Introduction	README.md
+第 1 部 イントロダクション	Part 1: Introduction	part
+第 2 部 使い方	Part 2: Using MikoPBX	part
+第 3 部 レシピ	Part 3: Recipes	part
+付録	Appendix	part
+イントロダクション	Overview	intro/README.md (chapter; avoids clash with the book Introduction)
+MikoPBX とはなにか	What MikoPBX is
+動作環境	System requirements
+MikoPBX の導入	Installing MikoPBX
+基本的な使い方	Basic usage
+管理画面にログインする	Log in to the web interface
+内線を作って通話する	Create extensions and make a call
+通話履歴で結果を確かめる	Check the result in the call history
+テレフォニー	Telephony	UI mm_Setup
+従業員: 内線番号と転送を設定する	Extensions: set up numbers and forwarding	UI mm_Extensions = Extensions
+通話キュー: 着信を複数人で受ける	Call queues: let several people answer calls	UI mm_CallQueues
+IVR メニュー: 音声案内で振り分ける	IVR menu: route calls with voice prompts	UI mm_IvrMenu
+カンファレンス: 会議室を作る	Conferences: create a conference room	UI mm_ConferenceRooms
+サウンドファイル: 音声と保留音を登録する	Sound files: register audio and music on hold	UI mm_SoundFiles
+通話履歴: 記録と録音を調べる	Call history: look up records and recordings	UI mm_CallDetailRecords = Call history
+ルーティング	Routing	UI mm_Routing
+テレフォニープロバイダー: 外線につなぐ	Telephony providers: connect to outside lines	UI mm_Providers
+着信ルート: 外線からの着信を振り分ける	Incoming routes: route calls that arrive on outside lines	UI mm_IncomingRoutes
+発信ルート: 外線への発信を振り分ける	Outgoing routes: route calls to outside lines	UI mm_OutboundRoutes = Outgoing routes
+非稼働時間: 夜間と休日の着信を切り替える	Off-work times: switch incoming calls at night and on holidays	UI mm_OffWorkTimes
+モジュール	Modules	UI mm_PbxExtensionModules
+モジュールのマーケットプレイス: 機能を足す	Module marketplace: add features	UI mm_ModuleManager
+ダイヤルプランアプリケーション: 番号に独自の処理を割り当てる	Dialplan applications: attach custom logic to a number	UI mm_DialplanApplications
+ネットワークとファイアウォール	Network and Firewall	UI mm_NetworkSettings
+ネットワークインターフェース: アドレスと NAT を設定する	Network interfaces: set addresses and NAT	UI mm_Network
+ファイアウォール: サブネットごとに通信を許可する	Network firewall: allow traffic subnet by subnet	UI mm_Firewall = Network firewall
+ハッキング保護: 総当たりの試行を遮断する	Intrusion protection: block brute-force attempts	UI mm_Fail2Ban
+システム	System	UI mm_System
+一般設定: PBX 全体の既定値を決める	General settings: set PBX-wide defaults	UI mm_GeneralSettings
+日時: タイムゾーンと時刻合わせ	Date and time: time zone and clock synchronization	UI mm_TimeSettings
+メールと通知: 不在着信を知らせる	Mail and notifications: report missed calls	UI mm_MailSettings
+AMI と ARI: 外部のプログラムから Asterisk を操作する	AMI and ARI: control Asterisk from external programs
+システムファイルのカスタマイズ: 生成される設定に手を加える	System file customization: adjust the generated configuration	UI mm_CustomFiles
+API キー: REST API を呼び出す	API keys: call the REST API	UI mm_ApiKeys
+運用	Maintenance	UI mm_Maintenance
+更新: イメージを入れ替える	PBX update: replace the image	UI mm_Update
+システムログ: 原因を調べる	System logs: find the cause of a problem	UI mm_SystemDiagnostic
+ストレージ: 録音の置き場所と保存期間	Storage: where recordings live and how long they are kept	UI mm_Storage
+再起動と停止	Restart and shutdown
+バックアップ: 設定とデータを退避する	Backup: save the settings and data
+`curl` と `jq` で従業員をまとめて登録する	Register employees in bulk with `curl` and `jq`
+`asterisk -rx` で登録と通話の状態を調べる	Check registrations and calls with `asterisk -rx`
+`sngrep` で SIP のやり取りを追う	Follow SIP exchanges with `sngrep`
+管理画面のパスワードを忘れたとき	If you forget the web interface password
+ポートを変えて起動する	Start MikoPBX with different ports
+環境変数の一覧	Environment variables
+使うポートの一覧	Ports used
+ディレクトリの構成	Directory layout
+管理画面	web interface	product banner: "Web Interface Access"
+内線	extension
+外線	outside line
+従業員 (record)	extension / employee	menu = Extensions; button = "Add new employee"
+従業員 (record)	employee (record; menu and page are "Extensions"; the button is "Add new employee")	final
+オペレーター	agent (UI: "Queue agents", "Agent dialing strategy")
+区間 (CDR)	leg
+管理画面	web interface
+非稼働時間	Off-work times (menu), off-work times rule
+着信ルート / 発信ルート	Incoming routes / Outgoing routes (UI)
+ファイアウォール	Network firewall (UI menu; page title Firewall settings)
+ハッキング保護	Intrusion protection (UI); prose says block / blocked (tab "Blocked addresses")
+言語パック - 日本語	Language Pack - Japanese (menu and installed tab; market name "MikoPBX Language Pack - Japanese")	verified in live UI

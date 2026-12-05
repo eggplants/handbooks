@@ -1,0 +1,90 @@
+# pnpm handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+# Titles (SUMMARY = H1, in book order). Tool names pnpm/npm/mise are `code` in headings and link texts (as in ja), plain in running prose; Node.js, Homebrew, Scoop, GitHub, Docker plain.
+はじめに	Introduction
+第 1 部 イントロダクション	Part 1: Getting started
+イントロダクション	Overview
+`pnpm` とはなにか	What `pnpm` is
+動作環境	System requirements
+`pnpm` の導入	Installing `pnpm`
+基本的な使い方	Basic usage
+`pnpm add`: 依存を足す	`pnpm add`: add a dependency
+`pnpm install`: ロックファイルどおりに入れる	`pnpm install`: install from the lockfile
+`pnpm run`: スクリプトを実行する	`pnpm run`: run a script
+第 2 部 使い方	Part 2: Using pnpm
+`node_modules` の形	The shape of `node_modules`
+ストアとハードリンク	The store and hard links
+宣言していない依存は読めない	Undeclared dependencies cannot be imported
+`nodeLinker`: `npm` と同じ平らな形にする	`nodeLinker`: use the same flat layout as `npm`
+依存を足す・更新する・外す	Adding, updating, and removing dependencies
+バージョンの指定と取得元	Version specifiers and package sources
+`pnpm update`: 依存を新しくする	`pnpm update`: update dependencies
+`pnpm remove`: 依存を外す	`pnpm remove`: remove a dependency
+`pnpm-lock.yaml` を読む	Reading `pnpm-lock.yaml`
+依存を調べる	Inspecting dependencies
+`pnpm list` / `pnpm why`: 入っている依存とその理由	`pnpm list` / `pnpm why`: see what is installed and why
+`pnpm outdated`: 新しいバージョンが出た依存を探す	`pnpm outdated`: find dependencies with newer versions
+`pnpm audit`: 脆弱性のある依存を探す	`pnpm audit`: find vulnerable dependencies
+スクリプトとコマンドを実行する	Running scripts and commands
+`pnpm exec`: 依存のコマンドを実行する	`pnpm exec`: run a dependency's command
+`pnx`: 入れずに一度だけ実行する	`pnx`: run a package once without installing it
+ライフサイクルスクリプト	Lifecycle scripts
+依存から身を守る	Protecting yourself from dependencies
+`allowBuilds`: 依存のビルドスクリプトを許可する	`allowBuilds`: allow a dependency's build scripts
+`minimumReleaseAge`: 公開直後のバージョンを避ける	`minimumReleaseAge`: avoid freshly published versions
+`trustPolicy`: 信頼の下がったバージョンを断る	`trustPolicy`: reject versions whose trust has dropped
+`pnpm` と Node.js のバージョンを固定する	Pinning the versions of `pnpm` and Node.js
+`devEngines.packageManager`: `pnpm` のバージョンを固定する	`devEngines.packageManager`: pin the `pnpm` version
+`devEngines.runtime`: Node.js のバージョンを固定する	`devEngines.runtime`: pin the Node.js version
+ワークスペース	Workspaces
+`workspace:`: ワークスペースのパッケージに依存する	`workspace:`: depend on a workspace package
+`--filter` / `-r`: 対象のプロジェクトを選ぶ	`--filter` / `-r`: select the target projects
+`catalog:`: バージョンを一か所で決める	`catalog:`: set versions in one place
+`pnpm deploy`: 一つのプロジェクトを取り出す	`pnpm deploy`: extract a single project
+設定の置き場所	Where settings live
+`pnpm config`: 設定を読み書きする	`pnpm config`: read and write settings
+`.npmrc`: レジストリと認証	`.npmrc`: registries and authentication
+依存を直す	Fixing dependencies
+`overrides`: 依存のバージョンを差し替える	`overrides`: replace a dependency's version
+`pnpm patch`: 依存にパッチを当てる	`pnpm patch`: patch a dependency
+`packageExtensions`: 依存の `package.json` を補う	`packageExtensions`: fill in a dependency's `package.json`
+グローバルパッケージ	Global packages
+第 3 部 レシピ	Part 3: Recipes
+`npm` から移る	Moving from `npm`
+GitHub Actions で使う	Using `pnpm` in GitHub Actions
+Docker イメージを作る	Building a Docker image
+付録	Appendix
+設定の一覧	Settings reference
+環境変数の一覧	Environment variables reference
+## Terms
+依存	dependency
+直接の依存	direct dependency
+ロックファイル	lockfile
+ストア	store (content-addressable store)
+仮想ストア	virtual store
+ハードリンク	hard link
+シンボリックリンク	symlink
+幽霊依存	phantom dependency
+宣言する	declare (list in package.json)
+平らな	flat
+取り込む (store -> node_modules)	import
+出す (hoist)	hoist
+逃げ道	escape hatch
+実行ファイル	executable
+ビルドスクリプト	build script
+レジストリ	registry
+パッケージマネージャー	package manager
+ワークスペース	workspace
+カタログ	catalog
+公開	publish / release (a version is published)
+更新する	update
+依存の依存	transitive dependency
+読めない (import できない)	cannot be imported
+関門	gate
+日数を満たす	meets the minimum age
+公開から何分	minutes since publication
+置き場所	where X lives / location
+固定する	pin
+許可する / 断る	allow / refuse (build scripts); reject (trust policy)
+差し替える	replace
+パッチを当てる	patch / apply a patch
+補う	fill in

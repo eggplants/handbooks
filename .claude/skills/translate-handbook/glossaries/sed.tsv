@@ -1,0 +1,144 @@
+# sed handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## structure and fixed section names (same in all 11 books)
+はじめに	Introduction	README.md; sections Audience / Version / Conventions / Reading this book
+対象読者	Audience
+対象バージョン	Version	"based on GNU sed 4.10, released on April 21, 2026"
+表記	Conventions
+読み方	Reading this book
+第 N 部	Part N: ...
+付録	Appendix
+# part and page titles (SUMMARY.md = H1; keep inline-code spans identical to ja)
+第 1 部 イントロダクション	Part 1: Getting started	renamed: README is already "Introduction"
+イントロダクション (intro/README.md)	Overview	renamed for the same reason
+`sed` とはなにか	What `sed` is
+動作環境	Operating environment
+`sed` の導入	Installing `sed`
+基本的な使い方	Basic usage
+`s`: 文字列を置換する	`s`: substitute strings
+`-n` / `p`: 必要な行だけを出力する	`-n` / `p`: print only the lines you need
+`-i`: ファイルを書き換える	`-i`: edit files in place
+第 2 部 使い方	Part 2: Usage
+実行のしくみ: パターン空間とサイクル	How scripts run: the pattern space and the cycle	no `sed` in the H1 (would add a code span)
+コマンドは上から順に実行される	Commands run from top to bottom
+アドレス: 処理する行を選ぶ	Addresses: choose the lines to process
+行番号と `$`	Line numbers and `$`
+`/regexp/`: パターンに合う行	`/regexp/`: lines that match a pattern
+範囲指定	Ranges
+`!`: 条件を反転する	`!`: invert the condition
+`s`: 置換	`s`: substitution
+`&` / `\1`: 一致した文字列を置き換えに使う	`&` / `\1`: use the matched string in the replacement
+フラグ: 置換の範囲と挙動を変える	Flags: change the scope and behavior of a substitution
+`\U` / `\L` / `\u` / `\l` / `\E`: 大文字と小文字を変換する	`\U` / `\L` / `\u` / `\l` / `\E`: change letter case
+正規表現	Regular expressions
+BRE と ERE の記号	BRE and ERE syntax
+文字クラスと GNU の拡張記法	Character classes and GNU extensions
+日本語と文字コードの注意	Japanese text and character encodings
+行を操作するコマンド	Commands for working with lines
+`a` / `i` / `c`: 行の追加と置き換え	`a` / `i` / `c`: add and replace lines
+`y`: 文字を一対一で置き換える	`y`: replace characters one-to-one
+`r` / `R` / `w` / `W`: ファイルを読み書きする	`r` / `R` / `w` / `W`: read and write files
+`q` / `Q`: 途中で終了する	`q` / `Q`: quit early
+`=` / `l` / `F`: 行番号と見えない文字を調べる	`=` / `l` / `F`: inspect line numbers and invisible characters
+ホールド空間と複数行	Hold space and multiple lines
+`h` / `H` / `g` / `G` / `x`: ホールド空間を使う	`h` / `H` / `g` / `G` / `x`: use the hold space
+`n` / `N` / `D` / `P`: 複数行を扱う	`n` / `N` / `D` / `P`: work with multiple lines
+`b` / `t` / `T`: ラベルと分岐	`b` / `t` / `T`: labels and branching
+入出力とオプション	Input, output, and options
+`-s`: ファイルごとに処理する	`-s`: process each file separately
+`-z`: NUL 区切りのデータを処理する	`-z`: process NUL-separated data
+`-u`: 出力を待たずに流す	`-u`: stream output without waiting
+`--posix` / `--sandbox`: 動作を制限する	`--posix` / `--sandbox`: restrict behavior
+終了ステータス	Exit status
+スクリプトを書く	Writing scripts
+`-f`: スクリプトをファイルに書く	`-f`: write a script in a file
+シェルの変数と引用符	Shell variables and quoting
+第 3 部 レシピ	Part 3: Recipes
+レシピ	Recipes
+設定ファイルの値を書き換える	Change values in a configuration file
+ログから必要な部分を取り出す	Extract what you need from a log
+継続行を 1 行につなぐ	Join continuation lines into one line
+マーカーの間を取り出して差し替える	Extract and replace the text between markers
+空白と空行を整える	Tidy up whitespace and blank lines
+複数のファイルをまとめて書き換える	Rewrite multiple files at once
+オプション一覧	Option reference
+コマンド一覧	Command reference
+POSIX と BSD の `sed` との違い	Differences from POSIX and BSD `sed`
+# placeholders in inline code and syntax blocks (match appendix/commands.md and the GNU manual)
+/正規表現/	/regexp/
+s/探す文字列/置き換える文字列/	s/search/replacement/	basics only
+s/正規表現/置き換え/フラグ	s/regexp/replacement/flags
+[アドレス1[,アドレス2]][!]コマンド	[address1[,address2]][!]command
+r / R / w ファイル名	r file / R file / w file
+e コマンド	e command
+y/元の文字/変換後の文字/	y/src/dst/	same as the appendix
+:ラベル名 / b ラベル名 / t ラベル名	:label / b label / t label
+[:名前:]	[:name:]
+-e スクリプト / -f ファイル	-e SCRIPT / -f FILE	same as the appendix
+--expression=スクリプト / --file=ファイル	--expression=SCRIPT / --file=FILE
+(IP) ... "メソッド (パス) ..." ...	(IP) ... "method (path) ..." ...
+## vocabulary
+スクリプト	script
+コマンド	command
+オプション	option
+引数	argument
+パターン空間	pattern space
+ホールド空間	hold space
+サイクル	cycle
+アドレス	address
+範囲	range
+正規表現	regular expression	"regex" only inside `/regexp/`
+基本正規表現 / 拡張正規表現	basic regular expression (BRE) / extended regular expression (ERE)
+一致する / 一致	match
+置換 / 置換する	substitution / substitute	the `s` command
+置き換え / 置き換える	replacement / replace	the part of `s///`; `y`, `c`
+フラグ	flag
+文字列	string
+文字	character
+グループ	group
+後方参照	backreference
+文字クラス	character class
+単語の境目	word boundary
+出力する (行, パターン空間)	print	`p`, `P`, `l`, `=`
+出力 (名詞)	output
+標準入力 / 標準出力 / 標準エラー出力	standard input / standard output / standard error
+自動出力	autoprint	"automatic printing (autoprint)" at first use
+捨てる	delete (lines, `d`) / discard (other things)
+削除する	delete
+取り除く	remove
+追加する	append (to the end of a buffer: N, G, H, a) / add (generic)
+読み込む / 読む	read
+書く / 書き込む	write
+区切り (s, アドレス)	delimiter
+区切り (行, データ)	separator
+改行	newline
+改行コード	line ending
+行頭 / 行末	start of the line / end of the line
+先頭 / 末尾	start / end
+空白	whitespace (spaces and tabs)
+空行	blank line
+打ち消す (バックスラッシュ)	escape
+終了ステータス	exit status
+接尾辞	suffix
+バックアップ	backup
+シンボリックリンク	symbolic link
+ラベル / 分岐	label / branch
+ブロック	block
+引用符 / 単一引用符 / 二重引用符	quote / single quote / double quote
+シェル	shell
+ロケール	locale
+文字コード	character encoding
+移植 / 移植できない	portability, port / not portable
+実装	implementation
+拡張 (GNU の拡張)	extension (GNU extension)
+実行する	run (commands, scripts, programs); no "execute" cycling
+実行例	example
+規則 (intro metaphor)	rule
+書き換える (ファイル)	rewrite; headings of `-i`: "edit in place"
+接頭: 1 行 / 2 行	one line / two lines (words under 10; numerals for line numbers, steps, counts with units)
+## decisions made while translating
+H2 and H3 headings	ja dictionary-form verb headings (残す, 読む, 見る) become English imperatives ("Keep a backup", "Read from standard input"); noun headings stay noun phrases
+入ったことの確かめ方	How to confirm the installation
+動作環境	Operating environment	"Operating environment" kept literal
+数字: N 番目の一致だけを置き換える	Number: replace only the Nth match
+行の追加と置き換え (commands.svg)	Adding and replacing lines	figure labels follow the table in commands/README.md
+GNU の拡張 (appendix/commands.md column)	GNU extension	cell "拡張" = "The command itself"; "1 行で書く形" = "One-line form"

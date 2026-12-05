@@ -1,0 +1,56 @@
+# coreutils handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+GNU Core Utilities（coreutils）	GNU Core Utilities (coreutils)	first mention in README; later "coreutils" / "GNU coreutils"
+uutils coreutils（uutils）	uutils coreutils (uutils)	later "uutils"
+実装	implementation
+互換実装	compatible implementation
+マルチコールバイナリ	multi-call binary
+既定（のビルド）	default (build)
+実行ファイル	executable
+シンボリックリンク	symbolic link	"symlink" only where ja shortens
+ハードリンク	hard link
+i ノード	inode
+ファイルシステム	file system	two words
+引数 / オプション	argument / option	短い形=short form, 長い形=long form
+標準入力 / 標準出力	standard input / standard output
+終了ステータス	exit status
+ロケール	locale
+照合順序 / 照合規則	collation order / collation rules	sort --debug prints "sorting rules" verbatim
+バイト順	byte order
+並べ替え（る）	sorting / sort
+安定ソート	stable sort
+列 (cut -f, sort -k, uniq -f, join)	field	use "column" for output columns (comm) and loose talk ("column 7 of the log")
+結合キー	join field
+更新時刻	modification time
+アクセス時刻	access time
+権限 / 所有者 / グループ	permissions / owner / group
+実行権	execute permission
+疎なファイル	sparse file
+補集合	complement	tr -c
+空行	blank line
+端末	terminal
+環境変数	environment variable
+組み込み	builtin
+シバン	shebang
+一時ファイル	temporary file
+ハッシュ / エンコード（符号化）	hash / encoding
+一方向	one-way
+改ざん	tampering
+見かけの大きさ	apparent size
+競合	race	mktemp
+排他的に作成	created exclusively
+後始末	cleanup
+uutils では	In uutils	## heading, every page
+気をつけたい挙動	Behavior to watch for	## heading (basics/move.md only)
+ここに挙げた例は uutils でも GNU と同じ出力になる。	The examples listed here produce the same output in uutils as in GNU.	boilerplate A
+ここで使ったコマンドは、uutils でも GNU と同じ出力になる。	The commands used here produce the same output in uutils as in GNU.	boilerplate B (recipes)
+ここまでのコマンドは同じ出力になる。	The commands so far produce the same output.	boilerplate C (basics/look.md)
+対象読者 / 対象バージョン / 表記 / 読み方	Audience / Version / Conventions / Reading this book
+参考	References
+変形と注意	Variations and cautions
+## placeholders in inline code (ja -> en)
+tr 集合1 集合2	tr SET1 SET2
+seq 終了 / seq 開始 終了 / seq 開始 増分 終了	seq LAST / seq FIRST LAST / seq FIRST INCREMENT LAST
+timeout 時間 コマンド	timeout DURATION COMMAND
+NAME=値	NAME=VALUE
+# part and chapter names: compare books/coreutils/ja/SUMMARY.md and books/coreutils/en/SUMMARY.md (49 pages and 4 parts)
+第 1 部 イントロダクション	Part 1: Getting started	avoids a second "Introduction" next to the はじめに page

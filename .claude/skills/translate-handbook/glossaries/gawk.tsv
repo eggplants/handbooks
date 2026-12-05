@@ -1,0 +1,105 @@
+# gawk handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+# glish
+## headings (SUMMARY items = H1)
+はじめに	Introduction	README
+第 1 部 イントロダクション	Part 1: Getting started	part heading (ghq: 準備 -> Getting ready)
+イントロダクション	Overview	chapter H1 (avoid a second "Introduction")
+`gawk` とはなにか	What `gawk` is
+動作環境	Requirements
+`gawk` の導入	Installing `gawk`
+基本的な使い方	Basic usage
+パターンとアクション: 条件に合う行だけを処理する	Patterns and actions: process only the lines that match
+レコードとフィールド: 行と列を `$1` や `NF` で扱う	Records and fields: work with lines and columns through `$1` and `NF`
+`BEGIN` / `END`: 集計の最初の一歩	`BEGIN` / `END`: the first step in summarizing
+第 2 部 使い方	Part 2: Using gawk
+プログラムの渡し方	Passing a program to gawk
+`-f` / `-v` / `-F`: プログラムと変数と区切りを渡す	`-f` / `-v` / `-F`: pass a program, variables, and a separator
+シバンと `ARGV`: スクリプトにして引数を受け取る	Shebang and `ARGV`: write a script that takes arguments
+入力: レコードとフィールド	Input: records and fields
+`RS` / `FS`: レコードとフィールドの区切りを変える	`RS` / `FS`: change the record and field separators
+`--csv` / `FPAT` / `FIELDWIDTHS`: CSV と固定幅を読む	`--csv` / `FPAT` / `FIELDWIDTHS`: read CSV and fixed-width data
+`getline`: プログラムの中から入力を読む	`getline`: read input from inside the program
+`BEGINFILE` / `ENDFILE`: ファイルごとの処理	`BEGINFILE` / `ENDFILE`: run an action for each file
+パターン	Patterns
+正規表現: 行をパターンで選ぶ	Regular expressions: select lines by pattern
+範囲パターン: 開始行から終了行までを選ぶ	Range patterns: select from a start line to an end line
+変数と式	Variables and expressions
+文字列と数値: 比較と型の決まり方	Strings and numbers: how types and comparisons work
+演算子: 優先順位と、つなぎ方の落とし穴	Operators: precedence and concatenation pitfalls
+配列	Arrays
+連想配列: `in` と `delete`	Associative arrays: `in` and `delete`
+`PROCINFO["sorted_in"]` / `asort` / `asorti`: 並べ替える	`PROCINFO["sorted_in"]` / `asort` / `asorti`: sort
+配列の配列	Arrays of arrays
+出力	Output
+`print` / `printf`: 書式を決めて出力する	`print` / `printf`: format the output
+リダイレクトとパイプ: `close()` で閉じる	Redirection and pipes: close them with `close()`
+`system()` / `|&`: ほかのコマンドと話す	`system()` / `|&`: talk to other commands
+関数	Functions
+組み込み関数: 文字列と時間	Built-in functions: strings and time
+`match` / `gensub` / `patsplit`: 正規表現の結果を取り出す	`match` / `gensub` / `patsplit`: extract the results of a regular expression
+ユーザー定義関数と `@include`	User-defined functions and `@include`
+`gawk` の拡張	`gawk` extensions
+`-i inplace`: ファイルを書き換える	`-i inplace`: edit files in place
+`@namespace` / `--sandbox`: 名前空間と実行の制限	`@namespace` / `--sandbox`: namespaces and restricted execution
+`--lint` / `--profile` / `--debug`: 調べる	`--lint` / `--profile` / `--debug`: inspect a program
+`-M`: 任意精度で計算する	`-M`: calculate with arbitrary precision
+`@load`: 拡張ライブラリを使う	`@load`: use extension libraries
+第 3 部 レシピ	Part 3: Recipes
+レシピ	Recipes
+アクセスログを集計する	Summarizing an access log
+CSV を集計する	Summarizing a CSV file
+重複を除く、転置する、2 つのファイルを突き合わせる	Removing duplicates, transposing, and matching two files
+ほかのコマンドと組み合わせる	Combining gawk with other commands
+付録	Appendix
+組み込み変数の一覧	Built-in variables
+オプションの一覧	Options
+`mawk` や BusyBox の awk との違い	Differences from `mawk` and BusyBox awk
+## terms
+レコード	record
+フィールド	field
+列 (narrative; 9 列目)	column (column 9)
+行	line
+パターン	pattern
+アクション	action
+処理 (the action part)	action
+条件	condition
+真 / 偽	true / false
+正規表現	regular expression
+合致する / 合う	match
+連想配列	associative array
+添字	subscript
+キー	key
+要素	element
+配列の配列	array of arrays
+組み込み変数	built-in variable
+組み込み関数	built-in function
+ユーザー定義関数	user-defined function
+引数	argument
+ローカル変数 / 大域変数	local variable / global variable
+標準入力 / 標準出力 / 標準エラー出力	standard input / standard output / standard error
+致命的エラー	fatal error
+終了ステータス	exit status
+区切り	separator
+出力フィールド区切り	output field separator
+連結	concatenation
+三項演算子	ternary operator
+代入	assignment
+比較	comparison
+数値らしい文字列 (strnum)	numeric string (strnum)
+初期化していない変数	uninitialized variable
+シバン	shebang
+拡張	extension
+拡張ライブラリ	extension library
+名前空間	namespace
+任意精度	arbitrary precision
+倍精度の浮動小数点	double-precision floating point
+保守 / 保守者	maintenance / maintainer
+既定	default
+コプロセス	coprocess
+段落モード	paragraph mode
+昇順 / 降順	ascending / descending
+右結合	right-associative
+空文字列	empty string
+非貪欲	non-greedy
+集計 (する)	summarize / tally
+合計	total

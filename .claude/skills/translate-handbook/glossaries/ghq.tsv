@@ -1,0 +1,75 @@
+# ghq handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+# glish
+はじめに	Introduction	H1 of README.md
+第 1 部 準備	Part 1: Getting ready	part heading
+第 2 部 取得	Part 2: Getting repositories	part heading
+第 3 部 一覧	Part 3: Listing repositories	part heading
+第 4 部 置き場所の管理	Part 4: Managing where repositories live	part heading
+付録	Appendix	part heading
+`ghq` の考え方	The idea behind `ghq`	concept.md
+インストール	Installation	install.md
+ひととおり使ってみる	Quick tour	tour/README.md (existing)
+`ghq get`: URL を渡してクローンする	`ghq get`: clone a repository from a URL	tour/get.md
+`ghq list`: 一覧から選んで移動する	`ghq list`: pick a repository and move into it	tour/list.md
+`ghq get` が引数を置き場所に変えるまで	How `ghq get` turns an argument into a location	get/README.md
+オーナーとホストの補われ方	How ghq fills in the owner and host	get/owner.md
+相対パスで隣のリポジトリを取る	Getting a sibling repository by relative path	get/relative.md
+SSH での取得と認証	SSH and authentication	get/ssh.md
+GitHub 以外のホスト	Hosts other than GitHub	get/hosts.md
+VCS の判定と `--vcs`	VCS detection and `--vcs`	get/vcs.md
+ブランチと履歴を絞ってクローンする	Limiting the branches and history you clone	get/narrow.md
+`-u` / `--update`: クローン済みのリポジトリを更新する	`-u` / `--update`: update repositories you have already cloned	get/update.md
+`-l` / `--look`: 取得したリポジトリでシェルを開く	`-l` / `--look`: open a shell in a repository after getting it	get/look.md
+パイプでまとめて取得する	Getting many repositories through a pipe	batch/README.md
+別のマシンに同じリポジトリをそろえる	Setting up the same repositories on another machine	batch/new-machine.md
+`gh` の一覧から取得する	Getting repositories from `gh` lists	batch/github.md
+依存先のリポジトリを取得する	Getting the repositories of your dependencies	batch/dependencies.md
+`ghq list` の出力	The output of `ghq list`	list/README.md
+`fzf` で選んで移動する	Picking a repository with `fzf` and moving into it	list/fzf.md
+検索語で絞り込む	Narrowing down with a search term	list/query.md
+`-e` / `--exact`: 名前どおりのリポジトリだけを出す	`-e` / `--exact`: print only repositories whose names match exactly	list/exact.md
+`--unique`: 重ならない短い名前で出す	`--unique`: print the shortest unique names	list/unique.md
+`--vcs`: VCS ごとに一覧する	`--vcs`: list repositories by VCS	list/vcs.md
+ルートを変える・増やす	Changing and adding roots	root/README.md
+`ghq.<url>.root`: 仕事と個人でルートを分ける	`ghq.<url>.root`: use separate roots for work and personal repositories	root/url-root.md (SUMMARY: &lt; &gt;)
+`--bare` / `--clean-bare`: ワークツリーを並べる	`--bare` / `--clean-bare`: arrange worktrees side by side	worktree.md
+`ghq migrate`: ルートの外のクローンを移す	`ghq migrate`: move clones in from outside the root	migrate.md
+`ghq create`: 置き場所に新しいリポジトリを作る	`ghq create`: create a new repository under the root	create.md
+`ghq rm`: 要らなくなったクローンを消す	`ghq rm`: remove clones you no longer need	rm.md
+設定と環境変数の一覧	Settings and environment variables	appendix/config.md
+## terms
+リポジトリ	repository	"repo" only when quoting tool output
+クローン / クローンする	clone (noun and verb)
+クローン済みの	already cloned / that is already cloned
+取得する (ghq get の動作)	get	the command's verb; "fetch" only for the informal 取ってくる (tour)
+取ってくる	fetch	informal; Quick tour and figure
+更新する (-u)	update
+置き場所	location	where a repository lives; heading phrase "where repositories live"
+クローン先	clone destination / destination
+ルート	root	the directory ghq puts repositories under ("root directory" at first mention)
+主ルート	primary root
+URL ごとのルート	per-URL root
+ホスト / オーナー / リポジトリ名	host / owner / repository name
+補う	fill in	ghq fills in the owner/host
+判定する	detect
+絞り込む	narrow down	for lists; 絞る (clone) = limit
+一覧	list (noun)
+ワークツリー	worktree
+作業ツリー	working tree
+ベアリポジトリ	bare repository
+サブモジュール	submodule
+早送り	fast-forward
+追跡しているブランチ	tracking branch (upstream)	upstream in parentheses as in ja
+標準入力 / 標準出力 / 標準エラー出力	standard input / standard output / standard error
+並列に	in parallel
+コマンド置換	command substitution
+ログイン名	login name
+引数	argument
+省く	omit
+ルートからの相対パス	path relative to the root
+placeholders: ホスト/オーナー/リポジトリ名	<host>/<owner>/<repo>	in inline code; ルート → <root>; ユーザー名 → <username>; 名前 → <name>; パス → <path>; ブランチ名 → <branch>
+取ってくる (zip・転送されるデータ)	download	fetch is kept for repositories (Quick tour, figure labels)
+何も設定しなければ / 何も指定しないと	By default, ...	not 'if you configure nothing'
+〜や〜 (非網羅の列挙)	such as ...	keep the openness (reviewer HEDGE findings)
+〜できる (指せる 等)	can ...	keep the modality
+H2 ghq look 系の見出し	Using SSH with `-p` / Removing a repository with its worktrees	gerund noun phrases within one page

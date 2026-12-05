@@ -1,0 +1,62 @@
+# GnuPG handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+はじめに	Introduction	README H1
+イントロダクション (Part 1)	Part 1: Getting started	part heading
+イントロダクション (chapter)	Before you start	chapter H1 (avoids a second "Introduction")
+GnuPG とはなにか	What GnuPG is
+動作環境	Requirements
+GnuPG の導入	Installing GnuPG
+基本的な使い方	Basic usage
+第 2 部 使い方	Part 2: Using GnuPG
+第 3 部 レシピ	Part 3: Recipes
+付録	Appendix
+鍵	key
+鍵のペア	key pair
+公開鍵	public key
+秘密鍵	secret key	matches gpg output ("No secret key", --export-secret-keys)
+主鍵	primary key
+副鍵	subkey
+ユーザー ID	user ID
+鍵束	keyring
+鍵サーバー	keyserver
+フィンガープリント	fingerprint
+キー ID	key ID
+キーグリップ	keygrip
+失効証明書	revocation certificate
+失効	revocation / revoke
+有効期限	expiration date	"expires" in output
+有効性	validity
+所有者の信頼	owner trust
+信頼モデル	trust model
+信頼データベース	trust database
+信頼の連鎖	chain of trust
+自己署名	self-signature
+ローカル署名	local signature
+署名する	sign
+署名 (名詞)	signature
+検証する	verify
+暗号化 / 復号	encrypt / decrypt
+宛先	recipient
+共通鍵 (セッション鍵)	symmetric key (the session key)	first mention only; then "session key"
+共通鍵暗号	symmetric cipher
+パスフレーズ	passphrase
+ホームディレクトリ (~/.gnupg)	GnuPG home directory (home directory)
+ホームディレクトリ ($HOME)	home directory
+デーモン	daemon
+socket / ソケット	socket
+標準出力 / 標準エラー出力 / 標準入力	standard output / standard error / standard input
+終了コード	exit code
+平文	plaintext
+本文	message / text / content	by context
+閉じる / 開ける (鍵)	lock / unlock
+包む (セッション鍵)	wrap
+用途 (S/E/A/C)	usage
+取り込む	import
+書き出す	export
+実行例	example
+スマートカード	smartcard
+画面 (pinentry)	prompt
+覚えておく (パスフレーズ)	remember (the cache options keep their names: default-cache-ttl)
+配布物	release files / download	by context
+配布元	distributor
+ターミナル / 端末	terminal
+アリス / ボブ / キャロル	Alice / Bob / Carol

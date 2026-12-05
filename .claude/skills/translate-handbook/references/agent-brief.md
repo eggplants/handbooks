@@ -35,7 +35,8 @@
 3. `$SKILL/references/humanizing.md`: 英語の整え方（sloptrim の観点）。
 4. `$REPO/refs/sloptrim/SKILL.md` の「Critical content preservation」「Style profiles」「Pattern index」。`references/patterns.md` は、直すときに該当の節だけ読む。
 5. `$AH/references/honkit.md`: `{{` と `{%` の扱い、SUMMARY.md の `&lt;`。
-6. 形の見本: すでに訳された本があれば、その「はじめに」（`books/<見本>/en/README.md`）。節の名前（Audience、Version、Conventions、Reading this book）と、版の書き方（"based on ghq 1.12.0, released on November 3, 2026"）を、全冊でそろえる。
+6. 訳語表: `$SKILL/glossaries/<id>.tsv` があれば（続きや直しの担当）、`$S/glossary.tsv` にコピーして読む。すでに決めた訳語は、それに従う。新しい語は `$S/glossary.tsv` に足し、報告で知らせる（形式は `$SKILL/glossaries/README.md`）。
+7. 形の見本: すでに訳された本があれば、その「はじめに」（`books/<見本>/en/README.md`）。節の名前（Audience、Version、Conventions、Reading this book）と、版の書き方（"based on ghq 1.12.0, released on November 3, 2026"）を、全冊でそろえる。
 
 日本語の規範（japanese-tech-writing など）は、日本語を書くためのものなので、読まなくてよい。ja の本文は、その規範で書かれている。ja の段落の組み立てと、拍（短い文と長い文の入れ替え）を、英語でも保つ。
 

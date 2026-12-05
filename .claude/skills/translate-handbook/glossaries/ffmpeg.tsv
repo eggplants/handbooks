@@ -1,0 +1,98 @@
+# FFmpeg handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+# Headings: sentence case; ja noun phrase -> noun phrase; ja verb phrase -> base-form verb; "`cmd`: verb ..." keeps the colon form.
+## structure
+はじめに	Introduction
+第 1 部 イントロダクション	Part 1: Getting started
+イントロダクション (chapter)	Overview
+第 2 部 使い方	Part 2: Usage
+第 3 部 レシピ	Part 3: Recipes
+付録	Appendix
+対象読者	Audience
+対象バージョン	Version
+表記	Conventions
+読み方	Reading this book
+本書	this book
+章 / 節 / 部	chapter / section / Part
+## media
+動画	video (a video, a video file, a clip)
+映像	video (the stream or picture); "video stream" where "video" alone is ambiguous
+音声	audio
+字幕	subtitles (stream or file); a subtitle stream
+コンテナ	container
+コーデック	codec
+ストリーム	stream
+ストリームコピー	stream copy
+再エンコード / エンコードし直す	re-encode
+エンコード	encode (verb), encoding (noun)
+エンコーダー	encoder
+デコーダー	decoder
+展開する (packet -> frame)	decode
+圧縮する / 圧縮し直す	compress / re-encode (or recompress when no codec is involved)
+詰め替える	repackage
+パケット	packet
+フレーム	frame
+キーフレーム	keyframe
+差分 (between frames)	difference from the neighboring frames / delta
+入れ物	container (the ja uses 入れ物 once as the everyday word; "container" in English)
+ビットレート	bitrate
+フレームレート	frame rate
+サンプリング周波数	sample rate
+サンプルの形式	sample format
+チャンネル数	channel count
+チャンネルの配置	channel layout
+ピクセルフォーマット	pixel format
+解像度	resolution
+縦横比	aspect ratio
+色の持ち方	how color is stored
+## command line
+入力のオプション	input options
+出力のオプション	output options
+グローバルオプション	global options
+ストリーム指定子	stream specifier
+指定子	specifier
+入力 / 出力	input / output
+既定 / 既定値	default / default value
+実行例	example (a run), sample run
+手元の ffmpeg	your `ffmpeg`
+フィルター	filter
+フィルターグラフ	filtergraph
+ラベル	label
+式	expression
+引用符で囲む	put in quotes
+終了コード	exit code
+標準入力 / 標準出力	standard input / standard output
+窓	window
+プレーヤー	player
+切り出す	cut out (a range), extract a range
+つなぐ	join
+焼き込む	burn in
+重ねる	overlay
+並べる	arrange
+取り出す	extract
+差し替える	replace
+打ち切る	stop (cut off)
+白紙に戻る	reset
+## added during translation
+詰め替える (-c copy heading)	repackage (heading: "repackage without re-encoding"); the body uses "stream copy"
+記録 (-pass log)	log ("pass log files"; -passlogfile prefix)
+記録 (-stats record etc.)	n/a
+コンタクトシート	contact sheet
+サムネイル	thumbnail
+焼き込む / 焼き込み	burn in / burning in
+入れ物 (container-streams figure)	box -> "container (the box)" in the figure and in intro/README
+差分のフレーム	difference frame
+タグ / 印 (disposition)	tags / marks
+ストリーム指定子	stream specifier
+フィルターグラフ	filtergraph
+チェーン	chain
+ラベル	label
+ポスター画像	poster image
+再生 (-ffplay)	play; 窓 -> window
+前半/後半 (concat)	first half / second half
+変換: / 済み: (echo labels in console)	converting: / skipping:
+秒 (printf label)	s (e.g. "%d s: %d kbit"), and "seconds" in echo "$duration seconds"
+## part and chapter titles (cross-book item)
+第 1 部 イントロダクション	Part 1: Getting started
+イントロダクション (chapter)	Overview
+第 2 部 使い方	Part 2: Usage
+第 3 部 レシピ	Part 3: Recipes

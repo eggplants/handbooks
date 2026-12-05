@@ -1,0 +1,126 @@
+# yt-dlp handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+# Headings come from SUMMARY.md (sentence case; after "`opt`:" an imperative verb; concepts are noun phrases). Terms below were fixed while translating.
+## headings (part titles and page titles, in book order)
+はじめに	Introduction
+第 1 部 イントロダクション	Part 1: Getting started
+イントロダクション	Overview
+`yt-dlp` とはなにか	What `yt-dlp` is
+動作環境	Requirements
+`yt-dlp` の導入	Installing `yt-dlp`
+基本的な使い方	Basic usage
+URL を渡してダウンロードする	Download a video from its URL
+`-F` / `-f`: 形式を一覧して選ぶ	`-F` / `-f`: list and choose formats
+`-x` / `-t`: 音声だけを取り出す	`-x` / `-t`: extract only the audio
+第 2 部 使い方	Part 2: Using yt-dlp
+形式の選択	Format selection
+`-f`: セレクタで形式を指定する	`-f`: specify formats with selectors
+`-f` のフィルター: 条件で形式を絞る	`-f` filters: narrow formats by condition
+`-S`: 「最良」の基準を並べ替える	`-S`: reorder the criteria for "best"
+`--merge-output-format` / `--remux-video` / `--recode-video`: コンテナを決める	`--merge-output-format` / `--remux-video` / `--recode-video`: choose the container
+出力先とファイル名	Output location and file names
+`-o`: 出力テンプレートでファイル名を決める	`-o`: name files with an output template
+`-P`: 保存先と一時ファイルの置き場所を分ける	`-P`: set separate locations for output and temporary files
+`--restrict-filenames` / `--trim-filenames`: ファイル名を制限する	`--restrict-filenames` / `--trim-filenames`: restrict file names
+再生リストとチャンネル	Playlists and channels
+`-I`: 再生リストの一部だけを取る	`-I`: download part of a playlist
+`--match-filters` / `--dateafter`: 条件に合う動画だけを取る	`--match-filters` / `--dateafter`: download only the videos that match conditions
+`--download-archive`: 新しい動画だけを取る	`--download-archive`: download only new videos
+`--flat-playlist` / `-a`: 一覧だけを取る、URL をまとめて渡す	`--flat-playlist` / `-a`: get only the list, pass URLs in bulk
+字幕とメタデータ	Subtitles and metadata
+`--write-subs` / `--embed-subs`: 字幕を取る	`--write-subs` / `--embed-subs`: get subtitles
+`--embed-thumbnail` / `--embed-metadata`: サムネイルとタグを埋め込む	`--embed-thumbnail` / `--embed-metadata`: embed thumbnails and tags
+`--parse-metadata` / `--replace-in-metadata`: メタデータを書き換える	`--parse-metadata` / `--replace-in-metadata`: rewrite metadata
+動画の一部を扱う	Working with parts of a video
+`--split-chapters` / `--remove-chapters`: チャプターで分ける、削る	`--split-chapters` / `--remove-chapters`: split or cut by chapter
+`--sponsorblock-mark` / `--sponsorblock-remove`: スポンサー区間を扱う	`--sponsorblock-mark` / `--sponsorblock-remove`: handle sponsor segments
+情報を取り出す	Extracting information
+`-j` / `-J` / `--write-info-json`: JSON で受け取る	`-j` / `-J` / `--write-info-json`: receive JSON
+`-s` / `--skip-download`: ダウンロードせずに確かめる	`-s` / `--skip-download`: check without downloading
+設定ファイル	Configuration files
+`--alias` / `-t`: オプションの組に名前を付ける	`--alias` / `-t`: name a set of options
+ログインが必要な動画	Videos that require login
+`--netrc` / `-u`: ID とパスワードでログインする	`--netrc` / `-u`: log in with a username and password
+YouTube からダウンロードする	Downloading from YouTube
+`--extractor-args`: クライアントと PO Token を指定する	`--extractor-args`: specify the client and PO Token
+通信の調整と不調の調べ方	Tuning the connection and troubleshooting
+`-r` / `--sleep-interval`: 速度と間隔を抑える	`-r` / `--sleep-interval`: limit speed and intervals
+`-R` / `-N` / `--downloader`: 再試行と並列ダウンロード	`-R` / `-N` / `--downloader`: retries and parallel downloads
+`-v`: うまくいかないときに調べる	`-v`: investigate when something goes wrong
+第 3 部 レシピ	Part 3: Recipes
+再生リストをタグ付きの音声ファイルにする	Turn a playlist into tagged audio files
+チャンネルの新着を定期的に取る	Fetch a channel's new videos regularly
+`jq` で再生リストを集計する	Summarize a playlist with `jq`
+標準出力に流してほかのコマンドに渡す	Stream to standard output and pass to other commands
+`--exec`: ダウンロードのあとにコマンドを実行する	`--exec`: run a command after the download
+Python から使う	Use `yt-dlp` from Python
+付録	Appendix
+オプションの早見表	Option quick reference
+出力テンプレートのフィールド	Output template fields
+設定ファイルと環境変数の一覧	Configuration files and environment variables
+youtube-dl から移る人へ	For people moving from youtube-dl
+## terms
+動画	video
+形式	format
+抽出 / extractor	extraction / extractor (the Latin word stays)
+後処理	post-processing (verb: post-process)
+出力テンプレート	output template
+再生リスト	playlist
+チャンネル	channel
+字幕	subtitles
+自動生成の字幕	automatically generated subtitles
+自動翻訳の字幕	automatic translations
+サムネイル	thumbnail
+メタデータ	metadata
+チャプター	chapter
+区間	segment / section (download sections)
+設定ファイル	configuration file (never "config file")
+実行ファイル	executable
+依存	dependency
+フィールド	field
+オプション	option
+取る・取得する（動画、字幕、ファイル）	download
+取得する（情報、ページ）	fetch / get
+取得済み / 記録済み	downloaded / recorded (in the archive)
+保存先	destination
+ファイル名	file name (two words)
+再試行	retry
+断片	fragment
+外部ダウンローダー	external downloader
+絞る	narrow down
+埋め込む	embed
+書き出す	write (out)
+取り除く	remove
+入れ直す (remux)	remux
+作り直す (recode / re-encode)	re-encode (option names keep "recode")
+まとめる (映像と音声)	merge
+時点 (WHEN: の値)	stage (the prefix is written `WHEN:`)
+シミュレーション	simulation / simulate
+記録 (--download-archive)	record (the archive file)
+打ち切る	cut off / stop (break)
+ID とパスワード	username and password
+プリセット	preset
+エイリアス	alias
+## placeholders written in Japanese inside `code` (uppercase English)
+%(名前)s	%(NAME)s
+題名 [ID].拡張子	TITLE [ID].EXT
+-o テンプレート	-o TEMPLATE
+-P ディレクトリ	-P DIRECTORY
+--dateafter 日付	--dateafter DATE
+--match-filters 条件	--match-filters CONDITION
+--download-archive ファイル / -a ファイル	... FILE
+-O フィールド	-O FIELD
+-R 回数	-R RETRIES
+--max-downloads 数 / -I 数:	... NUMBER
+*開始-終了	*START-END
+もと:読み取り方	SOURCE:PATTERN
+時点:	WHEN:
+ブラウザー+キーリング:プロファイル::コンテナ	BROWSER+KEYRING:PROFILE::CONTAINER
+socks5://ユーザー:パスワード@ホスト:ポート/	socks5://USER:PASSWORD@HOST:PORT/
+extractor の名前:引数=値	EXTRACTOR:ARGUMENT=VALUE
+## fixed renderings
+# ~/path に書く (comment line)	# Put this in ~/path
+-p 'パスワード' / --video-password 'パスワード'	-p 'password' / --video-password 'password'
+password ここにパスワード (.netrc example)	password YOUR_PASSWORD
+yt-dlp [オプション] URL [URL...]	yt-dlp [OPTIONS] URL [URL...]
+2 分 30 秒	2 min 30 s
+対象バージョンの文	The explanations and examples in this book are based on yt-dlp 2026.11.23, released on November 23, 2026. Check your version with `yt-dlp --version`.
