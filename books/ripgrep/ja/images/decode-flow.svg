@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">ファイルを開いたあとの流れ</title>
+  <desc id="desc">ファイルのバイト列を、UTF-16 の BOM か -E の指定にもとづいて UTF-8 に変換し、NUL バイトがあるかを調べる。ないときは検索し、あるときはバイナリとして扱う。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="276" rx="20"/>
+  <rect class="white" x="20" y="90" width="120" height="70" rx="12"/>
+  <text class="t" x="80.0" y="119.375" font-size="15" text-anchor="middle" xml:space="preserve">ファイルの</text>
+  <text class="t" x="80.0" y="141.125" font-size="15" text-anchor="middle" xml:space="preserve">バイト列</text>
+  <path class="arrow" d="M146 125L176 125"/>
+  <rect class="blueb" x="182" y="70" width="190" height="110" rx="12"/>
+  <text class="t b" x="277.0" y="108.5" font-size="15" text-anchor="middle" xml:space="preserve">UTF-8 に変換</text>
+  <text class="t" x="277.0" y="130.25" font-size="15" text-anchor="middle" xml:space="preserve">UTF-16 の BOM、</text>
+  <text class="t" x="277.0" y="152.0" font-size="15" text-anchor="middle" xml:space="preserve">または -E の指定</text>
+  <path class="arrow" d="M378 125L408 125"/>
+  <rect class="white" x="414" y="90" width="120" height="70" rx="12"/>
+  <text class="t" x="474.0" y="119.375" font-size="15" text-anchor="middle" xml:space="preserve">NUL バイト</text>
+  <text class="t" x="474.0" y="141.125" font-size="15" text-anchor="middle" xml:space="preserve">があるか</text>
+  <path class="arrow" d="M540 105L554 70"/>
+  <path class="arrow" d="M540 145L554 190"/>
+  <rect class="greenb" x="560" y="40" width="140" height="56" rx="12"/>
+  <text class="t b" x="630.0" y="63.125" font-size="13" text-anchor="middle" xml:space="preserve">ない</text>
+  <text class="t" x="630.0" y="81.975" font-size="13" text-anchor="middle" xml:space="preserve">テキストとして検索</text>
+  <rect class="cream" x="560" y="166" width="140" height="70" rx="12"/>
+  <text class="t b" x="630.0" y="186.70000000000002" font-size="13" text-anchor="middle" xml:space="preserve">ある</text>
+  <text class="t" x="630.0" y="205.55" font-size="13" text-anchor="middle" xml:space="preserve">バイナリ</text>
+  <text class="t" x="630.0" y="224.4" font-size="13" text-anchor="middle" xml:space="preserve">外す・知らせる</text>
+  <text class="t mute" x="360" y="262" font-size="13" text-anchor="middle" xml:space="preserve">パターンは UTF-8 として読まれる。文字コードが合わないと、一致しないだけで、エラーにはならない</text>
+</svg>

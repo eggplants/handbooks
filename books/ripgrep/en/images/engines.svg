@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Two regular expression engines</title>
+  <desc id="desc">The default engine has no lookahead or backreferences, and its running time stays proportional to the length of the input. PCRE2 supports lookahead and backreferences. Switch with -P.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <rect class="blueb" x="24" y="34" width="300" height="220" rx="16"/>
+  <text class="t b" x="174" y="68" font-size="20" text-anchor="middle" xml:space="preserve">Default engine</text>
+  <text class="t mute" x="174" y="92" font-size="13" text-anchor="middle" xml:space="preserve">Rust's regex library</text>
+  <text class="t" x="48" y="128" font-size="15" text-anchor="start" xml:space="preserve">• Finite automata</text>
+  <text class="t" x="48" y="158" font-size="15" text-anchor="start" xml:space="preserve">• Linear time, even in the worst case</text>
+  <text class="t" x="48" y="188" font-size="15" text-anchor="start" xml:space="preserve">• Unicode always on</text>
+  <text class="t" x="48" y="218" font-size="15" text-anchor="start" xml:space="preserve">• No lookahead or backreferences</text>
+  <rect class="greenb" x="396" y="34" width="300" height="220" rx="16"/>
+  <text class="t b" x="546" y="68" font-size="20" text-anchor="middle" xml:space="preserve">PCRE2 (-P)</text>
+  <text class="t mute" x="546" y="92" font-size="13" text-anchor="middle" xml:space="preserve">When built in</text>
+  <text class="t" x="420" y="128" font-size="15" text-anchor="start" xml:space="preserve">• Backtracking + JIT</text>
+  <text class="t" x="420" y="158" font-size="15" text-anchor="start" xml:space="preserve">• Lookahead and lookbehind</text>
+  <text class="t" x="420" y="188" font-size="15" text-anchor="start" xml:space="preserve">• Backreferences</text>
+  <text class="t" x="420" y="218" font-size="15" text-anchor="start" xml:space="preserve">• Version: --pcre2-version</text>
+  <path class="arrow" d="M332 144L388 144"/>
+  <path class="arrow" d="M388 164L332 164"/>
+  <text class="t mute" x="360" y="282" font-size="14" text-anchor="middle" xml:space="preserve">Choose with -P / --engine. Go back to the default with --engine default</text>
+</svg>

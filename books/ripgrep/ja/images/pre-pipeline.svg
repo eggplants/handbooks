@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">検索の前に挟む変換</title>
+  <desc id="desc">PDF は --pre で指定したコマンド、圧縮ファイルは -z が呼ぶ解凍のコマンドを通してテキストになり、そのテキストを rg が検索する。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="266" rx="20"/>
+  <rect class="white" x="20" y="40" width="150" height="66" rx="12"/>
+  <text class="t m" x="95.0" y="78.25" font-size="15" text-anchor="middle" xml:space="preserve">spec.pdf</text>
+  <path class="arrow" d="M176 73L210 73"/>
+  <rect class="blueb" x="216" y="40" width="190" height="66" rx="12"/>
+  <text class="t m b" x="311.0" y="67.375" font-size="15" text-anchor="middle" xml:space="preserve">pdftotext - -</text>
+  <text class="t m" x="311.0" y="89.125" font-size="15" text-anchor="middle" xml:space="preserve">--pre ./pre.sh</text>
+  <path class="arrow" d="M412 73L446 73"/>
+  <rect class="white" x="452" y="40" width="100" height="66" rx="12"/>
+  <text class="t" x="502.0" y="78.6" font-size="16" text-anchor="middle" xml:space="preserve">テキスト</text>
+  <path class="arrow" d="M558 73L588 73"/>
+  <rect class="greenb" x="594" y="40" width="100" height="66" rx="12"/>
+  <text class="t" x="644.0" y="67.375" font-size="15" text-anchor="middle" xml:space="preserve">rg が</text>
+  <text class="t" x="644.0" y="89.125" font-size="15" text-anchor="middle" xml:space="preserve">検索</text>
+  <rect class="white" x="20" y="140" width="150" height="66" rx="12"/>
+  <text class="t m" x="95.0" y="178.25" font-size="15" text-anchor="middle" xml:space="preserve">access.txt.gz</text>
+  <path class="arrow" d="M176 173L210 173"/>
+  <rect class="blueb" x="216" y="140" width="190" height="66" rx="12"/>
+  <text class="t m b" x="311.0" y="167.375" font-size="15" text-anchor="middle" xml:space="preserve">gzip -d -c</text>
+  <text class="t m" x="311.0" y="189.125" font-size="15" text-anchor="middle" xml:space="preserve">-z</text>
+  <path class="arrow" d="M412 173L446 173"/>
+  <rect class="white" x="452" y="140" width="100" height="66" rx="12"/>
+  <text class="t" x="502.0" y="178.6" font-size="16" text-anchor="middle" xml:space="preserve">テキスト</text>
+  <path class="arrow" d="M558 173L588 173"/>
+  <rect class="greenb" x="594" y="140" width="100" height="66" rx="12"/>
+  <text class="t" x="644.0" y="167.375" font-size="15" text-anchor="middle" xml:space="preserve">rg が</text>
+  <text class="t" x="644.0" y="189.125" font-size="15" text-anchor="middle" xml:space="preserve">検索</text>
+  <text class="t mute" x="360" y="250" font-size="14" text-anchor="middle" xml:space="preserve">rg の外にあるコマンドを実行して、その出力を検索する</text>
+</svg>

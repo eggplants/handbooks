@@ -1,0 +1,14 @@
+{
+  "title": "ripgrep handbook",
+  "description": "Unofficial ripgrep Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/BurntSushi/ripgrep"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
