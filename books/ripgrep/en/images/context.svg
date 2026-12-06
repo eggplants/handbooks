@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">A matching line and the lines around it</title>
+  <desc id="desc">The line timeout = 120 is the matching line, and its line number is followed by a colon. The lines around it have a hyphen. -B 2 prints the 2 lines before, -A 2 prints the 2 lines after, and -C 2 prints 2 lines both before and after.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="286" rx="20"/>
+  <rect class="white" x="40" y="44" width="330" height="32" rx="8"/>
+  <text class="t m b" x="56" y="66" font-size="16" text-anchor="start" xml:space="preserve">5-</text>
+  <text class="t m" x="100" y="66" font-size="16" text-anchor="start" xml:space="preserve">[tasks.build]</text>
+  <rect class="white" x="40" y="82" width="330" height="32" rx="8"/>
+  <text class="t m b" x="56" y="104" font-size="16" text-anchor="start" xml:space="preserve">6-</text>
+  <text class="t m" x="100" y="104" font-size="16" text-anchor="start" xml:space="preserve">cmd = "make build"</text>
+  <rect class="blueb" x="40" y="120" width="330" height="32" rx="8"/>
+  <text class="t m b blue" x="56" y="142" font-size="16" text-anchor="start" xml:space="preserve">7:</text>
+  <text class="t m" x="100" y="142" font-size="16" text-anchor="start" xml:space="preserve">timeout = 120</text>
+  <rect class="white" x="40" y="158" width="330" height="32" rx="8"/>
+  <text class="t m b" x="56" y="180" font-size="16" text-anchor="start" xml:space="preserve">8-</text>
+  <text class="t m" x="100" y="180" font-size="16" text-anchor="start" xml:space="preserve"></text>
+  <rect class="white" x="40" y="196" width="330" height="32" rx="8"/>
+  <text class="t m b" x="56" y="218" font-size="16" text-anchor="start" xml:space="preserve">9-</text>
+  <text class="t m" x="100" y="218" font-size="16" text-anchor="start" xml:space="preserve">[tasks.test]</text>
+  <path class="line" d="M392 48L392 114"/>
+  <text class="t m b" x="410" y="88" font-size="16" text-anchor="start" xml:space="preserve">-B 2</text>
+  <text class="t mute" x="470" y="82" font-size="14" text-anchor="start" xml:space="preserve">2 lines before</text>
+  <text class="t mute" x="470" y="100" font-size="14" text-anchor="start" xml:space="preserve">(- after the line number)</text>
+  <text class="t b blue" x="410" y="136" font-size="14" text-anchor="start" xml:space="preserve">Matching line</text>
+  <text class="t mute" x="410" y="154" font-size="14" text-anchor="start" xml:space="preserve">(: after the line number)</text>
+  <path class="line" d="M392 160L392 226"/>
+  <text class="t m b" x="410" y="200" font-size="16" text-anchor="start" xml:space="preserve">-A 2</text>
+  <text class="t mute" x="470" y="200" font-size="14" text-anchor="start" xml:space="preserve">2 lines after</text>
+  <text class="t" x="380" y="270" font-size="15" text-anchor="middle" xml:space="preserve">-C 2 is -B 2 and -A 2 combined</text>
+</svg>

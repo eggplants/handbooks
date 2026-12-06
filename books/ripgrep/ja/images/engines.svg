@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">二つの正規表現エンジン</title>
+  <desc id="desc">既定のエンジンは先読みと後方参照を持たず、実行時間が入力の長さに比例する範囲に収まる。PCRE2 は先読みと後方参照を使える。-P で切り替える。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <rect class="blueb" x="24" y="34" width="300" height="220" rx="16"/>
+  <text class="t b" x="174" y="68" font-size="20" text-anchor="middle" xml:space="preserve">既定のエンジン</text>
+  <text class="t mute" x="174" y="92" font-size="13" text-anchor="middle" xml:space="preserve">Rust の regex ライブラリ</text>
+  <text class="t" x="48" y="128" font-size="15" text-anchor="start" xml:space="preserve">・有限オートマトン</text>
+  <text class="t" x="48" y="158" font-size="15" text-anchor="start" xml:space="preserve">・最悪でも入力の長さに比例</text>
+  <text class="t" x="48" y="188" font-size="15" text-anchor="start" xml:space="preserve">・Unicode が常に有効</text>
+  <text class="t" x="48" y="218" font-size="15" text-anchor="start" xml:space="preserve">・先読み・後方参照は使えない</text>
+  <rect class="greenb" x="396" y="34" width="300" height="220" rx="16"/>
+  <text class="t b" x="546" y="68" font-size="20" text-anchor="middle" xml:space="preserve">PCRE2（-P）</text>
+  <text class="t mute" x="546" y="92" font-size="13" text-anchor="middle" xml:space="preserve">ビルドで組み込まれているとき</text>
+  <text class="t" x="420" y="128" font-size="15" text-anchor="start" xml:space="preserve">・バックトラック + JIT</text>
+  <text class="t" x="420" y="158" font-size="15" text-anchor="start" xml:space="preserve">・先読み・後読み</text>
+  <text class="t" x="420" y="188" font-size="15" text-anchor="start" xml:space="preserve">・後方参照</text>
+  <text class="t" x="420" y="218" font-size="15" text-anchor="start" xml:space="preserve">・版は --pcre2-version で確認</text>
+  <path class="arrow" d="M332 144L388 144"/>
+  <path class="arrow" d="M388 164L332 164"/>
+  <text class="t mute" x="360" y="282" font-size="14" text-anchor="middle" xml:space="preserve">-P / --engine で選ぶ。既定に戻すのは --engine default</text>
+</svg>
