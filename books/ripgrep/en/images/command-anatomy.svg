@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">The arguments of rg</title>
+  <desc id="desc">After rg come the options, the pattern, and the paths. The pattern is required. If you omit the path, rg searches the current directory and below.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="276" rx="20"/>
+  <text class="t m b" x="360" y="52" font-size="24" text-anchor="middle" xml:space="preserve">rg  [OPTIONS]  PATTERN  [PATH ...]</text>
+  <rect class="white" x="30" y="92" width="206" height="150" rx="14"/>
+  <text class="t b" x="133" y="124" font-size="19" text-anchor="middle" xml:space="preserve">Options</text>
+  <text class="t m" x="133" y="158" font-size="15" text-anchor="middle" xml:space="preserve">-i  -g '*.py'</text>
+  <text class="t mute" x="133" y="192" font-size="14" text-anchor="middle" xml:space="preserve">Change how to</text>
+  <text class="t mute" x="133" y="214" font-size="14" text-anchor="middle" xml:space="preserve">search or show</text>
+  <rect class="blueb" x="252" y="92" width="206" height="150" rx="14"/>
+  <text class="t b" x="355" y="124" font-size="19" text-anchor="middle" xml:space="preserve">Pattern</text>
+  <text class="t m" x="355" y="158" font-size="15" text-anchor="middle" xml:space="preserve">'def \w+'</text>
+  <text class="t mute" x="355" y="192" font-size="14" text-anchor="middle" xml:space="preserve">Regular expression</text>
+  <text class="t mute" x="355" y="214" font-size="14" text-anchor="middle" xml:space="preserve">Required</text>
+  <rect class="white" x="474" y="92" width="206" height="150" rx="14"/>
+  <text class="t b" x="577" y="124" font-size="19" text-anchor="middle" xml:space="preserve">Paths</text>
+  <text class="t m" x="577" y="158" font-size="15" text-anchor="middle" xml:space="preserve">src  README.md</text>
+  <text class="t mute" x="577" y="192" font-size="14" text-anchor="middle" xml:space="preserve">Where to search</text>
+  <text class="t mute" x="577" y="214" font-size="14" text-anchor="middle" xml:space="preserve">If omitted: ./ and below</text>
+  <text class="t mute" x="360" y="266" font-size="14" text-anchor="middle" xml:space="preserve">Options can go before or after the pattern and the paths</text>
+</svg>
