@@ -1,0 +1,141 @@
+# ripgrep handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## structure and fixed section names (same in all 11 books)
+はじめに	Introduction	README.md; sections Audience / Version / Conventions / Reading this book
+対象読者	Audience
+対象バージョン	Version	"based on ripgrep 16.0.0, released on November 22, 2026"
+表記	Conventions
+読み方	Reading this book
+## part and page titles (SUMMARY.md = H1; keep inline-code spans identical to ja)
+第 1 部 イントロダクション	Part 1: Getting started
+イントロダクション (intro/README.md)	Overview
+`rg` とはなにか	What `rg` is
+動作環境	Operating environment
+`rg` の導入	Installing `rg`
+基本的な使い方	Basic usage
+`rg PATTERN`: カレントディレクトリを検索する	`rg PATTERN`: search the current directory
+検索先: ファイル、ディレクトリ、標準入力	Where to search: files, directories, and standard input
+端末とパイプで出力の形が変わる	The output format differs between a terminal and a pipe
+終了コード	Exit status	basics and appendix
+第 2 部 検索する	Part 2: Searching
+パターン	Patterns
+`-e` / `-f`: 複数のパターンを渡す	`-e` / `-f`: pass multiple patterns
+`-F`: 文字列として探す	`-F`: search for a literal string
+`-i` / `-S` / `-s`: 大文字小文字の扱いを決める	`-i` / `-S` / `-s`: choose how letter case is handled
+`-w` / `-x` / `-v`: 一致の条件を変える	`-w` / `-x` / `-v`: change the match condition
+正規表現の構文	Regular expression syntax
+Unicode と日本語の検索	Unicode and searching Japanese text
+`-U`: 複数行にまたがって探す	`-U`: search across multiple lines
+`-P`: 先読みと後方参照を使う	`-P`: use lookahead and backreferences
+探す対象を絞る	Narrowing the search targets
+自動の絞り込み	Automatic filtering
+`.gitignore` / `.ignore` / `.rgignore`: 無視ファイルの優先順位	`.gitignore` / `.ignore` / `.rgignore`: ignore file precedence
+`-u`: 絞り込みを段階的に外す	`-u`: remove the filters step by step
+`-g` / `-G` / `--iglob`: glob で絞る	`-g` / `-G` / `--iglob`: filter with globs
+`-t` / `-T`: ファイルタイプで絞る	`-t` / `-T`: filter by file type
+`--type-add` / `--type-clear`: ファイルタイプを定義する	`--type-add` / `--type-clear`: define file types
+`-.` / `-L` / `-d` / `--max-filesize`: たどる範囲を調整する	`-.` / `-L` / `-d` / `--max-filesize`: adjust how far the walk goes
+`--files` / `--in`: 検索対象の一覧を扱う	`--files` / `--in`: work with the list of search targets
+`--debug`: 外れた理由を調べる	`--debug`: find out why a file was excluded
+結果を見せる	Showing results
+`-A` / `-B` / `-C`: 前後の行を表示する	`-A` / `-B` / `-C`: show the lines before and after
+`-o` / `-r`: 一致した部分を取り出して置き換える	`-o` / `-r`: extract and replace the matched part
+`--heading` / `--column` / `--vimgrep` / `-p`: 表示の形を変える	`--heading` / `--column` / `--vimgrep` / `-p`: change the output layout
+`-c` / `-l` / `--files-without-match` / `-q`: 件数と有無だけを出す	`-c` / `-l` / `--files-without-match` / `-q`: print only counts and whether there is a match
+`--json`: 結果を JSON Lines で出力する	`--json`: output results as JSON Lines
+`--color` / `--colors`: 色を決める	`--color` / `--colors`: set colors
+`--sort` / `--sortr`: 並び順を決める	`--sort` / `--sortr`: set the sort order
+`--hyperlink-format`: パスをリンクにする	`--hyperlink-format`: turn paths into hyperlinks
+`-M` / `-m` / `--trim` / `--stats`: 出力の量を抑える	`-M` / `-m` / `--trim` / `--stats`: limit the amount of output
+文字コードとバイナリ	Character encodings and binary files
+`-E`: UTF-8 以外の文字コードを検索する	`-E`: search encodings other than UTF-8
+`--binary` / `-a`: バイナリファイルを扱う	`--binary` / `-a`: handle binary files
+`--crlf` / `--null-data`: 行の区切りを変える	`--crlf` / `--null-data`: change the line terminator
+検索前の変換	Preprocessing before the search
+`-z`: 圧縮ファイルを検索する	`-z`: search compressed files
+`--pre` / `--pre-glob`: 任意のコマンドで変換する	`--pre` / `--pre-glob`: preprocess files with any command
+第 3 部 設定と運用	Part 3: Configuration and operation
+設定ファイル	Configuration file
+`RIPGREP_CONFIG_PATH`: 設定ファイルを読み込む	`RIPGREP_CONFIG_PATH`: load a configuration file
+設定ファイルとコマンドラインの優先順位	Precedence of the configuration file and the command line
+速度と資源	Speed and resources
+`rg` が速い理由	Why `rg` is fast
+`-j` / `RIPGREP_THREADS`: スレッド数を決める	`-j` / `RIPGREP_THREADS`: set the number of threads
+`--mmap` / `--regex-size-limit` / `--dfa-size-limit`: メモリの使い方を調整する	`--mmap` / `--regex-size-limit` / `--dfa-size-limit`: tune memory use
+PCRE2 を使うと速さはどう変わるか	How PCRE2 changes the speed
+シェルとの連携	Shell integration
+`--generate`: 補完と man ページを生成する	`--generate`: generate completions and man pages
+`rg` が別のコマンドになっているとき	When `rg` is a different command
+第 4 部 レシピ	Part 4: Recipes
+レシピ	Recipes
+`xargs` と `sed` で一括置換する	Replace in bulk with `xargs` and `sed`
+`--vimgrep` でエディターへ渡す	Pass results to an editor with `--vimgrep`
+`--json` と `jq` で集計する	Aggregate with `--json` and `jq`
+`grep` / `git grep` から移る	Moving from `grep` / `git grep`
+結果が出ないときの調べ方	What to check when there are no results
+付録	Appendix
+オプション一覧	Option reference
+環境変数	Environment variables
+非推奨のオプション	Deprecated options
+## vocabulary
+検索	search
+絞り込み / 絞る	filtering / narrow down	"filter" only as the verb in the figure of the five steps
+一致 / 一致した行 / 一致した部分	match / matching line / matched part
+無視ファイル	ignore file
+隠しファイル	hidden file
+バイナリ	binary
+文字コード	character encoding / encoding
+標準入力 / 標準出力 / 標準エラー出力	standard input / standard output / standard error
+終了コード	exit status	"exit code" is not used
+パターン	pattern
+正規表現	regular expression
+先読み / 後読み / 後方参照	lookahead / lookbehind / backreference
+初期設定	default / by default
+設定ファイル	configuration file
+大文字と小文字を区別する	distinguish (letter) case / case-sensitive
+メモリマップ	memory map
+前後の行	lines before and after / surrounding lines / context lines
+行番号 / 桁	line number / column
+見出し (file heading)	heading
+ディレクトリをたどる	walk (the) directories	"traverse" only in the figure sub-label
+ファイルタイプ	file type
+解凍	decompress
+変換 (before search)	preprocess / conversion
+区切り	separator / terminator	line terminator for LF / CR LF / NUL
+上書きする (option)	override
+取り消す	cancel
+一括置換	bulk replacement
+追跡 (Git)	track
+作業ツリー	working tree
+スマートケース	smart case
+打ち切る (binary)	stop searching
+長音符	prolonged sound mark
+濁点 / 半濁点	dakuten (voiced sound mark) / handakuten (semi-voiced sound mark)
+結合文字 / 合成済みの文字	combining character / precomposed character
+全角 / 半角	full-width / half-width
+紫 (default path color)	magenta	matches the ANSI code 35 and the --colors name
+## placeholders in inline code and syntax (matches the English forms in rg --help)
+rg [オプション] パターン [パス ...]	rg [OPTIONS] PATTERN [PATH ...]
+名前:glob	NAME:GLOB
+名前:include:タイプ,タイプ	NAME:include:TYPE,TYPE
+種類:属性:値	TYPE:ATTRIBUTE:VALUE
+種類:none	TYPE:none
+パス:行:桁:本文	path:line:column:text
+パス:行	path:line
+行番号: / 行番号-	line number: / line number-
+--sort 基準 / --sortr 基準	--sort CRITERION / --sortr CRITERION
+## Japanese in console lines
+# kept as ja (class 1: the example is about Japanese text, encodings or byte widths): pattern/unicode.md (all 35 lines with Japanese), output/layout.md (--column タスク, 4 lines), encoding/encoding.md (11 lines), preprocess/pre.md (the sjis.sh example, 2 lines)
+# translated in command and output as a pair (class 2):
+echo "FIXME が残っている"	echo "FIXME remains"	basics/exit-status.md (command and output line)
+"\(.matches) 件の一致、\(.searches_with_match) 個のファイル"	"\(.matches) matches in \(.searches_with_match) files"	recipes/json-jq.md; output line "5 件の一致、5 個のファイル" -> "5 matches in 5 files"
+# 大文字を含むときだけ、大文字と小文字を区別する	# Distinguish case only when the pattern has an uppercase letter	config/rc-file.md (printf line and cat output)
+# 長い行は 20 バイトで省く	# Omit long lines at 20 bytes
+# .git の中は検索しない	# Do not search inside .git
+## comments in code blocks
+# ~/.bashrc や ~/.zshrc に書く	# Put this in ~/.bashrc or ~/.zshrc
+# pre.sh: PDF は pdftotext に通し、それ以外はそのまま出力する	# pre.sh: pass PDFs through pdftotext and print everything else as it is
+# 空のファイルを pdftotext に渡すとエラーになるので、判定する	# pdftotext fails on an empty file, so check for that first
+## decisions made while translating
+# Five steps of rg (search-flow figure and intro/README.md): Walk, Filter, Open, Search, Print
+# Sentence subject supplemented in English: `rg` / "it" (translating.md), so check_translation reports "inline code differs" as WARN
+# Part 2 title is "Part 2: Searching" (not "Using rg"), per the brief
