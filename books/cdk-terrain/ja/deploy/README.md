@@ -1,6 +1,6 @@
 # 反映
 
-`cdktn diff`、`cdktn deploy`、`cdktn destroy` は、どれも同じ手順で動く。まず `cdktn synth` と同じ合成を行い、続けて、合成したスタックごとに `cdktf.out/stacks/<名前>/` で Terraform や OpenTofu を呼ぶ。`init` でプロバイダーを用意し、`diff` なら `plan` を、`deploy` なら承認を待ってから `apply` を、`destroy` なら `destroy` を実行する。
+`cdktn diff`、`cdktn deploy`、`cdktn destroy` は、どれも同じ手順で動く。まず `cdktn synth` と同じ合成を行い（`--skip-synth` を付ければ省ける）、続けて、合成したスタックごとに `cdktf.out/stacks/<名前>/` で Terraform や OpenTofu を呼ぶ。`init` でプロバイダーを用意し、`diff` なら `plan` を、`deploy` なら承認を待ってから `apply` を、`destroy` なら `destroy` を実行する。
 
 ![`deploy` は依存される側のスタックから、`destroy` は依存する側のスタックから進む](../images/stack-order.svg)
 
