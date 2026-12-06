@@ -1,0 +1,121 @@
+# CDK Terrain handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## Titles (SUMMARY = H1, in book order)
+# Command, option, config-key, and tool names are `code` in headings and link texts (as in ja), plain in running prose. Titles are sentence case; command pages use "`cmd`: verb phrase"; options are joined with " / ".
+はじめに	Introduction
+第 1 部 イントロダクション	Part 1: Getting started
+イントロダクション	Overview
+`cdktn` とはなにか	What is `cdktn`
+動作環境	Requirements
+`cdktn` の導入	Installing `cdktn`
+基本的な使い方	Basic usage
+`cdktn init`: プロジェクトを作る	`cdktn init`: create a project
+リソースを書いて `cdktn synth` する	Write resources and run `cdktn synth`
+`cdktn diff` / `cdktn deploy`: 変更を確かめて反映する	`cdktn diff` / `cdktn deploy`: check changes and apply them
+`cdktn destroy`: 作ったものを片づける	`cdktn destroy`: clean up what you created
+第 2 部 コマンド	Part 2: Commands
+プロジェクトの作成	Creating a project
+`--template`: テンプレートを選ぶ	`--template`: choose a template
+`--local` / `--target`: 状態の置き場所と実行エンジンを決める	`--local` / `--target`: choose where state lives and which engine runs the project
+`--from-terraform-project`: 既存の Terraform プロジェクトから始める	`--from-terraform-project`: start from an existing Terraform project
+`cdktf.json`: プロジェクトの設定ファイル	`cdktf.json`: the project configuration file
+プロバイダーとモジュール	Providers and modules
+`cdktn provider add`: プロバイダーを足す	`cdktn provider add`: add a provider
+`cdktn provider list` / `cdktn provider upgrade`	`cdktn provider list` / `cdktn provider upgrade`
+`cdktn get`: バインディングを生成する	`cdktn get`: generate bindings
+合成	Synthesis
+`cdktn synth`: Terraform の設定を出力する	`cdktn synth`: write the Terraform configuration
+`--hcl`: HCL で出力する	`--hcl`: write HCL
+`cdktn list`: スタックを一覧する	`cdktn list`: list the stacks
+反映	Applying changes
+`cdktn diff`: 変更を確かめる	`cdktn diff`: check changes
+`cdktn deploy`: 反映する	`cdktn deploy`: apply
+`--var` / `--var-file`: 変数を渡す	`--var` / `--var-file`: pass variables
+`--outputs-file` / `cdktn output`: 出力を取り出す	`--outputs-file` / `cdktn output`: read outputs
+`cdktn destroy`: 片づける	`cdktn destroy`: clean up
+そのほかのコマンド	Other commands
+`cdktn convert`: HCL をコードに変換する	`cdktn convert`: convert HCL to code
+`cdktn watch`: 変更のたびに反映する	`cdktn watch`: apply on every change
+`cdktn debug`: 環境の情報を出す	`cdktn debug`: print environment information
+`cdktn login`: HCP Terraform にログインする	`cdktn login`: log in to HCP Terraform
+第 3 部 コードの書き方	Part 3: Writing code
+スタックとコンストラクト	Stacks and constructs
+リソースとデータソース	Resources and data sources
+変数、出力、ローカル値	Variables, outputs, and locals
+関数と演算子	Functions and operators
+繰り返しと条件	Loops and conditions
+モジュール	Modules
+バックエンドと状態の共有	Backends and sharing state
+Aspect、アセット、エスケープハッチ	Aspects, assets, and escape hatches
+第 4 部 テストとレシピ	Part 4: Testing and recipes
+テスト	Testing
+レシピ	Recipes
+CDKTF から移行する	Migrate from CDKTF
+OpenTofu と Terraform を切り替える	Switch between OpenTofu and Terraform
+TypeScript 以外の言語で書く	Write in a language other than TypeScript
+付録	Appendix
+`cdktf.json` のキー	`cdktf.json` keys
+環境変数	Environment variables
+CDKTF との名前の対応	Names compared with CDKTF
+## Terms
+合成、合成する	synthesis, synthesize (`synth` stays as written in command names)
+反映、反映する	apply (the action: "applying changes"; `deploy` is "apply" in headings)
+片づける	clean up (`destroy`)
+差分	diff
+計画	plan
+承認	approval
+状態	state (Terraform state)
+状態の置き場所	where state lives / is kept
+バックエンド	backend
+バインディング	bindings (generated classes)
+ビルド済みのパッケージ	prebuilt package
+プロバイダー	provider
+モジュール	module
+スタック	stack
+コンストラクト	construct
+論理 ID	logical ID
+トークン	token
+目録	catalog (`manifest.json`)
+作業ディレクトリ	working directory
+設定	configuration (the whole Terraform configuration); settings (items of a resource); config (the constructor argument)
+設定ファイル	configuration file
+項目	setting / key / item (by context)
+雛形	skeleton (a project skeleton)
+テンプレート	template
+別名	alias
+既定、既定値	default
+一意な	unique
+実験的な	experimental
+依存	dependency
+作り直す	recreate
+使用状況のテレメトリ	usage telemetry
+クラッシュ報告	crash report
+エスケープハッチ	escape hatch
+アセット	asset
+アプリケーション	application (the cdktn program, main.ts)
+本書	this book
+## Placeholders and Japanese inside code (translated together with the displayed output)
+`名前空間/名前/プロバイダー@バージョン制約`	`namespace/name/provider@version-constraint`
+`名前空間/名前/プロバイダー@制約`	`namespace/name/provider@constraint`
+`CDKTF_<オプション名>`	`CDKTF_<option name>`
+`TF_VAR_<名前>`	`TF_VAR_<name>`
+`cdktn/<バージョン> (+https://github.com/open-constructs/cdk-terrain)`	`cdktn/<version> (+https://github.com/open-constructs/cdk-terrain)`
+`terraform.<スタック名>.tfstate`	`terraform.<stack name>.tfstate`
+`stacks/<名前>/`	`stacks/<name>/`
+`条件 ? 真の値 : 偽の値`	`condition ? ifTrue : ifFalse`
+`WARN [パス]: メッセージ`	`WARN [path]: message`
+`{{ 変数名 }}`	`{{ variable name }}`
+${ctx.Name} を作った	Created ${ctx.Name}
+from-zip を作った	Created from-zip
+// ローカルに生成した場合	// when generated locally
+// ビルド済みのパッケージの場合	// when using a prebuilt package
+デプロイ先の環境	Environment to deploy to
+env は dev、staging、prod のどれかにする	env must be one of dev, staging, and prod
+リソース名の接頭辞	Prefix of resource names
+replicas は 3 以下にする	replicas must be 3 or less
+file_permission が 0644 ではない。既定の 0777 は実行権限が付く	file_permission is not 0644. The default 0777 grants execute permission
+環境ごとに File を作る	creates a File for each environment
+スナップショットと一致する	matches the snapshot
+Terraform として有効	is valid Terraform
+## Decisions made while translating
+# The figures' .t font is switched to a Latin-first stack; labels were shortened where English overflowed (daily-loop, pipeline, project-layout, provider-bindings).
+# "反映" is "apply" everywhere; "適用" never appears in ja. "Approve / Dismiss / Stop" and other on-screen strings stay as they are.

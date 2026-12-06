@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Contents of cdktf.out/</title>
+  <desc id="desc">cdktf.out/ holds manifest.json and stacks/. Each stack's directory under stacks/ holds cdk.tf.json, settings.tf.json, and settings.tofu.json.</desc>
+  <style>
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:3}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="336" rx="20"/>
+  <text class="t m b" x="36" y="40" font-size="18">cdktf.out/</text>
+
+  <rect class="blue" x="62" y="58" width="170" height="38" rx="10"/>
+  <text class="t m b" x="147" y="83" font-size="16" text-anchor="middle">manifest.json</text>
+  <text class="t" x="252" y="83" font-size="16">Stack names, locations, dependencies</text>
+
+  <text class="t m b" x="62" y="126" font-size="17">stacks/</text>
+  <path class="line" d="M76 136V316M76 154H92M76 316H92"/>
+
+  <text class="t m b" x="98" y="160" font-size="17">app/</text>
+  <path class="line" d="M104 172V274M104 190H116M104 232H116M104 274H116"/>
+  <rect class="green" x="116" y="172" width="170" height="36" rx="10"/>
+  <text class="t m b" x="201" y="196" font-size="15" text-anchor="middle">cdk.tf.json</text>
+  <text class="t" x="304" y="196" font-size="16">The Terraform configuration itself</text>
+  <rect class="white" x="116" y="214" width="170" height="36" rx="10"/>
+  <text class="t m" x="201" y="238" font-size="15" text-anchor="middle">settings.tf.json</text>
+  <text class="t" x="304" y="238" font-size="16">required_version read by Terraform</text>
+  <rect class="white" x="116" y="256" width="170" height="36" rx="10"/>
+  <text class="t m" x="201" y="280" font-size="15" text-anchor="middle">settings.tofu.json</text>
+  <text class="t" x="304" y="280" font-size="16">required_version read by OpenTofu</text>
+
+  <text class="t m b" x="98" y="322" font-size="17">base/</text>
+  <text class="t mute" x="190" y="322" font-size="16">(same layout as app/)</text>
+</svg>
