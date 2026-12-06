@@ -5,6 +5,7 @@
 <!-- handbooks:start -->
 | Handbook | Project |
 |---|---|
+| [CDK Terrain handbook](books/cdk-terrain/) | [open-constructs/cdk-terrain](https://github.com/open-constructs/cdk-terrain) |
 | [coreutils handbook](books/coreutils/) | [coreutils/coreutils](https://github.com/coreutils/coreutils) |
 | [FFmpeg handbook](books/ffmpeg/) | [ffmpeg.org](https://ffmpeg.org) |
 | [gawk handbook](books/gawk/) | [savannah.gnu.org/projects/gawk](https://savannah.gnu.org/projects/gawk) |
@@ -13,8 +14,8 @@
 | [MikoPBX handbook](books/mikopbx/) | [mikopbx/Core](https://github.com/mikopbx/Core) |
 | [mise handbook](books/mise/) | [jdx/mise](https://github.com/jdx/mise) |
 | [pnpm handbook](books/pnpm/) | [pnpm/pnpm](https://github.com/pnpm/pnpm) |
-| [tailscale handbook](books/tailscale/) | [tailscale/tailscale](https://github.com/tailscale/tailscale) |
 | [sed handbook](books/sed/) | [GNU sed](https://www.gnu.org/software/sed/) |
+| [tailscale handbook](books/tailscale/) | [tailscale/tailscale](https://github.com/tailscale/tailscale) |
 | [yt-dlp handbook](books/yt-dlp/) | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
 <!-- handbooks:end -->
 

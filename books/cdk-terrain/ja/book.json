@@ -1,0 +1,3 @@
+{
+  "description": "コードで書いた構成を Terraform や OpenTofu で反映する CDK Terrain の使い方"
+}
