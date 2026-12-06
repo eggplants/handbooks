@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Precedence of ignore files</title>
+  <desc id="desc">The precedence rises in this order: the global gitignore, .git/info/exclude, .gitignore, .ignore, .rgignore. The upper layers take precedence over the lower ones.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <rect class="greenb" x="40" y="40" width="392" height="38" rx="10"/>
+  <text class="t m b" x="54" y="65" font-size="15" text-anchor="start" xml:space="preserve">.rgignore</text>
+  <text class="t mute" x="418" y="65" font-size="12" text-anchor="end" xml:space="preserve">Applies to ripgrep only</text>
+  <rect class="blueb" x="40" y="86" width="392" height="38" rx="10"/>
+  <text class="t m b" x="54" y="111" font-size="15" text-anchor="start" xml:space="preserve">.ignore</text>
+  <text class="t mute" x="418" y="111" font-size="12" text-anchor="end" xml:space="preserve">Exclusions for searching</text>
+  <rect class="white" x="40" y="132" width="392" height="38" rx="10"/>
+  <text class="t m b" x="54" y="157" font-size="15" text-anchor="start" xml:space="preserve">.gitignore</text>
+  <text class="t mute" x="418" y="157" font-size="12" text-anchor="end" xml:space="preserve">Files Git does not manage</text>
+  <rect class="white" x="40" y="178" width="392" height="38" rx="10"/>
+  <text class="t m b" x="54" y="203" font-size="15" text-anchor="start" xml:space="preserve">.git/info/exclude</text>
+  <text class="t mute" x="418" y="203" font-size="12" text-anchor="end" xml:space="preserve">This repository only</text>
+  <rect class="white" x="40" y="224" width="392" height="38" rx="10"/>
+  <text class="t b" x="54" y="249" font-size="15" text-anchor="start" xml:space="preserve">Global gitignore</text>
+  <text class="t mute" x="418" y="249" font-size="12" text-anchor="end" xml:space="preserve">core.excludesFile</text>
+  <path class="arrow" d="M30 256L30 52"/>
+  <text class="t mute" x="52" y="284" font-size="14" text-anchor="start" xml:space="preserve">Higher layers take precedence</text>
+  <rect class="white" x="456" y="40" width="240" height="170" rx="12"/>
+  <text class="t b" x="576" y="66" font-size="15" text-anchor="middle" xml:space="preserve">To search build/</text>
+  <text class="t m mute" x="472" y="100" font-size="14" text-anchor="start" xml:space="preserve">.gitignore</text>
+  <text class="t m" x="472" y="124" font-size="15" text-anchor="start" xml:space="preserve">  build/</text>
+  <text class="t m mute" x="472" y="158" font-size="14" text-anchor="start" xml:space="preserve">.ignore</text>
+  <text class="t m b green" x="472" y="182" font-size="15" text-anchor="start" xml:space="preserve">  !build/</text>
+  <text class="t mute" x="576" y="232" font-size="14" text-anchor="middle" xml:space="preserve">! means "do not ignore"</text>
+  <text class="t mute" x="576" y="254" font-size="14" text-anchor="middle" xml:space="preserve">The upper layer wins, so it is searched</text>
+</svg>

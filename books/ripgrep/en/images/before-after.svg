@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="title desc">
+  <title id="title">grep opens every file; rg filters first and then opens</title>
+  <desc id="desc">Left: grep -rn TODO . searches every file, including .git and node_modules. Right: rg TODO searches only src, web, and README.md, which remain after the ignore rules.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="368" rx="20"/>
+  <text class="t m b" x="178" y="44" font-size="21" text-anchor="middle" xml:space="preserve">grep -rn TODO .</text>
+  <rect class="blueb" x="58" y="66" width="150" height="28" rx="8"/>
+  <text class="t m" x="133.0" y="85.25" font-size="15" text-anchor="middle" xml:space="preserve">src/</text>
+  <text class="t mute" x="224" y="86" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="blueb" x="58" y="100" width="150" height="28" rx="8"/>
+  <text class="t m" x="133.0" y="119.25" font-size="15" text-anchor="middle" xml:space="preserve">web/</text>
+  <text class="t mute" x="224" y="120" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="blueb" x="58" y="134" width="150" height="28" rx="8"/>
+  <text class="t m" x="133.0" y="153.25" font-size="15" text-anchor="middle" xml:space="preserve">README.md</text>
+  <text class="t mute" x="224" y="154" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="cream" x="58" y="168" width="150" height="28" rx="8"/>
+  <text class="t m" x="133.0" y="187.25" font-size="15" text-anchor="middle" xml:space="preserve">.git/</text>
+  <text class="t mute" x="224" y="188" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="cream" x="58" y="202" width="150" height="28" rx="8"/>
+  <text class="t m" x="133.0" y="221.25" font-size="15" text-anchor="middle" xml:space="preserve">node_modules/</text>
+  <text class="t mute" x="224" y="222" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="cream" x="58" y="236" width="150" height="28" rx="8"/>
+  <text class="t m" x="133.0" y="255.25" font-size="15" text-anchor="middle" xml:space="preserve">build/</text>
+  <text class="t mute" x="224" y="256" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="cream" x="58" y="270" width="150" height="28" rx="8"/>
+  <text class="t m" x="133.0" y="289.25" font-size="15" text-anchor="middle" xml:space="preserve">.env</text>
+  <text class="t mute" x="224" y="290" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <text class="t b" x="178" y="330" font-size="17" text-anchor="middle" xml:space="preserve">Opens every file</text>
+  <text class="t m b" x="518" y="44" font-size="21" text-anchor="middle" xml:space="preserve">rg TODO</text>
+  <rect class="blueb" x="398" y="66" width="150" height="28" rx="8"/>
+  <text class="t m" x="473.0" y="85.25" font-size="15" text-anchor="middle" xml:space="preserve">src/</text>
+  <text class="t b blue" x="564" y="86" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="blueb" x="398" y="100" width="150" height="28" rx="8"/>
+  <text class="t m" x="473.0" y="119.25" font-size="15" text-anchor="middle" xml:space="preserve">web/</text>
+  <text class="t b blue" x="564" y="120" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="blueb" x="398" y="134" width="150" height="28" rx="8"/>
+  <text class="t m" x="473.0" y="153.25" font-size="15" text-anchor="middle" xml:space="preserve">README.md</text>
+  <text class="t b blue" x="564" y="154" font-size="14" text-anchor="start" xml:space="preserve">Search</text>
+  <rect class="greyb" x="398" y="168" width="150" height="28" rx="8"/>
+  <text class="t m" x="473.0" y="187.25" font-size="15" text-anchor="middle" xml:space="preserve">.git/</text>
+  <text class="t mute" x="564" y="188" font-size="14" text-anchor="start" xml:space="preserve">Skip</text>
+  <rect class="greyb" x="398" y="202" width="150" height="28" rx="8"/>
+  <text class="t m" x="473.0" y="221.25" font-size="15" text-anchor="middle" xml:space="preserve">node_modules/</text>
+  <text class="t mute" x="564" y="222" font-size="14" text-anchor="start" xml:space="preserve">Skip</text>
+  <rect class="greyb" x="398" y="236" width="150" height="28" rx="8"/>
+  <text class="t m" x="473.0" y="255.25" font-size="15" text-anchor="middle" xml:space="preserve">build/</text>
+  <text class="t mute" x="564" y="256" font-size="14" text-anchor="start" xml:space="preserve">Skip</text>
+  <rect class="greyb" x="398" y="270" width="150" height="28" rx="8"/>
+  <text class="t m" x="473.0" y="289.25" font-size="15" text-anchor="middle" xml:space="preserve">.env</text>
+  <text class="t mute" x="564" y="290" font-size="14" text-anchor="start" xml:space="preserve">Skip</text>
+  <text class="t b" x="518" y="330" font-size="17" text-anchor="middle" xml:space="preserve">Filters by rule, then opens</text>
+  <path class="line" d="M360 44L360 340"/>
+</svg>
