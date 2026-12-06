@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">The loop of writing, synthesizing, checking the diff, and applying</title>
+  <desc id="desc">Write main.ts, synthesize it with cdktn synth, check the diff with cdktn diff, and apply with cdktn deploy. After the apply, go back to writing. When you are done, clean up with cdktn destroy.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="276" rx="20"/>
+
+  <rect class="white" x="24" y="52" width="140" height="84" rx="12"/>
+  <text class="t b" x="94" y="86" font-size="18" text-anchor="middle">Write</text>
+  <text class="t m" x="94" y="114" font-size="15" text-anchor="middle">main.ts</text>
+
+  <path class="arrow" d="M170 94H196"/>
+  <rect class="white" x="204" y="52" width="140" height="84" rx="12"/>
+  <text class="t b" x="274" y="86" font-size="18" text-anchor="middle">Synthesize</text>
+  <text class="t m" x="274" y="114" font-size="15" text-anchor="middle">cdktn synth</text>
+
+  <path class="arrow" d="M350 94H376"/>
+  <rect class="blue" x="384" y="52" width="140" height="84" rx="12"/>
+  <text class="t b" x="454" y="86" font-size="18" text-anchor="middle">Check the diff</text>
+  <text class="t m" x="454" y="114" font-size="15" text-anchor="middle">cdktn diff</text>
+
+  <path class="arrow" d="M530 94H556"/>
+  <rect class="green" x="564" y="52" width="132" height="84" rx="12"/>
+  <text class="t b" x="630" y="86" font-size="18" text-anchor="middle">Apply</text>
+  <text class="t m" x="630" y="114" font-size="15" text-anchor="middle">cdktn deploy</text>
+
+  <path d="M630 142V196H94V148" fill="none" stroke="#b0b0b0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/>
+  <text class="t mute" x="362" y="188" font-size="15" text-anchor="middle">Repeat every time you change the code</text>
+
+  <rect class="white" x="219" y="214" width="280" height="44" rx="10"/>
+  <text class="t m" x="359" y="242" font-size="15" text-anchor="middle">Clean up with cdktn destroy</text>
+</svg>
