@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">ファイルが検索されるまでの絞り込み</title>
+  <desc id="desc">ディレクトリをたどる途中で、無視ファイル、隠しファイル、glob や型の条件、深さと大きさの上限を通る。開いたあとにバイナリの判定を通り、残ったものが検索される。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blueb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .greenb{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .greyb{fill:#f1f1f1;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .cream{fill:#fff3d6;stroke:#d9a43a;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
+  <rect class="white" x="12" y="110" width="124" height="60" rx="12"/>
+  <text class="t" x="74.0" y="134.75" font-size="14" text-anchor="middle" xml:space="preserve">ディレクトリを</text>
+  <text class="t" x="74.0" y="155.05" font-size="14" text-anchor="middle" xml:space="preserve">たどる</text>
+  <path class="arrow" d="M142 140L172 140"/>
+  <rect class="cream" x="176" y="40" width="250" height="200" rx="16"/>
+  <text class="t b" x="301" y="66" font-size="15" text-anchor="middle" xml:space="preserve">たどる途中の絞り込み</text>
+  <text class="t" x="196" y="98" font-size="14" text-anchor="start" xml:space="preserve">・無視ファイル（.gitignore）</text>
+  <text class="t" x="196" y="132" font-size="14" text-anchor="start" xml:space="preserve">・隠しファイル</text>
+  <text class="t" x="196" y="166" font-size="14" text-anchor="start" xml:space="preserve">・-g / -t の条件</text>
+  <text class="t" x="196" y="200" font-size="14" text-anchor="start" xml:space="preserve">・-d の深さ、--max-filesize</text>
+  <path class="arrow" d="M432 140L462 140"/>
+  <rect class="white" x="468" y="110" width="90" height="60" rx="12"/>
+  <text class="t" x="513.0" y="134.75" font-size="14" text-anchor="middle" xml:space="preserve">ファイルを</text>
+  <text class="t" x="513.0" y="155.05" font-size="14" text-anchor="middle" xml:space="preserve">開く</text>
+  <path class="arrow" d="M564 140L590 140"/>
+  <rect class="white" x="590" y="100" width="110" height="80" rx="12"/>
+  <text class="t" x="645.0" y="135.125" font-size="13" text-anchor="middle" xml:space="preserve">NUL バイトが</text>
+  <text class="t" x="645.0" y="153.975" font-size="13" text-anchor="middle" xml:space="preserve">あるか</text>
+  <rect class="blueb" x="596" y="222" width="100" height="40" rx="12"/>
+  <text class="t" x="646.0" y="247.25" font-size="15" text-anchor="middle" xml:space="preserve">検索される</text>
+  <path class="arrow" d="M646 186L646 214"/>
+  <text class="t mute" x="656" y="204" font-size="13" text-anchor="start" xml:space="preserve">ない</text>
+  <text class="t b green" x="301" y="282" font-size="14" text-anchor="middle" xml:space="preserve">ここで外れる</text>
+  <path class="arrow" d="M301 246L301 268"/>
+  <text class="t b green" x="700" y="88" font-size="13" text-anchor="end" xml:space="preserve">ある → ここで外れる</text>
+  <text class="t mute" x="360" y="316" font-size="14" text-anchor="middle" xml:space="preserve">名前を直接渡したファイルは、左の絞り込みを受けない</text>
+</svg>
