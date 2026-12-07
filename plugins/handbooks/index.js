@@ -1,6 +1,15 @@
 "use strict";
 
+const { createRequire } = require("node:module");
+
 const { readHandbook } = require("./catalog");
+
+// The highlight plugin of HonKit reports "Unknown language" for ```hcl and
+// leaves the block plain. highlight.js is a dependency of that plugin and not
+// of this repository, so reach the copy it loads through HonKit to add HCL.
+const honkit = createRequire(require.resolve("honkit/package.json"));
+const highlight = createRequire(honkit.resolve("@honkit/honkit-plugin-highlight/package.json"));
+highlight("highlight.js").registerLanguage("hcl", require("./hcl"));
 
 // _layouts/website/languages.html replaces the language selection page of the
 // theme: HonKit looks for templates in the book, then in each plugin, and

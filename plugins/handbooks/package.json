@@ -2,7 +2,7 @@
   "name": "honkit-plugin-handbooks",
   "version": "0.0.0",
   "private": true,
-  "description": "Ties a handbook to the site: a toolbar link to the list of handbooks and the language selection page",
+  "description": "Ties a handbook to the site: a toolbar link to the list of handbooks, the language selection page, and HCL for the code highlighter",
   "main": "index.js",
   "engines": {
     "honkit": ">=6.0.0"
