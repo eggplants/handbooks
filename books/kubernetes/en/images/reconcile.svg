@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">The reconciliation loop compares desired and current state</title>
+  <desc id="desc">A controller compares the desired state that the user wrote, “three Pods”, with the current state (two Pods) and creates the one that is missing.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pod{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .ghost{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:7 6}
+    .hub{fill:#3f7bdc;stroke:#2c5fb3;stroke-width:2}
+    .plane{fill:#eef4ff;stroke:#b9cff0;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ahs);marker-end:url(#ah)}
+    .blue{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="256" rx="20"/>
+
+  <!-- Desired state -->
+  <rect class="white" x="36" y="76" width="168" height="84" rx="12"/>
+  <text class="t m b" x="120" y="126" font-size="20" text-anchor="middle">replicas: 3</text>
+  <text class="t b" x="120" y="196" font-size="17" text-anchor="middle">Desired state</text>
+  <text class="t mute" x="120" y="222" font-size="15" text-anchor="middle">Written by the user</text>
+
+  <path class="arrow" d="M212 118H300"/>
+  <text class="t mute" x="256" y="102" font-size="15" text-anchor="middle">Hand over</text>
+
+  <!-- Reconciliation loop -->
+  <path class="blue" d="M322 96A46 46 0 0 1 398 96"/>
+  <path class="blue" d="M398 144A46 46 0 0 1 322 144"/>
+  <text class="t b" x="360" y="125" font-size="16" text-anchor="middle">Compare</text>
+  <text class="t b" x="360" y="196" font-size="17" text-anchor="middle">Controller</text>
+  <text class="t mute" x="360" y="222" font-size="15" text-anchor="middle">Close any difference</text>
+
+  <path class="blue" d="M418 104H508"/>
+  <text class="t mute" x="463" y="90" font-size="15" text-anchor="middle">Create one</text>
+  <path class="arrow" d="M508 140H418"/>
+  <text class="t mute" x="463" y="166" font-size="15" text-anchor="middle">Watch</text>
+
+  <!-- Current state -->
+  <rect class="pod" x="528" y="96" width="44" height="44" rx="10"/>
+  <rect class="pod" x="584" y="96" width="44" height="44" rx="10"/>
+  <rect class="ghost" x="640" y="96" width="44" height="44" rx="10"/>
+  <text class="t b" x="606" y="196" font-size="17" text-anchor="middle">Current state</text>
+  <text class="t mute" x="606" y="222" font-size="15" text-anchor="middle">Two Pods</text>
+</svg>
