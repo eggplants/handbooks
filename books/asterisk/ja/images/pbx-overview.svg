@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Asterisk を置く前と後</title>
+  <desc id="desc">左は、三台の電話機がそれぞれ外線の事業者に直接つながる構成。右は、三台の電話機が Asterisk につながり、Asterisk が一本の外線で事業者につながる構成。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .pill{fill:#d6e2f0;stroke:#b9cbe0;stroke-width:2}
+    .core{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <g id="phone">
+      <rect class="white" x="0" y="0" width="44" height="56" rx="8"/>
+      <rect x="7" y="7" width="30" height="12" rx="3" fill="#d6e2f0"/>
+      <g fill="#b7c7d9"><circle cx="13" cy="28" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="31" cy="28" r="3"/><circle cx="13" cy="37" r="3"/><circle cx="22" cy="37" r="3"/><circle cx="31" cy="37" r="3"/><circle cx="13" cy="46" r="3"/><circle cx="22" cy="46" r="3"/><circle cx="31" cy="46" r="3"/></g>
+    </g>
+    <g id="cloudg">
+      <circle class="cloud" cx="-24" cy="8" r="19"/><circle class="cloud" cx="0" cy="-6" r="26"/><circle class="cloud" cx="26" cy="8" r="19"/><rect class="cloud" x="-24" y="6" width="50" height="21"/>
+    </g>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
+  <path d="M360 56V282" stroke="#d9cdb4" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <text class="t b" x="180" y="46" font-size="19" text-anchor="middle">電話機ごとに外線とつなぐ</text>
+  <use href="#phone" x="36" y="76"/><use href="#phone" x="36" y="146"/><use href="#phone" x="36" y="216"/>
+  <path class="line" d="M84 104L252 168"/><path class="line" d="M84 174L252 178"/><path class="line" d="M84 244L252 188"/>
+  <use href="#cloudg" x="290" y="178"/>
+  <text class="t" x="290" y="236" font-size="16" text-anchor="middle">外線の事業者</text>
+  <text class="t mute" x="180" y="304" font-size="15" text-anchor="middle">契約も設定も電話機の数だけ要る</text>
+
+  <text class="t b" x="540" y="46" font-size="19" text-anchor="middle">Asterisk が束ねる</text>
+  <use href="#phone" x="394" y="76"/><use href="#phone" x="394" y="146"/><use href="#phone" x="394" y="216"/>
+  <path class="line" d="M442 104L486 164"/><path class="line" d="M442 174L486 174"/><path class="line" d="M442 244L486 184"/>
+  <rect class="blue" x="486" y="132" width="92" height="84" rx="14"/>
+  <text class="t b" x="532" y="180" font-size="19" text-anchor="middle">Asterisk</text>
+  <path class="line" d="M578 174H610"/>
+  <use href="#cloudg" x="650" y="178"/>
+  <text class="t" x="650" y="236" font-size="16" text-anchor="middle">外線の事業者</text>
+  <text class="t mute" x="540" y="304" font-size="15" text-anchor="middle">契約と設定は Asterisk に集まる</text>
+</svg>

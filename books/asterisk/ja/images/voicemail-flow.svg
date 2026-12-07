@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">ボイスメールの流れ</title>
+  <desc id="desc">内線の呼び出しに応答がないと、VoiceMail で案内と録音が行われ、メールボックスの INBOX に保存される。保存されると、電話機のランプが点き、メールで知らせることができ、VoiceMailMain で聞ける。</desc>
+    <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .pill{fill:#d6e2f0;stroke:#b9cbe0;stroke-width:2}
+    .core{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+    <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <g id="phone">
+      <rect class="white" x="0" y="0" width="44" height="56" rx="8"/>
+      <rect x="7" y="7" width="30" height="12" rx="3" fill="#d6e2f0"/>
+      <g fill="#b7c7d9"><circle cx="13" cy="28" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="31" cy="28" r="3"/><circle cx="13" cy="37" r="3"/><circle cx="22" cy="37" r="3"/><circle cx="31" cy="37" r="3"/><circle cx="13" cy="46" r="3"/><circle cx="22" cy="46" r="3"/><circle cx="31" cy="46" r="3"/></g>
+    </g>
+    <g id="cloudg">
+      <circle class="cloud" cx="-24" cy="8" r="19"/><circle class="cloud" cx="0" cy="-6" r="26"/><circle class="cloud" cx="26" cy="8" r="19"/><rect class="cloud" x="-24" y="6" width="50" height="21"/>
+    </g>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="316" rx="20"/>
+
+  <rect class="white" x="30" y="34" width="190" height="84" rx="14"/>
+  <text class="t m b" x="125" y="68" font-size="19" text-anchor="middle">Dial()</text>
+  <text class="t" x="125" y="96" font-size="15" text-anchor="middle">内線を呼ぶ。応答がない</text>
+
+  <rect class="blue" x="265" y="34" width="190" height="84" rx="14"/>
+  <text class="t m b" x="360" y="68" font-size="19" text-anchor="middle">VoiceMail()</text>
+  <text class="t" x="360" y="96" font-size="15" text-anchor="middle">案内を流して録音する</text>
+
+  <rect class="white" x="500" y="34" width="190" height="84" rx="14"/>
+  <text class="t m b" x="595" y="64" font-size="17" text-anchor="middle">200@default</text>
+  <text class="t" x="595" y="88" font-size="14" text-anchor="middle">メールボックスの INBOX に</text>
+  <text class="t" x="595" y="106" font-size="14" text-anchor="middle">msg0000.wav として保存</text>
+
+  <path class="arrow" d="M224 76H259"/>
+  <path class="arrow" d="M459 76H494"/>
+
+  <path class="line" d="M595 122V158"/>
+  <path class="line" d="M125 158H595"/>
+  <path class="arrow" d="M125 158V200"/>
+  <path class="arrow" d="M360 158V200"/>
+  <path class="arrow" d="M595 158V200"/>
+
+  <rect class="white" x="30" y="204" width="190" height="84" rx="14"/>
+  <text class="t b" x="125" y="238" font-size="17" text-anchor="middle">ランプが点く</text>
+  <text class="t mute" x="125" y="264" font-size="14" text-anchor="middle">MWI（aor の mailboxes）</text>
+
+  <rect class="white" x="265" y="204" width="190" height="84" rx="14"/>
+  <text class="t b" x="360" y="238" font-size="17" text-anchor="middle">メールで知らせる</text>
+  <text class="t mute" x="360" y="264" font-size="14" text-anchor="middle">録音を添付できる</text>
+
+  <rect class="white" x="500" y="204" width="190" height="84" rx="14"/>
+  <text class="t b" x="595" y="238" font-size="17" text-anchor="middle">電話で聞く</text>
+  <text class="t mute" x="595" y="264" font-size="14" text-anchor="middle">VoiceMailMain()</text>
+</svg>

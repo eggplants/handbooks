@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">ダイヤルプランの三つの入れ子</title>
+  <desc id="desc">alice が 600 を押すと、endpoint の context で決まるコンテキスト internal から、番号 600 のエクステンを探し、プライオリティ 1、2、3 のアプリケーション（Answer、Playback、Hangup）を順に実行する図。</desc>
+    <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .pill{fill:#d6e2f0;stroke:#b9cbe0;stroke-width:2}
+    .core{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+    <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <g id="phone">
+      <rect class="white" x="0" y="0" width="44" height="56" rx="8"/>
+      <rect x="7" y="7" width="30" height="12" rx="3" fill="#d6e2f0"/>
+      <g fill="#b7c7d9"><circle cx="13" cy="28" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="31" cy="28" r="3"/><circle cx="13" cy="37" r="3"/><circle cx="22" cy="37" r="3"/><circle cx="31" cy="37" r="3"/><circle cx="13" cy="46" r="3"/><circle cx="22" cy="46" r="3"/><circle cx="31" cy="46" r="3"/></g>
+    </g>
+    <g id="cloudg">
+      <circle class="cloud" cx="-24" cy="8" r="19"/><circle class="cloud" cx="0" cy="-6" r="26"/><circle class="cloud" cx="26" cy="8" r="19"/><rect class="cloud" x="-24" y="6" width="50" height="21"/>
+    </g>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
+
+  <use href="#phone" x="26" y="120"/>
+  <text class="t b" x="48" y="204" font-size="16" text-anchor="middle">alice</text>
+  <path class="arrow" d="M80 148H142"/>
+  <text class="t m b" x="111" y="136" font-size="18" text-anchor="middle">600</text>
+
+  <rect class="blue" x="150" y="22" width="552" height="286" rx="18"/>
+  <text class="t m b" x="172" y="52" font-size="19">[internal]</text>
+  <text class="t mute" x="290" y="52" font-size="14">コンテキスト（endpoint の context=internal）</text>
+
+  <rect class="white" x="172" y="70" width="324" height="218" rx="14"/>
+  <text class="t m b" x="190" y="98" font-size="18">exten => 600</text>
+  <text class="t mute" x="340" y="98" font-size="14">エクステン（番号）</text>
+  <text class="t mute" x="190" y="130" font-size="13">プライオリティ</text>
+  <text class="t mute" x="292" y="130" font-size="13">アプリケーション</text>
+
+  <circle cx="206" cy="160" r="14" fill="#3f7bdc"/><text class="t b" x="206" y="166" font-size="15" text-anchor="middle" style="fill:#ffffff">1</text>
+  <text class="t m" x="292" y="166" font-size="15">Answer()</text>
+  <path class="arrow" d="M206 178V198"/>
+  <circle cx="206" cy="212" r="14" fill="#3f7bdc"/><text class="t b" x="206" y="218" font-size="15" text-anchor="middle" style="fill:#ffffff">2</text>
+  <text class="t m" x="292" y="218" font-size="15">Playback(hello-world)</text>
+  <path class="arrow" d="M206 230V248"/>
+  <circle cx="206" cy="262" r="14" fill="#3f7bdc"/><text class="t b" x="206" y="268" font-size="15" text-anchor="middle" style="fill:#ffffff">3</text>
+  <text class="t m" x="292" y="268" font-size="15">Hangup()</text>
+
+  <rect class="white" x="510" y="70" width="176" height="96" rx="14"/>
+  <text class="t m b" x="526" y="98" font-size="18">exten => 200</text>
+  <circle cx="530" cy="132" r="14" fill="#3f7bdc"/><text class="t b" x="530" y="138" font-size="15" text-anchor="middle" style="fill:#ffffff">1</text>
+  <text class="t m" x="554" y="138" font-size="13">Dial(PJSIP/bob)</text>
+  <text class="t mute" x="598" y="196" font-size="13" text-anchor="middle">ほかの番号も</text>
+  <text class="t mute" x="598" y="214" font-size="13" text-anchor="middle">同じ形で並ぶ</text>
+</svg>

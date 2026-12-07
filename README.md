@@ -5,6 +5,7 @@
 <!-- handbooks:start -->
 | Handbook | Project |
 |---|---|
+| [Asterisk handbook](books/asterisk/) | [asterisk/asterisk](https://github.com/asterisk/asterisk) |
 | [coreutils handbook](books/coreutils/) | [coreutils/coreutils](https://github.com/coreutils/coreutils) |
 | [FFmpeg handbook](books/ffmpeg/) | [ffmpeg.org](https://ffmpeg.org) |
 | [gawk handbook](books/gawk/) | [savannah.gnu.org/projects/gawk](https://savannah.gnu.org/projects/gawk) |

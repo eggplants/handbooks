@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">登録から発信までの四つの段階</title>
+  <desc id="desc">alice と bob の電話機が Asterisk に登録して居場所の台帳に記録され、alice が 200 に発信すると、Asterisk がダイヤルプランと台帳を使って bob の電話機へ発信をつなぐ流れ。</desc>
+    <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .pill{fill:#d6e2f0;stroke:#b9cbe0;stroke-width:2}
+    .core{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+    <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <g id="phone">
+      <rect class="white" x="0" y="0" width="44" height="56" rx="8"/>
+      <rect x="7" y="7" width="30" height="12" rx="3" fill="#d6e2f0"/>
+      <g fill="#b7c7d9"><circle cx="13" cy="28" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="31" cy="28" r="3"/><circle cx="13" cy="37" r="3"/><circle cx="22" cy="37" r="3"/><circle cx="31" cy="37" r="3"/><circle cx="13" cy="46" r="3"/><circle cx="22" cy="46" r="3"/><circle cx="31" cy="46" r="3"/></g>
+    </g>
+    <g id="cloudg">
+      <circle class="cloud" cx="-24" cy="8" r="19"/><circle class="cloud" cx="0" cy="-6" r="26"/><circle class="cloud" cx="26" cy="8" r="19"/><rect class="cloud" x="-24" y="6" width="50" height="21"/>
+    </g>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="346" rx="20"/>
+
+  <use href="#phone" x="28" y="104"/>
+  <text class="t b" x="50" y="188" font-size="17" text-anchor="middle">alice</text>
+  <use href="#phone" x="648" y="104"/>
+  <text class="t b" x="670" y="188" font-size="17" text-anchor="middle">bob</text>
+
+  <rect class="blue" x="226" y="26" width="268" height="298" rx="18"/>
+  <text class="t b" x="360" y="56" font-size="19" text-anchor="middle">Asterisk</text>
+
+  <rect class="white" x="244" y="72" width="232" height="112" rx="12"/>
+  <text class="t b" x="360" y="98" font-size="15" text-anchor="middle">AOR（居場所の台帳）</text>
+  <text class="t m" x="258" y="130" font-size="14">alice → 192.168.50.31</text>
+  <text class="t m" x="258" y="158" font-size="14">bob   → 192.168.50.32</text>
+
+  <rect class="white" x="244" y="204" width="232" height="96" rx="12"/>
+  <text class="t b" x="360" y="230" font-size="15" text-anchor="middle">ダイヤルプラン</text>
+  <text class="t m" x="258" y="262" font-size="14">200 → Dial(PJSIP/bob)</text>
+  <text class="t mute" x="258" y="284" font-size="13">電話番号と宛先の対応</text>
+
+  <path class="arrow" d="M84 118H220"/>
+  <circle cx="106" cy="102" r="13" fill="#3f7bdc"/><text x="106" y="107" font-size="14" fill="#ffffff" text-anchor="middle" class="t b" style="fill:#ffffff">1</text>
+  <text class="t m" x="128" y="107" font-size="14">REGISTER</text>
+
+  <path class="arrow" d="M636 118H500"/>
+  <circle cx="540" cy="102" r="13" fill="#3f7bdc"/><text x="540" y="107" font-size="14" text-anchor="middle" class="t b" style="fill:#ffffff">2</text>
+  <text class="t m" x="562" y="107" font-size="14">REGISTER</text>
+
+  <path class="arrow" d="M84 232H220"/>
+  <circle cx="106" cy="216" r="13" fill="#2f9e6e"/><text x="106" y="221" font-size="14" text-anchor="middle" class="t b" style="fill:#ffffff">3</text>
+  <text class="t m" x="128" y="221" font-size="14">INVITE 200</text>
+
+  <path class="arrow" d="M500 232H636"/>
+  <circle cx="540" cy="216" r="13" fill="#2f9e6e"/><text x="540" y="221" font-size="14" text-anchor="middle" class="t b" style="fill:#ffffff">4</text>
+  <text class="t m" x="562" y="221" font-size="14">INVITE</text>
+
+</svg>

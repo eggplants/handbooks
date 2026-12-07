@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">キューの流れ</title>
+  <desc id="desc">かけてきた人が待ち行列に並んで保留音を聞き、キューが戦略とペナルティに従って、空いているメンバーの電話を鳴らし、メンバーが応答すると通話がつながる。</desc>
+    <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .pill{fill:#d6e2f0;stroke:#b9cbe0;stroke-width:2}
+    .core{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+    <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <g id="phone">
+      <rect class="white" x="0" y="0" width="44" height="56" rx="8"/>
+      <rect x="7" y="7" width="30" height="12" rx="3" fill="#d6e2f0"/>
+      <g fill="#b7c7d9"><circle cx="13" cy="28" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="31" cy="28" r="3"/><circle cx="13" cy="37" r="3"/><circle cx="22" cy="37" r="3"/><circle cx="31" cy="37" r="3"/><circle cx="13" cy="46" r="3"/><circle cx="22" cy="46" r="3"/><circle cx="31" cy="46" r="3"/></g>
+    </g>
+    <g id="cloudg">
+      <circle class="cloud" cx="-24" cy="8" r="19"/><circle class="cloud" cx="0" cy="-6" r="26"/><circle class="cloud" cx="26" cy="8" r="19"/><rect class="cloud" x="-24" y="6" width="50" height="21"/>
+    </g>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <use href="#phone" x="28" y="60"/><use href="#phone" x="28" y="130"/><use href="#phone" x="28" y="200"/>
+  <text class="t mute" x="50" y="274" font-size="14" text-anchor="middle">かけてきた人</text>
+
+  <rect class="blue" x="150" y="40" width="330" height="220" rx="18"/>
+  <text class="t m b" x="315" y="68" font-size="18" text-anchor="middle">Queue(support)</text>
+  <rect class="white" x="170" y="84" width="130" height="150" rx="12"/>
+  <text class="t b" x="235" y="108" font-size="14" text-anchor="middle">待ち行列</text>
+  <circle cx="200" cy="140" r="11" fill="#d6e2f0" stroke="#b9cbe0" stroke-width="2"/>
+  <circle cx="235" cy="140" r="11" fill="#d6e2f0" stroke="#b9cbe0" stroke-width="2"/>
+  <circle cx="270" cy="140" r="11" fill="#d6e2f0" stroke="#b9cbe0" stroke-width="2"/>
+  <text class="t mute" x="235" y="180" font-size="13" text-anchor="middle">保留音を聞く</text>
+  <text class="t mute" x="235" y="204" font-size="13" text-anchor="middle">maxlen で上限</text>
+
+  <rect class="white" x="320" y="84" width="140" height="150" rx="12"/>
+  <text class="t b" x="390" y="108" font-size="14" text-anchor="middle">戦略とペナルティ</text>
+  <text class="t m" x="390" y="140" font-size="13" text-anchor="middle">ringall</text>
+  <text class="t m" x="390" y="162" font-size="13" text-anchor="middle">leastrecent</text>
+  <text class="t m" x="390" y="184" font-size="13" text-anchor="middle">rrmemory</text>
+  <text class="t mute" x="390" y="214" font-size="13" text-anchor="middle">…</text>
+
+  <path class="arrow" d="M80 148H142"/>
+  <path class="arrow" d="M304 160H316"/>
+
+  <rect class="white" x="540" y="60" width="150" height="56" rx="12"/>
+  <text class="t b" x="615" y="86" font-size="15" text-anchor="middle">bob</text>
+  <text class="t mute" x="615" y="104" font-size="12" text-anchor="middle">penalty 0</text>
+  <rect class="white" x="540" y="136" width="150" height="56" rx="12"/>
+  <text class="t b" x="615" y="162" font-size="15" text-anchor="middle">carol</text>
+  <text class="t mute" x="615" y="180" font-size="12" text-anchor="middle">penalty 0</text>
+  <rect class="white" x="540" y="212" width="150" height="56" rx="12"/>
+  <text class="t b" x="615" y="238" font-size="15" text-anchor="middle">dave</text>
+  <text class="t mute" x="615" y="256" font-size="12" text-anchor="middle">penalty 1（応援）</text>
+
+  <path class="arrow" d="M484 132L534 90"/>
+  <path class="arrow" d="M484 160L534 162"/>
+  <path class="arrow" d="M484 188L534 232"/>
+  <text class="t" x="510" y="288" font-size="13" text-anchor="middle">メンバーの電話を鳴らす</text>
+</svg>
