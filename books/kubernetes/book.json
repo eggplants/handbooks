@@ -1,0 +1,14 @@
+{
+  "title": "Kubernetes handbook",
+  "description": "Unofficial Kubernetes Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/kubernetes/kubernetes"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}

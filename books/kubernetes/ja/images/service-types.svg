@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Service の type ごとの経路</title>
+  <desc id="desc">ClusterIP はクラスター内の Pod から Pod へ。NodePort はそこにノードのポートが加わる。LoadBalancer はさらに外部のロードバランサーが加わる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pod{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .ghost{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:7 6}
+    .hub{fill:#3f7bdc;stroke:#2c5fb3;stroke-width:2}
+    .plane{fill:#eef4ff;stroke:#b9cff0;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ahs);marker-end:url(#ah)}
+    .bluebox{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:3}
+    .blue{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <text class="t m b" x="30" y="40" font-size="16">ClusterIP</text>
+  <text class="t mute" x="190" y="40" font-size="15">クラスターの中からだけ届く</text>
+  <rect class="white" x="30" y="52" width="108" height="44" rx="10"/>
+  <text class="t" x="84.0" y="80" font-size="14" text-anchor="middle">別の Pod</text>
+  <path class="arrow" d="M142 74H162"/>
+  <rect class="bluebox" x="166" y="52" width="108" height="44" rx="10"/>
+  <text class="t m" x="220.0" y="80" font-size="15" text-anchor="middle">ClusterIP</text>
+  <path class="arrow" d="M278 74H298"/>
+  <rect class="green" x="302" y="52" width="108" height="44" rx="10"/>
+  <text class="t" x="356.0" y="80" font-size="14" text-anchor="middle">Pod</text>
+  <text class="t m b" x="30" y="126" font-size="16">NodePort</text>
+  <text class="t mute" x="190" y="126" font-size="15">ClusterIP に、ノードのポートが加わる</text>
+  <rect class="white" x="30" y="138" width="108" height="44" rx="10"/>
+  <text class="t" x="84.0" y="166" font-size="14" text-anchor="middle">クライアント</text>
+  <path class="arrow" d="M142 160H162"/>
+  <rect class="bluebox" x="166" y="138" width="108" height="44" rx="10"/>
+  <text class="t m" x="220.0" y="166" font-size="15" text-anchor="middle">NodePort</text>
+  <path class="arrow" d="M278 160H298"/>
+  <rect class="white" x="302" y="138" width="108" height="44" rx="10"/>
+  <text class="t m" x="356.0" y="166" font-size="15" text-anchor="middle">ClusterIP</text>
+  <path class="arrow" d="M414 160H434"/>
+  <rect class="green" x="438" y="138" width="108" height="44" rx="10"/>
+  <text class="t" x="492.0" y="166" font-size="14" text-anchor="middle">Pod</text>
+  <text class="t m b" x="30" y="212" font-size="16">LoadBalancer</text>
+  <text class="t mute" x="190" y="212" font-size="15">NodePort に、外部の窓口が加わる</text>
+  <rect class="white" x="30" y="224" width="108" height="44" rx="10"/>
+  <text class="t" x="84.0" y="252" font-size="14" text-anchor="middle">クライアント</text>
+  <path class="arrow" d="M142 246H162"/>
+  <rect class="bluebox" x="166" y="224" width="108" height="44" rx="10"/>
+  <text class="t" x="220.0" y="252" font-size="14" text-anchor="middle">外部の LB</text>
+  <path class="arrow" d="M278 246H298"/>
+  <rect class="white" x="302" y="224" width="108" height="44" rx="10"/>
+  <text class="t m" x="356.0" y="252" font-size="15" text-anchor="middle">NodePort</text>
+  <path class="arrow" d="M414 246H434"/>
+  <rect class="white" x="438" y="224" width="108" height="44" rx="10"/>
+  <text class="t m" x="492.0" y="252" font-size="15" text-anchor="middle">ClusterIP</text>
+  <path class="arrow" d="M550 246H570"/>
+  <rect class="green" x="574" y="224" width="108" height="44" rx="10"/>
+  <text class="t" x="628.0" y="252" font-size="14" text-anchor="middle">Pod</text>
+</svg>

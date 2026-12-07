@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">Pod の症状と、最初に見るもの</title>
+  <desc id="desc">起動する前に止まる症状は kubectl describe pod の Events、起動後に落ちる症状は kubectl logs --previous、動いているのに届かない症状は EndpointSlice を、最初に見る。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pod{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .bluebox{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:3}
+    .plane{fill:#eef4ff;stroke:#b9cff0;stroke-width:2}
+    .dim{fill:#f3f3f3;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ahs);marker-end:url(#ah)}
+    .blue{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="346" rx="20"/>
+  <rect class="plane" x="24" y="32" width="410" height="88" rx="14"/>
+  <text class="t b" x="40" y="56" font-size="16" text-anchor="start">起動する前</text>
+  <rect class="white" x="40" y="68" width="73" height="34" rx="8"/>
+  <text class="t m" x="77" y="91" font-size="13" text-anchor="middle">Pending</text>
+  <rect class="white" x="121.30000000000001" y="68" width="152" height="34" rx="8"/>
+  <text class="t m" x="197" y="91" font-size="13" text-anchor="middle">ContainerCreating</text>
+  <rect class="white" x="281.6" y="68" width="144" height="34" rx="8"/>
+  <text class="t m" x="354" y="91" font-size="13" text-anchor="middle">ImagePullBackOff</text>
+  <path class="arrow" d="M440 76H466"/>
+  <rect class="bluebox" x="474" y="42" width="226" height="68" rx="12"/>
+  <text class="t m b" x="587" y="70" font-size="13" text-anchor="middle">kubectl describe pod</text>
+  <text class="t mute" x="587" y="94" font-size="14" text-anchor="middle">Events を読む</text>
+  <rect class="plane" x="24" y="132" width="410" height="88" rx="14"/>
+  <text class="t b" x="40" y="156" font-size="16" text-anchor="start">起動したあとに落ちる</text>
+  <rect class="white" x="40" y="168" width="144" height="34" rx="8"/>
+  <text class="t m" x="112" y="191" font-size="13" text-anchor="middle">CrashLoopBackOff</text>
+  <rect class="white" x="192.4" y="168" width="89" height="34" rx="8"/>
+  <text class="t m" x="237" y="191" font-size="13" text-anchor="middle">OOMKilled</text>
+  <path class="arrow" d="M440 176H466"/>
+  <rect class="bluebox" x="474" y="142" width="226" height="68" rx="12"/>
+  <text class="t m b" x="587" y="170" font-size="13" text-anchor="middle">kubectl logs --previous</text>
+  <text class="t mute" x="587" y="194" font-size="14" text-anchor="middle">ログと終了コードを読む</text>
+  <rect class="plane" x="24" y="232" width="410" height="88" rx="14"/>
+  <text class="t b" x="40" y="256" font-size="16" text-anchor="start">動いているのに届かない</text>
+  <rect class="white" x="40" y="268" width="89" height="34" rx="8"/>
+  <text class="t m" x="85" y="291" font-size="13" text-anchor="middle">READY 0/1</text>
+  <rect class="white" x="137.10000000000002" y="268" width="175" height="34" rx="8"/>
+  <text class="t m" x="225" y="291" font-size="13" text-anchor="middle">READY 1/1 でも届かない</text>
+  <path class="arrow" d="M440 276H466"/>
+  <rect class="bluebox" x="474" y="242" width="226" height="68" rx="12"/>
+  <text class="t m b" x="587" y="270" font-size="13" text-anchor="middle">kubectl describe service</text>
+  <text class="t mute" x="587" y="294" font-size="14" text-anchor="middle">Endpoints と selector を見る</text>
+</svg>

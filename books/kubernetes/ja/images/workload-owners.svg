@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Deployment、ReplicaSet、Pod の持ち主の関係</title>
+  <desc id="desc">Deployment は ReplicaSet を持ち、ReplicaSet は Pod を持つ。イメージを更新すると新しい ReplicaSet ができ、古い ReplicaSet は Pod が 0 のまま残る。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pod{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .ghost{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:7 6}
+    .hub{fill:#3f7bdc;stroke:#2c5fb3;stroke-width:2}
+    .plane{fill:#eef4ff;stroke:#b9cff0;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ahs);marker-end:url(#ah)}
+    .green{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:3}
+    .bluebox{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .dim{fill:#f3f3f3;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .blue{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <rect class="white" x="30" y="112" width="150" height="76" rx="14"/>
+  <text class="t b" x="105" y="146" font-size="18" text-anchor="middle">Deployment</text>
+  <text class="t m mute" x="105" y="170" font-size="14" text-anchor="middle">web</text>
+
+  <path class="arrow" d="M188 134L262 82"/>
+  <path class="arrow" d="M188 166L262 218"/>
+
+  <!-- 新しい ReplicaSet -->
+  <rect class="bluebox" x="270" y="46" width="170" height="76" rx="14"/>
+  <text class="t b" x="355" y="80" font-size="18" text-anchor="middle">ReplicaSet</text>
+  <text class="t mute" x="355" y="104" font-size="15" text-anchor="middle">新しい版（Pod 3 つ）</text>
+  <path class="arrow" d="M448 84H512"/>
+  <rect class="pod" x="522" y="64" width="40" height="40" rx="10"/>
+  <rect class="pod" x="574" y="64" width="40" height="40" rx="10"/>
+  <rect class="pod" x="626" y="64" width="40" height="40" rx="10"/>
+
+  <!-- 古い ReplicaSet -->
+  <rect class="white" x="270" y="178" width="170" height="76" rx="14"/>
+  <text class="t b" x="355" y="212" font-size="18" text-anchor="middle">ReplicaSet</text>
+  <text class="t mute" x="355" y="236" font-size="15" text-anchor="middle">古い版（Pod なし）</text>
+  <path class="arrow" d="M448 216H512"/>
+  <rect class="dim" x="522" y="196" width="40" height="40" rx="10"/>
+  <rect class="dim" x="574" y="196" width="40" height="40" rx="10"/>
+  <rect class="dim" x="626" y="196" width="40" height="40" rx="10"/>
+  <text class="t mute" x="594" y="276" font-size="15" text-anchor="middle">ロールバックで使う</text>
+</svg>
