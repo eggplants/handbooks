@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Asterisk の三つの層</title>
+  <desc id="desc">下から、機能を提供するモジュール、通話を扱うコア、外から操作するための入り口（CLI、AMI、AGI、ARI）の順に重なった図。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .pill{fill:#d6e2f0;stroke:#b9cbe0;stroke-width:2}
+    .core{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+  <rect class="card" x="2" y="2" width="716" height="376" rx="20"/>
+
+  <rect class="white" x="20" y="20" width="680" height="84" rx="14"/>
+  <text class="t b" x="40" y="68" font-size="18">外から操作する入り口</text>
+  <g font-size="18" text-anchor="middle">
+    <rect class="blue" x="260" y="42" width="86" height="40" rx="20"/><text class="t m b" x="303" y="69">CLI</text>
+    <rect class="blue" x="360" y="42" width="86" height="40" rx="20"/><text class="t m b" x="403" y="69">AMI</text>
+    <rect class="blue" x="460" y="42" width="86" height="40" rx="20"/><text class="t m b" x="503" y="69">AGI</text>
+    <rect class="blue" x="560" y="42" width="86" height="40" rx="20"/><text class="t m b" x="603" y="69">ARI</text>
+  </g>
+
+  <path class="arrow2" d="M360 108V132"/>
+
+  <rect class="white" x="20" y="136" width="680" height="100" rx="14"/>
+  <text class="t b" x="40" y="190" font-size="18">コア</text>
+  <g font-size="15" text-anchor="middle">
+    <rect class="core" x="150" y="160" width="130" height="52" rx="12"/><text class="t" x="215" y="182">モジュールの</text><text class="t" x="215" y="200">読み込み</text>
+    <rect class="core" x="292" y="160" width="130" height="52" rx="12"/><text class="t" x="357" y="182">設定ファイルの</text><text class="t" x="357" y="200">解釈</text>
+    <rect class="core" x="434" y="160" width="130" height="52" rx="12"/><text class="t" x="499" y="182">チャンネルと</text><text class="t" x="499" y="200">ブリッジ</text>
+    <rect class="core" x="576" y="160" width="110" height="52" rx="12"/><text class="t" x="631" y="182">ダイヤル</text><text class="t" x="631" y="200">プラン</text>
+  </g>
+
+  <path class="arrow2" d="M360 240V264"/>
+
+  <rect class="white" x="20" y="268" width="680" height="92" rx="14"/>
+  <text class="t b" x="40" y="320" font-size="18">モジュール</text>
+  <g font-size="14" text-anchor="middle">
+    <rect class="pill" x="150" y="284" width="100" height="30" rx="15"/><text class="t m" x="200" y="304">chan_*</text>
+    <rect class="pill" x="260" y="284" width="100" height="30" rx="15"/><text class="t m" x="310" y="304">app_*</text>
+    <rect class="pill" x="370" y="284" width="100" height="30" rx="15"/><text class="t m" x="420" y="304">func_*</text>
+    <rect class="pill" x="480" y="284" width="100" height="30" rx="15"/><text class="t m" x="530" y="304">res_*</text>
+    <rect class="pill" x="590" y="284" width="100" height="30" rx="15"/><text class="t m" x="640" y="304">pbx_*</text>
+    <rect class="pill" x="150" y="322" width="100" height="30" rx="15"/><text class="t m" x="200" y="342">codec_*</text>
+    <rect class="pill" x="260" y="322" width="100" height="30" rx="15"/><text class="t m" x="310" y="342">format_*</text>
+    <rect class="pill" x="370" y="322" width="100" height="30" rx="15"/><text class="t m" x="420" y="342">bridge_*</text>
+    <rect class="pill" x="480" y="322" width="100" height="30" rx="15"/><text class="t m" x="530" y="342">cdr_*</text>
+    <rect class="pill" x="590" y="322" width="100" height="30" rx="15"/><text class="t m" x="640" y="342">cel_*</text>
+  </g>
+</svg>

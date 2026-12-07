@@ -1,0 +1,14 @@
+{
+  "title": "Asterisk handbook",
+  "description": "Unofficial Asterisk Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/asterisk/asterisk"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
