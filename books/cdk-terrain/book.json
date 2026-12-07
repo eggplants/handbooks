@@ -1,0 +1,14 @@
+{
+  "title": "CDK Terrain handbook",
+  "description": "Unofficial CDK Terrain Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/open-constructs/cdk-terrain"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}

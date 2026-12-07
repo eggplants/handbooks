@@ -6,11 +6,13 @@
 | Handbook | Project |
 |---|---|
 | [Asterisk handbook](books/asterisk/) | [asterisk/asterisk](https://github.com/asterisk/asterisk) |
+| [CDK Terrain handbook](books/cdk-terrain/) | [open-constructs/cdk-terrain](https://github.com/open-constructs/cdk-terrain) |
 | [coreutils handbook](books/coreutils/) | [coreutils/coreutils](https://github.com/coreutils/coreutils) |
 | [FFmpeg handbook](books/ffmpeg/) | [ffmpeg.org](https://ffmpeg.org) |
 | [gawk handbook](books/gawk/) | [savannah.gnu.org/projects/gawk](https://savannah.gnu.org/projects/gawk) |
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
 | [GnuPG handbook](books/gnupg/) | [gpg/gnupg](https://github.com/gpg/gnupg) |
+| [Kubernetes handbook](books/kubernetes/) | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) |
 | [MikoPBX handbook](books/mikopbx/) | [mikopbx/Core](https://github.com/mikopbx/Core) |
 | [mise handbook](books/mise/) | [jdx/mise](https://github.com/jdx/mise) |
 | [pnpm handbook](books/pnpm/) | [pnpm/pnpm](https://github.com/pnpm/pnpm) |

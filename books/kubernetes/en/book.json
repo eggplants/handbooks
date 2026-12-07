@@ -1,0 +1,3 @@
+{
+  "description": "Using Kubernetes, which runs containerized applications on a cluster, together with k3s, Helm, and Argo CD"
+}

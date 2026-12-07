@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Tree of App, stacks, and constructs</title>
+  <desc id="desc">Under App is the stack lib, and under it sit a provider, a File, and two of your own ConfigFile constructs. Each ConfigFile contains a File. The File directly under the stack keeps its id as the logical ID, and the Files at deeper positions get a hash.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:3}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="376" rx="20"/>
+
+  <rect class="white" x="290" y="20" width="140" height="44" rx="10"/>
+  <text class="t m b" x="360" y="49" font-size="17" text-anchor="middle">App</text>
+  <path class="line" d="M360 64V84"/>
+  <rect class="blue" x="270" y="84" width="180" height="48" rx="10"/>
+  <text class="t m b" x="360" y="113" font-size="16" text-anchor="middle">TerraformStack lib</text>
+
+  <path class="line" d="M360 132V156M90 156H630M90 156V176M240 156V176M410 156V176M590 156V176"/>
+
+  <rect class="white" x="30" y="176" width="120" height="52" rx="10"/>
+  <text class="t m b" x="90" y="198" font-size="14" text-anchor="middle">LocalProvider</text>
+  <text class="t m" x="90" y="218" font-size="14" text-anchor="middle">"local"</text>
+
+  <rect class="green" x="180" y="176" width="120" height="52" rx="10"/>
+  <text class="t m b" x="240" y="198" font-size="14" text-anchor="middle">File</text>
+  <text class="t m" x="240" y="218" font-size="14" text-anchor="middle">"top"</text>
+
+  <rect class="white" x="350" y="176" width="120" height="52" rx="10"/>
+  <text class="t m b" x="410" y="198" font-size="14" text-anchor="middle">ConfigFile</text>
+  <text class="t m" x="410" y="218" font-size="14" text-anchor="middle">"dev"</text>
+
+  <rect class="white" x="530" y="176" width="120" height="52" rx="10"/>
+  <text class="t m b" x="590" y="198" font-size="14" text-anchor="middle">ConfigFile</text>
+  <text class="t m" x="590" y="218" font-size="14" text-anchor="middle">"prod"</text>
+
+  <path class="line" d="M410 228V260M590 228V260"/>
+  <rect class="green" x="350" y="260" width="120" height="52" rx="10"/>
+  <text class="t m b" x="410" y="282" font-size="14" text-anchor="middle">File</text>
+  <text class="t m" x="410" y="302" font-size="14" text-anchor="middle">"file"</text>
+  <rect class="green" x="530" y="260" width="120" height="52" rx="10"/>
+  <text class="t m b" x="590" y="282" font-size="14" text-anchor="middle">File</text>
+  <text class="t m" x="590" y="302" font-size="14" text-anchor="middle">"file"</text>
+
+  <text class="t mute" x="240" y="252" font-size="14" text-anchor="middle">Logical ID</text>
+  <text class="t m b" x="240" y="272" font-size="15" text-anchor="middle">top</text>
+  <text class="t mute" x="590" y="338" font-size="14" text-anchor="middle">Path is lib/prod/file</text>
+  <text class="t m b" x="590" y="360" font-size="13" text-anchor="middle">prod_file_A9F1BAF0</text>
+  <text class="t mute" x="410" y="338" font-size="14" text-anchor="middle">Path is lib/dev/file</text>
+  <text class="t m b" x="410" y="360" font-size="13" text-anchor="middle">dev_file_ + hash</text>
+</svg>

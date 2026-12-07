@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to get provider classes</title>
+  <desc id="desc">cdktn provider add installs a prebuilt package from npm if one exists. If not, cdktn get generates code in .gen/ from the registry's schema. Either way, main.ts imports it.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .green{fill:#dff3ea;stroke:#2f9e6e;stroke-width:3}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="306" rx="20"/>
+
+  <rect class="blue" x="20" y="116" width="140" height="78" rx="12"/>
+  <text class="t m b" x="90" y="148" font-size="15" text-anchor="middle">cdktn</text>
+  <text class="t m b" x="90" y="170" font-size="15" text-anchor="middle">provider add</text>
+
+  <path d="M160 138C186 138 186 74 206 74" fill="none" stroke="#b0b0b0" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+  <text class="t mute" x="60" y="62" font-size="15">Prebuilt exists</text>
+  <path d="M160 172C186 172 186 238 206 238" fill="none" stroke="#b0b0b0" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+  <text class="t mute" x="60" y="236" font-size="15">No prebuilt</text>
+
+  <rect class="white" x="214" y="40" width="240" height="68" rx="12"/>
+  <text class="t m b" x="334" y="70" font-size="16" text-anchor="middle">@cdktn/provider-random</text>
+  <text class="t mute" x="334" y="94" font-size="15" text-anchor="middle">Prebuilt package on npm</text>
+
+  <rect class="white" x="214" y="204" width="240" height="68" rx="12"/>
+  <text class="t m b" x="334" y="234" font-size="16" text-anchor="middle">cdktn get</text>
+  <text class="t mute" x="334" y="258" font-size="15" text-anchor="middle">From the registry schema</text>
+
+  <path class="arrow" d="M462 238H500"/>
+  <rect class="folder" x="508" y="214" width="78" height="48" rx="10"/>
+  <text class="t m b" x="547" y="244" font-size="16" text-anchor="middle">.gen/</text>
+
+  <path class="arrow" d="M462 74H606"/>
+  <path class="arrow" d="M594 238H606"/>
+  <rect class="green" x="614" y="56" width="90" height="216" rx="12"/>
+  <text class="t m b" x="659" y="156" font-size="16" text-anchor="middle">main.ts</text>
+  <text class="t mute" x="659" y="182" font-size="14" text-anchor="middle">import</text>
+</svg>
