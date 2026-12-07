@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">クラスターの構成要素</title>
+  <desc id="desc">コントロールプレーンの kube-apiserver を中心に、kubectl、etcd、kube-scheduler、kube-controller-manager、各ノードの kubelet がつながる。どの部品も API サーバーを通して話す。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pod{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .ghost{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:7 6}
+    .hub{fill:#3f7bdc;stroke:#2c5fb3;stroke-width:2}
+    .plane{fill:#eef4ff;stroke:#b9cff0;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ahs);marker-end:url(#ah)}
+    .blue{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="436" rx="20"/>
+
+  <!-- kubectl -->
+  <rect class="white" x="352" y="14" width="120" height="40" rx="10"/>
+  <text class="t m b" x="412" y="41" font-size="18" text-anchor="middle">kubectl</text>
+
+  <!-- コントロールプレーン -->
+  <rect class="plane" x="24" y="96" width="424" height="332" rx="16"/>
+  <text class="t b" x="48" y="126" font-size="16">コントロールプレーン</text>
+
+  <rect class="white" x="48" y="156" width="244" height="46" rx="10"/>
+  <text class="t m" x="170" y="185" font-size="16" text-anchor="middle">etcd</text>
+  <rect class="white" x="48" y="244" width="244" height="46" rx="10"/>
+  <text class="t m" x="170" y="273" font-size="16" text-anchor="middle">kube-scheduler</text>
+  <rect class="white" x="48" y="332" width="244" height="46" rx="10"/>
+  <text class="t m" x="170" y="361" font-size="15" text-anchor="middle">kube-controller-manager</text>
+
+  <path class="arrow2" d="M296 179H388"/>
+  <path class="arrow2" d="M296 267H388"/>
+  <path class="arrow2" d="M296 355H388"/>
+
+  <path class="arrow" d="M412 58V134"/>
+  <rect class="hub" x="392" y="140" width="40" height="252" rx="10"/>
+  <text class="m b" x="0" y="0" font-size="16" fill="#ffffff" text-anchor="middle" transform="translate(418 266) rotate(-90)">kube-apiserver</text>
+
+  <!-- ノード -->
+  <rect class="plane" x="500" y="96" width="196" height="156" rx="16"/>
+  <text class="t b" x="516" y="124" font-size="16">ノード</text>
+  <rect class="white" x="516" y="134" width="164" height="30" rx="8"/>
+  <text class="t m" x="598" y="155" font-size="15" text-anchor="middle">kubelet</text>
+  <rect class="white" x="516" y="170" width="164" height="30" rx="8"/>
+  <text class="t m" x="598" y="191" font-size="15" text-anchor="middle">kube-proxy</text>
+  <rect class="white" x="516" y="206" width="164" height="30" rx="8"/>
+  <text class="t" x="598" y="227" font-size="15" text-anchor="middle">コンテナランタイム</text>
+
+  <rect class="plane" x="500" y="272" width="196" height="156" rx="16"/>
+  <text class="t b" x="516" y="300" font-size="16">ノード</text>
+  <rect class="white" x="516" y="310" width="164" height="30" rx="8"/>
+  <text class="t m" x="598" y="331" font-size="15" text-anchor="middle">kubelet</text>
+  <rect class="white" x="516" y="346" width="164" height="30" rx="8"/>
+  <text class="t m" x="598" y="367" font-size="15" text-anchor="middle">kube-proxy</text>
+  <rect class="white" x="516" y="382" width="164" height="30" rx="8"/>
+  <text class="t" x="598" y="403" font-size="15" text-anchor="middle">コンテナランタイム</text>
+
+  <path class="arrow2" d="M496 174H438"/>
+  <path class="arrow2" d="M496 350H438"/>
+</svg>

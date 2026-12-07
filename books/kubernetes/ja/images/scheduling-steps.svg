@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">スケジューラーが Pod の置き先を選ぶ 2 段階</title>
+  <desc id="desc">3 つのノードのうち、フィルタリングで置けないノードが除かれ、残ったノードに点数が付き、いちばん点数の高いノードに Pod が置かれる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .pod{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .ghost{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:7 6}
+    .hub{fill:#3f7bdc;stroke:#2c5fb3;stroke-width:2}
+    .plane{fill:#eef4ff;stroke:#b9cff0;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ahs);marker-end:url(#ah)}
+    .green{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:3}
+    .bluebox{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .dim{fill:#f3f3f3;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 5}
+    .blue{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <!-- 全ノード -->
+  <text class="t b" x="90" y="40" font-size="17" text-anchor="middle">すべてのノード</text>
+  <rect class="white" x="30" y="62" width="120" height="48" rx="10"/>
+  <text class="t m" x="90" y="93" font-size="16" text-anchor="middle">node1</text>
+  <rect class="white" x="30" y="128" width="120" height="48" rx="10"/>
+  <text class="t m" x="90" y="159" font-size="16" text-anchor="middle">node2</text>
+  <rect class="white" x="30" y="194" width="120" height="48" rx="10"/>
+  <text class="t m" x="90" y="225" font-size="16" text-anchor="middle">node3</text>
+
+  <path class="arrow" d="M160 152H232"/>
+
+  <!-- フィルタリング -->
+  <text class="t b" x="336" y="40" font-size="17" text-anchor="middle">1. フィルタリング</text>
+  <rect class="plane" x="240" y="62" width="192" height="180" rx="14"/>
+  <text class="t" x="336" y="96" font-size="15" text-anchor="middle">requests の空き</text>
+  <text class="t" x="336" y="124" font-size="15" text-anchor="middle">nodeSelector、affinity</text>
+  <text class="t" x="336" y="152" font-size="15" text-anchor="middle">テイントの許可</text>
+  <text class="t mute" x="336" y="200" font-size="15" text-anchor="middle">満たさないノードを除く</text>
+  <text class="t mute" x="336" y="224" font-size="15" text-anchor="middle">（node3 が除かれた）</text>
+
+  <path class="arrow" d="M440 152H512"/>
+
+  <!-- スコアリング -->
+  <text class="t b" x="602" y="40" font-size="17" text-anchor="middle">2. スコアリング</text>
+  <rect class="white" x="520" y="62" width="164" height="76" rx="12"/>
+  <text class="t m" x="560" y="94" font-size="16" text-anchor="middle">node1</text>
+  <text class="t b" x="650" y="94" font-size="16" text-anchor="middle">60 点</text>
+  <rect class="bluebox" x="520" y="148" width="164" height="76" rx="12"/>
+  <text class="t m" x="560" y="180" font-size="16" text-anchor="middle">node2</text>
+  <text class="t b" x="650" y="180" font-size="16" text-anchor="middle">85 点</text>
+  <text class="t mute" x="602" y="260" font-size="15" text-anchor="middle">いちばん高いノードに置く</text>
+</svg>
