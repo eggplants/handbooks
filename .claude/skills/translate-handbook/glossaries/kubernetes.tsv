@@ -1,0 +1,136 @@
+# Kubernetes handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## 部・ページの題（SUMMARY.md = 各ページの H1）
+はじめに	Introduction	README.md
+第 1 部 イントロダクション	Part 1: Getting started	part
+Kubernetes とはなにか	What Kubernetes is	intro/README.md
+クラスターの構成要素	Cluster components	intro/components.md
+動作環境	Requirements	intro/requirements.md
+`kubectl` の導入	Installing `kubectl`	intro/kubectl.md
+k3s でクラスターを立てる	Setting up a cluster with k3s	intro/k3s.md
+基本的な使い方	Basic usage	basics/README.md
+`kubectl run`: Pod を動かす	`kubectl run`: run a Pod	basics/pod.md
+`kubectl get` / `kubectl describe` / `kubectl logs`: 状態を調べる	`kubectl get` / `kubectl describe` / `kubectl logs`: inspect the state	basics/inspect.md
+`kubectl create deployment` / `kubectl scale`: Pod の数を保つ	`kubectl create deployment` / `kubectl scale`: maintain the number of Pods	basics/deployment.md
+`kubectl expose`: Service で到達先を固定する	`kubectl expose`: give clients a stable destination with a Service	basics/service.md
+第 2 部 マニフェストと `kubectl`	Part 2: Manifests and `kubectl`	part
+マニフェストで状態を宣言する	Declaring state with manifests	manifest/README.md
+`kubectl apply` / `kubectl diff`: 宣言した状態を反映する	`kubectl apply` / `kubectl diff`: apply the declared state	manifest/apply.md
+`kubectl explain` / `kubectl api-resources`: 書き方を調べる	`kubectl explain` / `kubectl api-resources`: look up how to write a manifest	manifest/explain.md
+ラベルとセレクター	Labels and selectors	manifest/labels.md
+名前空間	Namespaces	manifest/namespaces.md
+`-o` / `-l` / `--sort-by`: 出力を整える	`-o` / `-l` / `--sort-by`: shape the output	manifest/output.md
+`kubectl config`: kubeconfig とコンテキスト	`kubectl config`: kubeconfig and contexts	manifest/kubeconfig.md
+第 3 部 アプリケーションを動かす	Part 3: Running applications	part
+Pod、ReplicaSet、Deployment	Pods, ReplicaSets, and Deployments	workloads/README.md
+`kubectl rollout`: ローリングアップデートとロールバック	`kubectl rollout`: rolling updates and rollbacks	workloads/rollout.md
+`startupProbe` / `readinessProbe` / `livenessProbe`: 起動と準備の完了を伝える	`startupProbe` / `readinessProbe` / `livenessProbe`: report startup and readiness	workloads/probes.md
+`resources`: CPU とメモリを割り当てる	`resources`: allocate CPU and memory	workloads/resources.md
+Job / CronJob: 終わる処理を動かす	Job / CronJob: run work that finishes	workloads/jobs.md
+DaemonSet: 全ノードで動かす	DaemonSet: run on every node	workloads/daemonset.md
+StatefulSet: 名前とストレージを保つ	StatefulSet: keep names and storage stable	workloads/statefulset.md
+スケジューリングとスケーリング	Scheduling and scaling	scheduling/README.md
+`nodeSelector` / `affinity` / `tolerations`: Pod を置くノードを決める	`nodeSelector` / `affinity` / `tolerations`: decide which node a Pod runs on	scheduling/placement.md
+`kubectl cordon` / `kubectl drain`: ノードを保守する	`kubectl cordon` / `kubectl drain`: maintain a node	scheduling/drain.md
+`kubectl autoscale`: 負荷に応じて Pod を増やす	`kubectl autoscale`: add Pods as the load grows	scheduling/autoscale.md
+第 4 部 ネットワーク、設定、ストレージ	Part 4: Networking, configuration, and storage	part
+Service とネットワーク	Services and networking	network/README.md
+Service の DNS 名	DNS names for Services	network/dns.md
+NodePort と LoadBalancer	NodePort and LoadBalancer	network/exposure.md
+Ingress: HTTP で外に公開する	Ingress: expose an application over HTTP	network/ingress.md
+NetworkPolicy: Pod 同士の通信を絞る	NetworkPolicy: restrict traffic between Pods	network/policy.md
+ConfigMap と Secret	ConfigMaps and Secrets	config/README.md
+ConfigMap: 設定を Pod の外に置く	ConfigMap: keep configuration outside the Pod	config/configmap.md
+Secret: 秘密の値を渡す	Secret: pass secret values	config/secret.md
+ストレージ	Storage	storage/README.md
+PersistentVolumeClaim: 消えないストレージを使う	PersistentVolumeClaim: use storage that persists	storage/pvc.md
+アクセス制御	Access control	rbac/README.md
+ServiceAccount と Role: Pod に権限を与える	ServiceAccount and Role: give a Pod permissions	rbac/serviceaccount.md
+`kubectl auth can-i`: 権限を確かめる	`kubectl auth can-i`: check permissions	rbac/can-i.md
+第 5 部 トラブルシュート	Part 5: Troubleshooting	part
+調べる道具	Investigation tools	debug/README.md
+`kubectl exec` / `kubectl port-forward`: 動いている Pod に入る	`kubectl exec` / `kubectl port-forward`: get into a running Pod	debug/exec.md
+`kubectl debug`: 調べるためのコンテナを追加する	`kubectl debug`: add a container for investigation	debug/debug.md
+症状から探す	Finding a cause by symptom	symptoms/README.md
+Pending のまま動かない	A Pod stuck in Pending	symptoms/pending.md
+`ImagePullBackOff` と `CrashLoopBackOff`	`ImagePullBackOff` and `CrashLoopBackOff`	symptoms/backoff.md
+Service に届かない	Cannot reach a Service	symptoms/unreachable.md
+第 6 部 マニフェストを管理する	Part 6: Managing manifests	part
+Kustomize: ベースとオーバーレイ	Kustomize: bases and overlays	kustomize/README.md
+Helm とはなにか	What Helm is	helm/README.md
+Helm の導入	Installing Helm	helm/install.md
+`helm install` / `helm upgrade` / `helm rollback`: リリースを管理する	`helm install` / `helm upgrade` / `helm rollback`: manage releases	helm/release.md
+`helm create` / `helm template`: チャートを書く	`helm create` / `helm template`: write a chart	helm/chart.md
+`helm repo` / `helm push`: チャートを配る	`helm repo` / `helm push`: distribute charts	helm/repo.md
+第 7 部 k3s	Part 7: k3s	part
+k3s の構成	How k3s is organized	k3s/README.md
+`config.yaml`: 起動オプションを設定ファイルに置く	`config.yaml`: put startup options in a configuration file	k3s/config.md
+マニフェストの自動適用と HelmChart	Automatic manifest deployment and HelmChart	k3s/manifests.md
+ノードの追加、バックアップ、アップグレード	Adding nodes, backups, and upgrades	k3s/operations.md
+第 8 部 Argo CD	Part 8: Argo CD	part
+GitOps と Argo CD	GitOps and Argo CD	argocd/README.md
+Argo CD の導入	Installing Argo CD	argocd/install.md
+Application: Git のマニフェストを同期する	Application: sync manifests from Git	argocd/application.md
+`automated` / `prune` / `selfHeal`: 自動で同期する	`automated` / `prune` / `selfHeal`: sync automatically	argocd/sync-policy.md
+Helm と Kustomize と App of Apps と ApplicationSet	Helm, Kustomize, App of Apps, and ApplicationSet	argocd/tools.md
+第 9 部 レシピ	Part 9: Recipes	part
+`kubectl` と `jq` で一覧を加工する	Processing lists with `kubectl` and `jq`	recipes/jq.md
+Web アプリを公開する	Publishing a web app	recipes/web-app.md
+Git の変更を Argo CD で反映する	Applying Git changes with Argo CD	recipes/gitops.md
+付録	Appendix	part
+`kubectl` コマンド早見表	`kubectl` command cheat sheet	appendix/kubectl.md
+環境変数と設定ファイル	Environment variables and configuration files	appendix/env.md
+## 用語
+名前空間	namespace
+所有者	owner	ownerReferences
+コントロールプレーン	control plane
+ノード	node
+マニフェスト	manifest
+望ましい状態	desired state
+調整ループ	reconciliation loop
+宣言する	declare
+コンテナオーケストレーションシステム	container orchestration system
+章	chapter	README のあるディレクトリ。リンクは chapter
+節	section	1 ページ。リンクは section
+## 決めたこと
+# Kind 名（Pod、Deployment、Service…）は、地の文と見出しでコードにしない。複数形は -s（Pods、ConfigMaps）。
+# Node（Kind）と node（マシン）は別。Kind は大文字（controllers for Deployments, Nodes, and Jobs）。
+# 概念の見出しは名詞句か動名詞句（命令形にしない）。コマンドの見出しは `cmd`: 動詞の原形
+# リンクの文字は英語の H1（引用符なし）。README へのリンクは chapter、ほかのページは section。
+## 用語（続き）
+コントローラー	controller
+ストレージの要求	storage request	PVC の説明
+ヘッドレス Service	headless Service
+ローリングアップデート	rolling update
+リビジョン	revision
+ロールバック	rollback
+フィールドマネージャー	field manager
+サーバーサイド適用	server-side apply
+エフェメラルコンテナ	ephemeral container
+テイント	taint
+許可する（toleration）	tolerate / allow	"tolerations is permission to be placed"
+再利用ポリシー	reclaim policy
+窓口	entry point	Service の説明
+ベース / オーバーレイ	base / overlay	Kustomize
+チャート / リリース / リポジトリ	chart / release / repository	Helm
+同期する	sync	Argo CD。Sync Status、Health Status、Project は大文字のまま
+ディストリビューション	distribution	k3s
+アドオン	add-on
+プローブ	probe
+ひな形	template / skeleton	Pod の template、helm create の skeleton
+## インラインコードの中の日本語のプレースホルダー
+Service の名前.名前空間	service-name.namespace
+Service の名前.名前空間.svc.cluster.local	service-name.namespace.svc.cluster.local
+Pod名:パス	POD:PATH
+kubectl exec Pod名 -- コマンド	kubectl exec POD -- COMMAND
+pod/Pod名	pod/POD
+service/Service名	service/SERVICE
+kubectl auth can-i 操作 リソース	kubectl auth can-i VERB RESOURCE
+kubectl create secret tls 名前 --cert=証明書 --key=鍵	kubectl create secret tls NAME --cert=CERTIFICATE --key=KEY
+## コードブロックの中の日本語
+# ~/.bashrc に書く	# Put this in ~/.bashrc
+# ~/.zshrc に書く	# Put this in ~/.zshrc
+<トークン>	<token>
+<スナップショットのパス>	<snapshot-path>
+nginx を 1.29 に更新	Update nginx to 1.29	kubectl annotate の注記（コマンドと CHANGE-CAUSE の出力を同じ英語に）
+存在しないタグを指定	Specify a tag that does not exist	同上
+ラベルを変えて切り離した Pod	A Pod detached by changing its label	annotate の例（コマンドと jsonpath の出力）
