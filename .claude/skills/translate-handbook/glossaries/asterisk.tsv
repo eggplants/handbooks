@@ -1,0 +1,224 @@
+# Asterisk handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## structure and fixed section names
+はじめに	Introduction	README.md; sections Audience / Version / Environment for the examples / Conventions / Reading this book
+対象読者	Audience
+対象バージョン	Version	"based on Asterisk 24.0.0, released on November 5, 2026"
+実行例の環境	Environment for the examples
+表記	Conventions
+読み方	Reading this book
+気をつけること	Things to watch out for	設計で気をつけること = Things to watch out for in the design
+使いどころ	When to use it / When to use them	使いどころと注意 = Uses and cautions
+使い方	How to use it
+書き方	How to write one
+保存先	Where it is stored
+試す	Trying it
+オプション	Options
+動かして確かめていない	was not verified by running it	every page uses this wording
+動かしていないもの:	Not run:
+構成の例（実行していない）	An example layout (not run)	comment in ini blocks
+## part and page titles (SUMMARY.md = H1; keep inline-code spans identical to ja)
+# Command and application pages use "`cmd`: verb in base form"; concept pages use noun or gerund phrases, sentence case.
+第 1 部 イントロダクション	Part 1: Getting started	part
+第 2 部 電話機と外線をつなぐ	Part 2: Connecting phones and outside lines	part
+第 3 部 PBX の機能	Part 3: PBX features	part
+第 4 部 外部システムとの連携	Part 4: Integrating with external systems	part
+第 5 部 運用	Part 5: Operations	part
+付録	Appendix	part
+はじめに	Introduction	README.md
+イントロダクション	Overview	intro/README.md
+Asterisk とはなにか	What Asterisk is	intro/what-is-asterisk.md
+動作環境	System requirements	intro/requirements.md
+アーキテクチャ	Architecture	architecture/README.md
+モジュール: 機能を足し引きする単位	Modules: the units that add and remove features	architecture/modules.md
+ディレクトリとファイル: 設定と音声の置き場所	Directories and files: where configuration and sounds live	architecture/files.md
+リリースの系列とバージョンの選び方	Release series and choosing a version	architecture/versions.md
+Asterisk の導入	Installing Asterisk	install/README.md
+ソースからビルドする	Building from source	install/build.md
+起動と動作の確認	Starting Asterisk and checking that it works	install/start.md
+ディストリビューションのパッケージ	Distribution packages	install/packages.md
+電話機をつなぐ	Connecting phones	pjsip/README.md
+エンドポイント、AOR、認証: 内線を表す三つの設定	Endpoints, AORs, and auths: the three sections that describe an extension	pjsip/objects.md
+登録の確認	Checking registration	pjsip/registration.md
+最初の通話	The first call	pjsip/first-call.md
+テンプレートで設定をまとめる	Sharing settings with templates	pjsip/templates.md
+コーデックの選択	Choosing codecs	pjsip/codecs.md
+証明書と暗号化	Certificates and encryption	secure/README.md
+`ast_tls_cert`: 証明書を作る	`ast_tls_cert`: create certificates	secure/certificates.md
+TLS: シグナリングを暗号化する	TLS: encrypt the signaling	secure/tls.md
+SRTP: 音声を暗号化する	SRTP: encrypt the audio	secure/srtp.md
+ダイヤルプランの基礎	Dialplan basics	dialplan/README.md
+コンテキスト、エクステン、プライオリティ	Contexts, extensions, and priorities	dialplan/syntax.md
+`Answer()` / `Playback()` / `Hangup()`: 最初のダイヤルプラン	`Answer()` / `Playback()` / `Hangup()`: the first dialplan	dialplan/hello-world.md
+`Background()` と `WaitExten()`: ボタンで分岐する	`Background()` and `WaitExten()`: branch on a key press	dialplan/interactive.md
+`Dial()`: 内線に電話をかける	`Dial()`: call an extension	dialplan/dial.md
+変数	Variables	dialplan/variables.md
+パターンマッチング	Pattern matching	dialplan/patterns.md
+`include`: コンテキストを組み合わせる	`include`: combine contexts	dialplan/include.md
+外線との接続	Connecting to outside lines	trunks/README.md
+登録型のトランク	Registration trunks	trunks/registration.md
+IP 認証のトランク	IP-authenticated trunks	trunks/ip-auth.md
+外線発信と着信	Outbound and inbound calls	trunks/routing.md
+NAT の内側にある PBX	A PBX behind NAT	trunks/nat.md
+緊急通報番号	Emergency numbers	trunks/emergency.md
+ボイスメール	Voicemail	voicemail/README.md
+`voicemail.conf`: メールボックスを作る	`voicemail.conf`: create mailboxes	voicemail/conf.md
+`VoiceMail()` と `VoiceMailMain()`: 留守番電話を使う	`VoiceMail()` and `VoiceMailMain()`: use voicemail	voicemail/dialplan.md
+`Directory()`: 名前から内線を探す	`Directory()`: find an extension by name	voicemail/directory.md
+メール通知と保存先	Email notification and storage	voicemail/email-storage.md
+言語と地域の設定	Language and regional settings	i18n/README.md
+音声プロンプトの言語を切り替える	Switching the language of sound prompts	i18n/language.md
+日時と数字の読み上げ	Reading out dates, times, and numbers	i18n/say.md
+ダイヤルプランを深く	More about the dialplan	dialplan-advanced/README.md
+式とダイヤルプラン関数	Expressions and dialplan functions	dialplan-advanced/expressions.md
+`GotoIf()` と `GotoIfTime()`: 条件で分岐する	`GotoIf()` and `GotoIfTime()`: branch on a condition	dialplan-advanced/branching.md
+`Gosub()`: サブルーチンを使う	`Gosub()`: use subroutines	dialplan-advanced/gosub.md
+`Local` チャンネル: 一つの呼び出しを二つに分ける	`Local` channels: split one call into two	dialplan-advanced/local-channels.md
+AstDB: 内蔵のデータベース	AstDB: the built-in database	dialplan-advanced/astdb.md
+保留、パーキング、ページング、会議	Hold, parking, paging, and conferences	features/README.md
+通話中の機能コード	In-call feature codes	features/feature-codes.md
+コールパーキング	Call parking	features/parking.md
+ページング	Paging	features/paging.md
+`ConfBridge()`: 会議室を作る	`ConfBridge()`: create a conference room	features/confbridge.md
+キュー	Queues	queues/README.md
+最初のキュー	The first queue	queues/first-queue.md
+キューメンバーの管理	Managing queue members	queues/members.md
+キューの調整	Tuning a queue	queues/advanced.md
+`queue_log`: キューの統計	`queue_log`: queue statistics	queues/queue-log.md
+デバイスの状態	Device states	device-states/README.md
+ヒントと内線の状態	Hints and extension states	device-states/hints.md
+自動応答	Auto attendant	auto-attendant/README.md
+自動応答を組み立てる	Building an auto attendant	auto-attendant/build.md
+データベース連携	Database integration	database/README.md
+ODBC をつなぐ	Connecting ODBC	database/odbc.md
+`func_odbc`: SQL をダイヤルプラン関数にする	`func_odbc`: turn SQL into dialplan functions	database/func-odbc.md
+リアルタイム設定	Realtime configuration	database/realtime.md
+通話記録とキューのログをデータベースに書く	Writing call records and the queue log to a database	database/cdr.md
+IVR 入門	Introduction to IVR	ivr/README.md
+`CURL()` で外部のサービスを呼ぶ	Calling an external service with `CURL()`	ivr/curl.md
+コールファイルと AMI	Call files and AMI	ami/README.md
+コールファイル: ファイルを置いて発信する	Call files: originate a call by placing a file	ami/call-files.md
+AMI: TCP で PBX を操作する	AMI: control the PBX over TCP	ami/ami.md
+AGI	AGI	agi/README.md
+プロセスと FastAGI	Process AGI and FastAGI	agi/process-and-fastagi.md
+ARI	ARI	ari/README.md
+ARI を有効にして試す	Enabling ARI and trying it	ari/quick-start.md
+Stasis アプリケーションを書く	Writing a Stasis application	ari/stasis-app.md
+WebRTC	WebRTC	webrtc/README.md
+Asterisk を WebRTC に対応させる	Setting up Asterisk for WebRTC	webrtc/config.md
+ログと通話記録	Logs and call records	logging/README.md
+`logger.conf`: ログの出力先と種類	`logger.conf`: log destinations and levels	logging/logger.md
+CDR と CEL: 通話の記録	CDR and CEL: call records	logging/cdr-cel.md
+セキュリティ	Security	security/README.md
+攻撃を受ける入口を絞る	Narrowing the ways in for an attack	security/hardening.md
+ダイヤルプランの落とし穴	Dialplan pitfalls	security/dialplan.md
+旧版からの移行	Migrating from older versions	appendix/migration.md
+設定ファイルの一覧	Configuration files	appendix/config-files.md
+CLI コマンドの早見表	CLI command quick reference	appendix/cli.md
+## vocabulary
+電話機	phone	IP 電話機 = IP phone; ソフトフォン = softphone
+内線	extension	a phone's internal number; 内線の電話機 = internal phone; 内線どうし = between extensions
+エクステン	extension	the dialplan entry (`exten`); written the same as 内線 in English, as in the Asterisk documentation
+外線	outside line	外線発信 = outside calling / calls to outside lines; same as the MikoPBX book
+事業者 / 外線の事業者	provider / outside line provider	ITSP; 事業者の役 = in the role of the provider
+トランク	trunk	登録型 = registration trunk; IP 認証 = IP-authenticated trunk
+登録	registration / register
+居場所	location	Contact; 居場所の台帳 (figure) = ledger of locations
+認証	authentication	the `auth` object is written auth / `auth`
+項目	option	configuration key; in CDR, call files and AMI messages = field
+待ち受ける	listen
+コンテキスト / プライオリティ	context / priority
+ダイヤルプラン	dialplan	one word
+アプリケーション / 関数	application / function	dialplan terms; SayNumber() etc. are applications
+通話 / 呼び出し	call / ringing	鳴らす = ring; 呼び出す = ring, call
+発信 / 着信	outgoing call, call out, originate / incoming call	外へかける・外からかかってくる = outbound / inbound (trunk direction)
+発信者番号	caller ID
+かけてきた人 / かけた側	caller / the calling side
+相手 / かけられた側	the other party / the called party
+応答する	answer	電話に出る = pick up, answer
+切る	hang up	通話が切れる = the call is cut off / ends
+ボタン	key	押す = press; ボタンの入力 = key press, key input; 電話機の転送ボタン = transfer button
+案内 / 音声プロンプト	prompt	会議室・キューの案内 = announcement
+音声 / 音声ファイル	audio (the stream), sound (a file) / sound file
+保留音	music on hold
+読み上げ	read out / read-out
+留守番電話 / ボイスメール	voicemail	メールボックス = mailbox; 新着 = new message; 既読 = heard
+ランプ	lamp	MWI, BLF
+転送	transfer (a call in progress) / forward (cfwd)
+駐車 / パーキングロット / スペース	park / parking lot / space	取り出す = retrieve
+ページング / 放送	paging / page, broadcast
+会議室	conference room	参加者 = participant; 管理者 = administrator
+キュー / 待ち行列	queue / the queue, waiting line (figure)	担当者 = agent; メンバー = member; 一時停止 = pause; 応援 = backup
+ヒント / デバイスの状態 / 内線の状態	hint / device state / extension state
+自動応答	auto attendant	代表番号 = main number; 受付 = reception
+窓口 (AMI, AGI, ARI)	interface
+入口	way in	攻撃を受ける入口 = the ways in for an attack
+命令 / 出来事	command / event	AMI Action / Event
+リアルタイム設定	realtime configuration	リアルタイムで = in real time
+通話記録	call record	CDR = call detail record; CEL = channel event logging
+書き出し先 / 出力先	destination
+区間	leg	encryption per leg
+反映する	apply / take effect	読み直す = reread; 再読み込み = reload
+設定ファイル / サンプル	configuration file / sample
+終了コード	exit status
+総当たり	brute force
+不正利用 / トール詐欺	fraudulent use / toll fraud
+検証用の環境 / 本書の環境	the test environment / the environment of this book
+alice、bob、carol	alice, bob, carol	lowercase, not code; avoid starting a sentence with them; possessive alice's is fine mid-sentence
+## placeholders written in Japanese inside inline code
+[名前]	[name]
+項目 = 値	option = value
+#include ファイル名	#include filename
+exten => 番号,プライオリティ,アプリケーション(引数)	exten => number,priority,application(arguments)
+n(名前)	n(name)
+Dial(宛先[&宛先...],タイムアウト,オプション)	Dial(destination[&destination...],timeout,options)
+Goto(コンテキスト,エクステン,プライオリティ)	Goto(context,extension,priority)
+${名前} / Set(名前=値)	${name} / Set(name=value)
+${関数(引数)} / Set(関数名(引数)=値)	${FUNCTION(arguments)} / Set(FUNCTION(arguments)=value)
+GotoIf(式?真のとき:偽のとき)	GotoIf(expression?if-true:if-false)
+GotoIfTime(時間,曜日,日,月?真のとき:偽のとき)	GotoIfTime(times,weekdays,mdays,months?if-true:if-false)
+Gosub(コンテキスト,エクステン,プライオリティ(引数,...))	Gosub(context,extension,priority(arguments,...))
+ファミリー/キー	family/key
+番号 => パスワード,名前,メールアドレス	number => password,name,email
+番号@コンテキスト	number@context
+Directory(ボイスメールのコンテキスト,ダイヤルプランのコンテキスト,オプション)	Directory(voicemail-context,dialplan-context,options)
+SayUnixTime(時刻,タイムゾーン,書式)	SayUnixTime(time,timezone,format)
+Queue(キューの名前,オプション,URL,アナウンスの上書き,待つ秒数)	Queue(queue,options,URL,announce-override,timeout)
+インターフェース,ペナルティ,表示名	interface,penalty,display-name
+<インターフェース> / <キュー> / <理由>	<interface> / <queue> / <reason>
+ConfBridge(会議室の名前,会議室のプロファイル,参加者のプロファイル,メニュー)	ConfBridge(conference,bridge-profile,user-profile,menu)
+Record(ファイル名.形式,無音の許容秒数,最大の秒数,オプション)	Record(filename.format,silence,maxduration,options)
+Read(変数,案内,桁数,オプション,試行の回数,待つ秒数)	Read(variable,prompt,maxdigits,options,attempts,timeout)
+ODBC_名前(引数)	ODBC_NAME(arguments)
+alias 項目名 => 列名	alias field => column
+AGI(スクリプト名) / AGI(agi://ホスト:ポート/名前)	AGI(script) / AGI(agi://host:port/name)
+Stasis(アプリ名)	Stasis(app-name)
+api_key=ユーザー名:パスワード	api_key=username:password
+出力先 => [フォーマッター]レベル,レベル,...	destination => [formatter]level,level,...
+core show application アプリ名 / core show function 関数名	core show application name / core show function name
+exten => 内線の番号,hint,デバイス / Custom:名前	exten => extension-number,hint,device / Custom:name
+## Japanese in code blocks (class 2: translated in the dialplan line and in the log output as a pair)
+alice が 603 をダイヤルした	alice dialed 603	dialplan/hello-world.md
+この行は、verbose のレベルが 1 以上なら表示される	This line appears when the verbose level is 1 or higher
+1 が押された / 無効な入力 / 時間切れ	1 was pressed / invalid input / timed out	dialplan/interactive.md
+services の 601 / internal の 601	601 in services / 601 in internal	dialplan/include.md; the `dialplan show` line is padded by bytes, so the padding was widened by 1 space to keep the line 86 bytes
+acme から ${EXTEN}、発信者は ${CALLERID(num)}	${EXTEN} from acme, caller ${CALLERID(num)}	trunks; output "5550123 from acme, caller acme"
+未知の番号 / 緊急通報の試験	unknown number / emergency call test
+yes の枝 / no の枝	yes branch / no branch
+いまは営業時間内 / いまは営業時間外	within business hours now / outside business hours now
+サブルーチン: / 戻り値は	subroutine: / return value is
+Local の向こう側で ${EXTEN} を実行	Running ${EXTEN} on the far side of Local
+読む: / 存在: / 別のキー: / 消したあと: / 転送先	read: / exists: / other key: / after delete: / forward to	dialplan-advanced/astdb.md
+営業へ / サポートへ / 受付へ	to sales / to support / to reception	auto-attendant/build.md
+Acme 商事 / Example 株式会社 / テスト商店	Acme Trading / Example Inc. / Test Shop	database/*; sample customer names
+既知: / 未知: / 安全: / 危険: / 登録した:	known: / unknown: / safe: / unsafe: / registered:	database/func-odbc.md
+口座番号 / 応答 / 残高 / 名前	account / response / balance / name	ivr/curl.md
+Stasis の結果:	Stasis result:
+alice が書き足した行	a line that alice added	install/build.md
+; 行末のコメント / （書式の例）	; a comment at the end of the line / (an example of the format)
+; 緊急通報。番号をそのまま事業者へ渡す	; Emergency calls. Pass the number to the provider as it is
+; /etc/asterisk/pjsip_wizard.conf に足す	; Add to /etc/asterisk/pjsip_wizard.conf
+## decisions made while translating
+# The English pages are assembled from prose sources with @@CODE n placeholders (refs/asterisk-en, not committed), so code blocks are copied from ja by a script.
+# trunks/emergency.md: "(in Japan)" was added after "110 and 119".
+# i18n: 読み上げの関数 is rendered as "applications" (SayNumber() and the others are applications).
+# Figures: labels shortened to fit; directories and pbx-overview have one label split into two lines.
