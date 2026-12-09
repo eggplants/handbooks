@@ -34,6 +34,16 @@ mise run build
 mise run preview
 ```
 
+### Generate a new handbook
+
+```bash
+claude --model sonnet --advisor opus
+```
+
+```txt
+/create-handbook-auto ripgrep / https://github.com/BurntSushi/ripgrep v14 / https://example.com/docs
+```
+
 ## License
 
 The handbooks in [`books/`](books/), their text and figures, are licensed under
