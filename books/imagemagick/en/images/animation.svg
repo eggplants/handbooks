@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Optimizing an animated GIF</title>
+  <desc id="desc">When an animation made of complete frames is optimized with -layers optimize, only the first frame stays whole. Each later frame keeps only the part that differs from the previous frame, together with its position.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,"Noto Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#2f64c0}
+    .green{fill:#23805a}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .box{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .boxb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .boxg{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .boxy{fill:#fff1c2;stroke:#d9a43a;stroke-width:2.5}
+    .dash{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:9 7}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <symbol id="photo" viewBox="0 0 56 42">
+      <rect x="1" y="1" width="54" height="40" rx="5" fill="#dce9ff" stroke="#9db8e0" stroke-width="2"/>
+      <circle cx="40" cy="13" r="6" fill="#ffd23f"/>
+      <path d="M2 36V30L16 19L26 27L35 21L54 33V36Q54 40 50 40H6Q2 40 2 36Z" fill="#6fb37e"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 40 52">
+      <path d="M4 4a3 3 0 0 1 3-3h19l12 12v35a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffffff" stroke="#b9b9b9" stroke-width="2.5"/>
+      <path d="M26 1v12h12" fill="#ececec" stroke="#b9b9b9" stroke-width="2.5"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+  <text class="t b" x="360" y="34" font-size="16" text-anchor="middle">After optimizing, each frame holds only its difference from the previous frame</text>
+  <text class="t mute" x="36" y="80" font-size="13" text-anchor="start">Complete</text>
+  <text class="t mute" x="36" y="98" font-size="13" text-anchor="start">frames</text>
+  <rect class="box" x="130" y="54" width="150" height="90" rx="8"/>
+  <circle cx="158" cy="99" r="12" fill="#3f7bdc"/>
+  <text class="t mute" x="205.0" y="166" font-size="13" text-anchor="middle">Frame 1</text>
+  <rect class="box" x="320" y="54" width="150" height="90" rx="8"/>
+  <circle cx="390" cy="99" r="12" fill="#3f7bdc"/>
+  <text class="t mute" x="395.0" y="166" font-size="13" text-anchor="middle">Frame 2</text>
+  <rect class="box" x="510" y="54" width="150" height="90" rx="8"/>
+  <circle cx="622" cy="99" r="12" fill="#3f7bdc"/>
+  <text class="t mute" x="585.0" y="166" font-size="13" text-anchor="middle">Frame 3</text>
+  <text class="t mute" x="36" y="196" font-size="13" text-anchor="start">Optimized</text>
+  <text class="t mute" x="36" y="214" font-size="13" text-anchor="start">(diffs only)</text>
+  <rect class="box" x="130" y="170" width="150" height="90" rx="8"/>
+  <circle cx="158" cy="215" r="12" fill="#3f7bdc"/>
+  <text class="t mute" x="205.0" y="282" font-size="13" text-anchor="middle">Whole (frame 1)</text>
+  <rect class="box" x="320" y="170" width="150" height="90" rx="8" style="stroke-dasharray:6 6;stroke:#d8d8d8"/>
+  <rect class="boxb" x="363" y="197" width="54" height="36" rx="6"/>
+  <circle cx="390" cy="215" r="12" fill="#3f7bdc"/>
+  <text class="t mute" x="395" y="282" font-size="13" text-anchor="middle">Difference + position</text>
+  <rect class="box" x="510" y="170" width="150" height="90" rx="8" style="stroke-dasharray:6 6;stroke:#d8d8d8"/>
+  <rect class="boxb" x="595" y="197" width="54" height="36" rx="6"/>
+  <circle cx="622" cy="215" r="12" fill="#3f7bdc"/>
+  <text class="t mute" x="585" y="282" font-size="13" text-anchor="middle">Difference + position</text>
+</svg>
