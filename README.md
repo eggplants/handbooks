@@ -12,6 +12,7 @@
 | [gawk handbook](books/gawk/) | [savannah.gnu.org/projects/gawk](https://savannah.gnu.org/projects/gawk) |
 | [ghq handbook](books/ghq/) | [x-motemen/ghq](https://github.com/x-motemen/ghq) |
 | [GnuPG handbook](books/gnupg/) | [gpg/gnupg](https://github.com/gpg/gnupg) |
+| [ImageMagick handbook](books/imagemagick/) | [ImageMagick/ImageMagick](https://github.com/ImageMagick/ImageMagick) |
 | [Kubernetes handbook](books/kubernetes/) | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) |
 | [MikoPBX handbook](books/mikopbx/) | [mikopbx/Core](https://github.com/mikopbx/Core) |
 | [mise handbook](books/mise/) | [jdx/mise](https://github.com/jdx/mise) |
