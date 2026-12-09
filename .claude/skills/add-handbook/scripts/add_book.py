@@ -56,7 +56,7 @@ def book_json(title: str, oss_name: str, oss_url: str) -> str:
         "title": title,
         "description": f"Unofficial {oss_name} Handbook",
         "language": "en",
-        "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+        "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
         "pluginsConfig": {"handbooks": {"project": oss_url}},
         "styles": {"website": "styles/website.css"},
     }

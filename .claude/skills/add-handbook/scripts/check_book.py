@@ -67,8 +67,8 @@ TOKEN_RE = re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 PLACEHOLDER_RE = re.compile(r"__[A-Z_]+__")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-# the plugins every handbook needs: search in Japanese, the language menu, and the site
-REQUIRED_PLUGINS = ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"]
+# the plugins every handbook needs: search in Japanese, the language menu, the site, and the PDF
+REQUIRED_PLUGINS = ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"]
 
 
 @dataclass
