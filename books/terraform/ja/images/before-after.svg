@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" width="720" height="336" role="img" aria-labelledby="title desc">
+  <title id="title">画面の操作で作る場合と、設定ファイルから作る場合</title>
+  <desc id="desc">画面の操作で作ると、作ったものの記録が人の記憶にしか残らない。設定ファイルに書いて Terraform で作ると、作ったものが状態として記録される。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="332" rx="20"/>
+  <rect class="white" x="14" y="14" width="332" height="308" rx="16"/>
+  <rect class="white" x="374" y="14" width="332" height="308" rx="16"/>
+  <text class="t b" x="180" y="46" font-size="19" text-anchor="middle">画面の操作で作る</text>
+  <text class="t b" x="540" y="46" font-size="19" text-anchor="middle">ファイルに書いて作る</text>
+  <circle class="white" cx="96" cy="104" r="26"/>
+  <text class="t b" x="96" y="111" font-size="20" text-anchor="middle">人</text>
+  <text class="t" x="136" y="110" font-size="15" text-anchor="start">画面を一つずつ操作する</text>
+  <rect class="white" x="26" y="176" width="96" height="42" rx="14"/>
+  <text class="t" x="74.0" y="201.9" font-size="14" text-anchor="middle">サーバー</text>
+  <path class="arrow" d="M96 132L74 172"/>
+  <rect class="white" x="132" y="176" width="96" height="42" rx="14"/>
+  <text class="t" x="180.0" y="201.9" font-size="14" text-anchor="middle">ネットワーク</text>
+  <path class="arrow" d="M96 132L180 172"/>
+  <rect class="white" x="238" y="176" width="96" height="42" rx="14"/>
+  <text class="t" x="286.0" y="201.9" font-size="14" text-anchor="middle">ディスク</text>
+  <path class="arrow" d="M96 132L286 172"/>
+  <path class="dash" d="M180 222V244"/>
+  <rect class="sred" x="26" y="246" width="308" height="62" rx="14"/>
+  <text class="t b" x="180.0" y="273.0" font-size="17" text-anchor="middle">作ったものの記録</text>
+  <text class="t mute" x="180.0" y="295.0" font-size="14" text-anchor="middle">人の記憶にしか残らない</text>
+  <path class="paper" d="M392 80a8 8 0 0 1 8-8h32l14 14v46a8 8 0 0 1-8 8h-38a8 8 0 0 1-8-8z"/>
+  <rect x="406" y="94" width="26" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="406" y="105" width="14" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="406" y="115" width="26" height="8" rx="4" fill="#d6e2f0"/>
+  <text class="t mute" x="419" y="162" font-size="14" text-anchor="middle">設定ファイル</text>
+  <path class="arrow" d="M454 106L510 106"/>
+  <rect class="sblue" x="514" y="78" width="164" height="56" rx="14"/>
+  <text class="t m b" x="596.0" y="112.3" font-size="18" text-anchor="middle">terraform</text>
+  <rect class="white" x="386" y="182" width="96" height="42" rx="14"/>
+  <text class="t" x="434.0" y="207.9" font-size="14" text-anchor="middle">サーバー</text>
+  <path class="arrow" d="M596 138L434 178"/>
+  <rect class="white" x="492" y="182" width="96" height="42" rx="14"/>
+  <text class="t" x="540.0" y="207.9" font-size="14" text-anchor="middle">ネットワーク</text>
+  <path class="arrow" d="M596 138L540 178"/>
+  <rect class="white" x="598" y="182" width="96" height="42" rx="14"/>
+  <text class="t" x="646.0" y="207.9" font-size="14" text-anchor="middle">ディスク</text>
+  <path class="arrow" d="M596 138L646 178"/>
+  <path class="line" d="M434 224V236"/>
+  <path class="line" d="M540 224V236"/>
+  <path class="line" d="M646 224V236"/>
+  <path class="line" d="M434 236H646"/>
+  <path class="syellow" d="M398 261v34a26.0 11 0 0 0 52 0v-34a26.0 11 0 0 0 -52 0z"/>
+  <ellipse class="syellow" cx="424.0" cy="261" rx="26.0" ry="11"/>
+  <path class="arrow" d="M434 236L428 248"/>
+  <text class="t b" x="468" y="276" font-size="17" text-anchor="start">状態</text>
+  <text class="t mute" x="468" y="298" font-size="14" text-anchor="start">作ったものの記録</text>
+</svg>

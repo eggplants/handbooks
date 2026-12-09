@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">設定言語、コア、プロバイダー</title>
+  <desc id="desc">設定言語で書いた設定を、コアが計画にして、プロバイダーが外の世界に反映する流れ。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="266" rx="20"/>
+  <path class="paper" d="M40 64a8 8 0 0 1 8-8h42l14 14v60a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z"/>
+  <rect x="54" y="78" width="36" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="54" y="90" width="24" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="54" y="101" width="36" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="54" y="112" width="24" height="8" rx="4" fill="#d6e2f0"/>
+  <text class="t b" x="72" y="168" font-size="17" text-anchor="middle">設定言語</text>
+  <text class="t mute" x="72" y="192" font-size="14" text-anchor="middle">HCL で書く</text>
+  <path class="arrow" d="M112 98L184 98"/>
+  <text class="t mute" x="148" y="86" font-size="14" text-anchor="middle">読む</text>
+  <rect class="sblue" x="190" y="46" width="190" height="150" rx="14"/>
+  <text class="t b" x="285" y="78" font-size="20" text-anchor="middle">コア</text>
+  <text class="t" x="285" y="112" font-size="15" text-anchor="middle">設定と状態を読む</text>
+  <text class="t" x="285" y="138" font-size="15" text-anchor="middle">依存関係を解く</text>
+  <text class="t" x="285" y="164" font-size="15" text-anchor="middle">計画を立てて実行する</text>
+  <rect class="sgreen" x="452" y="46" width="124" height="70" rx="14"/>
+  <text class="t b" x="514.0" y="76" font-size="16" text-anchor="middle">プロバイダー</text>
+  <text class="t mute" x="514.0" y="98" font-size="14" text-anchor="middle">local</text>
+  <rect class="sgreen" x="452" y="126" width="124" height="70" rx="14"/>
+  <text class="t b" x="514.0" y="156" font-size="16" text-anchor="middle">プロバイダー</text>
+  <text class="t mute" x="514.0" y="178" font-size="14" text-anchor="middle">random</text>
+  <path class="arrow" d="M384 90L448 80"/>
+  <path class="arrow" d="M384 150L448 160"/>
+  <text class="t mute m" x="416" y="122" font-size="14" text-anchor="middle">gRPC</text>
+  <circle class="cloud" cx="634" cy="122" r="17"/>
+  <circle class="cloud" cx="656" cy="110" r="23"/>
+  <circle class="cloud" cx="679" cy="122" r="17"/>
+  <rect class="cloud" x="634" y="120" width="45" height="19"/>
+  <text class="t b" x="656" y="176" font-size="17" text-anchor="middle">外の世界</text>
+  <text class="t mute" x="656" y="200" font-size="14" text-anchor="middle">ファイル、API</text>
+  <path class="arrow" d="M580 82L608 100"/>
+  <path class="arrow" d="M580 162L608 128"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">設定、状態、実際のリソース</title>
+  <desc id="desc">設定ファイル、状態、実際のリソースの三角形。plan は、設定と状態を比べ、状態と実際のリソースの差も確かめて、計画を作る。apply は、実際のリソースを変えて、状態を更新する。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="356" rx="20"/>
+  <rect class="white" x="250" y="24" width="220" height="76" rx="14"/>
+  <text class="t b" x="360.0" y="56" font-size="18" text-anchor="middle">設定ファイル</text>
+  <text class="t mute" x="360.0" y="78" font-size="14" text-anchor="middle">あるべき姿</text>
+  <rect class="syellow" x="30" y="252" width="220" height="76" rx="14"/>
+  <text class="t b" x="140.0" y="284" font-size="18" text-anchor="middle">状態</text>
+  <text class="t mute" x="140.0" y="306" font-size="14" text-anchor="middle">前回の apply の結果</text>
+  <rect class="white" x="470" y="252" width="220" height="76" rx="14"/>
+  <text class="t b" x="580.0" y="284" font-size="18" text-anchor="middle">実際のリソース</text>
+  <text class="t mute" x="580.0" y="306" font-size="14" text-anchor="middle">いまの姿</text>
+  <path class="arrowb" d="M300 104L190 246"/>
+  <text class="t blue b" x="222" y="162" font-size="15" text-anchor="end">plan: 比べる</text>
+  <path class="arrowb" d="M466 274L254 274"/>
+  <text class="t blue b" x="360" y="264" font-size="15" text-anchor="middle">plan: 確かめる</text>
+  <path class="arrowg" d="M466 308L254 308"/>
+  <text class="t green b" x="360" y="334" font-size="15" text-anchor="middle">apply: 結果を記録する</text>
+  <path class="arrowg" d="M420 104L530 246"/>
+  <text class="t green b" x="486" y="162" font-size="15" text-anchor="start">apply: 実際のものを変える</text>
+</svg>

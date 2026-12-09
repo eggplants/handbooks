@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="title desc">
+  <title id="title">count と for_each の違い</title>
+  <desc id="desc">count は番号 0、1、2 でインスタンスを区別し、for_each はキーの名前で区別する。先頭の要素を消すと、count では残りの番号がずれ、for_each では消した要素だけが対象になる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="368" rx="20"/>
+  <rect class="white" x="14" y="14" width="342" height="346" rx="16"/>
+  <rect class="white" x="364" y="14" width="342" height="346" rx="16"/>
+  <text class="t m b" x="185" y="46" font-size="20" text-anchor="middle">count</text>
+  <text class="t m b" x="535" y="46" font-size="20" text-anchor="middle">for_each</text>
+  <rect class="white" x="27" y="66" width="100" height="56" rx="14"/>
+  <text class="t m b" x="77.0" y="88" font-size="15" text-anchor="middle">[0]</text>
+  <text class="t mute" x="77.0" y="111" font-size="15" text-anchor="middle">alpha</text>
+  <rect class="white" x="135" y="66" width="100" height="56" rx="14"/>
+  <text class="t m b" x="185.0" y="88" font-size="15" text-anchor="middle">[1]</text>
+  <text class="t mute" x="185.0" y="111" font-size="15" text-anchor="middle">beta</text>
+  <rect class="white" x="243" y="66" width="100" height="56" rx="14"/>
+  <text class="t m b" x="293.0" y="88" font-size="15" text-anchor="middle">[2]</text>
+  <text class="t mute" x="293.0" y="111" font-size="15" text-anchor="middle">gamma</text>
+  <text class="t b" x="185" y="156" font-size="15" text-anchor="middle">先頭の alpha を消す</text>
+  <path class="arrow" d="M185 164L185 190"/>
+  <rect class="sblue" x="27" y="198" width="100" height="56" rx="14"/>
+  <text class="t m b" x="77.0" y="220" font-size="15" text-anchor="middle">[0]</text>
+  <text class="t mute" x="77.0" y="241" font-size="13" text-anchor="middle">alpha → beta</text>
+  <rect class="sblue" x="135" y="198" width="100" height="56" rx="14"/>
+  <text class="t m b" x="185.0" y="220" font-size="15" text-anchor="middle">[1]</text>
+  <text class="t mute" x="185.0" y="241" font-size="13" text-anchor="middle">beta → gamma</text>
+  <rect class="sred" x="243" y="198" width="100" height="56" rx="14"/>
+  <text class="t m b" x="293.0" y="220" font-size="15" text-anchor="middle">[2]</text>
+  <text class="t mute" x="293.0" y="241" font-size="13" text-anchor="middle">gamma → なし</text>
+  <text class="t" x="185" y="290" font-size="15" text-anchor="middle">番号がずれて、[0] と [1] が書き換わる</text>
+  <text class="t" x="185" y="314" font-size="15" text-anchor="middle">末尾の [2] が削除される</text>
+  <text class="t mute" x="185" y="342" font-size="14" text-anchor="middle">関係のない要素にも影響が出る</text>
+  <rect class="white" x="377" y="66" width="100" height="56" rx="14"/>
+  <text class="t m b" x="427.0" y="88" font-size="14" text-anchor="middle">"alpha"</text>
+  <text class="t mute" x="427.0" y="111" font-size="15" text-anchor="middle">alpha</text>
+  <rect class="white" x="485" y="66" width="100" height="56" rx="14"/>
+  <text class="t m b" x="535.0" y="88" font-size="14" text-anchor="middle">"beta"</text>
+  <text class="t mute" x="535.0" y="111" font-size="15" text-anchor="middle">beta</text>
+  <rect class="white" x="593" y="66" width="100" height="56" rx="14"/>
+  <text class="t m b" x="643.0" y="88" font-size="14" text-anchor="middle">"gamma"</text>
+  <text class="t mute" x="643.0" y="111" font-size="15" text-anchor="middle">gamma</text>
+  <text class="t b" x="535" y="156" font-size="15" text-anchor="middle">先頭の alpha を消す</text>
+  <path class="arrow" d="M535 164L535 190"/>
+  <rect class="sred" x="377" y="198" width="100" height="56" rx="14"/>
+  <text class="t m b" x="427.0" y="220" font-size="14" text-anchor="middle">"alpha"</text>
+  <text class="t mute" x="427.0" y="241" font-size="13" text-anchor="middle">alpha → なし</text>
+  <rect class="white" x="485" y="198" width="100" height="56" rx="14"/>
+  <text class="t m b" x="535.0" y="220" font-size="14" text-anchor="middle">"beta"</text>
+  <text class="t mute" x="535.0" y="241" font-size="13" text-anchor="middle">そのまま</text>
+  <rect class="white" x="593" y="198" width="100" height="56" rx="14"/>
+  <text class="t m b" x="643.0" y="220" font-size="14" text-anchor="middle">"gamma"</text>
+  <text class="t mute" x="643.0" y="241" font-size="13" text-anchor="middle">そのまま</text>
+  <text class="t" x="535" y="290" font-size="15" text-anchor="middle">消した alpha だけが削除される</text>
+  <text class="t" x="535" y="314" font-size="15" text-anchor="middle">ほかの要素は、そのまま</text>
+  <text class="t mute" x="535" y="342" font-size="14" text-anchor="middle">キーで区別するので、位置は関係しない</text>
+</svg>

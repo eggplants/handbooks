@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">ロックファイルと init</title>
+  <desc id="desc">バージョン制約が許す範囲の中から init がバージョンを選び、ロックファイルに記録する。次回以降の init は、ロックファイルのバージョンを使う。-upgrade を付けたときだけ、選び直す。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="336" rx="20"/>
+  <text class="t b" x="24" y="36" font-size="16" text-anchor="start">バージョン制約: ~&gt; 3.8（3.8.1 も 3.9.1 も許す）</text>
+  <rect class="white" x="24" y="58" width="226" height="76" rx="14"/>
+  <text class="t b" x="137.0" y="88" font-size="16" text-anchor="middle">最初の init</text>
+  <text class="t mute" x="137.0" y="110" font-size="14" text-anchor="middle">ロックファイルなし</text>
+  <path class="arrow" d="M254 96L290 96"/>
+  <rect class="white" x="294" y="58" width="220" height="76" rx="14"/>
+  <text class="t b" x="404.0" y="101.6" font-size="16" text-anchor="middle">その時点の最新を選ぶ</text>
+  <path class="arrow" d="M518 96L556 96"/>
+  <path class="paper" d="M560 70a8 8 0 0 1 8-8h28l14 14v46a8 8 0 0 1-8 8h-34a8 8 0 0 1-8-8z"/>
+  <rect x="574" y="84" width="22" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="574" y="95" width="10" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="574" y="105" width="22" height="8" rx="4" fill="#d6e2f0"/>
+  <text class="t m b" x="624" y="92" font-size="18" text-anchor="start">3.8.1</text>
+  <text class="t mute" x="624" y="114" font-size="14" text-anchor="start">記録</text>
+  <rect class="white" x="24" y="150" width="226" height="76" rx="14"/>
+  <text class="t b" x="137.0" y="180" font-size="16" text-anchor="middle">3.9.1 が出たあとの init</text>
+  <text class="t mute" x="137.0" y="202" font-size="14" text-anchor="middle">ロックファイルあり</text>
+  <path class="arrow" d="M254 188L290 188"/>
+  <rect class="white" x="294" y="150" width="220" height="76" rx="14"/>
+  <text class="t b" x="404.0" y="193.6" font-size="16" text-anchor="middle">記録されたバージョンを使う</text>
+  <path class="arrow" d="M518 188L556 188"/>
+  <path class="paper" d="M560 162a8 8 0 0 1 8-8h28l14 14v46a8 8 0 0 1-8 8h-34a8 8 0 0 1-8-8z"/>
+  <rect x="574" y="176" width="22" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="574" y="187" width="10" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="574" y="197" width="22" height="8" rx="4" fill="#d6e2f0"/>
+  <text class="t m b" x="624" y="184" font-size="18" text-anchor="start">3.8.1</text>
+  <text class="t mute" x="624" y="206" font-size="14" text-anchor="start">記録</text>
+  <rect class="white" x="24" y="242" width="226" height="76" rx="14"/>
+  <text class="t b" x="137.0" y="272" font-size="16" text-anchor="middle">init -upgrade</text>
+  <text class="t mute" x="137.0" y="294" font-size="14" text-anchor="middle">選び直しを頼む</text>
+  <path class="arrow" d="M254 280L290 280"/>
+  <rect class="sblue" x="294" y="242" width="220" height="76" rx="14"/>
+  <text class="t b" x="404.0" y="285.6" font-size="16" text-anchor="middle">許す範囲の最新を選ぶ</text>
+  <path class="arrowb" d="M518 280L556 280"/>
+  <path class="paper" d="M560 254a8 8 0 0 1 8-8h28l14 14v46a8 8 0 0 1-8 8h-34a8 8 0 0 1-8-8z"/>
+  <rect x="574" y="268" width="22" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="574" y="279" width="10" height="8" rx="4" fill="#d6e2f0"/>
+  <rect x="574" y="289" width="22" height="8" rx="4" fill="#d6e2f0"/>
+  <text class="t blue m b" x="624" y="276" font-size="18" text-anchor="start">3.9.1</text>
+  <text class="t mute" x="624" y="298" font-size="14" text-anchor="start">書き換え</text>
+</svg>

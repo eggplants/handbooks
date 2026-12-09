@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">ルートモジュールと子モジュール</title>
+  <desc id="desc">ルートモジュールが、二つの module ブロックで子モジュールを呼び出す。呼び出しごとに入力変数の値を渡し、出力値を受け取る。同じモジュールを、別の値で二度使える。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="346" rx="20"/>
+  <rect class="white" x="24" y="20" width="672" height="118" rx="14"/>
+  <text class="t b" x="44" y="48" font-size="17" text-anchor="start">ルートモジュール</text>
+  <text class="t mute" x="190" y="48" font-size="14" text-anchor="start">（terraform を実行するディレクトリ）</text>
+  <rect class="sblue" x="60" y="66" width="280" height="56" rx="14"/>
+  <text class="t m b" x="200.0" y="99.6" font-size="16" text-anchor="middle">module "alice"</text>
+  <rect class="sblue" x="380" y="66" width="280" height="56" rx="14"/>
+  <text class="t m b" x="520.0" y="99.6" font-size="16" text-anchor="middle">module "bob"</text>
+  <path class="arrow" d="M150 142L150 206"/>
+  <path class="arrowg" d="M250 206L250 142"/>
+  <path class="arrow" d="M470 142L470 206"/>
+  <path class="arrowg" d="M570 206L570 142"/>
+  <text class="t mute m" x="66" y="176" font-size="13" text-anchor="start">name = "Alice"</text>
+  <text class="t mute m" x="386" y="176" font-size="13" text-anchor="start">name = "Bob"</text>
+  <text class="t mute m" x="386" y="194" font-size="13" text-anchor="start">prefix = "Hi"</text>
+  <text class="t green m" x="264" y="178" font-size="13" text-anchor="start">message</text>
+  <text class="t green m" x="584" y="178" font-size="13" text-anchor="start">message</text>
+  <rect class="white" x="60" y="210" width="280" height="96" rx="14"/>
+  <rect class="white" x="380" y="210" width="280" height="96" rx="14"/>
+  <text class="t b" x="200" y="240" font-size="16" text-anchor="middle">子モジュール</text>
+  <text class="t m" x="200" y="266" font-size="14" text-anchor="middle">./modules/greeting</text>
+  <text class="t mute" x="200" y="290" font-size="14" text-anchor="middle">入力変数 → リソース → 出力値</text>
+  <text class="t b" x="520" y="240" font-size="16" text-anchor="middle">子モジュール</text>
+  <text class="t m" x="520" y="266" font-size="14" text-anchor="middle">./modules/greeting</text>
+  <text class="t mute" x="520" y="290" font-size="14" text-anchor="middle">入力変数 → リソース → 出力値</text>
+  <text class="t mute" x="360" y="334" font-size="15" text-anchor="middle">同じ source を、別の値で二度呼び出している</text>
+</svg>

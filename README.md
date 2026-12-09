@@ -19,6 +19,7 @@
 | [ripgrep handbook](books/ripgrep/) | [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep) |
 | [sed handbook](books/sed/) | [GNU sed](https://www.gnu.org/software/sed/) |
 | [tailscale handbook](books/tailscale/) | [tailscale/tailscale](https://github.com/tailscale/tailscale) |
+| [Terraform handbook](books/terraform/) | [hashicorp/terraform](https://github.com/hashicorp/terraform) |
 | [yt-dlp handbook](books/yt-dlp/) | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
 <!-- handbooks:end -->
 
