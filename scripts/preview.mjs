@@ -22,6 +22,7 @@ const TYPES = {
   ".woff2": "font/woff2",
   ".ttf": "font/ttf",
   ".eot": "application/vnd.ms-fontobject",
+  ".pdf": "application/pdf",
 };
 
 if (!fs.existsSync(path.join(root, "index.html"))) {

@@ -2,7 +2,7 @@
   "title": "MikoPBX handbook",
   "description": "Unofficial MikoPBX Handbook",
   "language": "en",
-  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/mikopbx/Core"

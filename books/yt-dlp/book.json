@@ -2,7 +2,7 @@
   "title": "yt-dlp handbook",
   "description": "Unofficial yt-dlp Handbook",
   "language": "en",
-  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/yt-dlp/yt-dlp"

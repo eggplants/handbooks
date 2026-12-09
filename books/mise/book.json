@@ -2,7 +2,7 @@
   "title": "mise handbook",
   "description": "Unofficial mise Handbook",
   "language": "en",
-  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/jdx/mise"

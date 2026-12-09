@@ -2,7 +2,7 @@
   "title": "coreutils handbook",
   "description": "Unofficial coreutils Handbook",
   "language": "en",
-  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks"],
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/coreutils/coreutils"

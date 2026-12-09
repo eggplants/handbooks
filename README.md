@@ -38,3 +38,10 @@ mise run preview
 
 The handbooks in [`books/`](books/), their text and figures, are licensed under
 [CC BY 4.0](LICENSE).
+
+The build typesets the Japanese handbooks into PDFs with
+[honkit-plugin-minitype](https://github.com/eggplants/honkit-plugin-minitype).
+[minitype](https://typeset.jp), which it runs, is licensed under
+[PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0):
+using it for a commercial purpose needs the permission of its author. That
+license does not apply to the PDFs it writes.
