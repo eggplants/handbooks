@@ -8,7 +8,7 @@ $ magick -list format | grep -E '^ *(WEBP|AVIF)\*? ' | cut -c1-90
      WEBP* rw+   WebP Image Format (libwebp 1.3.2 [020F])
 ```
 
-## 同じ品質で比べる
+## 同じ絵で比べる
 
 同じ絵を、JPEG、WebP、AVIF に書き出して、大きさと、元との近さ（PSNR）を並べる。
 
