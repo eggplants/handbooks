@@ -69,13 +69,11 @@ $ pnpm install --frozen-lockfile && rumdl check . && node scripts/build.mjs
 
 ## 5. 共有の部分で見つかった問題
 
-英語版を足すと、共有の部分の問題が表に出る。今回の実行で見つかったもの（修正は `fix-english-edition-infra` ブランチ）。
+英語版を足すと、共有の部分の問題が表に出ることがある。いま分かっているものは次のとおり。
 
-- 英語版の検索が壊れる: gitbook-plugin-search-pro が、索引を全言語で一つの変数に持つ。HonKit は言語を並列に作るので、同じ URL のページが上書きし合い、`ja/` と `en/` の `search_plus_index.json` がバイト単位で同一になる。`pnpm patch` で、索引を `this.output.root()` ごとに分けて直す。
-- サイドバーの英語の題名が `…` で切れる: テーマの `white-space: nowrap`。`plugins/handbooks` の CSS で `white-space: normal` にする。
 - ja の表のセルの `\|` が HonKit で壊れる: `check_translation.py` が `table-pipe`（ソース）と `tables`（`--built`）で見つける。
 
-担当者はこれらを直さず、報告に書く。直すかどうかは、ユーザーが決める。
+担当者はこうした問題を直さず、報告に書く。直すかどうかは、ユーザーが決める。
 
 ## 6. 終わったら
 
