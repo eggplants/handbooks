@@ -11,6 +11,7 @@
     "gitbook-plugin-search-pro": "^2.0.2",
     "honkit": "^8.1.0",
     "honkit-plugin-handbooks": "link:plugins/handbooks",
-    "honkit-plugin-lang-switch": "link:plugins/lang-switch"
+    "honkit-plugin-lang-switch": "link:plugins/lang-switch",
+    "honkit-plugin-minitype": "^0.0.1"
   }
 }

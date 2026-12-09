@@ -1,4 +1,11 @@
+# minitype (honkit-plugin-minitype) keeps its font cache in SQLite, so
+# better-sqlite3 has to run its install script
+allowBuilds:
+  better-sqlite3: true
 # Nothing newer than this is installed, as with minimum_release_age in mise.toml
 minimumReleaseAge: 10080
+# our own plugin, which is released for this repository
+minimumReleaseAgeExclude:
+  - honkit-plugin-minitype
 patchedDependencies:
   gitbook-plugin-search-pro: patches/gitbook-plugin-search-pro.patch
