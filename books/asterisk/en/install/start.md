@@ -21,184 +21,8 @@ $ asterisk -rx 'core show uptime'
 Unable to connect to remote asterisk (does /var/run/asterisk/asterisk.ctl exist?)
 $ asterisk
 $ asterisk -rx 'core waitfullybooted'
-Unable to connect to remote asterisk (does /var/run/asterisk/asterisk.ctl exist?)
+Asterisk has fully booted.
 $ ps -o user=,args= -C asterisk
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
-asterisk [asterisk] <defunct>
 asterisk asterisk
 ```
 
@@ -229,12 +53,23 @@ Use `-x` to run just one command and return. The examples in this book are writt
 
 ```console
 $ asterisk -rx 'core show version'
-No such command 'core show version' (type 'core show help core' for other possible commands)
+Asterisk 24.0.0 built by root @ buildkitsandbox on a x86_64 running Linux on 2026-12-06 23:23:09 UTC
 $ asterisk -rx 'core show uptime'
-System uptime: 0 seconds
-Last reload: 0 seconds
+System uptime: 5 seconds
+Last reload: 5 seconds
 $ asterisk -rx 'core show settings' | head -n 12
-No such command 'core show settings' (type 'core show help core' for other possible commands)
+
+PBX Core settings
+-----------------
+  Version:                     24.0.0
+  ABI related Build Options:   OPTIONAL_API
+  All Build Options:           BUILD_NATIVE, OPTIONAL_API
+  Maximum calls:               Not set
+  Maximum open file handles:   524288
+  Root console verbosity:      0
+  Current console verbosity:   0
+  Debug level:                 0
+  Trace level:                 0
 ```
 
 CLI commands can be completed with the Tab key. `core show help` lists the commands, and `core show help <command>` describes one command.

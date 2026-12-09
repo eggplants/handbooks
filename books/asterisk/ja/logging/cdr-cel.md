@@ -42,7 +42,7 @@ $ cat /var/log/asterisk/cdr-csv/Master.csv
 | 17 | `uniqueid` | |
 | 18 | `userfield`（自由な印） | `sales-inquiry` |
 
-**時刻は UTC（協定世界時）で書かれている。** 日本時間の 11 時台の通話が 02 時台と記録された。`cdr.conf` の `[csv]` の `usegmtime=yes` がサンプルの設定だからである。日本時間で残したいときは、`no` にする。
+**時刻は UTC（協定世界時）で書かれている。** 日本時間の 13 時台の通話が 04 時台と記録された。`cdr.conf` の `[csv]` の `usegmtime=yes` がサンプルの設定だからである。日本時間で残したいときは、`no` にする。
 
 `disposition` は、`ANSWERED`（応答）、`NO ANSWER`（応答なし）、`BUSY`（話し中）、`FAILED`（失敗）の四つが主である。`cdr.conf` の `congestion` を `yes` にすると、輻輳（`CONGESTION`）も、`FAILED` と分けて記録される。
 

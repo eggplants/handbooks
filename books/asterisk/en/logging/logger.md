@@ -98,7 +98,7 @@ $ bash -c "grep WARNING /var/log/asterisk/errors.json | tail -n 1"
 {"hostname":"","timestamp":"2026-12-07 13:45:12.630","identifiers":{"lwp":62960,"callid":"[C-00000001]"},"logmsg":{"location":{"filename":"app_playback.c","function":"playback_exec","line":523},"level":"WARNING","message":"Playback failed on Local/990@internal-00000000;2 for no-such-sound-file\n"}}
 ```
 
-`[default]` is one readable line. `[plain]` also adds the source location (`file.c:1350 ast_streamfile`) and emits no color control characters. `[json]` is one JSON object per line, which is easy to feed into log collection systems (ELK, Loki, and so on).
+`[default]` is one readable line. `[plain]` also adds the source location (`app_playback.c:523 playback_exec`) and emits no color control characters. `[json]` is one JSON object per line, which is easy to feed into log collection systems (ELK, Loki, and so on).
 
 ## Following one call by its call ID
 

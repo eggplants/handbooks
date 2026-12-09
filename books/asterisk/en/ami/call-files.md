@@ -41,7 +41,10 @@ Archive: yes
 
 **Do not put a half-written call file in `outgoing`.** Asterisk reads a file as soon as it appears in the directory, so it would read a file that is still being written and place a call from broken instructions. Finish writing the file somewhere else, and move it with `mv` within the same file system (`mv` makes the file appear all at once).
 
+Before you place the file, make the user that runs Asterisk (`asterisk` here) its owner. Asterisk appends the record of each attempt and the result to this file.
+
 ```console
+$ chown asterisk:asterisk /tmp/reminder.call
 $ mv /tmp/reminder.call /var/spool/asterisk/outgoing/
 ```
 
@@ -57,6 +60,7 @@ PJSIP/alice-00000000 answered
 [600@internal:2] Playback("PJSIP/alice-00000000", "hello-world")
 [600@internal:3] Hangup("PJSIP/alice-00000000", "")
 $ grep Status /var/spool/asterisk/outgoing_done/reminder.call
+Status: Completed
 ```
 
 The phone of alice answered automatically, and `hello-world` of `600@internal` was played. The finished file moved to `outgoing_done`, and `Status: Completed` was appended to it.
@@ -77,15 +81,20 @@ Archive: yes
 ```
 
 ```console
+$ chown asterisk:asterisk /tmp/fail.call
 $ mv /tmp/fail.call /var/spool/asterisk/outgoing/
 ```
 
 ```console
 $ grep -E 'StartRetry|Status' /var/spool/asterisk/outgoing_done/fail.call
-grep: /var/spool/asterisk/outgoing_done/fail.call: No such file or directory
+StartRetry: 888 1 (1796833817)
+StartRetry: 888 2 (1796833822)
+Status: Expired
 ```
 
 After the first attempt (`StartRetry: ... 1`) and the retry (`... 2`), it ended with `Status: Expired`.
+
+**With a call file that Asterisk cannot write to, the retries never stop.** Asterisk counts the attempts from the lines it appends to the file. If you place a file created by root without `chown`, the `asterisk` user cannot append to it, so the count does not advance. In a test in this environment, the log showed the warning `Unable to set utime on ...: Operation not permitted`, and the first attempt was repeated every 5 seconds (`RetryTime`). When the other party answers, the `Status` line is not appended either.
 
 ## Directory permissions
 

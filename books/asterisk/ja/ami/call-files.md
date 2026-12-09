@@ -41,7 +41,10 @@ Archive: yes
 
 **コールファイルは書きかけの状態で `outgoing` に置かない。** Asterisk はディレクトリに現れたファイルを、すぐに読むので、書き込み途中のファイルを読んで、壊れた指示で発信してしまう。別の場所に書き上げて、`mv` で、同じファイルシステムの中を移動する（`mv` は、ファイルを一度に、現れさせる）。
 
+置く前に、ファイルの所有者を Asterisk を動かすユーザー（ここでは `asterisk`）にする。Asterisk は試行の記録と結果を、このファイルに書き足すからである。
+
 ```console
+$ chown asterisk:asterisk /tmp/reminder.call
 $ mv /tmp/reminder.call /var/spool/asterisk/outgoing/
 ```
 
@@ -57,6 +60,7 @@ PJSIP/alice-00000000 answered
 [600@internal:2] Playback("PJSIP/alice-00000000", "hello-world")
 [600@internal:3] Hangup("PJSIP/alice-00000000", "")
 $ grep Status /var/spool/asterisk/outgoing_done/reminder.call
+Status: Completed
 ```
 
 alice の電話が自動で応答し、`600@internal` の `hello-world` が再生された。完了したファイルは `outgoing_done` へ移り、末尾に `Status: Completed` が付いた。
@@ -77,15 +81,20 @@ Archive: yes
 ```
 
 ```console
+$ chown asterisk:asterisk /tmp/fail.call
 $ mv /tmp/fail.call /var/spool/asterisk/outgoing/
 ```
 
 ```console
 $ grep -E 'StartRetry|Status' /var/spool/asterisk/outgoing_done/fail.call
-grep: /var/spool/asterisk/outgoing_done/fail.call: No such file or directory
+StartRetry: 888 1 (1796833817)
+StartRetry: 888 2 (1796833822)
+Status: Expired
 ```
 
 最初の試行（`StartRetry: ... 1`）と、やり直し（`... 2`）のあと、`Status: Expired` で終わった。
+
+**Asterisk が書き込めないコールファイルでは、やり直しが止まらない。** 試行の回数は、Asterisk がファイルに書き足す行をもとに数えられる。root が作ったファイルを `chown` せずに置くと、`asterisk` ユーザーは書き足せないので、回数が進まない。この環境で試すと、ログに `Unable to set utime on ...: Operation not permitted` の警告が出て、1 回目の試行が `RetryTime` の 5 秒おきに繰り返された。相手が応答した場合も、`Status` の行が付かない。
 
 ## ディレクトリの権限
 

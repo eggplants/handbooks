@@ -41,7 +41,7 @@ Last reload: 22 seconds
 If this is your first time with Asterisk, read from Part 1 in order. It is a single path to the point where a phone rings.
 
 - Part 1 ([Overview](intro/README.md), [Architecture](architecture/README.md), and [Installing Asterisk](install/README.md)) covers what Asterisk is, how it is put together, and how to build it from source and start it.
-- Part 2 ([Certificates and encryption](secure/README.md), [Connecting phones](pjsip/README.md), [Dialplan basics](dialplan/README.md), and [Connecting to outside lines](trunks/README.md)) takes you as far as connecting phones and making calls between extensions and over outside lines.
+- Part 2 ([Connecting phones](pjsip/README.md), [Certificates and encryption](secure/README.md), [Dialplan basics](dialplan/README.md), and [Connecting to outside lines](trunks/README.md)) takes you as far as connecting phones and making calls between extensions and over outside lines.
 - Part 3 builds the PBX features one at a time: [Voicemail](voicemail/README.md), [Language and regional settings](i18n/README.md), [More about the dialplan](dialplan-advanced/README.md), [Hold, parking, paging, and conferences](features/README.md), [Queues](queues/README.md), [Device states](device-states/README.md), and [Auto attendant](auto-attendant/README.md).
 - Part 4 is about integrating with external systems. It covers [Database integration](database/README.md), [Introduction to IVR](ivr/README.md), [Call files and AMI](ami/README.md), [AGI](agi/README.md), [ARI](ari/README.md), and [WebRTC](webrtc/README.md).
 - Part 5 is about operations and covers [Logs and call records](logging/README.md) and [Security](security/README.md).
