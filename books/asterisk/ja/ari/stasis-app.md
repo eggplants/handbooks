@@ -96,56 +96,28 @@ asyncio.run(main())
 $ asterisk -rx 'ari show apps'
 Application Name
 =========================
+hello
 ```
 
 `hello` が、アプリケーションとして登録された。電話をかける。
 
 ```console
 $ cat /tmp/ari.log
-Traceback (most recent call last):
-  File "/usr/lib/python3/dist-packages/websockets/client.py", line 301, in parse
-    response = yield from Response.parse(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "/usr/lib/python3/dist-packages/websockets/http11.py", line 250, in parse
-    raise ValueError(
-        f"unsupported protocol; expected HTTP/1.1: {d(status_line)}"
-    )
-ValueError: unsupported protocol; expected HTTP/1.1: HTTP/1.0 404 Not Found
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/usr/local/bin/hello-ari.py", line 29, in <module>
-    asyncio.run(main())
-    ~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
-    return runner.run(main)
-           ~~~~~~~~~~^^^^^^
-  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
-    return future.result()
-           ~~~~~~~~~~~~~^^
-  File "/usr/local/bin/hello-ari.py", line 13, in main
-    async with websockets.connect(URI) as ws:
-               ~~~~~~~~~~~~~~~~~~^^^^^
-  File "/usr/lib/python3/dist-packages/websockets/asyncio/client.py", line 587, in __aenter__
-    return await self
-           ^^^^^^^^^^
-  File "/usr/lib/python3/dist-packages/websockets/asyncio/client.py", line 543, in __await_impl__
-    await self.connection.handshake(
-    ...<2 lines>...
-    )
-  File "/usr/lib/python3/dist-packages/websockets/asyncio/client.py", line 114, in handshake
-    raise self.protocol.handshake_exc
-websockets.exceptions.InvalidMessage: did not receive a valid HTTP response
+connected
+StasisStart
+ChannelStateChange
+PlaybackStarted
+PlaybackFinished
+ChannelVarset
+ChannelVarset
+ChannelVarset
+ChannelVarset
+ChannelVarset
+ChannelHangupRequest
+StasisEnd
 ```
 
-`StasisStart`（通話が渡された）、`PlaybackStarted`、`PlaybackFinished`（再生が終わった）、`ChannelHangupRequest`、`StasisEnd`（通話が ARI から出た）の順に、出来事が届いた。`ChannelVarset` は、チャンネルの変数が設定された出来事で、ここでは、切れる直前に、RTP の品質の変数（`RTPAUDIOQOS` など）が設定された。アプリケーションは `StasisEnd` で終わった。
+`StasisStart`（通話が渡された）、`PlaybackStarted`、`PlaybackFinished`（再生が終わった）、`ChannelHangupRequest`、`StasisEnd`（通話が ARI から出た）の順に、出来事が届いた。`ChannelStateChange` は、応答でチャンネルの状態が `Up` に変わった出来事である。`ChannelVarset` は、チャンネルの変数が設定された出来事で、ここでは、切れる直前に、RTP の品質の変数（`RTPAUDIOQOS` など）が設定された。アプリケーションは `StasisEnd` で終わった。
 
 ```console
 $ asterisk -rx 'ari show apps'

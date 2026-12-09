@@ -96,56 +96,28 @@ Start the application and check from the Asterisk side that it has been register
 $ asterisk -rx 'ari show apps'
 Application Name
 =========================
+hello
 ```
 
 `hello` was registered as an application. Place a call.
 
 ```console
 $ cat /tmp/ari.log
-Traceback (most recent call last):
-  File "/usr/lib/python3/dist-packages/websockets/client.py", line 301, in parse
-    response = yield from Response.parse(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "/usr/lib/python3/dist-packages/websockets/http11.py", line 250, in parse
-    raise ValueError(
-        f"unsupported protocol; expected HTTP/1.1: {d(status_line)}"
-    )
-ValueError: unsupported protocol; expected HTTP/1.1: HTTP/1.0 404 Not Found
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/usr/local/bin/hello-ari.py", line 29, in <module>
-    asyncio.run(main())
-    ~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
-    return runner.run(main)
-           ~~~~~~~~~~^^^^^^
-  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
-    return future.result()
-           ~~~~~~~~~~~~~^^
-  File "/usr/local/bin/hello-ari.py", line 13, in main
-    async with websockets.connect(URI) as ws:
-               ~~~~~~~~~~~~~~~~~~^^^^^
-  File "/usr/lib/python3/dist-packages/websockets/asyncio/client.py", line 587, in __aenter__
-    return await self
-           ^^^^^^^^^^
-  File "/usr/lib/python3/dist-packages/websockets/asyncio/client.py", line 543, in __await_impl__
-    await self.connection.handshake(
-    ...<2 lines>...
-    )
-  File "/usr/lib/python3/dist-packages/websockets/asyncio/client.py", line 114, in handshake
-    raise self.protocol.handshake_exc
-websockets.exceptions.InvalidMessage: did not receive a valid HTTP response
+connected
+StasisStart
+ChannelStateChange
+PlaybackStarted
+PlaybackFinished
+ChannelVarset
+ChannelVarset
+ChannelVarset
+ChannelVarset
+ChannelVarset
+ChannelHangupRequest
+StasisEnd
 ```
 
-The events arrived in this order: `StasisStart` (the call was handed over), `PlaybackStarted`, `PlaybackFinished` (the playback ended), `ChannelHangupRequest`, and `StasisEnd` (the call left ARI). `ChannelVarset` is the event of a channel variable being set, and here the variables for RTP quality (`RTPAUDIOQOS` and others) were set just before the hangup. The application ended at `StasisEnd`.
+The events arrived in this order: `StasisStart` (the call was handed over), `PlaybackStarted`, `PlaybackFinished` (the playback ended), `ChannelHangupRequest`, and `StasisEnd` (the call left ARI). `ChannelStateChange` is the event of the channel state changing to `Up` when the call was answered. `ChannelVarset` is the event of a channel variable being set, and here the variables for RTP quality (`RTPAUDIOQOS` and others) were set just before the hangup. The application ended at `StasisEnd`.
 
 ```console
 $ asterisk -rx 'ari show apps'

@@ -174,7 +174,7 @@ $ asterisk -rx 'pjsip show registrations'
  <Registration/ServerURI..............................>  <Auth....................>  <Status.......>
 ==========================================================================================
 
- itsp-reg-0/sip:192.168.50.20                            itsp-oauth                  Unregistered      (exp. 1s)
+ itsp-reg-0/sip:192.168.50.20                            itsp-oauth                  Registered        (exp. 3585s)
 
 Objects found: 1
 $ asterisk -rx 'pjsip show identifies'

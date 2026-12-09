@@ -43,7 +43,7 @@ $ asterisk -rx 'http show status'
 HTTP Server Status:
 Prefix:
 Server: Asterisk/24.0.0
-Server Disabled
+Server Enabled and Bound to 127.0.0.1:8088
 
 Enabled URI's:
 /phoneprov/... => Asterisk HTTP Phone Provisioning Tool
@@ -78,11 +78,11 @@ ARI の認証は HTTP の Basic 認証である。`curl` の `-u` で、ユー�
 ```console
 $ bash -c "curl -s -u alice-app:ari-secret-1 http://127.0.0.1:8088/ari/asterisk/info | jq '{version: .system.version, build: .build.options}'"
 {
-  "version": null,
-  "build": null
+  "version": "24.0.0",
+  "build": "OPTIONAL_API"
 }
 $ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8088/ari/asterisk/info
-404
+401
 ```
 
 認証を付けると、Asterisk の情報が JSON で返る（ここでは、`jq` で、一部だけを取り出した）。付けないと 401 になる。
@@ -91,7 +91,26 @@ alice の電話を登録して、エンドポイントの一覧を取る。
 
 ```console
 $ curl -s -u alice-app:ari-secret-1 http://127.0.0.1:8088/ari/endpoints
-{"error": "not found"}
+[
+  {
+    "technology": "PJSIP",
+    "resource": "alice",
+    "state": "online",
+    "channel_ids": []
+  },
+  {
+    "technology": "PJSIP",
+    "resource": "bob",
+    "state": "offline",
+    "channel_ids": []
+  },
+  {
+    "technology": "PJSIP",
+    "resource": "carol",
+    "state": "offline",
+    "channel_ids": []
+  }
+]
 ```
 
 alice の `state` が `online` で、登録のない bob と carol が `offline` である。`channel_ids` は、そのエンドポイントを使っているチャンネルの一覧である。
@@ -102,6 +121,17 @@ API の定義は Swagger の形式（JSON）で、Asterisk 自身が返す。
 
 ```console
 $ bash -c "curl -s -u alice-app:ari-secret-1 http://127.0.0.1:8088/ari/api-docs/resources.json | grep '\"path\"'"
+      "path": "/api-docs/asterisk.{format}",
+      "path": "/api-docs/endpoints.{format}",
+      "path": "/api-docs/channels.{format}",
+      "path": "/api-docs/bridges.{format}",
+      "path": "/api-docs/recordings.{format}",
+      "path": "/api-docs/sounds.{format}",
+      "path": "/api-docs/playbacks.{format}",
+      "path": "/api-docs/deviceStates.{format}",
+      "path": "/api-docs/mailboxes.{format}",
+      "path": "/api-docs/events.{format}",
+      "path": "/api-docs/applications.{format}",
 ```
 
 `channels`、`bridges`、`playbacks`、`recordings`、`endpoints` など、操作する対象ごとに、API がまとまっている。それぞれの定義も `/ari/api-docs/channels.json` のような URL で、取れる。

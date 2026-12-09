@@ -43,7 +43,7 @@ $ asterisk -rx 'http show status'
 HTTP Server Status:
 Prefix:
 Server: Asterisk/24.0.0
-Server Disabled
+Server Enabled and Bound to 127.0.0.1:8088
 
 Enabled URI's:
 /phoneprov/... => Asterisk HTTP Phone Provisioning Tool
@@ -78,11 +78,11 @@ ARI authenticates with HTTP Basic authentication. Pass the user name and the pas
 ```console
 $ bash -c "curl -s -u alice-app:ari-secret-1 http://127.0.0.1:8088/ari/asterisk/info | jq '{version: .system.version, build: .build.options}'"
 {
-  "version": null,
-  "build": null
+  "version": "24.0.0",
+  "build": "OPTIONAL_API"
 }
 $ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8088/ari/asterisk/info
-404
+401
 ```
 
 With authentication, information about Asterisk comes back as JSON (here `jq` takes out only part of it). Without it, the result is 401.
@@ -91,7 +91,26 @@ Register alice's phone and get the list of endpoints.
 
 ```console
 $ curl -s -u alice-app:ari-secret-1 http://127.0.0.1:8088/ari/endpoints
-{"error": "not found"}
+[
+  {
+    "technology": "PJSIP",
+    "resource": "alice",
+    "state": "online",
+    "channel_ids": []
+  },
+  {
+    "technology": "PJSIP",
+    "resource": "bob",
+    "state": "offline",
+    "channel_ids": []
+  },
+  {
+    "technology": "PJSIP",
+    "resource": "carol",
+    "state": "offline",
+    "channel_ids": []
+  }
+]
 ```
 
 The `state` of alice is `online`, and bob and carol, who are not registered, are `offline`. `channel_ids` is the list of the channels that use the endpoint.
@@ -102,6 +121,17 @@ Asterisk itself returns the definition of the API in the Swagger format (JSON).
 
 ```console
 $ bash -c "curl -s -u alice-app:ari-secret-1 http://127.0.0.1:8088/ari/api-docs/resources.json | grep '\"path\"'"
+      "path": "/api-docs/asterisk.{format}",
+      "path": "/api-docs/endpoints.{format}",
+      "path": "/api-docs/channels.{format}",
+      "path": "/api-docs/bridges.{format}",
+      "path": "/api-docs/recordings.{format}",
+      "path": "/api-docs/sounds.{format}",
+      "path": "/api-docs/playbacks.{format}",
+      "path": "/api-docs/deviceStates.{format}",
+      "path": "/api-docs/mailboxes.{format}",
+      "path": "/api-docs/events.{format}",
+      "path": "/api-docs/applications.{format}",
 ```
 
 The APIs are grouped by the thing they operate on: `channels`, `bridges`, `playbacks`, `recordings`, `endpoints`, and so on. The definition of each is also available at a URL like `/ari/api-docs/channels.json`.
