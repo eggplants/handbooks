@@ -41,7 +41,7 @@ Last reload: 22 seconds
 はじめて Asterisk を触るなら、第 1 部から順に読むと、電話機が鳴るところまで、一本の道で進める。
 
 - 第 1 部（[「イントロダクション」](intro/README.md)、[「アーキテクチャ」](architecture/README.md)、[「Asterisk の導入」](install/README.md)）は、Asterisk の素性と、仕組み、ソースからのビルドと起動を述べる。
-- 第 2 部（[「証明書と暗号化」](secure/README.md)、[「電話機をつなぐ」](pjsip/README.md)、[「ダイヤルプランの基礎」](dialplan/README.md)、[「外線との接続」](trunks/README.md)）が、電話機をつないで、内線と外線の通話ができるまでである。
+- 第 2 部（[「電話機をつなぐ」](pjsip/README.md)、[「証明書と暗号化」](secure/README.md)、[「ダイヤルプランの基礎」](dialplan/README.md)、[「外線との接続」](trunks/README.md)）が、電話機をつないで、内線と外線の通話ができるまでである。
 - 第 3 部は PBX の機能を一つずつ作る。[「ボイスメール」](voicemail/README.md)、[「言語と地域の設定」](i18n/README.md)、[「ダイヤルプランを深く」](dialplan-advanced/README.md)、[「保留、パーキング、ページング、会議」](features/README.md)、[「キュー」](queues/README.md)、[「デバイスの状態」](device-states/README.md)、[「自動応答」](auto-attendant/README.md)がある。
 - 第 4 部は外のシステムとの連携である。[「データベース連携」](database/README.md)、[「IVR 入門」](ivr/README.md)、[「コールファイルと AMI」](ami/README.md)、[「AGI」](agi/README.md)、[「ARI」](ari/README.md)、[「WebRTC」](webrtc/README.md)を扱う。
 - 第 5 部は運用で、[「ログと通話記録」](logging/README.md)と[「セキュリティ」](security/README.md)を扱う。

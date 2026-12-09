@@ -20,7 +20,7 @@ The number of agents has grown, and you now have to decide the order in which th
 
 ## Waiting time and waiting too long
 
-The last argument of `Queue()` is the maximum number of seconds a caller waits in the queue. When it passes, `${QUEUESTATUS}` becomes `TIMEOUT` and the dialplan goes on to the next line. On that line, send the call to voicemail.
+The last argument of `Queue()` is the maximum number of seconds a caller waits in the queue. When it passes, `${QUEUESTATUS}` becomes `TIMEOUT` and the dialplan goes on to the next line. In the next example, that line checks for `TIMEOUT` and jumps to a branch that plays a prompt and hangs up.
 
 ```ini
 ; /etc/asterisk/extensions.conf

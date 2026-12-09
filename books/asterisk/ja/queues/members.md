@@ -10,7 +10,7 @@
 |---|---|---|
 | 追加 | `queue add member <インターフェース> to <キュー>` | `AddQueueMember(キュー,インターフェース)` |
 | 削除 | `queue remove member <インターフェース> from <キュー>` | `RemoveQueueMember(キュー,インターフェース)` |
-| 一時停止 | `queue pause member <インターフェース> queue <キュー> reason <理由>` | `PauseQueueMember(キュー,インターフェース,理由)` |
+| 一時停止 | `queue pause member <インターフェース> queue <キュー> reason <理由>` | `PauseQueueMember(キュー,インターフェース,,理由)` |
 | 再開 | `queue unpause member <インターフェース> queue <キュー>` | `UnpauseQueueMember(キュー,インターフェース)` |
 
 まず、静的なメンバーを `queues.conf` から消し、動的メンバーで受け付けるキューにして、電話機を登録し直す。

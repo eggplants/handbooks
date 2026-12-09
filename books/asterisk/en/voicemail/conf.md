@@ -35,7 +35,7 @@ The options written in `[general]` mean the following.
 | `maxsecs` | The maximum length of one message, in seconds |
 | `minsecs` | Messages shorter than this are not saved. In the sample, the default is no limit |
 
-A mailbox is written in the form `number => password,name,email`. A fourth field can hold a pager address, and a fifth can hold settings for that mailbox alone (separated by vertical bars, as in `attach=no\|tz=central`). A mailbox is not identified by its number alone. The rest of the Asterisk configuration refers to it in the form `number@context` (`200@default`).
+A mailbox is written in the form `number => password,name,email`. A fourth field can hold a pager address, and a fifth can hold settings for that mailbox alone (separated by vertical bars, as in `attach=no|tz=central`). A mailbox is not identified by its number alone. The rest of the Asterisk configuration refers to it in the form `number@context` (`200@default`).
 
 The `voicemail.conf` that `make samples` installs has a sample mailbox, `1234 => 4242,Example Mailbox,root@localhost`. On a PBX in real use, delete the sample, and do not leave passwords as they are in the sample.
 

@@ -32,7 +32,7 @@ Conference Bridge Name           Users  Marked Locked Muted
 319739287                             3      1 No     No
 ```
 
-Inside, `Page()` is a conference room. It creates a conference room with an automatically assigned name, as in `ConfBridge(340808188)`, and alice joins it together with bob and carol, who were called. The person who created the conference room is alice (`Marked` is 1). `CBAnn` is an internal channel that plays the announcements of the conference room.
+Inside, `Page()` is a conference room. It creates a conference room with an automatically assigned name, as in `ConfBridge(319739287)`, and alice joins it together with bob and carol, who were called. The person who created the conference room is alice (`Marked` is 1). `CBAnn` is an internal channel that plays the announcements of the conference room.
 
 `Page()` does not add the SIP headers that make the destination phones answer automatically (`Alert-Info` or `Call-Info`). The SIP messages, when examined, had no such headers. Whether the page sounds like a broadcast is decided by the settings on the destination phones (auto-answer). A phone that is not set to auto-answer rings as for an ordinary incoming call.
 

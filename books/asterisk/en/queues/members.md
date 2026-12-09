@@ -10,7 +10,7 @@ In contrast to static members (`member =>` in `queues.conf`), members that are a
 |---|---|---|
 | Add | `queue add member <interface> to <queue>` | `AddQueueMember(queue,interface)` |
 | Remove | `queue remove member <interface> from <queue>` | `RemoveQueueMember(queue,interface)` |
-| Pause | `queue pause member <interface> queue <queue> reason <reason>` | `PauseQueueMember(queue,interface,reason)` |
+| Pause | `queue pause member <interface> queue <queue> reason <reason>` | `PauseQueueMember(queue,interface,,reason)` |
 | Unpause | `queue unpause member <interface> queue <queue>` | `UnpauseQueueMember(queue,interface)` |
 
 First, delete the static members from `queues.conf` to make a queue that takes calls with dynamic members, and register the phones again.

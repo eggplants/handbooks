@@ -42,7 +42,7 @@ One line is one call. The columns come in the following order.
 | 17 | `uniqueid` | |
 | 18 | `userfield` (a free-form mark) | `sales-inquiry` |
 
-**The times are written in UTC (Coordinated Universal Time).** A call made in the 11 o'clock hour, Japan time, was recorded in the 02 o'clock hour. The reason is that the sample has `usegmtime=yes` in `[csv]` of `cdr.conf`. To keep the times in Japan time, set it to `no`.
+**The times are written in UTC (Coordinated Universal Time).** A call made in the 13:00 hour, Japan time, was recorded in the 04:00 hour. The reason is that the sample has `usegmtime=yes` in `[csv]` of `cdr.conf`. To keep the times in Japan time, set it to `no`.
 
 `disposition` is mainly one of four: `ANSWERED`, `NO ANSWER`, `BUSY`, and `FAILED`. With `congestion` in `cdr.conf` set to `yes`, congestion (`CONGESTION`) is also recorded separately from `FAILED`.
 

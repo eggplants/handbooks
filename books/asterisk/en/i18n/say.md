@@ -48,7 +48,7 @@ $ bash -c "grep Playing /var/log/asterisk/full | sed 's/.*Playing //; s/ (langua
 
 The files were played in succession: the day of the week (`day-1` is Monday), the month (`mon-11` is December), the day (`h-7` is the seventh), the year (`2`, `thousand`, `20`, `6`), `at`, the hour (`10`), the minute (`20`), and AM (`a-m`). This is how the English read-out works: it breaks a date and time into component sounds and assembles them.
 
-If you omit the time zone in the second argument of `SayUnixTime()`, the time is read out in the time zone of the computer that runs Asterisk. Asterisk reads `/etc/localtime`, not the `TZ` environment variable (see also [Directories and files: where configuration and sounds live](../architecture/files.md); the containers of this environment have `/etc/localtime` set to Japan time as well).
+If you omit the time zone in the second argument of `SayUnixTime()`, the time is read out in the time zone of the computer that runs Asterisk. Asterisk reads `/etc/localtime`, not the `TZ` environment variable (the containers of this environment have `/etc/localtime` set to Japan time as well).
 
 ## Japanese: one digit at a time
 

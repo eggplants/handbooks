@@ -15,7 +15,7 @@ When a number starts with `_`, the line is treated as a pattern.
 | `.` | One or more characters of any kind |
 | `!` | Zero or more characters of any kind |
 
-`_1XX` matches the three-digit numbers from 100 to 199, and `_9X.` matches numbers that start with 9 and have one or more digits after it.
+`_1XX` matches the three-digit numbers from 100 to 199, and `_9X.` matches numbers that start with 9 and one digit and have one or more characters after them.
 
 ```ini
 ; /etc/asterisk/extensions.conf

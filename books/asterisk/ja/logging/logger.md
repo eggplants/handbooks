@@ -79,7 +79,7 @@ Channel                             Type     Formatter  Status    Configuration
 
 ## フォーマッター: ログの形を選ぶ
 
-出力先の前に `[default]`、`[plain]`、`[json]` を付けると、ログの書き方を変えられる。同じ警告が三つの出力先に、どう出るかを見る。存在しない音声ファイルを再生するダイヤルプランで、警告を起こす。
+レベルの前に `[default]`、`[plain]`、`[json]` を付けると、ログの書き方を変えられる。同じ警告が三つの出力先に、どう出るかを見る。存在しない音声ファイルを再生するダイヤルプランで、警告を起こす。
 
 ```ini
 ; /etc/asterisk/extensions.conf
@@ -98,7 +98,7 @@ $ bash -c "grep WARNING /var/log/asterisk/errors.json | tail -n 1"
 {"hostname":"","timestamp":"2026-12-07 13:45:12.630","identifiers":{"lwp":62960,"callid":"[C-00000001]"},"logmsg":{"location":{"filename":"app_playback.c","function":"playback_exec","line":523},"level":"WARNING","message":"Playback failed on Local/990@internal-00000000;2 for no-such-sound-file\n"}}
 ```
 
-`[default]` は、読みやすい 1 行である。`[plain]` は、ソースの位置（`file.c:1350 ast_streamfile`）も付け、色の制御文字は出さない。`[json]` は、1 行が 1 件の JSON で、ログ収集の仕組み（ELK、Loki など）に取り込みやすい。
+`[default]` は、読みやすい 1 行である。`[plain]` は、ソースの位置（`app_playback.c:523 playback_exec`）も付け、色の制御文字は出さない。`[json]` は、1 行が 1 件の JSON で、ログ収集の仕組み（ELK、Loki など）に取り込みやすい。
 
 ## 通話の ID で一つの通話を追う
 
