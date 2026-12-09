@@ -13,7 +13,7 @@ A line holds the following items, from left to right. Reading the `scene.png` li
 
 | Item | Example | Meaning |
 |---|---|---|
-| File name | `scene.png` | For a file with several images, it carries `[number]`, as in `three.gif[0]` |
+| File name | `scene.png` | For a file with several images, it carries `[NUMBER]`, as in `three.gif[0]` |
 | Format | `PNG` | The format determined from the contents of the file |
 | Size | `320x200` | Width × height, in pixels |
 | Page geometry | `320x200+0+0` | The size of the canvas and the position of the image on it (used in [`-crop` / `-trim` / `+repage`: crop an image](../geometry/crop.md)) |

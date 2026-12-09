@@ -36,7 +36,7 @@ $ magick xc:none -format '%[pixel:p{0,0}]\n' info:
 srgba(0,0,0,0)
 ```
 
-`gray50` is 50% of 255, which leaves a fraction when converted to an 8-bit value. It showed as 127 here. A gray image is written in the form `gray(…)`, not `srgb(…)`.
+`gray50` is 50% of 255, which leaves a fraction when converted to an 8-bit value. Here it printed as 127. A gray image is printed in the form `gray(…)`, not `srgb(…)`.
 
 ## List of color names
 

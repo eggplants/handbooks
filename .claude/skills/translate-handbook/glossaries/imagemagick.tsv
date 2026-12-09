@@ -102,7 +102,7 @@ ImageMagick 6 からの移行	Migrating from ImageMagick 6	appendix/migration.md
 チャンネル	channel
 合成	compositing
 重ねる	overlay	lay one image over another
-演算子	operator	the 79 operators of -compose
+演算子	operator	in prose; the 79 operators of -compose (the placeholder inside inline code is OPERATOR)
 コーダー	coder	the per-format reader/writer
 delegate	delegate	an external library or program
 ひな形	template	policy.xml templates
@@ -154,7 +154,7 @@ OGP 画像	OGP image
 @リスト	@LIST
 名前	NAME
 値	VALUE
-色	COLOR	xc:COLOR, canvas:COLOR; gradient:COLOR1-COLOR2
+色	COLOR	inside inline code only: xc:COLOR, canvas:COLOR; gradient:COLOR1-COLOR2
 内側-外側	INNER-OUTER
 文字	TEXT
 半径xシグマ	RADIUSxSIGMA
@@ -163,7 +163,7 @@ OGP 画像	OGP image
 黒点,白点	BLACK,WHITE
 明るさxコントラスト	BRIGHTNESSxCONTRAST
 明るさ,彩度,色相	BRIGHTNESS,SATURATION,HUE
-演算子	OPERATOR	magick dst.png src.png -compose OPERATOR -composite
+演算子	OPERATOR	inside inline code only: magick dst.png src.png -compose OPERATOR -composite
 [x下の割合]	[xBOTTOM-RATIO]
 Xの倍率[xYの倍率][!][%]	X-SCALE[xY-SCALE][!][%]
 最大の反復回数x歪み	MAX-ITERATIONSxDISTORTION
@@ -171,7 +171,7 @@ Xの倍率[xYの倍率][!][%]	X-SCALE[xY-SCALE][!][%]
 方式	METHOD	-grayscale METHOD
 始点角,終点角	start-angle,end-angle	lower case, like cx,cy rx,ry in the same line
 不透明度の割合xぼかしの大きさ+横のずれ+縦のずれ	OPACITY-PERCENTxBLUR-SIZE+X-OFFSET+Y-OFFSET
-[番号]	[number]
+[番号]	[NUMBER]	three.gif[NUMBER]
 IPA ゴシック	IPA Gothic	the font name in prose
 ## Japanese in code blocks (output labels are translated in pairs; Japanese kept where it is the subject)
 最小=	min=
@@ -187,7 +187,7 @@ IPA ゴシック	IPA Gothic	the font name in prose
 遅延=	delay=
 バイト	bytes
 ビット	bits
-色	colors	in -format output; a count
+色	colors	in -format output, after a number (700 colors); not the COLOR placeholder
 推定品質	estimated quality
 読み込まれた大きさ:	loaded size:
 元:	original:
