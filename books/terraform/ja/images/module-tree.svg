@@ -42,9 +42,9 @@
   <path class="arrowg" d="M250 206L250 142"/>
   <path class="arrow" d="M470 142L470 206"/>
   <path class="arrowg" d="M570 206L570 142"/>
-  <text class="t mute m" x="66" y="176" font-size="13" text-anchor="start">name = "Alice"</text>
-  <text class="t mute m" x="386" y="176" font-size="13" text-anchor="start">name = "Bob"</text>
-  <text class="t mute m" x="386" y="194" font-size="13" text-anchor="start">prefix = "Hi"</text>
+  <text class="t mute m" x="140" y="176" font-size="13" text-anchor="end">name = "Alice"</text>
+  <text class="t mute m" x="460" y="176" font-size="13" text-anchor="end">name = "Bob"</text>
+  <text class="t mute m" x="460" y="194" font-size="13" text-anchor="end">prefix = "Hi"</text>
   <text class="t green m" x="264" y="178" font-size="13" text-anchor="start">message</text>
   <text class="t green m" x="584" y="178" font-size="13" text-anchor="start">message</text>
   <rect class="white" x="60" y="210" width="280" height="96" rx="14"/>
