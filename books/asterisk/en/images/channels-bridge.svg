@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">A call is two channels and one bridge</title>
+  <desc id="desc">The phones of alice and bob each connect to a channel inside Asterisk, and the two channels enter one bridge and share audio.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrow2{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-start:url(#ah);marker-end:url(#ah)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .blue{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .pill{fill:#d6e2f0;stroke:#b9cbe0;stroke-width:2}
+    .core{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <g id="phone">
+      <rect class="white" x="0" y="0" width="44" height="56" rx="8"/>
+      <rect x="7" y="7" width="30" height="12" rx="3" fill="#d6e2f0"/>
+      <g fill="#b7c7d9"><circle cx="13" cy="28" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="31" cy="28" r="3"/><circle cx="13" cy="37" r="3"/><circle cx="22" cy="37" r="3"/><circle cx="31" cy="37" r="3"/><circle cx="13" cy="46" r="3"/><circle cx="22" cy="46" r="3"/><circle cx="31" cy="46" r="3"/></g>
+    </g>
+    <g id="cloudg">
+      <circle class="cloud" cx="-24" cy="8" r="19"/><circle class="cloud" cx="0" cy="-6" r="26"/><circle class="cloud" cx="26" cy="8" r="19"/><rect class="cloud" x="-24" y="6" width="50" height="21"/>
+    </g>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="266" rx="20"/>
+
+  <use href="#phone" x="26" y="94"/>
+  <text class="t b" x="48" y="178" font-size="17" text-anchor="middle">alice</text>
+  <use href="#phone" x="650" y="94"/>
+  <text class="t b" x="672" y="178" font-size="17" text-anchor="middle">bob</text>
+
+  <rect x="112" y="26" width="496" height="218" rx="18" fill="#ffffff" stroke="#cfcfcf" stroke-width="2" stroke-dasharray="8 8"/>
+  <text class="t mute" x="360" y="54" font-size="15" text-anchor="middle">Asterisk</text>
+
+  <path class="arrow2" d="M80 122H134"/>
+  <rect class="blue" x="136" y="96" width="120" height="52" rx="12"/>
+  <text class="t b" x="196" y="120" font-size="16" text-anchor="middle">Channel</text>
+  <text class="t m" x="196" y="139" font-size="13" text-anchor="middle">PJSIP/alice-…</text>
+
+  <path class="line" d="M258 122H292"/>
+  <rect x="294" y="80" width="132" height="84" rx="42" fill="#d9f2e6" stroke="#2f9e6e" stroke-width="3"/>
+  <text class="t b" x="360" y="118" font-size="18" text-anchor="middle">Bridge</text>
+  <text class="t" x="360" y="142" font-size="14" text-anchor="middle">shares audio</text>
+  <path class="line" d="M428 122H462"/>
+
+  <rect class="blue" x="464" y="96" width="120" height="52" rx="12"/>
+  <text class="t b" x="524" y="120" font-size="16" text-anchor="middle">Channel</text>
+  <text class="t m" x="524" y="139" font-size="13" text-anchor="middle">PJSIP/bob-…</text>
+  <path class="arrow2" d="M586 122H640"/>
+
+  <text class="t mute" x="360" y="218" font-size="15" text-anchor="middle">A conference puts three or more channels in one bridge</text>
+</svg>
