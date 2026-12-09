@@ -239,7 +239,7 @@ local_file.greeting: Destruction complete after 0s
 Destroy complete! Resources: 1 destroyed.
 ```
 
-警告は、この計画が設定の全体を反映したものではないと伝えている。`random_pet.name` が残っているので、設定にある `local_file.greeting` は次に `terraform plan` を実行すれば、また作る計画に出てくる。`-target` で状態と設定がずれたままにすると、あとの作業が分かりにくくなる。
+警告は、この計画が設定の全体を反映したものではないと伝えている。`random_pet.name` は残り、設定にある `local_file.greeting` は、次に `terraform plan` を実行すると、また作る計画に出てくる。`-target` で状態と設定がずれたままにすると、あとの作業が分かりにくくなる。
 
 ## 削除を防ぐ
 

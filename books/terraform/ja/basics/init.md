@@ -166,7 +166,7 @@ rerun this command to reinitialize your working directory. If you forget, other
 commands will detect it and remind you to do so if necessary.
 ```
 
-「Reusing previous version」と「Using previously-installed」は、ロックファイルの記録と、すでに取得してあるものを使ったことを示す。
+「Reusing version」と「Using previously-installed」は、ロックファイルの記録と、すでに取得してあるものを使ったことを示す。
 
 ## 設定を変えたあとに実行し直す
 
