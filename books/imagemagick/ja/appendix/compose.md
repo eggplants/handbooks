@@ -68,9 +68,9 @@ $ magick compare -metric AE add.png modadd.png null:
 |---|---|
 | `Multiply` | 掛け合わせる。どちらの入力よりも暗くなる。黒は黒のまま、白は色を変えない |
 | `Screen` | 反転して掛け合わせ、もう一度反転する。どちらの入力よりも明るくなる。`Multiply` と逆の効果 |
-| `Plus` | 足す。範囲を超えた分は白に丸める |
+| `Plus` | 足す。範囲を超えた分は白に切り詰める |
 | `ModulusAdd`（`Add`） | `Plus` と同じく足すが、範囲を超えた分は、剰余で巻き戻す |
-| `MinusDst`（`Minus`） | 下の画像の色から、重ねる画像の色を引く。負の値は黒に丸める |
+| `MinusDst`（`Minus`） | 下の画像の色から、重ねる画像の色を引く。負の値は黒に切り詰める |
 | `MinusSrc` | 重ねる画像の色から、下の画像の色を引く |
 | `ModulusSubtract`（`Subtract`） | 引いて、負の値は剰余で巻き戻す |
 | `Difference` | 色の差の絶対値を取る。同じ色は黒になる。白は下の画像を反転する |
@@ -116,7 +116,7 @@ $ magick compare -metric AE add.png modadd.png null:
 | `Copy` | `Src` と同じだが、重ならない部分の下の画像を消さない |
 | `CopyRed` / `CopyGreen` / `CopyBlue` | 重ねる画像の、そのチャンネルを、下の画像にコピーする |
 | `CopyCyan` / `CopyMagenta` / `CopyYellow` / `CopyBlack` | 同じく、CMYK のチャンネルをコピーする |
-| `CopyAlpha` | 重ねる画像のアルファを、下の画像にコピーする |
+| `CopyAlpha` | 重ねる画像にアルファがなければその明るさを、あればそのアルファを、下の画像のアルファにする |
 | `Hue` | 下の画像の色相を、重ねる画像の色相に替える |
 | `Saturate` | 下の画像の彩度を、重ねる画像の彩度に替える |
 | `Luminize` | 下の画像の明るさを、重ねる画像の明るさに替える |

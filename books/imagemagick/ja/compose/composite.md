@@ -41,7 +41,7 @@ $ magick over.png dissolve.png multiply.png +append -resize 50% compose.png
 | `Screen` | 色を反転して掛け合わせて、明るくする |
 | `Difference` | 色の差の絶対値を取る。同じ画像なら、ほぼ真っ黒になる |
 | `Plus` | 色を足す。白に飽和しやすい |
-| `CopyAlpha` | 上の画像の明るさを、下の画像の透明度にする |
+| `CopyAlpha` | 上の画像にアルファがなければその明るさを、あればそのアルファを、下の画像のアルファにする |
 
 ## マスクで混ぜ具合を決める
 

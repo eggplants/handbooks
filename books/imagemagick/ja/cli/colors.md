@@ -18,7 +18,7 @@ $ magick -size 60x40 xc:red xc:'#00ff00' xc:'rgb(0,0,255)' xc:'hsl(60,100%,50%)'
 | `rgb(r,g,b)` | `rgb(0,0,255)` | 0〜255 の整数。`rgb(0%,0%,100%)` のように割合も書ける |
 | `rgba(r,g,b,a)` | `rgba(255,0,0,0.5)` | `a` は 0〜1 の不透明度 |
 | `hsl(h,s,l)` | `hsl(60,100%,50%)` | 色相（度）、彩度、輝度 |
-| `gray(n)`、`grayN` | `gray(50%)`、`gray50` | 灰色。`gray50` は 50% |
+| `gray(n)`、`grayN` | `gray(50%)`、`gray50` | 灰色。`gray50` は約 50% |
 | `transparent`、`none` | `none` | 完全な透明 |
 
 `#` と `(` `)` はシェルが特別に扱うので、引用符で囲む。
@@ -36,11 +36,11 @@ $ magick xc:none -format '%[pixel:p{0,0}]\n' info:
 srgba(0,0,0,0)
 ```
 
-`gray50` は 255 の 50% で、8 ビットの値に直すと端数が出る。ここでは 127 と表示された。灰色の画像は `srgb(…)` ではなく `gray(…)` の形で表示される。
+`gray50` の 127 は、色名の表に書かれた値である（255 の 50% は 127.5 で、端数を切り捨てた値に見える）。名前が `gray` や `grey` で始まる色から作った画像は Gray の色空間になるので、`srgb(…)` ではなく `gray(…)` の形で表示される。同じ灰色でも、`#808080`（128）は `srgb(128,128,128)` と表示される。
 
 ## 色名の一覧
 
-色名は、ImageMagick が内蔵する一覧（`colors.xml`）に定義されている。`magick -list color` で名前と値を一覧できる。
+色名は、ImageMagick に組み込まれた一覧に定義されている（ソースの `MagickCore/color.c`）。`colors.xml` は名前を足すための任意のファイルで、同梱のものは例がコメントアウトされた雛形である。`magick -list color` で名前と値を一覧できる。
 
 ```console
 $ magick -list color | grep -E '^(SkyBlue|Tomato) '

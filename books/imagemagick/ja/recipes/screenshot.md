@@ -7,12 +7,12 @@
 丸めた角を持つ白い四角形を、マスクとして描き、元の画像の不透明度に使う。マスクは元の画像を複製して黒で塗りつぶし、その上に白い角丸の四角形を描いて作る。四角形の大きさは `%[fx:w-1]` と `%[fx:h-1]` で、画像の幅と高さから決める。
 
 ```console
-$ magick scene.png \( +clone -fill black -colorize 100 -fill white -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 14,14' \) -alpha off -compose copy_opacity -composite rounded.png
+$ magick scene.png \( +clone -fill black -colorize 100 -fill white -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 14,14' \) -alpha off -compose CopyAlpha -composite rounded.png
 $ magick rounded.png -format '角 %[pixel:p{0,0}]、中央 %[pixel:p{160,100}]\n' info:
 角 srgba(0,0,0,0)、中央 srgba(165,199,217,1)
 ```
 
-`-compose copy_opacity` の `-composite` は 2 枚目の画像（マスク）の明るさを、1 枚目の不透明度に写す。白い部分は不透明に、黒い部分は透明になる。左上の角は透明（アルファが 0）で、中央は不透明（アルファが 1）になった。`roundrectangle 0,0 319,199 14,14` の最後の 2 つの数が角の丸みの半径である。
+`-compose CopyAlpha` の `-composite` は 2 枚目の画像（マスク）の明るさを、1 枚目の不透明度に写す。白い部分は不透明に、黒い部分は透明になる。左上の角は透明（アルファが 0）で、中央は不透明（アルファが 1）になった。古い資料にある `copy_opacity` は、同じ演算子の別名である。`roundrectangle 0,0 319,199 14,14` の最後の 2 つの数が角の丸みの半径である。
 
 ## 影を落とす
 
@@ -43,10 +43,10 @@ framed.png: 432x312
 
 ここまでの 3 つを、1 本のコマンドにつなぐ。
 
-**`-compose` は設定なので、一度書くと、あとの操作にも効き続ける。** `-compose over` で戻さずにつなぐと、影を重ねる `-layers merge` まで `copy_opacity` に従い、画像が壊れる。
+**`-compose` は設定なので、一度書くと、あとの操作にも効き続ける。** `-compose over` で戻さずにつなぐと、影を重ねる `-layers merge` まで `CopyAlpha` に従い、画像が壊れる。
 
 ```console
-$ magick scene.png \( +clone -fill black -colorize 100 -fill white -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 14,14' \) -alpha off -compose copy_opacity -composite \( +clone -background '#2b3a67' -shadow 50x8+0+8 \) +swap -background none -layers merge +repage broken.png
+$ magick scene.png \( +clone -fill black -colorize 100 -fill white -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 14,14' \) -alpha off -compose CopyAlpha -composite \( +clone -background '#2b3a67' -shadow 50x8+0+8 \) +swap -background none -layers merge +repage broken.png
 $ magick broken.png -format '中央 %[pixel:p{160,100}]\n' info:
 中央 graya(0,1)
 ```
@@ -54,7 +54,7 @@ $ magick broken.png -format '中央 %[pixel:p{160,100}]\n' info:
 画像の中央が元の水色ではなく、黒（`graya(0,1)`）になった。マスクを使う操作の直後に、`-compose over` を書く。
 
 ```console
-$ magick scene.png \( +clone -fill black -colorize 100 -fill white -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 14,14' \) -alpha off -compose copy_opacity -composite -compose over \( +clone -background '#2b3a67' -shadow 50x8+0+8 \) +swap -background none -layers merge +repage fixed.png
+$ magick scene.png \( +clone -fill black -colorize 100 -fill white -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 14,14' \) -alpha off -compose CopyAlpha -composite -compose over \( +clone -background '#2b3a67' -shadow 50x8+0+8 \) +swap -background none -layers merge +repage fixed.png
 $ magick fixed.png -format '中央 %[pixel:p{160,100}]\n' info:
 中央 srgba(159,196,218,1)
 ```
@@ -71,7 +71,7 @@ $ cat > frame.sh <<'EOF'
 # 使い方: frame.sh 入力 出力
 magick "$1" -auto-orient \
   \( +clone -fill black -colorize 100 -fill white -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 14,14' \) \
-  -alpha off -compose copy_opacity -composite -compose over \
+  -alpha off -compose CopyAlpha -composite -compose over \
   \( +clone -background '#2b3a67' -shadow 50x8+0+8 \) +swap -background none -layers merge +repage \
   -bordercolor none -border 40 -background '#eef2f8' -alpha remove -alpha off \
   "$2"

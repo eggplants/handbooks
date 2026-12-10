@@ -14,7 +14,7 @@ $ magick -help | grep -c '^  [-+]'
 263
 ```
 
-この本の ImageMagick（7.1.2-36）では、263 行が並ぶ。`-alpha` と `-bordercolor` が設定と操作の両方に載っているので、名前では 261 個である。この本はそのうちおよそ 110 個を取り上げた。残りは `magick -help` で名前と書式を確かめ、公式サイトの「[Command-line Options](https://imagemagick.org/command-line-options/)」で意味を調べる。
+この本の ImageMagick（7.1.2-36）では、263 行が並ぶ。ただし、ソースの `-write-mask` の行は改行が抜けていて、`-word-break` と 1 行につながって出るので、項目は 264 個で、Image Settings も実際は 90 個である。`-alpha` と `-bordercolor` が設定と操作の両方に載っているので、名前では 262 個である。この本はそのうちおよそ 110 個を取り上げた。残りは `magick -help` で名前と書式を確かめ、公式サイトの「[Command-line Options](https://imagemagick.org/command-line-options/)」で意味を調べる。
 
 ## 6 つの分類
 

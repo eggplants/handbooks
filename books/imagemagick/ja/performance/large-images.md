@@ -87,7 +87,7 @@ $ magick compare -metric RMSE a.png b.png null:
 
 ## スレッドと並列
 
-ImageMagick は 1 枚の画像を処理するときに、複数のスレッドを使う。この環境の CPU は 8 コアで、並列の数の上限（`Thread`）は 7 である。`-blur 0x4` を 4800×3000 の画像に掛けて、スレッドの数を変えて測った。
+ImageMagick は 1 枚の画像を処理するときに、複数のスレッドを使う。この環境の CPU は 8 コアで、並列の数の上限（`Thread`）は、8 から 1 を引いた 7 である。`-blur 0x4` を 4800×3000 の画像に掛けて、スレッドの数を変えて測った。
 
 | `-limit thread` | 時間 |
 |---|---|
@@ -100,13 +100,17 @@ ImageMagick は 1 枚の画像を処理するときに、複数のスレッド�
 画像が何枚もあるときは、1 枚ごとのスレッドを減らして、複数のコマンドを同時に動かす方法がある。4800×3000 の画像 8 枚に `-blur 0x4` を掛けるとき、順番に処理すると約 20 秒、`xargs -P 8` で 8 つ同時に動かし、それぞれに `-limit thread 1` を付けると約 15 秒だった。
 
 ```console
-$ for i in 1 2 3 4; do cp big.png b$i.png; done
-$ ls b?.png | xargs -P 4 -I{} magick -limit thread 1 {} -blur 0x4 out-{}
+$ for i in 1 2 3 4 5 6 7 8; do cp big.png b$i.png; done
+$ ls b?.png | xargs -P 8 -I{} magick -limit thread 1 {} -blur 0x4 out-{}
 $ ls out-*
 out-b1.png
 out-b2.png
 out-b3.png
 out-b4.png
+out-b5.png
+out-b6.png
+out-b7.png
+out-b8.png
 ```
 
 同時に動かす数は CPU のコアの数と、使うメモリの合計で決める。`-blur` は、元の画像とは別に結果の画像を作るので、4800×3000 の画像 1 枚の処理に、その 2 倍の約 350MB が要る。8 つ同時に動かせば、約 2.8GB になる（[「`-limit`: メモリとディスクの上限を決める」](limits.md)）。

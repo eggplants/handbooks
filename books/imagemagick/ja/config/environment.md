@@ -22,7 +22,7 @@ Resource limits:
   Time: unlimited
 ```
 
-何も決めなかったときの上限は、マシンの状態から決まる。7.1.2-36 のソースでは、`memory` は搭載しているメモリの大きさで、`map` はその 2 倍、`area` はその 4 倍の数（画素数として）になる。`thread` は並列に動かせる数、`file` は開いてよいファイルの数の 4 分の 3 である。`disk` と `time` は決めなければ無制限である。上の数値はこの本の実行環境のもので、手元では別の値になる。
+何も決めなかったときの上限は、マシンの状態から決まる。7.1.2-36 のソースでは、`memory` は搭載しているメモリの大きさで、`map` はその 2 倍、`area` はその 4 倍の数（画素数として）になる。`thread` は並列に動かせる数（OpenMP が使えるスレッドの数から、OS のために 1 を引いた値。1 つしかなければ 1）、`file` は開いてよいファイルの数の 4 分の 3 である。`disk` と `time` は決めなければ無制限である。上の数値はこの本の実行環境のもので、手元では別の値になる。
 
 メモリとスレッドの上限を、環境変数で下げる。
 
@@ -84,6 +84,7 @@ $ MAGICK_CONFIGURE_PATH=$PWD/strict MAGICK_WIDTH_LIMIT=1KP magick -list resource
 |---|---|
 | `MAGICK_CONFIGURE_PATH` | 設定ファイル（`.xml`）を探すディレクトリ。`:` で区切って複数書ける。ほかより先に探される |
 | `MAGICK_HOME` | ビルドしたままで、インストールしていない ImageMagick の、最上位のディレクトリ |
+| `XDG_CONFIG_HOME` | 存在すれば、`$XDG_CONFIG_HOME/ImageMagick` も探される（`XDG_CACHE_HOME` ではない） |
 | `HOME` | 存在すれば、`$HOME/.config/ImageMagick` も探される |
 | `MAGICK_CODER_MODULE_PATH` | 形式を実装するモジュールを探すディレクトリ |
 | `MAGICK_FILTER_MODULE_PATH` | `-process` で呼ぶフィルターのモジュールを探すディレクトリ |

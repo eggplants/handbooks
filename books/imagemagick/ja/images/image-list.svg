@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="title desc">
   <title id="title">丸括弧が操作の範囲を区切る</title>
-  <desc id="desc">丸括弧を開くと、外のリストの最後の画像を複製して中のリストに入れ、中のリストにだけ縮小を掛ける。閉じると中のリストの画像が外のリストの末尾に加わり、+append で一枚に並ぶ。</desc>
+  <desc id="desc">丸括弧を開くと、中は空のリストになる。+clone が外のリストの最後の画像を複製して中に入れ、中のリストにだけ縮小を掛ける。閉じると中のリストの画像が外のリストの末尾に加わり、+append で一枚に並ぶ。</desc>
   <style>
     .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
     .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
