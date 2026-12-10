@@ -25,7 +25,7 @@ scene.dat JPEG 320x200 320x200+0+0 8-bit sRGB 11476B 0.000u 0:00.000
 
 `-` stands for standard input and standard output. `jpg:-` tells it to write to standard output as a JPEG, and `file -` identified the contents as JPEG. `jpg:scene.dat` writes a JPEG regardless of the extension. [Input and output file names](../cli/filenames.md) covers the format prefix and `-` in detail.
 
-If you do not specify it, a JPEG is written at quality 92. Change it with `-quality`: the larger the number, the better the quality, and the larger the file.
+If you do not specify it and the input is not a JPEG, a JPEG is written at quality 92 (for a JPEG input, the estimated quality of the input is used; see [JPEG](../formats/jpeg.md)). Change it with `-quality`: the larger the number, the better the quality, and the larger the file.
 
 ```console
 $ for q in 30 60 90; do magick scene.png -quality $q q$q.jpg; done

@@ -34,7 +34,7 @@ $ magick -debug cache -size 4000x4000 xc:red null: 2>&1 | grep -o '(Heap Memory,
 
 `4000x4000x3` is the width, the height, and the number of channels. 183.105 MiB (4000 × 4000 × 3 × 4 bytes) is allocated for the pixels. Non-HDRI Q16 uses 2 bytes per channel, so the same image takes half as much.
 
-Many image formats cannot store values outside the range that HDRI can hold. Out-of-range pixels are brought back into range before they are written. When you need out-of-range values, write to a format that can hold floating-point numbers, such as EXR.
+Many image formats cannot store values outside the range of 0 to 65535 (for Q16). An HDRI build can hold out-of-range values during intermediate calculations, but it clamps them to the range before writing them. When you need out-of-range values, write to a format that can hold floating-point numbers, such as EXR.
 
 ## External programs
 

@@ -22,7 +22,7 @@ $ magick flat.png -format '%[opaque] %[pixel:p{0,0}]\n' info:
 True srgb(255,255,255)
 ```
 
-`-flatten` stacks the images in the list, in order, onto the `-background` color and merges them into one. The transparent area outside the corners was filled with white.
+`-flatten` lays the images in the list, in order, over the `-background` color and merges them into one. The transparent area outside the corners was filled with white.
 
 ![When the transparent logo is flattened with a white background, the area outside the corners becomes white. If you simply remove the transparency, the black that was under the transparency appears](../images/alpha-flatten.svg)
 
@@ -36,7 +36,7 @@ $ magick compare -metric AE flat.png remove.png null:
 
 `compare` printed 0, so the two results are the same. The difference shows when you apply them to a list that has several images. `-flatten` merges the images of the list into one, but `-alpha remove` fills each image with the background color and does not change the number of images.
 
-**If you apply `-flatten` to an image with several frames, the frames are stacked into one.** When you want to keep the frames, as in an animated GIF, use `-alpha remove`.
+**If you apply `-flatten` to an image with several frames, the frames are flattened into one.** When you want to keep the frames, as in an animated GIF, use `-alpha remove`.
 
 ```console
 $ magick -size 40x30 xc:red xc:green xc:blue three.gif
@@ -49,7 +49,7 @@ remove.gif[1] GIF 40x30 40x30+0+0 8-bit sRGB 2c 0.000u 0:00.000
 remove.gif[2] GIF 40x30 40x30+0+0 8-bit sRGB 2c 213B 0.000u 0:00.000
 ```
 
-With `-flatten`, the three frames of red, green, and blue were stacked into one frame, and with `-alpha remove`, the three frames remained.
+With `-flatten`, the three frames of red, green, and blue were flattened into one frame, and with `-alpha remove`, the three frames remained.
 
 ## `-alpha off`: remove the transparency
 

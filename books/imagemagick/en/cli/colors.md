@@ -18,7 +18,7 @@ $ magick -size 60x40 xc:red xc:'#00ff00' xc:'rgb(0,0,255)' xc:'hsl(60,100%,50%)'
 | `rgb(r,g,b)` | `rgb(0,0,255)` | Integers from 0 to 255. You can also write percentages, as in `rgb(0%,0%,100%)` |
 | `rgba(r,g,b,a)` | `rgba(255,0,0,0.5)` | `a` is the opacity from 0 to 1 |
 | `hsl(h,s,l)` | `hsl(60,100%,50%)` | Hue (in degrees), saturation, lightness |
-| `gray(n)`, `grayN` | `gray(50%)`, `gray50` | Gray. `gray50` is 50% |
+| `gray(n)`, `grayN` | `gray(50%)`, `gray50` | Gray. `gray50` is about 50% |
 | `transparent`, `none` | `none` | Fully transparent |
 
 `#` and `(` `)` are treated specially by the shell, so put them in quotation marks.
@@ -36,11 +36,11 @@ $ magick xc:none -format '%[pixel:p{0,0}]\n' info:
 srgba(0,0,0,0)
 ```
 
-`gray50` is 50% of 255, which leaves a fraction when converted to an 8-bit value. Here it printed as 127. A gray image is printed in the form `gray(…)`, not `srgb(…)`.
+The 127 for `gray50` is the value written in the color-name table (50% of 255 is 127.5, so it looks like a truncated value). An image made from a color whose name starts with `gray` or `grey` gets the Gray color space, so it is printed in the form `gray(…)`, not `srgb(…)`. Even for the same gray, `#808080` (128) is printed as `srgb(128,128,128)`.
 
 ## List of color names
 
-Color names are defined in the list that ImageMagick has built in (`colors.xml`). You can list the names and values with `magick -list color`.
+Color names are defined in a list compiled into ImageMagick (the source file `MagickCore/color.c`). `colors.xml` is an optional file for adding names, and the one that ships with the source is a template whose examples are all commented out. `magick -list color` lists the names and values.
 
 ```console
 $ magick -list color | grep -E '^(SkyBlue|Tomato) '

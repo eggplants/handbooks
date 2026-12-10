@@ -5,10 +5,10 @@ There are other operations for shrinking an image besides `-resize`, and they di
 | Operation | How it shrinks | When to use it |
 |---|---|---|
 | `-resize` | Interpolates with a filter. High quality | Ordinary shrinking and enlarging |
-| `-thumbnail` | When shrinking a lot, it first drops pixels and then finishes with the same interpolation as `-resize`. It discards metadata such as EXIF | Large numbers of thumbnails |
+| `-thumbnail` | When shrinking a lot, it first drops pixels and then, unless you give `-filter`, finishes with `LanczosSharp` (not the default of `-resize`). It discards metadata such as EXIF | Large numbers of thumbnails |
 | `-sample` | Drops or repeats pixels. No new colors appear | Enlarging pixel art, or when speed is the priority |
 | `-scale` | Averages blocks of pixels (the same result as the `Box` filter). It ignores `-filter` | Fast shrinking, and enlarging by integer factors |
-| `-adaptive-resize` | Interpolates with a data-dependent triangulation. Adding `-filter` switches to another method | Shrinking when you want to keep outlines |
+| `-adaptive-resize` | Interpolates with a data-dependent triangulation. The official documentation says `-filter` selects another method, but in 7.1.2-36 adding it did not change the result | Shrinking when you want to keep outlines |
 
 ## `-filter`: decide how to interpolate
 

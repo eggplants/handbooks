@@ -30,7 +30,7 @@ In this environment, the configuration files are in `/usr/local/etc/ImageMagick-
 |---|---|---|
 | `policy.xml` | Rules for what to allow, and resource limits | `magick -list policy` |
 | `delegates.xml` | External programs used for converting formats (Ghostscript and others) | `magick -list delegate` |
-| `colors.xml` | Color names | `magick -list color` |
+| `colors.xml` | Additional color names (the built-in names work without it) | `magick -list color` |
 | `type.xml` and `type-*.xml` | Font definitions | `magick -list font` |
 | `mime.xml` | The mapping between MIME types and the leading bytes of files | `magick -list mime` |
 | `thresholds.xml` | Tables of thresholds for ordered dithering | `magick -list threshold` |
@@ -46,14 +46,17 @@ $ magick -list list | wc -w
 
 ## The order in which configuration files are searched
 
-If configuration files of the same name exist in several places, all the ones found are read. On Linux and Unix the search order is as follows (according to the official documentation).
+If configuration files of the same name exist in several places, all the ones found are read. On Linux and Unix, a standard build (one made without `--disable-installed`) searches in the following order. This order is read from the 7.1.2-36 source (`MagickCore/configure.c`), and it differs from the list in the official documentation.
 
 1. `$MAGICK_CONFIGURE_PATH` (you can write several, separated by `:`)
-2. `$PREFIX/etc/ImageMagick-7`
-3. `$PREFIX/share/ImageMagick-7`
-4. `$XDG_CACHE_HOME/ImageMagick`
-5. `$HOME/.config/ImageMagick`
-6. `etc/ImageMagick` at the location of the executable
+2. `SHARE_PATH` (in this environment, `/usr/local/share/ImageMagick-7`)
+3. `SHAREARCH_PATH` (`/usr/local/lib/ImageMagick-7.1.2/config-Q16HDRI`)
+4. `CONFIGURE_PATH` (`/usr/local/etc/ImageMagick-7`)
+5. `DOCUMENTATION_PATH` (`/usr/local/share/doc/ImageMagick-7`)
+6. `$XDG_CONFIG_HOME/ImageMagick`
+7. `$HOME/.config/ImageMagick`
+
+`magick -list configure` shows the locations 2 to 5. The official documentation writes `$XDG_CACHE_HOME/ImageMagick` for number 6, but this version reads `XDG_CONFIG_HOME`; a `policy.xml` that forbids PNG, placed under `XDG_CACHE_HOME`, was not read.
 
 For `policy.xml`, the order in which files are read decides which rule takes precedence. If several rules decide the same item, the one read later wins. How to check this is on the next page.
 

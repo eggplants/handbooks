@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="title desc">
   <title id="title">Parentheses delimit the scope of an operation</title>
-  <desc id="desc">Opening a parenthesis copies the last image of the outer list into an inner list, and only the inner list is shrunk. Closing it adds the inner list's images to the end of the outer list, and +append lines them up into one image.</desc>
+  <desc id="desc">Opening a parenthesis makes the inside an empty list. +clone copies the last image of the outer list into it, and only the inner list is shrunk. Closing it adds the inner list's images to the end of the outer list, and +append lines them up into one image.</desc>
   <style>
     .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
     .t{font-family:system-ui,"Helvetica Neue",Arial,"Noto Sans",sans-serif;fill:#3b3b3b}

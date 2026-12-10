@@ -1,6 +1,6 @@
 # Make an OGP image with text
 
-When you paste a link to an article into social media, an image carrying the article's title is sometimes displayed. Making this image (the OGP image) by hand for every article does not last. If you make a script that takes a title and produces the image, one line is enough each time you add an article. We make it 1200×630, a commonly used size.
+When you paste a link to an article into social media, an image carrying the article's title is sometimes displayed. Making this image (the OGP image) by hand for every article is hard to keep up. If you make a script that takes a title and produces the image, one line is enough each time you add an article. We make it 1200×630, a commonly used size.
 
 ## Do not pass the text as it is
 

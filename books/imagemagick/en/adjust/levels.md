@@ -65,7 +65,7 @@ contrast.png: min=0 max=1 mean=0.655495
 
 ![From the left: the original photo, the photo with brightness raised by 20, and the photo with contrast raised by 30](../images/bc.png)
 
-Inside the operation, brightness is an addition and contrast is a slope. A result whose values go beyond the range of 0 to 1 is rounded when written to a file.
+Inside the operation, brightness is an addition and contrast is a slope. A result whose values go beyond the range of 0 to 1 is clamped to the range when written to a file.
 
 ## Other adjustments
 

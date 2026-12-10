@@ -12,7 +12,7 @@ $ magick scene.png blur2.png blur6.png +append -resize 60% blur.png
 
 In `-blur RADIUSxSIGMA`, the sigma decides the strength. The larger it is, the stronger the blur. The radius only decides the range used in the calculation, and **if you leave it at 0, ImageMagick picks the largest radius that makes sense.** When in doubt, write `0xSIGMA`.
 
-`-blur` does a one-dimensional calculation in two passes, horizontal and vertical. `-gaussian-blur` does a two-dimensional calculation at once, so the result is almost the same and it takes longer. In the environment where we tried it on a 4000×3000 image, the CPU time of `-gaussian-blur` was more than twice that of `-blur`.
+`-blur` does a one-dimensional calculation in two passes, horizontal and vertical. `-gaussian-blur` does a two-dimensional calculation at once. The result is almost the same, but it takes longer. In the environment where we tried it on a 4000×3000 image, the CPU time of `-gaussian-blur` was more than twice that of `-blur`.
 
 ## `-sharpen` / `-unsharp`: tighten
 

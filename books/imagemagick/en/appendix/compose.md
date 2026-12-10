@@ -68,9 +68,9 @@ The following operators mix the pixel values of the two images with a formula.
 |---|---|
 | `Multiply` | Multiplies them. The result is darker than either input. Black stays black, and white leaves the color unchanged |
 | `Screen` | Inverts, multiplies, and inverts again. The result is lighter than either input. The opposite effect of `Multiply` |
-| `Plus` | Adds. What exceeds the range is clipped to white |
+| `Plus` | Adds. What exceeds the range is clamped to white |
 | `ModulusAdd` (`Add`) | Adds like `Plus`, but what exceeds the range wraps around by modulo |
-| `MinusDst` (`Minus`) | Subtracts the color of the top image from the color of the bottom image. Negative values are clipped to black |
+| `MinusDst` (`Minus`) | Subtracts the color of the top image from the color of the bottom image. Negative values are clamped to black |
 | `MinusSrc` | Subtracts the color of the bottom image from the color of the top image |
 | `ModulusSubtract` (`Subtract`) | Subtracts, and negative values wrap around by modulo |
 | `Difference` | Takes the absolute value of the difference in color. The same color becomes black. White inverts the bottom image |
@@ -116,7 +116,7 @@ Without mixing arithmetically, these transfer a channel, or one of hue, saturati
 | `Copy` | The same as `Src`, but does not erase the bottom image where they do not overlap |
 | `CopyRed` / `CopyGreen` / `CopyBlue` | Copies that channel of the top image to the bottom image |
 | `CopyCyan` / `CopyMagenta` / `CopyYellow` / `CopyBlack` | Likewise copies a CMYK channel |
-| `CopyAlpha` | Copies the alpha of the top image to the bottom image |
+| `CopyAlpha` | Sets the alpha of the bottom image from the top image: its brightness if the top image has no alpha, or its alpha if it has one |
 | `Hue` | Replaces the hue of the bottom image with the hue of the top image |
 | `Saturate` | Replaces the saturation of the bottom image with the saturation of the top image |
 | `Luminize` | Replaces the brightness of the bottom image with the brightness of the top image |

@@ -14,7 +14,7 @@ $ magick -help | grep -c '^  [-+]'
 263
 ```
 
-In the ImageMagick of this book (7.1.2-36), 263 lines are listed. `-alpha` and `-bordercolor` appear as both a setting and an operator, so there are 261 by name. This book covers about 110 of them. For the rest, check the name and syntax with `magick -help` and look up the meaning on the [Command-line Options](https://imagemagick.org/command-line-options/) page of the official site.
+In the ImageMagick of this book (7.1.2-36), 263 lines are listed. But the `-write-mask` line in the source lacks its line break, so it prints joined to `-word-break` on one line; there are really 264 entries, and Image Settings has 90. `-alpha` and `-bordercolor` appear as both a setting and an operator, so there are 262 by name. This book covers about 110 of them. For the rest, check the name and syntax with `magick -help` and look up the meaning on the [Command-line Options](https://imagemagick.org/command-line-options/) page of the official site.
 
 ## The six categories
 

@@ -1,6 +1,6 @@
 # `-composite` / `-compose`: overlay images
 
-You want to place a logo at the bottom right of a photo. Read the photo that goes underneath and then the logo to stack, in that order, and add `-composite`.
+You want to place a logo at the bottom right of a photo. Read the photo that goes underneath, then the logo you want to place on top, and add `-composite`.
 
 ```console
 $ magick scene.png logo.png -gravity southeast -geometry +10+10 -composite watermark.png
@@ -10,9 +10,9 @@ watermark.png PNG 320x200 320x200+0+0 8-bit sRGB 7423B 0.000u 0:00.000
 
 ![A blue rounded-square logo overlaps the bottom right of the landscape image](../images/watermark.png)
 
-The image read first goes on the bottom, and the next image is stacked on top. The size of the result stays 320×200, the same as the bottom image.
+The image read first goes on the bottom, and the next image is laid on top. The size of the result stays 320×200, the same as the bottom image.
 
-![The first image, the landscape, goes on the bottom, and the second, the logo, is stacked at the bottom right. The size of the result is the same as the first image](../images/compose-over.svg)
+![The first image, the landscape, goes on the bottom, and the second, the logo, is placed at the bottom right. The size of the result is the same as the first image](../images/compose-over.svg)
 
 The position is set with `-gravity` and `-geometry`. `-gravity southeast` takes the bottom right as the reference, and `-geometry +10+10` leaves a margin of 10 pixels inward from that reference. **Both are settings, so write them before `-composite`** ([Option order: settings and operations](../cli/order.md)). Without `-gravity`, the top left is the reference.
 
@@ -29,7 +29,7 @@ $ magick scene.png logo.png -compose multiply -gravity center -composite multipl
 $ magick over.png dissolve.png multiply.png +append -resize 50% compose.png
 ```
 
-![From the left: the result of stacking as is with Over, stacking semi-transparently with Dissolve, and multiplying with Multiply. The left has a strong blue, the middle a pale one, and the right a dark color](../images/compose.png)
+![From the left: the result of laying it on as is with Over, laying it on semi-transparently with Dissolve, and multiplying with Multiply. The left has a strong blue, the middle a pale one, and the right a dark color](../images/compose.png)
 
 We pick the ones that are used often. The full list is in [`-compose` operators](../appendix/compose.md).
 
@@ -41,7 +41,7 @@ We pick the ones that are used often. The full list is in [`-compose` operators]
 | `Screen` | Inverts the colors and multiplies them, which lightens the result |
 | `Difference` | Takes the absolute value of the difference in color. For identical images, the result is almost completely black |
 | `Plus` | Adds the colors. It easily saturates to white |
-| `CopyAlpha` | Uses the brightness of the top image as the transparency of the bottom image |
+| `CopyAlpha` | Sets the alpha of the bottom image from the top image: its brightness if the top image has no alpha, or its alpha if it has one |
 
 ## Decide the mix with a mask
 

@@ -59,7 +59,7 @@ From the second frame on, the images became the small `47x31` ones, and each now
 
 ## `-coalesce`: restore the frames
 
-In an optimized animation, each frame holds only the differing part, on the premise that it is stacked on top of the previous frame. If you apply `-resize` or `-crop` as it is, each differing part is processed separately, and when the frames are stacked, the positions and edges shift.
+In an optimized animation, each frame holds only the part that differs, and is meant to be laid over the previous frame. If you apply `-resize` or `-crop` as it is, each differing part is processed separately, and when the frames are laid over one another, the positions and edges shift.
 
 ```console
 $ magick opt.gif -resize 50% -coalesce wrong.gif
@@ -68,7 +68,7 @@ $ magick compare -metric AE 'right.gif[3]' 'wrong.gif[3]' null:
 23.6484 (0.00985349)
 ```
 
-In the frame with index 3 (the fourth one), about 24 pixels differed. `compare` exits with status 1 when the images differ.
+The frame with index 3 (the fourth one) differed. `AE` is the total size of the differences, about 23.6; it is not a pixel count ([`magick compare`: measure the difference between images](../meta/compare.md)). `compare` exits with status 1 when the images differ.
 
 **When you process an already optimized GIF, first restore all the frames to complete images with `-coalesce`.** After processing, optimize again with `-layers optimize`.
 

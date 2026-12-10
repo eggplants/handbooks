@@ -65,7 +65,7 @@ $ magick 'a*.png' +append -format '%wx%h\n' info:
 
 ## `@LIST`: read from a list of file names
 
-A file name that starts with `@` is treated as a list written in that file, with one file per line.
+A file name that starts with `@` is treated as a list of names written in that file. The names are separated by spaces and line breaks, so writing one per line is the safe way. Put a name that contains a space in quotation marks.
 
 ```console
 $ printf 'scene.png\nlogo.png\n' > list.txt

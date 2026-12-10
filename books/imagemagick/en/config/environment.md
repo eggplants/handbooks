@@ -22,7 +22,7 @@ Resource limits:
   Time: unlimited
 ```
 
-When you set nothing, the limits come from the state of the machine. In the 7.1.2-36 source, `memory` is the amount of installed memory, `map` is twice that, and `area` is four times that number (counted as pixels). `thread` is the number of threads that can run in parallel, and `file` is three quarters of the number of files you may keep open. `disk` and `time` are unlimited unless you set them. The numbers above are from the execution environment of this book, and you will see different values on your machine.
+When you set nothing, the limits come from the state of the machine. In the 7.1.2-36 source, `memory` is the amount of installed memory, `map` is twice that, and `area` is four times that number (counted as pixels). `thread` is the number of threads that can run in parallel (the number of threads OpenMP can use, minus 1 to leave a core for the OS, and 1 if there is only one), and `file` is three quarters of the number of files you may keep open. `disk` and `time` are unlimited unless you set them. The numbers above are from the execution environment of this book, and you will see different values on your machine.
 
 We lower the memory and thread limits with environment variables.
 
@@ -84,6 +84,7 @@ How these limits work in actual processing is checked in [`-limit`: set limits o
 |---|---|
 | `MAGICK_CONFIGURE_PATH` | Directories in which to search for configuration files (`.xml`). You can write several, separated by `:`. They are searched before the others |
 | `MAGICK_HOME` | The top-level directory of an ImageMagick that has been built but not installed |
+| `XDG_CONFIG_HOME` | If it exists, `$XDG_CONFIG_HOME/ImageMagick` is also searched (not `XDG_CACHE_HOME`) |
 | `HOME` | If it exists, `$HOME/.config/ImageMagick` is also searched |
 | `MAGICK_CODER_MODULE_PATH` | Directories in which to search for modules that implement formats |
 | `MAGICK_FILTER_MODULE_PATH` | Directories in which to search for the filter modules called with `-process` |

@@ -69,4 +69,4 @@ $ magick phone.jpg -auto-orient -format '%wx%h %[orientation]\n' info:
 150x200 TopLeft
 ```
 
-`phone.jpg`, 200×150, became a 150×200 portrait. When you stack other processing such as shrinking after `-auto-orient`, write `-auto-orient` near the beginning. Orientation is explained in detail in [EXIF and orientation](../meta/exif.md).
+`phone.jpg`, 200×150, became a 150×200 portrait. When you follow `-auto-orient` with other processing such as shrinking, put `-auto-orient` near the start. Orientation is explained in detail in [EXIF and orientation](../meta/exif.md).

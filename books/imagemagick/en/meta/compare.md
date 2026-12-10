@@ -12,7 +12,7 @@ $ magick compare -metric PDC scene.png edited.png diff.png
 
 Give `-metric` the name of the method for measuring the difference. `PDC` is the number of pixels whose values differ, and it matched the 41×31 = 1271 pixels of the red square. The value in parentheses is the ratio to all the pixels of the image (320×200 = 64000).
 
-**`compare` exits with status 1 if it finds even one difference.** It exits with 0 when there is no difference, and 2 for an error such as a failure to read an image. In a script, you can use the exit status to decide "same or different".
+**`compare` exits with status 1 if it finds a difference.** It exits with 0 when there is no difference, and 2 for an error such as a failure to read an image. In a script, you can use the exit status to decide "same or different". The decision uses the value inside the parentheses, normalized to 0 to 1, and a difference of 1/1,000,000 or less counts as the same (for `PSNR` and the like, a value close to 1 counts as the same). When we shifted a single pixel by 1/255 in a gray 320×200 image, `PDC` and `RMSE` gave exit status 1, and `AE` and `MAE` stayed at 0.
 
 ```console
 $ magick compare -metric PDC scene.png scene.png null:
@@ -60,14 +60,14 @@ PSNR  20.103 (0.167525)
 | `-metric` | What it measures | How to read it |
 |---|---|---|
 | `PDC` | The number of pixels whose values differ | If 0, all pixels are the same |
-| `AE` | The total size of the differences | A value converted into a pixel count. 0 means the same |
+| `AE` | The total size of the differences | Not a pixel count (see below). 0 means the same |
 | `MAE` | Mean absolute error | The smaller, the more similar |
 | `RMSE` | Root mean square error | The smaller, the more similar. It weights large differences heavily |
 | `PSNR` | Peak signal-to-noise ratio (dB) | The larger, the more similar. Used as a guide to loss from compression |
 
 **`AE` is not the number of pixels that differed.** The `AE` of 7.1.2-36 is the size of each pixel's difference (the average over the channels), summed over the whole image. The 861.804 in the example above is smaller than the 1271 pixels of the red square. When you want the number of pixels that differed, use `PDC`.
 
-Two numbers are printed, one outside the parentheses and one inside. For `PDC` and `AE`, the number outside the parentheses is a value corresponding to a pixel count, and the one inside is the ratio to all pixels. For `MAE` and `RMSE`, the number outside is a value on a scale of 0 to 65535 (for a Q16 build), and the one inside is the value normalized to 0 to 1. For `PSNR`, the number outside is the value in dB, and the one inside is that value divided by 120. The `PSNR` of two identical images is printed as 120 instead of infinity.
+Two numbers are printed, one outside the parentheses and one inside. For `PDC`, the number outside the parentheses is the pixel count, and the one inside is the ratio to all pixels. For `AE`, the number outside is the total size of the differences, and the one inside is that total divided by the number of pixels. For `MAE` and `RMSE`, the number outside is a value on a scale of 0 to 65535 (for a Q16 build), and the one inside is the value normalized to 0 to 1. For `PSNR`, the number outside is the value in dB, and the one inside is that value divided by 120. The `PSNR` of two identical images is printed as 120 instead of infinity.
 
 ```console
 $ magick compare -metric PSNR scene.png scene.png null:

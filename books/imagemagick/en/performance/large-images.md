@@ -87,7 +87,7 @@ If you can fix the shrink ratio and set the strength of the processing to match 
 
 ## Threads and parallelism
 
-When it processes one image, ImageMagick uses several threads. The CPU in this environment has 8 cores, and the upper limit on parallelism (`Thread`) is 7. We applied `-blur 0x4` to a 4800×3000 image and measured with different numbers of threads.
+When it processes one image, ImageMagick uses several threads. The CPU in this environment has 8 cores, and the upper limit on parallelism (`Thread`) is 7, which is 8 minus 1. We applied `-blur 0x4` to a 4800×3000 image and measured with different numbers of threads.
 
 | `-limit thread` | Time |
 |---|---|
@@ -100,13 +100,17 @@ Even with seven times as many threads, the time only shrinks to about a half. Th
 When you have many images, you can reduce the threads per image and run several commands at the same time. When applying `-blur 0x4` to eight 4800×3000 images, processing them one after another took about 20 seconds, and running eight at once with `xargs -P 8`, each with `-limit thread 1`, took about 15 seconds.
 
 ```console
-$ for i in 1 2 3 4; do cp big.png b$i.png; done
-$ ls b?.png | xargs -P 4 -I{} magick -limit thread 1 {} -blur 0x4 out-{}
+$ for i in 1 2 3 4 5 6 7 8; do cp big.png b$i.png; done
+$ ls b?.png | xargs -P 8 -I{} magick -limit thread 1 {} -blur 0x4 out-{}
 $ ls out-*
 out-b1.png
 out-b2.png
 out-b3.png
 out-b4.png
+out-b5.png
+out-b6.png
+out-b7.png
+out-b8.png
 ```
 
 The number to run at the same time is decided by the number of CPU cores and the total memory used. `-blur` makes a result image separate from the original, so processing a single 4800×3000 image needs twice that, about 350MB. Running eight at once comes to about 2.8GB ([`-limit`: set limits on memory and disk](limits.md)).

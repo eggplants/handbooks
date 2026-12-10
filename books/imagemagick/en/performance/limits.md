@@ -40,7 +40,7 @@ $ magick identify -limit memory 1MiB -limit map 1MiB -verbose big.png | grep 'Pi
   Pixel cache type: Disk
 ```
 
-With no limits set, it is `Memory`. Setting `memory` to 1MiB, it does not fit in memory and becomes `Map`. Setting `area` to 1KP (1000 pixels) also gives `Map`. If we also set `map` to 1MiB so that it does not fit in a memory map either, it became `Disk`.
+With no limits set, it is `Memory`. If you set `memory` to 1MiB, the pixels no longer fit in memory and go to `Map`. Setting `area` to 1KP (1000 pixels) also gives `Map`. If we also set `map` to 1MiB so that they do not fit in a memory map either, they go to `Disk`.
 
 **Once the pixels are placed on disk, processing becomes much slower.** When we applied `-blur 0x2` to the 4800×3000 image and measured once each in this environment, it took about 2 seconds with everything in memory and about 32 seconds with the pixels on disk. If you make the memory limit too small, processing slows down even if it does not stop.
 
