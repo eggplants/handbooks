@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">When actions and provisioners are invoked</title>
+  <desc id="desc">An action is invoked before or after a resource is created or updated, or on its own from a command. A provisioner runs from inside the resource when the resource is created or deleted.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,"Noto Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="356" rx="20"/>
+  <text class="t b" x="24" y="36" font-size="17" text-anchor="start">Action</text>
+  <rect class="sgreen" x="24" y="52" width="170" height="56" rx="14"/>
+  <text class="t m b" x="109.0" y="76" font-size="15" text-anchor="middle">before_create</text>
+  <text class="t mute" x="109.0" y="97" font-size="13" text-anchor="middle">Before create</text>
+  <path class="arrow" d="M198 80L232 80"/>
+  <rect class="sblue" x="236" y="52" width="248" height="56" rx="14"/>
+  <text class="t b" x="360.0" y="85.6" font-size="16" text-anchor="middle">Resource create or update</text>
+  <path class="arrow" d="M488 80L522 80"/>
+  <rect class="sgreen" x="526" y="52" width="170" height="56" rx="14"/>
+  <text class="t m b" x="611.0" y="76" font-size="15" text-anchor="middle">after_create</text>
+  <text class="t mute" x="611.0" y="97" font-size="13" text-anchor="middle">After create</text>
+  <text class="t mute" x="360" y="134" font-size="14" text-anchor="middle">Choose when to invoke with events in action_trigger</text>
+  <rect class="white" x="24" y="154" width="300" height="56" rx="14"/>
+  <text class="t m b" x="174.0" y="186.9" font-size="14" text-anchor="middle">terraform apply -invoke=...</text>
+  <path class="arrow" d="M328 182L372 182"/>
+  <rect class="sgreen" x="376" y="154" width="320" height="56" rx="14"/>
+  <text class="t b" x="536.0" y="187.6" font-size="16" text-anchor="middle">Action (no resource change)</text>
+  <text class="t mute" x="360" y="234" font-size="14" text-anchor="middle">Can also be invoked on its own from a command</text>
+  <path class="dash" d="M24 252H696"/>
+  <text class="t b" x="24" y="282" font-size="17" text-anchor="start">Provisioner</text>
+  <rect class="white" x="24" y="296" width="672" height="52" rx="14"/>
+  <text class="t m b" x="40" y="328" font-size="15" text-anchor="start">resource</text>
+  <rect class="sgreen" x="140" y="304" width="252" height="36" rx="14"/>
+  <text class="t b" x="266.0" y="327.25" font-size="15" text-anchor="middle">Runs at creation</text>
+  <rect class="sgreen" x="410" y="304" width="278" height="36" rx="14"/>
+  <text class="t b" x="549.0" y="327.25" font-size="15" text-anchor="middle">Runs at deletion (when = destroy)</text>
+</svg>

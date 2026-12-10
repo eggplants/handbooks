@@ -1,0 +1,196 @@
+# Terraform handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## structure and fixed section names
+# Headings: sentence case. Command and keyword pages use "`cmd`: verb phrase"; concept pages use noun or gerund phrases. Parts are "Part N: ...".
+主なオプション	Main options	4 pages
+引数	Arguments	2 pages
+使い分け	Choosing between them	2 pages
+宣言する	Declare a resource / Declare a variable	2 pages; chosen by the context
+## part and page titles (SUMMARY.md = H1; keep inline-code spans identical to ja)
+はじめに	Introduction	README.md
+第 1 部 イントロダクション	Part 1: Getting started	part
+イントロダクション	Overview	intro/README.md
+`terraform` とはなにか	What `terraform` is	intro/what-is-terraform.md
+動作環境	Operating environment	intro/requirements.md
+`terraform` の導入	Installing `terraform`	intro/install.md
+基本的な使い方	Basic usage	basics/README.md
+`terraform init`: 作業ディレクトリを初期化する	`terraform init`: initialize the working directory	basics/init.md
+`terraform fmt` / `terraform validate`: 書いた設定を整えて確かめる	`terraform fmt` / `terraform validate`: format and check the configuration	basics/fmt-validate.md
+`terraform plan`: 変更の計画を見る	`terraform plan`: preview the changes	basics/plan.md
+`terraform apply`: 計画を反映する	`terraform apply`: apply the plan	basics/apply.md
+`terraform destroy`: 作ったものを片づける	`terraform destroy`: remove what you created	basics/destroy.md
+第 2 部 設定の書き方	Part 2: Writing configuration	part
+設定ファイルの構造	Configuration file structure	config/README.md
+ブロックと引数の書き方	Writing blocks and arguments	config/syntax.md
+リソースとデータソース	Resources and data sources	resources/README.md
+`resource`: 管理するものを宣言する	`resource`: declare what to manage	resources/resource.md
+参照と依存関係	References and dependencies	resources/dependencies.md
+`count` / `for_each`: 同じものを複数作る	`count` / `for_each`: create several of the same thing	resources/count-for-each.md
+`lifecycle`: 作り直しと削除の振る舞いを変える	`lifecycle`: change how replacement and deletion behave	resources/lifecycle.md
+`precondition` / `postcondition` / `check`: 前提と結果を確かめる	`precondition` / `postcondition` / `check`: verify assumptions and results	resources/conditions.md
+`data`: 既存の情報を読む	`data`: read existing information	resources/data.md
+変数と出力	Variables and outputs	values/README.md
+`variable`: 入力を受け取る	`variable`: accept input	values/variable.md
+変数の値の渡し方と優先順位	Passing variable values and their precedence	values/passing.md
+`validation` / `sensitive` / `nullable`: 入力の条件を決める	`validation` / `sensitive` / `nullable`: set conditions on input	values/validation.md
+`locals` / `output`: 式に名前を付ける、結果を返す	`locals` / `output`: name an expression, return a result	values/locals-output.md
+式と関数	Expressions and functions	expr/README.md
+文字列とテンプレート	Strings and templates	expr/strings.md
+条件式、`for` 式、スプラット式、`dynamic` ブロック	Conditional expressions, `for` expressions, splat expressions, and `dynamic` blocks	expr/loops.md
+関数	Functions	expr/functions.md
+型制約とバージョン制約	Type constraints and version constraints	expr/constraints.md
+機密情報の扱い	Handling sensitive information	secrets/README.md
+第 3 部 プロバイダーとモジュール	Part 3: Providers and modules	part
+プロバイダー	Providers	providers/README.md
+`required_providers`: プロバイダーの要件を書く	`required_providers`: declare the providers you need	providers/requirements.md
+ロックファイルとアップグレード	The lock file and upgrades	providers/lock.md
+モジュール	Modules	modules/README.md
+`module`: 設定を部品にまとめる	`module`: package a configuration into reusable parts	modules/module.md
+`source`: モジュールの取得元	`source`: where a module comes from	modules/source.md
+第 4 部 状態	Part 4: State	part
+状態	State	state/README.md
+状態ファイルの中身と `terraform state`	The state file and `terraform state`	state/file.md
+`backend`: 状態の置き場所を変える	`backend`: change where state is stored	state/backend.md
+ロックと `terraform force-unlock`	Locking and `terraform force-unlock`	state/locking.md
+`workspace`: 同じ設定で状態を分ける	`workspace`: separate state for the same configuration	state/workspace.md
+状態の組み替え	Restructuring state	refactor/README.md
+`moved`: 名前を変える	`moved`: rename a resource	refactor/moved.md
+`import`: 既存のものを取り込む	`import`: bring an existing resource under management	refactor/import.md
+`removed`: 管理をやめる	`removed`: stop managing a resource	refactor/removed.md
+`-replace`: 作り直す	`-replace`: replace a resource	refactor/replace.md
+第 5 部 運用	Part 5: Operations	part
+計画と反映の指定	Controlling plan and apply	run/README.md
+`-out`: 計画を保存して反映する	`-out`: save a plan and apply it	run/plan-file.md
+`-json`: 機械が読む形で出す	`-json`: machine-readable output	run/json.md
+`terraform test`: 設定をテストする	`terraform test`: test a configuration	test/README.md
+`action`: アクションとプロビジョナー	`action`: actions and provisioners	actions/README.md
+第 6 部 レシピ	Part 6: Recipes	part
+`jq` で計画を検査して CI で止める	Inspect a plan with `jq` and stop CI	recipes/plan-guard.md
+環境ごとに値を切り替える	Switch values per environment	recipes/environments.md
+プラグインキャッシュで `terraform init` を速くする	Speed up `terraform init` with the plugin cache	recipes/plugin-cache.md
+付録	Appendix	part
+環境変数	Environment variables	appendix/env.md
+CLI 設定ファイル	The CLI configuration file	appendix/cli-config.md
+作業ディレクトリのファイル	Files in the working directory	appendix/files.md
+## terms
+設定	configuration	the .tf files as a whole; "config" only as a short label inside figures
+設定ファイル	configuration file(s)	CLI 設定ファイル = CLI configuration file
+状態	state
+状態ファイル	state file
+計画	plan	noun; 計画を立てる = make a plan
+計画ファイル	plan file
+反映する	apply	verb and noun, matching the command apply; 反映 is never "reflect"
+プロバイダー	provider
+リソース	resource
+データソース	data source
+実物	the real thing / real resource	実際のもの = real things; 実際のリソース = real resources
+モジュール	module	ルートモジュール = root module; 子モジュール = child module; 呼び出し側 = caller
+変数	variable	入力変数 = input variable; ローカル値 = local value; 出力値 = output value
+バックエンド	backend
+ワークスペース	workspace
+ロックファイル	lock file
+ロック	lock / locking	state locking
+作り直す	replace	作り直し = replacement; the plan symbol -/+ means "delete and then create"
+取り込む	import / bring under management
+管理をやめる	stop managing
+付け替える	re-address / change the address	moved ブロック
+機密情報	sensitive information	機密の変数 = sensitive variable
+一時的な値	ephemeral value
+書き込み専用の属性	write-only attribute
+部分設定	partial configuration	backend
+ローカル名	local name	required_providers
+ソースアドレス	source address
+アクション	action
+プロビジョナー	provisioner
+ミラー	mirror
+プラグインキャッシュ	plugin cache
+リフレッシュ	refresh
+印	mark	tainted mark on a resource
+上書きファイル	override file
+差し替える	override	terraform test: override_* blocks and mock providers swap a real provider, resource, data source, or module for fixed values (not the override file)
+作業ディレクトリ	working directory
+バージョン管理	version control
+式	expression	条件式 = conditional expression; スプラット式 = splat expression; for 式 = for expression
+型制約	type constraint	バージョン制約 = version constraint
+引数	argument	as a heading: Arguments; 属性 = attribute; 入れ子のブロック = nested block; 本体 = body
+依存関係	dependency	参照 = reference
+アドレス	address	リソースのアドレス = resource address
+秒	seconds	in console output of sample scripts
+終了コード	exit code
+入れる	Include	table cell: put under version control
+入れない	Exclude	table cell
+場合による	Depends	table cell
+## placeholders inside inline code (ja <...> stays <...> in en, in lower case; a bare Japanese word becomes an upper-case word)
+名前	name	TF_VAR_name, local.<name>, name = expression
+<名前>	<name>
+<種類>	<type>
+<属性>	<attribute>
+<出力名>	<output name>
+<呼び出しの名前>	<call name>
+<リソースのアドレス>	<resource address>
+<プロバイダー名>	<provider name>
+<関数名>	<function name>
+<名前空間>	<namespace>
+<バージョン>	<version>
+<時刻>	<time>	terraform.tfstate.<time>.backup
+UNIX時刻	UNIX_TIME	a bare word inside a file name
+ホスト名	hostname
+サブコマンド名	subcommand	TF_CLI_ARGS_subcommand
+環境名	ENVIRONMENT	envs/ENVIRONMENT.tfvars
+ファイル名	FILE	terraform plan -out=FILE
+ファイル	FILE	-filter=FILE
+パス	PATH
+アドレス	ADDRESS	-target=ADDRESS
+種類.名前	TYPE.NAME	action.TYPE.NAME
+終端の語	WORD	<<WORD
+結果,最小値,最大値	result,min,max
+条件 ? 真のとき : 偽のとき	condition ? true_val : false_val
+関数名(引数, ...)	function_name(argument, ...)
+cidrsubnet(親の範囲, 追加するビット数, 番号)	cidrsubnet(parent range, bits to add, N)	番号 alone = N
+object({ 名前 = T, ... })	object({ NAME = T, ... })
+dynamic "ブロックの名前"	dynamic "<block name>"
+名前 = 式	name = expression	名前 = 値 = name = value
+## Japanese in code blocks (the commands and the output stay verbatim; only these lines are translated)
+# 文字列	# string	config/syntax.md block 1
+# 数	# number	config/syntax.md block 1
+# 真偽値	# bool	config/syntax.md block 1
+# リスト	# list	config/syntax.md block 1
+# マップ（オブジェクト）	# map (object)	config/syntax.md block 1
+# 値なし	# no value	config/syntax.md block 1
+# 行末までがコメント	# A comment runs to the end of the line	config/syntax.md block 8
+// これも行末までがコメント	// This is also a comment to the end of the line	config/syntax.md block 8
+/* 複数行にまたがる	/* A comment that	config/syntax.md block 8
+コメント */	spans several lines */	config/syntax.md block 8
+こんにちは	héllo wörld	expr/strings.md block 2
+使い方:	Usage:	recipes/environments.md block 11
+環境名	ENVIRONMENT	recipes/environments.md block 11
+オプション	OPTIONS	recipes/environments.md block 11
+使い方:	Usage:	recipes/plan-guard.md block 6
+削除を含む計画です:	The plan contains deletions:	recipes/plan-guard.md block 6
+終了コード:	exit code:	recipes/plan-guard.md block 7
+削除を含む計画です:	The plan contains deletions:	recipes/plan-guard.md block 7
+終了コード:	exit code:	recipes/plan-guard.md block 8
+終了コード:	exit code:	recipes/plan-guard.md block 10
+終了コード:	exit code:	recipes/plan-guard.md block 11
+削除を含む計画です:	The plan contains deletions:	recipes/plan-guard.md block 11
+終了コード:	exit code:	recipes/plan-guard.md block 13
+終了コード:	exit code:	recipes/plugin-cache.md block 9
+秒"	seconds"	resources/dependencies.md block 6
+2 秒	2 seconds	resources/dependencies.md block 6
+秒"	seconds"	resources/dependencies.md block 7
+4 秒	4 seconds	resources/dependencies.md block 7
+秒"	seconds"	run/README.md block 13
+3 秒	3 seconds	run/README.md block 13
+秒"	seconds"	run/README.md block 14
+10 秒	10 seconds	run/README.md block 14
+状態を返す	return the state	state/locking.md block 5
+状態を保存する	store the state	state/locking.md block 5
+ロックを取る。取れなければ、持ち主の情報を返す	take the lock (if it is held, return the owner's information)	state/locking.md block 5
+ロックを解放する	release the lock	state/locking.md block 5
+こんにちは	héllo wörld	expr/strings.md block 2: a non-ASCII sample, to show that it passes through unchanged
+## decisions made while translating
+# Quoted tool output that ja puts in 「」 becomes English double quotes, not backticks. A link to a page uses the English H1 as the link text, without quotes.
+# Figures: text is switched to a Latin-first font stack; labels are short words or phrases (for example "Config files", "Real changes"), and the desc is the page alt plus a period.
+# Figure fixed while translating: module-tree labels moved off the arrows in ja too (the ja figure had the same overlap).
+# The messages of the sample shell scripts (使い方, 削除を含む計画です, 終了コード) are translated together with the script, so the console output shown after them matches.
+# Not translated: command names, option names, resource and attribute names, output of Terraform and of the tools, file names and paths.
+# The table-pipe warning of check_translation.py for the `\|\|` row in expr/README.md is a false positive: the built HTML renders <code>||</code> in both languages.
