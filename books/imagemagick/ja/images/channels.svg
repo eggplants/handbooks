@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 208" width="720" height="208" role="img" aria-labelledby="title desc">
+  <title id="title">チャンネルを限った操作</title>
+  <desc id="desc">画素 (5,5) の赤、緑、青の値は 83、161、224 である。-channel R で赤だけを選んで -evaluate set 0 を掛けると、赤が 0 になり、緑と青は変わらない。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#2f64c0}
+    .green{fill:#23805a}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .box{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .boxb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .boxg{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .boxy{fill:#fff1c2;stroke:#d9a43a;stroke-width:2.5}
+    .dash{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:9 7}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <symbol id="photo" viewBox="0 0 56 42">
+      <rect x="1" y="1" width="54" height="40" rx="5" fill="#dce9ff" stroke="#9db8e0" stroke-width="2"/>
+      <circle cx="40" cy="13" r="6" fill="#ffd23f"/>
+      <path d="M2 36V30L16 19L26 27L35 21L54 33V36Q54 40 50 40H6Q2 40 2 36Z" fill="#6fb37e"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 40 52">
+      <path d="M4 4a3 3 0 0 1 3-3h19l12 12v35a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffffff" stroke="#b9b9b9" stroke-width="2.5"/>
+      <path d="M26 1v12h12" fill="#ececec" stroke="#b9b9b9" stroke-width="2.5"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="204" rx="20"/>
+  <text class="t b m" x="360" y="38" font-size="16" text-anchor="middle">-channel R を付けると、赤のチャンネルにだけ操作が働く</text>
+  <rect x="26" y="62" width="80" height="96" rx="10" fill="#ffe3e3" stroke="#d9534f" stroke-width="2.5"/>
+  <text class="t m b" x="66" y="98" font-size="28" text-anchor="middle">R</text>
+  <text class="t" x="66" y="124" font-size="14" text-anchor="middle">赤</text>
+  <text class="t m b" x="66" y="150" font-size="16" text-anchor="middle">83</text>
+  <rect x="118" y="62" width="80" height="96" rx="10" fill="#dff5e8" stroke="#2f9e6e" stroke-width="2.5"/>
+  <text class="t m b" x="158" y="98" font-size="28" text-anchor="middle">G</text>
+  <text class="t" x="158" y="124" font-size="14" text-anchor="middle">緑</text>
+  <text class="t m b" x="158" y="150" font-size="16" text-anchor="middle">161</text>
+  <rect x="210" y="62" width="80" height="96" rx="10" fill="#dce9ff" stroke="#3f7bdc" stroke-width="2.5"/>
+  <text class="t m b" x="250" y="98" font-size="28" text-anchor="middle">B</text>
+  <text class="t" x="250" y="124" font-size="14" text-anchor="middle">青</text>
+  <text class="t m b" x="250" y="150" font-size="16" text-anchor="middle">224</text>
+  <rect x="430" y="62" width="80" height="96" rx="10" fill="#efefef" stroke="#b0b0b0" stroke-width="2.5"/>
+  <text class="t m b" x="470" y="98" font-size="28" text-anchor="middle">R</text>
+  <text class="t" x="470" y="124" font-size="14" text-anchor="middle">赤</text>
+  <text class="t m b" x="470" y="150" font-size="16" text-anchor="middle">0</text>
+  <rect x="522" y="62" width="80" height="96" rx="10" fill="#dff5e8" stroke="#2f9e6e" stroke-width="2.5"/>
+  <text class="t m b" x="562" y="98" font-size="28" text-anchor="middle">G</text>
+  <text class="t" x="562" y="124" font-size="14" text-anchor="middle">緑</text>
+  <text class="t m b" x="562" y="150" font-size="16" text-anchor="middle">161</text>
+  <rect x="614" y="62" width="80" height="96" rx="10" fill="#dce9ff" stroke="#3f7bdc" stroke-width="2.5"/>
+  <text class="t m b" x="654" y="98" font-size="28" text-anchor="middle">B</text>
+  <text class="t" x="654" y="124" font-size="14" text-anchor="middle">青</text>
+  <text class="t m b" x="654" y="150" font-size="16" text-anchor="middle">224</text>
+  <path class="arrowb" d="M310 110H410"/>
+  <text class="t m b blue" x="360" y="90" font-size="15" text-anchor="middle">set 0</text>
+  <text class="t mute" x="150" y="186" font-size="14" text-anchor="middle">もとの画素 (5,5)</text>
+  <text class="t mute" x="554" y="186" font-size="14" text-anchor="middle">赤だけが 0 になる</text>
+</svg>
