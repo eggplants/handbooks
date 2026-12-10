@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">条件式、for 式、スプラット式</title>
+  <desc id="desc">条件式は二つの値から一つを選び、for 式は入力のコレクションから出力のコレクションを作り、スプラット式はオブジェクトのリストから属性だけを取り出す。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .red{fill:#d65a4a}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .cloud{fill:#dce9ff}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .paper{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .sblue{fill:#eaf1ff;stroke:#3f7bdc;stroke-width:3}
+    .sgreen{fill:#e6f6ee;stroke:#2f9e6e;stroke-width:3}
+    .sred{fill:#fdeceb;stroke:#d65a4a;stroke-width:3}
+    .syellow{fill:#fff1cf;stroke:#d9a43a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .line{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round}
+    .pre{white-space:pre}
+    .dash{fill:none;stroke:#b0b0b0;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
+  <rect class="white" x="16" y="16" width="224" height="298" rx="16"/>
+  <rect class="white" x="248" y="16" width="224" height="298" rx="16"/>
+  <rect class="white" x="480" y="16" width="224" height="298" rx="16"/>
+  <text class="t b" x="128" y="48" font-size="18" text-anchor="middle">条件式</text>
+  <text class="t b" x="360" y="48" font-size="18" text-anchor="middle">for 式</text>
+  <text class="t b" x="592" y="48" font-size="18" text-anchor="middle">スプラット式</text>
+  <text class="t mute m" x="128" y="76" font-size="14" text-anchor="middle">c ? a : b</text>
+  <text class="t mute m" x="360" y="76" font-size="14" text-anchor="middle">[for x in xs : f(x)]</text>
+  <text class="t mute m" x="592" y="76" font-size="14" text-anchor="middle">xs[*].name</text>
+  <rect class="sblue" x="78" y="100" width="100" height="44" rx="14"/>
+  <text class="t b" x="128.0" y="127.6" font-size="16" text-anchor="middle">条件</text>
+  <path class="arrow" d="M110 148L76 198"/>
+  <path class="arrow" d="M146 148L180 198"/>
+  <text class="t mute m" x="70" y="176" font-size="13" text-anchor="middle">true</text>
+  <text class="t mute m" x="188" y="176" font-size="13" text-anchor="middle">false</text>
+  <rect class="white" x="32" y="202" width="88" height="44" rx="14"/>
+  <text class="t m b" x="76.0" y="229.95" font-size="17" text-anchor="middle">a</text>
+  <rect class="white" x="136" y="202" width="88" height="44" rx="14"/>
+  <text class="t m b" x="180.0" y="229.95" font-size="17" text-anchor="middle">b</text>
+  <text class="t mute" x="128" y="282" font-size="14" text-anchor="middle">どちらか一つの値になる</text>
+  <rect class="white" x="272" y="94" width="48" height="40" rx="14"/>
+  <text class="t m b" x="296.0" y="119.95" font-size="17" text-anchor="middle">a</text>
+  <path class="arrow" d="M296 138L296 164"/>
+  <path class="arrow" d="M296 194L296 214"/>
+  <rect class="sgreen" x="272" y="218" width="48" height="40" rx="14"/>
+  <text class="t m b" x="296.0" y="243.95" font-size="17" text-anchor="middle">A</text>
+  <rect class="white" x="332" y="94" width="48" height="40" rx="14"/>
+  <text class="t m b" x="356.0" y="119.95" font-size="17" text-anchor="middle">b</text>
+  <path class="arrow" d="M356 138L356 164"/>
+  <path class="arrow" d="M356 194L356 214"/>
+  <rect class="sgreen" x="332" y="218" width="48" height="40" rx="14"/>
+  <text class="t m b" x="356.0" y="243.95" font-size="17" text-anchor="middle">B</text>
+  <rect class="white" x="392" y="94" width="48" height="40" rx="14"/>
+  <text class="t m b" x="416.0" y="119.95" font-size="17" text-anchor="middle">c</text>
+  <path class="arrow" d="M416 138L416 164"/>
+  <path class="arrow" d="M416 194L416 214"/>
+  <rect class="sgreen" x="392" y="218" width="48" height="40" rx="14"/>
+  <text class="t m b" x="416.0" y="243.95" font-size="17" text-anchor="middle">C</text>
+  <rect class="sblue" x="266" y="166" width="188" height="28" rx="14"/>
+  <text class="t" x="360.0" y="184.9" font-size="14" text-anchor="middle">各要素に f を適用</text>
+  <text class="t mute" x="360" y="288" font-size="14" text-anchor="middle">新しいリストができる</text>
+  <rect class="white" x="500" y="88" width="54" height="50" rx="14"/>
+  <text class="t mute m" x="527" y="108" font-size="12" text-anchor="middle">name</text>
+  <text class="t m b" x="527" y="130" font-size="16" text-anchor="middle">a</text>
+  <path class="arrow" d="M527 142L527 164"/>
+  <path class="arrow" d="M527 194L527 214"/>
+  <rect class="sgreen" x="503" y="218" width="48" height="40" rx="14"/>
+  <text class="t m b" x="527.0" y="243.95" font-size="17" text-anchor="middle">a</text>
+  <rect class="white" x="562" y="88" width="54" height="50" rx="14"/>
+  <text class="t mute m" x="589" y="108" font-size="12" text-anchor="middle">name</text>
+  <text class="t m b" x="589" y="130" font-size="16" text-anchor="middle">b</text>
+  <path class="arrow" d="M589 142L589 164"/>
+  <path class="arrow" d="M589 194L589 214"/>
+  <rect class="sgreen" x="565" y="218" width="48" height="40" rx="14"/>
+  <text class="t m b" x="589.0" y="243.95" font-size="17" text-anchor="middle">b</text>
+  <rect class="white" x="624" y="88" width="54" height="50" rx="14"/>
+  <text class="t mute m" x="651" y="108" font-size="12" text-anchor="middle">name</text>
+  <text class="t m b" x="651" y="130" font-size="16" text-anchor="middle">c</text>
+  <path class="arrow" d="M651 142L651 164"/>
+  <path class="arrow" d="M651 194L651 214"/>
+  <rect class="sgreen" x="627" y="218" width="48" height="40" rx="14"/>
+  <text class="t m b" x="651.0" y="243.95" font-size="17" text-anchor="middle">c</text>
+  <rect class="sblue" x="494" y="166" width="196" height="28" rx="14"/>
+  <text class="t" x="592.0" y="184.9" font-size="14" text-anchor="middle">name だけ取り出す</text>
+  <text class="t mute" x="592" y="288" font-size="14" text-anchor="middle">属性のリストになる</text>
+</svg>

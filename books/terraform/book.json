@@ -1,0 +1,14 @@
+{
+  "title": "Terraform handbook",
+  "description": "Unofficial Terraform Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/hashicorp/terraform"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
