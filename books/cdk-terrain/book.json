@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/open-constructs/cdk-terrain"
+    },
+    "minitype": {
+      "filename": "handbook-cdk-terrain.pdf"
     }
   },
   "styles": {

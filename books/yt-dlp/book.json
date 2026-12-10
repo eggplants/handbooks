@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/yt-dlp/yt-dlp"
+    },
+    "minitype": {
+      "filename": "handbook-yt-dlp.pdf"
     }
   },
   "styles": {

@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/jdx/mise"
+    },
+    "minitype": {
+      "filename": "handbook-mise.pdf"
     }
   },
   "styles": {

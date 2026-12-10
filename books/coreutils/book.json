@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/coreutils/coreutils"
+    },
+    "minitype": {
+      "filename": "handbook-coreutils.pdf"
     }
   },
   "styles": {

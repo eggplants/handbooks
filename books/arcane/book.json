@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/getarcaneapp/arcane"
+    },
+    "minitype": {
+      "filename": "handbook-arcane.pdf"
     }
   },
   "styles": {

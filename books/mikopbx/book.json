@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/mikopbx/Core"
+    },
+    "minitype": {
+      "filename": "handbook-mikopbx.pdf"
     }
   },
   "styles": {

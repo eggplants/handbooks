@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/asterisk/asterisk"
+    },
+    "minitype": {
+      "filename": "handbook-asterisk.pdf"
     }
   },
   "styles": {

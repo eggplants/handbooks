@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://ffmpeg.org"
+    },
+    "minitype": {
+      "filename": "handbook-ffmpeg.pdf"
     }
   },
   "styles": {
