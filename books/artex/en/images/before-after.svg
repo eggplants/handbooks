@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Manual assessment compared with ARTEX</title>
+  <desc id="desc">Left: a manual assessment in which a person repeats, every time, running a tool, reading the output, and thinking of the next move. Right: ARTEX, where a person writes a goal and the agents repeat planning, running, and recording, which leaves findings and a report. The person watches and approves only the risky operations.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .person{fill:#d6e2f0;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .agent{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <!-- 左: 手作業 -->
+  <rect class="zone" x="24" y="24" width="320" height="252" rx="16"/>
+  <text class="t b" x="184" y="58" font-size="18" text-anchor="middle">Assessment run by a person</text>
+  <rect class="white" x="40" y="88" width="124" height="44" rx="10"/>
+  <text class="t" x="102" y="116" font-size="15" text-anchor="middle">Run a tool</text>
+  <rect class="white" x="204" y="88" width="124" height="44" rx="10"/>
+  <text class="t" x="266" y="116" font-size="15" text-anchor="middle">Read the output</text>
+  <rect class="white" x="122" y="176" width="124" height="44" rx="10"/>
+  <text class="t" x="184" y="204" font-size="15" text-anchor="middle">Think of the next move</text>
+  <path class="arrow" d="M168 110H198"/>
+  <path class="arrow" d="M262 138L222 172"/>
+  <path class="arrow" d="M146 172L106 138"/>
+  <text class="t mute" x="184" y="252" font-size="14" text-anchor="middle">A person is needed at every decision</text>
+
+  <!-- 右: ARTEX -->
+  <rect class="zone" x="376" y="24" width="320" height="252" rx="16"/>
+  <text class="t b" x="536" y="58" font-size="18" text-anchor="middle">Assessment left to ARTEX</text>
+  <circle class="person" cx="412" cy="114" r="13"/>
+  <path class="person" d="M392 152a20 20 0 0 1 40 0v10H392z"/>
+  <text class="t" x="412" y="190" font-size="14" text-anchor="middle">Write a goal</text>
+  <path class="arrowb" d="M440 130H468"/>
+  <rect class="agent" x="474" y="84" width="124" height="120" rx="14"/>
+  <text class="t blue b" x="536" y="110" font-size="15" text-anchor="middle">Agents</text>
+  <text class="t" x="536" y="140" font-size="14" text-anchor="middle">Plan</text>
+  <text class="t" x="536" y="162" font-size="14" text-anchor="middle">Run</text>
+  <text class="t" x="536" y="184" font-size="14" text-anchor="middle">Record</text>
+  <path class="arrowg" d="M604 144H628"/>
+  <rect class="white" x="634" y="116" width="44" height="56" rx="6"/>
+  <rect x="642" y="128" width="28" height="6" rx="3" fill="#d6e2f0"/>
+  <rect x="642" y="142" width="28" height="6" rx="3" fill="#d6e2f0"/>
+  <rect x="642" y="156" width="18" height="6" rx="3" fill="#d6e2f0"/>
+  <text class="t green b" x="656" y="194" font-size="13" text-anchor="middle">Findings</text>
+  <text class="t green b" x="656" y="211" font-size="13" text-anchor="middle">and report</text>
+  <text class="t mute" x="536" y="252" font-size="14" text-anchor="middle">People watch and approve only risky steps</text>
+</svg>
