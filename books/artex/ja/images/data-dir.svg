@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 412" width="720" height="412" role="img" aria-labelledby="title desc">
+  <title id="title">データのディレクトリの中身</title>
+  <desc id="desc">ARTEX が作業ファイルを置く data ディレクトリ（Docker では /app/data）の直下を、書く主体で三つに分けた図。エージェントが書くのは tasks と sessions。ARTEX が記録するのは transcripts、traffic、evidence。ARTEX が管理するのは archives、drafts、.tools、.delete-staging。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .sep{stroke:#efe2c8;stroke-width:2}
+    .gb{fill:#3f7bdc}
+    .gg{fill:#2f9e6e}
+    .gn{fill:#b0b0b0}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="408" rx="20"/>
+
+  <!-- ルート -->
+  <use href="#folder" class="folder" x="30" y="24" width="44" height="34"/>
+  <text class="t m b" x="86" y="49" font-size="20">data/</text>
+  <text class="t mute" x="160" y="48" font-size="14">Docker では /app/data。Workspace が開くルート</text>
+
+  <!-- 凡例 -->
+  <rect class="gb" x="32" y="72" width="6" height="18" rx="3"/>
+  <text class="t" x="46" y="86" font-size="13">エージェントが書く</text>
+  <rect class="gg" x="236" y="72" width="6" height="18" rx="3"/>
+  <text class="t" x="250" y="86" font-size="13">ARTEX が記録する</text>
+  <rect class="gn" x="440" y="72" width="6" height="18" rx="3"/>
+  <text class="t" x="454" y="86" font-size="13">ARTEX が管理する</text>
+
+  <!-- 行 -->
+  <line class="sep" x1="32" y1="98" x2="688" y2="98"/>
+
+  <rect class="gb" x="32" y="106" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="108" width="26" height="20"/>
+  <text class="t m b" x="84" y="124" font-size="15">tasks/&lt;task&gt;/</text>
+  <text class="t" x="300" y="124" font-size="14">タスクの作業場所。ワーカーは i&lt;意図&gt;/ に書く</text>
+  <line class="sep" x1="32" y1="136" x2="688" y2="136"/>
+
+  <rect class="gb" x="32" y="140" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="142" width="26" height="20"/>
+  <text class="t m b" x="84" y="158" font-size="15">sessions/&lt;conv&gt;/</text>
+  <text class="t" x="300" y="158" font-size="14">Chat の作業場所</text>
+  <line class="sep" x1="32" y1="170" x2="688" y2="170"/>
+
+  <rect class="gg" x="32" y="174" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="176" width="26" height="20"/>
+  <text class="t m b" x="84" y="192" font-size="15">transcripts/</text>
+  <text class="t" x="300" y="192" font-size="14">エージェントの会話の記録（.jsonl）</text>
+  <line class="sep" x1="32" y1="204" x2="688" y2="204"/>
+
+  <rect class="gg" x="32" y="208" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="210" width="26" height="20"/>
+  <text class="t m b" x="84" y="226" font-size="15">traffic/</text>
+  <text class="t" x="300" y="226" font-size="14">記録した通信と、記録用の CA</text>
+  <line class="sep" x1="32" y1="238" x2="688" y2="238"/>
+
+  <rect class="gg" x="32" y="242" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="244" width="26" height="20"/>
+  <text class="t m b" x="84" y="260" font-size="15">evidence/</text>
+  <text class="t" x="300" y="260" font-size="14">所見に結びつけた通信の控え</text>
+  <line class="sep" x1="32" y1="272" x2="688" y2="272"/>
+
+  <rect class="gn" x="32" y="276" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="278" width="26" height="20"/>
+  <text class="t m b" x="84" y="294" font-size="15">archives/tasks/</text>
+  <text class="t" x="300" y="294" font-size="14">アーカイブしたタスクの一式</text>
+  <line class="sep" x1="32" y1="306" x2="688" y2="306"/>
+
+  <rect class="gn" x="32" y="310" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="312" width="26" height="20"/>
+  <text class="t m b" x="84" y="328" font-size="15">drafts/</text>
+  <text class="t" x="300" y="328" font-size="14">タスクを作る前に添付したファイル</text>
+  <line class="sep" x1="32" y1="340" x2="688" y2="340"/>
+
+  <rect class="gn" x="32" y="344" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="346" width="26" height="20"/>
+  <text class="t m b" x="84" y="362" font-size="15">.tools/</text>
+  <text class="t" x="300" y="362" font-size="14">script 型のツールの一時ファイル</text>
+  <line class="sep" x1="32" y1="374" x2="688" y2="374"/>
+
+  <rect class="gn" x="32" y="378" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="380" width="26" height="20"/>
+  <text class="t m b" x="84" y="396" font-size="15">.delete-staging/</text>
+  <text class="t" x="300" y="396" font-size="14">削除の途中で、いったん移しておく場所</text>
+</svg>

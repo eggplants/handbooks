@@ -5,6 +5,7 @@
 <!-- handbooks:start -->
 | Handbook | Project |
 |---|---|
+| [ARTEX handbook](books/artex/) | [jiwoochris/artex-global](https://github.com/jiwoochris/artex-global) |
 | [Asterisk handbook](books/asterisk/) | [asterisk/asterisk](https://github.com/asterisk/asterisk) |
 | [CDK Terrain handbook](books/cdk-terrain/) | [open-constructs/cdk-terrain](https://github.com/open-constructs/cdk-terrain) |
 | [coreutils handbook](books/coreutils/) | [coreutils/coreutils](https://github.com/coreutils/coreutils) |

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 412" width="720" height="412" role="img" aria-labelledby="title desc">
+  <title id="title">What is in the data directory</title>
+  <desc id="desc">A figure that divides what is directly under ARTEX's data directory (/app/data in Docker) into three groups by who writes it. The agents write tasks and sessions. ARTEX records transcripts, traffic, and evidence. ARTEX manages archives, drafts, .tools, and .delete-staging.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .folder{fill:#ffd98a;stroke:#d9a43a;stroke-width:4}
+    .sep{stroke:#efe2c8;stroke-width:2}
+    .gb{fill:#3f7bdc}
+    .gg{fill:#2f9e6e}
+    .gn{fill:#b0b0b0}
+  </style>
+  <defs>
+    <symbol id="folder" viewBox="0 0 100 76">
+      <path d="M6 14a8 8 0 0 1 8-8h22l9 9h41a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+    </symbol>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="408" rx="20"/>
+
+  <!-- ルート -->
+  <use href="#folder" class="folder" x="30" y="24" width="44" height="34"/>
+  <text class="t m b" x="86" y="49" font-size="20">data/</text>
+  <text class="t mute" x="160" y="48" font-size="14">/app/data in Docker. The root that Workspace opens</text>
+
+  <!-- 凡例 -->
+  <rect class="gb" x="32" y="72" width="6" height="18" rx="3"/>
+  <text class="t" x="46" y="86" font-size="13">Written by the agents</text>
+  <rect class="gg" x="236" y="72" width="6" height="18" rx="3"/>
+  <text class="t" x="250" y="86" font-size="13">Recorded by ARTEX</text>
+  <rect class="gn" x="440" y="72" width="6" height="18" rx="3"/>
+  <text class="t" x="454" y="86" font-size="13">Managed by ARTEX</text>
+
+  <!-- 行 -->
+  <line class="sep" x1="32" y1="98" x2="688" y2="98"/>
+
+  <rect class="gb" x="32" y="106" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="108" width="26" height="20"/>
+  <text class="t m b" x="84" y="124" font-size="15">tasks/&lt;task&gt;/</text>
+  <text class="t" x="300" y="124" font-size="14">A task's working place. Workers write to i&lt;intent number&gt;/</text>
+  <line class="sep" x1="32" y1="136" x2="688" y2="136"/>
+
+  <rect class="gb" x="32" y="140" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="142" width="26" height="20"/>
+  <text class="t m b" x="84" y="158" font-size="15">sessions/&lt;conv&gt;/</text>
+  <text class="t" x="300" y="158" font-size="14">Chat's working place</text>
+  <line class="sep" x1="32" y1="170" x2="688" y2="170"/>
+
+  <rect class="gg" x="32" y="174" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="176" width="26" height="20"/>
+  <text class="t m b" x="84" y="192" font-size="15">transcripts/</text>
+  <text class="t" x="300" y="192" font-size="14">Records of the agents' conversations (.jsonl)</text>
+  <line class="sep" x1="32" y1="204" x2="688" y2="204"/>
+
+  <rect class="gg" x="32" y="208" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="210" width="26" height="20"/>
+  <text class="t m b" x="84" y="226" font-size="15">traffic/</text>
+  <text class="t" x="300" y="226" font-size="14">Recorded traffic and the recording CA</text>
+  <line class="sep" x1="32" y1="238" x2="688" y2="238"/>
+
+  <rect class="gg" x="32" y="242" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="244" width="26" height="20"/>
+  <text class="t m b" x="84" y="260" font-size="15">evidence/</text>
+  <text class="t" x="300" y="260" font-size="14">Copies of the traffic tied to findings</text>
+  <line class="sep" x1="32" y1="272" x2="688" y2="272"/>
+
+  <rect class="gn" x="32" y="276" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="278" width="26" height="20"/>
+  <text class="t m b" x="84" y="294" font-size="15">archives/tasks/</text>
+  <text class="t" x="300" y="294" font-size="14">Everything of the archived tasks</text>
+  <line class="sep" x1="32" y1="306" x2="688" y2="306"/>
+
+  <rect class="gn" x="32" y="310" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="312" width="26" height="20"/>
+  <text class="t m b" x="84" y="328" font-size="15">drafts/</text>
+  <text class="t" x="300" y="328" font-size="14">Files attached before a task is created</text>
+  <line class="sep" x1="32" y1="340" x2="688" y2="340"/>
+
+  <rect class="gn" x="32" y="344" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="346" width="26" height="20"/>
+  <text class="t m b" x="84" y="362" font-size="15">.tools/</text>
+  <text class="t" x="300" y="362" font-size="14">Temporary files of script-type tools</text>
+  <line class="sep" x1="32" y1="374" x2="688" y2="374"/>
+
+  <rect class="gn" x="32" y="378" width="6" height="24" rx="3"/>
+  <use href="#folder" class="folder" x="48" y="380" width="26" height="20"/>
+  <text class="t m b" x="84" y="396" font-size="15">.delete-staging/</text>
+  <text class="t" x="300" y="396" font-size="14">A holding place during deletion</text>
+</svg>

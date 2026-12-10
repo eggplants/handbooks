@@ -1,0 +1,150 @@
+# ARTEX handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## structure and fixed section names
+知っておくこと	What to know	the last section of 27 pages; a bullet list
+はじめに	Introduction	README.md
+本書	this book	no first person anywhere; "this book" for 本書
+## part and page titles (SUMMARY.md = H1; keep inline-code spans identical to ja)
+# Page titles keep the "Topic: what you do" shape of ja; sentence case; the UI label that ja leaves in English stays in English.
+はじめに	Introduction	README.md
+第 1 部 イントロダクション	Part 1: Introduction	part
+イントロダクション	Overview	intro/README.md
+ARTEX とはなにか	What ARTEX is	intro/what-is-artex.md
+使ってよい範囲	Permitted use	intro/authorized-use.md
+動作環境	Operating environment	intro/requirements.md
+ARTEX の導入	Installing ARTEX	intro/install.md
+基本的な使い方	Basic usage	basics/README.md
+初回設定: 管理者のパスワードを決める	First-time setup: set the administrator password	basics/setup.md
+LLM: モデルへの接続を登録する	LLM: register a model connection	basics/llm.md
+Tasks: 最初の調査を走らせる	Tasks: run your first investigation	basics/first-task.md
+Findings: 所見とレポートを読む	Findings: read the findings and the report	basics/read-results.md
+第 2 部 仕組み	Part 2: How it works	part
+調査の進み方	How an investigation proceeds	how/README.md
+エージェント: 役割ごとに分かれた LLM	Agents: LLMs split by role	how/agents.md
+二つのグラフ: 探索の記録と資産の地図	Two graphs: the exploration record and the asset map	how/graphs.md
+第 3 部 使い方	Part 3: Using ARTEX	part
+タスク	Tasks	tasks/README.md
+タスクを作る: 目標、スコープ、制約	Creating a task: goals, scope, constraints	tasks/create.md
+タスクの画面: 進み具合を見る	The task screen: follow the progress	tasks/detail.md
+Chat: 走っているタスクに指示する	Chat: instruct a running task	tasks/chat.md
+一時停止、再開、削除、アーカイブ	Pause, resume, delete, and archive	tasks/control.md
+所見と証拠	Findings and evidence	results/README.md
+Findings: 所見を整理する	Findings: organize the findings	results/findings.md
+レポート: 所見ごとの報告書	Reports: a report per finding	results/reports.md
+Traffic: 通信を記録して証拠にする	Traffic: record traffic as evidence	results/traffic.md
+Tool runs と LLM records: 起きたことを後から調べる	Tool runs and LLM records: investigate what happened afterwards	results/audit.md
+資産	Assets	assets/README.md
+Assets: 見つかった対象を一覧する	Assets: list what was found	assets/assets.md
+Asset blocking: 触れてはいけない対象を除く	Asset blocking: exclude targets you must not touch	assets/blocking.md
+LLM	LLM	llm/README.md
+LLM プロファイル: モデルごとの接続	LLM profiles: a connection per model	llm/profiles.md
+プール、リトライ、レート制限	Pool, retries, and rate limits	llm/pool.md
+危うい操作を止める仕組み	Safeguards against risky operations	safety/README.md
+Intercept rules: ツールの実行を止めて確かめる	Intercept rules: stop a tool run and check it	safety/intercept-rules.md
+Approvals: 承認を待つ要求に答える	Approvals: answer a request that waits for approval	safety/approvals.md
+拡張と通知	Extensions and notifications	extend/README.md
+Agents: プロンプトと道具を調整する	Agents: tune prompts and tools	extend/agents.md
+Skills、MCP、Tools: 道具を足す	Skills, MCP, and Tools: add tools	extend/skills-mcp-tools.md
+Notifications: 結果を外へ知らせる	Notifications: tell the outside world about results	extend/notify.md
+システム	System	system/README.md
+System settings: 全体の既定値	System settings: global defaults	system/settings.md
+Logs: サーバーのログを読む	Logs: read the server log	system/logs.md
+Workspace: 作業ファイルを扱う	Workspace: work with the working files	system/workspace.md
+第 4 部 運用	Part 4: Operations	part
+運用	Operations	ops/README.md
+アクセスの制限: バインドアドレスと CORS	Restricting access: bind address and CORS	ops/network.md
+データとバックアップ	Data and backups	ops/backup.md
+更新: 自己更新とロールバック	Updating: self-update and rollback	ops/update.md
+パスワードを忘れたとき	When you forget the password	ops/password.md
+第 5 部 守る側の資料	Part 5: For defenders	part
+ARTEX の痕跡を見つける	Finding ARTEX's traces	defense/README.md
+ARTEX が標的に残すもの	What ARTEX leaves on a target	defense/traces.md
+Sigma と Suricata のルール	Sigma and Suricata rules	defense/rules.md
+ホストの簡易調査スクリプト	The host triage script	defense/triage.md
+第 6 部 レシピ	Part 6: Recipes	part
+`curl` と `jq` で API からタスクを作る	Create a task from the API with `curl` and `jq`	recipes/api-task.md
+`docker network create --internal` で閉じた検証環境を作る	Build a closed lab with `docker network create --internal`	recipes/isolated-lab.md
+OpenAI 互換のローカルモデルにつなぐ	Connect an OpenAI-compatible local model	recipes/local-llm.md
+モデルなしで画面と流れを確かめる	Check the screens and the flow without a model	recipes/stub-llm.md
+付録	Appendix	part
+環境変数の一覧	Environment variables	appendix/env.md
+ポートとファイルの一覧	Ports and files	appendix/ports-files.md
+設定キーの一覧	Setting keys	appendix/settings.md
+API の一覧	API routes	appendix/api.md
+## vocabulary
+所見	finding	the screen label is "Findings"
+報告書	report	レポート → report; a report per finding
+標的	target
+探索のグラフ	exploration graph	探索の記録 = exploration record
+資産の地図	asset map	資産 = asset
+目標	goal	goals are split by the Goals agent
+スコープ	scope	許可の範囲 = the permitted scope
+制約	constraint	Behavior Constraints stays as the UI label
+意図	intent	Instead of the katakana インテント; "an intent is the direction to investigate next"
+事実	fact	the Fact node
+プランナー	planner
+ワーカー	worker
+メインエージェント	main agent
+ゴールズ	Goals agent
+レポーター	reporter
+ツール	tool
+道具	tools	skills-mcp-tools: 道具を足す = add tools
+通信	traffic	通信の記録 = traffic record; 要求と応答 = request and response
+記録プロキシ	recording proxy	port 8788
+証拠	evidence
+再テスト	retest
+掘り下げる	dig deeper	the screen label is `Deep-dive`; the route is /deepen
+承認	approval	承認待ち = waiting for approval
+傍受	intercept	Intercept rules is the screen label
+遮断	block	Asset blocking is the screen label; 拒否 = refuse; deny only for the Deny action
+プロファイル	profile	LLM profile
+プール	pool	ローテーション = rotation (failover)
+リトライ	retry	レート制限 = rate limit
+通知	notification	チャネル = channel; 配信 = delivery; ダイジェスト = digest
+アーカイブ	archive
+作業ファイル	working files	作業場所 = working place
+横からの質問	side question	/btw
+会話の圧縮	conversation compaction
+初回設定	first-time setup	設定トークン = setup token
+管理者	administrator
+自己更新	self-update	ロールバック = rollback
+逆プロキシ	reverse proxy
+バインドアドレス	bind address
+検証環境	verification environment	閉じた検証環境 = closed lab
+スタブ	stub	台本 = script (of the stub)
+実行例	example	ran an example
+痕跡	traces	指標 = indicator
+出口	egress
+経路	route	API route; the traffic's path is "route" too
+既定	default
+時間切れ	timeout
+画面	screen	UI is used only in tables of narrow columns
+作り直す	recreate	the agents are recreated (not rebuilt)
+## placeholders written in Japanese inside inline code
+postgres://ユーザー:パスワード@ホスト/DB?sslmode=disable	postgres://USER:PASSWORD@HOST/DB?sslmode=disable
+ghcr.io/jiwoochris/artex-global:<タグ>	ghcr.io/jiwoochris/artex-global:<tag>
+欄の名前	field name	演算子 = operator; 値 = value; 欄=値 = field=value
+POST /api/tasks/<番号>/intercept-rules	POST /api/tasks/<number>/intercept-rules
+GET /api/report?task=<タスクの番号>	GET /api/report?task=<task number>
+{引数名}	{argument_name}
+TOOL_引数名	TOOL_ARGUMENT_NAME
+mcp__サーバー名__ツール名	mcp__<server name>__<tool name>
+artex-<バージョン>-<OS>-<CPU>.zip	artex-<version>-<OS>-<CPU>.zip
+名前: 値	Name: value
+(比較の結果, 比べられたか)	(comparison result, whether the comparison was possible)
+[タグ]	[tag]
+i<意図の番号>/	i<intent number>/
+exp<N>-worker-i<意図の番号>.jsonl	exp<N>-worker-i<intent number>.jsonl
+_blobs/sha256/<先頭 2 桁>/<ハッシュ>.bin	_blobs/sha256/<first 2 digits>/<hash>.bin
+task-<タスク番号>-<アーカイブ番号>.tar.zst	task-<task number>-<archive number>.tar.zst
+## Japanese in code blocks (verbatim Chinese and Korean console output is kept; only the lines below were replaced)
+# The server's log, the report, and some errors are Chinese or Korean in ARTEX itself. Code blocks keep them as they are (check_translation.py warns [code-cjk] on purpose); in prose they go into code spans with a gloss.
+{"ok":true,"token":"<新しいトークン>"}	{"ok":true,"token":"<new token>"}	ops/password.md: @@CODE 2 :: <新しいトークン> => <new token>
+...(以下は省略)	...(rest omitted)	recipes/api-task.md: @@CODE 4 replacement
+## decisions made while translating
+# The English pages are assembled from prose sources with @@CODE n placeholders (refs/artex-en, not committed), so code blocks are copied from ja by a script.
+# appendix/api.md is generated from api_desc_en.txt (260 routes, same keys and order as the ja api_desc.txt) by gen_api_en.py; the ja page differs from its generator only in removed commas.
+# Chinese and Korean strings that ARTEX itself writes (log lines, report headings, error texts) stay in the original in code spans, followed by a gloss in English where the reader needs the meaning.
+# defense/traces.md and defense/rules.md keep the guard marker 【ARTEX 平台管控·非目标防御】 verbatim: it is the string to search for. images/defense-traces.svg keeps it too (--keep-ja 【 --keep-ja 平台管控 --keep-ja 非目标防御】).
+# recipes/stub-llm.md: the section "Rewrite the script" (ja 台本を書き換える) is referred to from defense/traces.md; keep the two in step.
+# Figures: labels shortened to fit (e.g. "Setup" for 初回設定, "Transcripts" for 会話の記録, "Anthropic / OpenAI APIs"); the .t font-family starts with system-ui.
+# Dates are written "October 13, 2026"; the target version is v0.3.15-global.1.

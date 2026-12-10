@@ -1,0 +1,14 @@
+{
+  "title": "ARTEX handbook",
+  "description": "Unofficial ARTEX Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/jiwoochris/artex-global"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}

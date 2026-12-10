@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">ARTEX の構成</title>
+  <desc id="desc">管理者のブラウザが ARTEX のサーバーの 8787 番ポートにつなぐ。サーバーは一つの Go バイナリで、画面と API、エンジンとエージェント、ツール、記録プロキシを含む。状態は PostgreSQL に保存し、判断は外部の LLM の API に問い合わせ、探査は自分で用意した標的に向ける。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .person{fill:#d6e2f0;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .db{fill:#ffd98a;stroke:#d9a43a;stroke-width:3}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="336" rx="20"/>
+
+  <!-- 管理者 -->
+  <circle class="person" cx="70" cy="112" r="14"/>
+  <path class="person" d="M48 154a22 22 0 0 1 44 0v10H48z"/>
+  <text class="t" x="70" y="192" font-size="14" text-anchor="middle">管理者</text>
+  <text class="t mute" x="70" y="212" font-size="13" text-anchor="middle">ブラウザ</text>
+  <path class="arrow" d="M104 136H200"/>
+  <text class="t m mute" x="152" y="124" font-size="13" text-anchor="middle">:8787</text>
+
+  <!-- ARTEX 本体 -->
+  <rect class="zone" x="208" y="30" width="262" height="226" rx="16"/>
+  <text class="t b" x="339" y="58" font-size="18" text-anchor="middle">ARTEX</text>
+  <text class="t mute" x="339" y="78" font-size="13" text-anchor="middle">単一の Go バイナリ</text>
+  <rect class="white" x="226" y="92" width="226" height="30" rx="8"/>
+  <text class="t" x="339" y="113" font-size="14" text-anchor="middle">画面と API</text>
+  <rect class="white" x="226" y="130" width="226" height="30" rx="8"/>
+  <text class="t" x="339" y="151" font-size="14" text-anchor="middle">エンジンとエージェント</text>
+  <rect class="white" x="226" y="168" width="226" height="30" rx="8"/>
+  <text class="t" x="339" y="189" font-size="14" text-anchor="middle">ツール（curl、nmap など）</text>
+  <rect class="white" x="226" y="206" width="226" height="30" rx="8"/>
+  <text class="t" x="339" y="227" font-size="14" text-anchor="middle">記録プロキシ（:8788）</text>
+
+  <!-- PostgreSQL -->
+  <path class="arrow" d="M339 262V284"/>
+  <path class="db" d="M259 298v-6a10 10 0 0 1 10-10h140a10 10 0 0 1 10 10v6a10 10 0 0 1-10 10H269a10 10 0 0 1-10-10z" transform="translate(0 -2)"/>
+  <text class="t b" x="339" y="302" font-size="14" text-anchor="middle">PostgreSQL</text>
+  <text class="t mute" x="339" y="326" font-size="13" text-anchor="middle">タスク、グラフ、所見、設定</text>
+
+  <!-- LLM -->
+  <path class="arrow" d="M476 76H530"/>
+  <text class="t mute" x="503" y="64" font-size="13" text-anchor="middle">問い合わせ</text>
+  <rect class="white" x="536" y="44" width="160" height="64" rx="12"/>
+  <text class="t b" x="616" y="72" font-size="15" text-anchor="middle">LLM の API</text>
+  <text class="t mute" x="616" y="94" font-size="13" text-anchor="middle">Anthropic / OpenAI 互換</text>
+
+  <!-- 標的 -->
+  <path class="arrowb" d="M476 220H530"/>
+  <text class="t blue" x="503" y="208" font-size="13" text-anchor="middle">探査</text>
+  <rect class="white" x="536" y="188" width="160" height="64" rx="12" stroke="#3f7bdc"/>
+  <text class="t b" x="616" y="216" font-size="15" text-anchor="middle">標的</text>
+  <text class="t mute" x="616" y="238" font-size="13" text-anchor="middle">自分で用意した標的だけ</text>
+</svg>

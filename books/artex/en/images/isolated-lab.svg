@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392" role="img" aria-labelledby="title desc">
+  <title id="title">The closed lab setup</title>
+  <desc id="desc">Inside the internal network artex-lab are ARTEX, PostgreSQL, the target acme-shop, and the stub LLM. The host's browser reaches ARTEX's screen at port 8787 of 127.0.0.1 through the gw container, which is connected to both the internal network and the default bridge. The internal network has no route to the internet, and both name resolution and connection to an IP address fail.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .hb{fill:#3f7bdc}
+    .hg{fill:#2f9e6e}
+    .w{fill:#ffffff}
+    .node{fill:#dce9ff;stroke:#d6e2f0;stroke-width:2}
+    .ln{stroke:#3b3b3b;stroke-width:2;fill:none}
+    .ar{fill:#3b3b3b}
+  </style>
+
+  <rect class="card" x="2" y="2" width="716" height="388" rx="20"/>
+
+  <!-- ホスト -->
+  <rect class="white" x="24" y="132" width="132" height="84" rx="14"/>
+  <text class="t b" x="40" y="160" font-size="16">Host</text>
+  <text class="t mute" x="40" y="182" font-size="13">Browser, curl</text>
+  <text class="t m" x="40" y="204" font-size="12">127.0.0.1:8787</text>
+
+  <!-- gw -->
+  <rect class="white" x="186" y="132" width="124" height="84" rx="14"/>
+  <rect class="hb" x="186" y="132" width="124" height="34" rx="14"/>
+  <rect class="hb" x="186" y="152" width="124" height="14"/>
+  <text class="t b w" x="202" y="156" font-size="15" style="fill:#ffffff">gw (nginx)</text>
+  <text class="t mute" x="198" y="186" font-size="12">Both bridge</text>
+  <text class="t mute" x="198" y="204" font-size="12">and artex-lab</text>
+
+  <line class="ln" x1="156" y1="174" x2="180" y2="174"/>
+  <polygon class="ar" points="186,174 177,169 177,179"/>
+
+  <!-- 内部ネットワーク -->
+  <rect class="white" x="340" y="24" width="356" height="244" rx="14"/>
+  <rect class="hg" x="340" y="24" width="356" height="36" rx="14"/>
+  <rect class="hg" x="340" y="46" width="356" height="14"/>
+  <text class="t b w" x="358" y="48" font-size="15" style="fill:#ffffff">artex-lab (--internal)</text>
+
+  <rect class="node" x="360" y="84" width="150" height="62" rx="10"/>
+  <text class="t b" x="376" y="110" font-size="15">artex</text>
+  <text class="t m mute" x="376" y="132" font-size="12">:8787</text>
+
+  <rect class="node" x="530" y="84" width="150" height="62" rx="10"/>
+  <text class="t b" x="546" y="110" font-size="15">llm</text>
+  <text class="t m mute" x="546" y="132" font-size="12">Stub :9000</text>
+
+  <rect class="node" x="360" y="186" width="150" height="62" rx="10"/>
+  <text class="t b" x="376" y="212" font-size="15">pg</text>
+  <text class="t m mute" x="376" y="234" font-size="12">PostgreSQL</text>
+
+  <rect class="node" x="530" y="186" width="150" height="62" rx="10"/>
+  <text class="t b" x="546" y="212" font-size="15">acme-shop</text>
+  <text class="t m mute" x="546" y="234" font-size="12">Target :8080</text>
+
+  <!-- gw -> artex -->
+  <path class="ln" d="M310 174 H336 V115 H354"/>
+  <polygon class="ar" points="360,115 351,110 351,120"/>
+
+  <!-- artex -> llm / pg / acme-shop -->
+  <line class="ln" x1="510" y1="115" x2="524" y2="115"/>
+  <polygon class="ar" points="530,115 521,110 521,120"/>
+  <line class="ln" x1="435" y1="146" x2="435" y2="180"/>
+  <polygon class="ar" points="435,186 430,177 440,177"/>
+  <line class="ln" x1="500" y1="146" x2="540" y2="180"/>
+  <polygon class="ar" points="545,186 536,184 543,176"/>
+
+  <!-- インターネット -->
+  <rect x="24" y="304" width="286" height="60" rx="14" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" stroke-dasharray="6 5"/>
+  <text class="t b" x="42" y="330" font-size="15">Internet</text>
+  <text class="t mute" x="42" y="352" font-size="13">External model APIs, GitHub, DNS</text>
+
+  <!-- 閉じた経路 -->
+  <path d="M340 296 H318" stroke="#b0b0b0" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <text class="t b" x="346" y="302" font-size="20">✕</text>
+  <text class="t" x="378" y="302" font-size="14">No route</text>
+  <text class="t mute" x="346" y="328" font-size="13">Names do not resolve, and IP addresses are unreachable</text>
+</svg>

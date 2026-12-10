@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">手作業の診断と ARTEX の比較</title>
+  <desc id="desc">左は、ツールを動かす、出力を読む、次の手を考えるを人が毎回繰り返す手作業の診断。右は、人が目標を書くとエージェントが計画、実行、記録を繰り返し、所見とレポートが残る ARTEX。人は見守り、危うい操作だけ承認する。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#3f7bdc}
+    .green{fill:#2f9e6e}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .person{fill:#d6e2f0;stroke:#8a8a8a;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .agent{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <!-- 左: 手作業 -->
+  <rect class="zone" x="24" y="24" width="320" height="252" rx="16"/>
+  <text class="t b" x="184" y="58" font-size="18" text-anchor="middle">人が回す診断</text>
+  <rect class="white" x="40" y="88" width="124" height="44" rx="10"/>
+  <text class="t" x="102" y="116" font-size="15" text-anchor="middle">ツールを動かす</text>
+  <rect class="white" x="204" y="88" width="124" height="44" rx="10"/>
+  <text class="t" x="266" y="116" font-size="15" text-anchor="middle">出力を読む</text>
+  <rect class="white" x="122" y="176" width="124" height="44" rx="10"/>
+  <text class="t" x="184" y="204" font-size="15" text-anchor="middle">次の手を考える</text>
+  <path class="arrow" d="M168 110H198"/>
+  <path class="arrow" d="M262 138L222 172"/>
+  <path class="arrow" d="M146 172L106 138"/>
+  <text class="t mute" x="184" y="252" font-size="14" text-anchor="middle">判断のたびに人の手が要る</text>
+
+  <!-- 右: ARTEX -->
+  <rect class="zone" x="376" y="24" width="320" height="252" rx="16"/>
+  <text class="t b" x="536" y="58" font-size="18" text-anchor="middle">ARTEX に任せる診断</text>
+  <circle class="person" cx="412" cy="114" r="13"/>
+  <path class="person" d="M392 152a20 20 0 0 1 40 0v10H392z"/>
+  <text class="t" x="412" y="190" font-size="14" text-anchor="middle">目標を書く</text>
+  <path class="arrowb" d="M440 130H468"/>
+  <rect class="agent" x="474" y="84" width="124" height="120" rx="14"/>
+  <text class="t blue b" x="536" y="110" font-size="15" text-anchor="middle">エージェント</text>
+  <text class="t" x="536" y="140" font-size="14" text-anchor="middle">計画する</text>
+  <text class="t" x="536" y="162" font-size="14" text-anchor="middle">実行する</text>
+  <text class="t" x="536" y="184" font-size="14" text-anchor="middle">記録する</text>
+  <path class="arrowg" d="M604 144H628"/>
+  <rect class="white" x="634" y="116" width="44" height="56" rx="6"/>
+  <rect x="642" y="128" width="28" height="6" rx="3" fill="#d6e2f0"/>
+  <rect x="642" y="142" width="28" height="6" rx="3" fill="#d6e2f0"/>
+  <rect x="642" y="156" width="18" height="6" rx="3" fill="#d6e2f0"/>
+  <text class="t green b" x="656" y="194" font-size="13" text-anchor="middle">所見と</text>
+  <text class="t green b" x="656" y="211" font-size="13" text-anchor="middle">レポート</text>
+  <text class="t mute" x="536" y="252" font-size="14" text-anchor="middle">人は見守り、危うい操作だけ承認する</text>
+</svg>

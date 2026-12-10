@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 474" width="720" height="474" role="img" aria-labelledby="title desc">
+  <title id="title">Where ARTEX leaves traces</title>
+  <desc id="desc">A figure that divides the places where traces remain into three. On the target's side remain the source address (the address of the host that runs ARTEX), the User-Agent values curl and norma/0.4, and the Proxy-Connection header; artex-enrich/1.0 did not arrive in this version. On the host that ran ARTEX remain ports 8787 and 8788, the recording CA certificate and the index, the guard's marker in the conversation records, the environment variables of worker processes, and PostgreSQL tables. In the egress traffic, the User-Agent artex-selfupdate remains, according to the source. The Proxy-Connection header and the process environment variables are what appears while Traffic Capture is on.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .hb{fill:#3f7bdc}
+    .hg{fill:#2f9e6e}
+    .hn{fill:#b0b0b0}
+    .w{fill:#ffffff}
+    .code{fill:#dce9ff}
+  </style>
+
+  <rect class="card" x="2" y="2" width="716" height="470" rx="20"/>
+
+  <!-- 標的の側 -->
+  <rect class="white" x="24" y="24" width="324" height="306" rx="14"/>
+  <rect class="hb" x="24" y="24" width="324" height="40" rx="14"/>
+  <rect class="hb" x="24" y="50" width="324" height="14"/>
+  <text class="t b w" x="44" y="50" font-size="17" style="fill:#ffffff">On the target (access log)</text>
+
+  <text class="t" x="44" y="92" font-size="14">Source</text>
+  <text class="t mute" x="104" y="92" font-size="13">Address of the host that runs ARTEX</text>
+
+  <text class="t" x="44" y="128" font-size="14">Bash curl</text>
+  <rect class="code" x="132" y="112" width="200" height="22" rx="6"/>
+  <text class="t m" x="141" y="128" font-size="12">User-Agent: curl/7.88.1</text>
+
+  <text class="t" x="44" y="164" font-size="14">WebFetch</text>
+  <rect class="code" x="132" y="148" width="200" height="22" rx="6"/>
+  <text class="t m" x="141" y="164" font-size="12">User-Agent: norma/0.4</text>
+
+  <text class="t" x="44" y="200" font-size="14">curl traffic</text>
+  <rect class="code" x="122" y="184" width="218" height="22" rx="6"/>
+  <text class="t m" x="131" y="200" font-size="12">Proxy-Connection: Keep-Alive</text>
+
+  <text class="t" x="44" y="238" font-size="14">Did not arrive in this version</text>
+  <rect x="44" y="246" width="288" height="22" rx="6" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="t m mute" x="53" y="262" font-size="12">User-Agent: artex-enrich/1.0</text>
+
+  <text class="t mute" x="44" y="304" font-size="13">No ARTEX-specific string was found</text>
+
+  <!-- ARTEX を動かしたホスト -->
+  <rect class="white" x="372" y="24" width="324" height="306" rx="14"/>
+  <rect class="hg" x="372" y="24" width="324" height="40" rx="14"/>
+  <rect class="hg" x="372" y="50" width="324" height="14"/>
+  <text class="t b w" x="392" y="50" font-size="17" style="fill:#ffffff">On the host that ran ARTEX</text>
+
+  <text class="t" x="392" y="92" font-size="14">Ports</text>
+  <rect class="code" x="452" y="76" width="228" height="22" rx="6"/>
+  <text class="t m" x="461" y="92" font-size="12">:8787 (UI/API) :8788 (proxy)</text>
+
+  <text class="t" x="392" y="124" font-size="14">Files</text>
+  <rect class="code" x="392" y="132" width="288" height="22" rx="6"/>
+  <text class="t m" x="401" y="148" font-size="12">traffic/_ca/mitmproxy-ca-cert.pem</text>
+  <rect class="code" x="392" y="160" width="288" height="22" rx="6"/>
+  <text class="t m" x="401" y="176" font-size="12">traffic/_index/index.sqlite</text>
+
+  <text class="t" x="392" y="212" font-size="14">Transcripts</text>
+  <rect class="code" x="480" y="196" width="200" height="22" rx="6"/>
+  <text class="t" x="489" y="212" font-size="12">【ARTEX 平台管控·非目标防御】</text>
+
+  <text class="t" x="392" y="248" font-size="14">Processes</text>
+  <rect class="code" x="462" y="232" width="218" height="22" rx="6"/>
+  <text class="t m" x="471" y="248" font-size="12">HTTP_PROXY + SSL_CERT_FILE</text>
+
+  <text class="t" x="392" y="284" font-size="14">Database</text>
+  <rect class="code" x="492" y="268" width="188" height="22" rx="6"/>
+  <text class="t m" x="501" y="284" font-size="12">exploration_nodes, etc.</text>
+
+  <text class="t mute" x="392" y="314" font-size="13">All of these are checked on that host</text>
+
+  <!-- 出口の通信 -->
+  <rect class="white" x="24" y="346" width="672" height="108" rx="14"/>
+  <rect class="hn" x="24" y="346" width="672" height="36" rx="14"/>
+  <rect class="hn" x="24" y="368" width="672" height="14"/>
+  <text class="t b" x="44" y="371" font-size="16">Egress traffic (read from the source; not observed in this book)</text>
+  <rect class="code" x="44" y="396" width="218" height="22" rx="6"/>
+  <text class="t m" x="53" y="412" font-size="12">User-Agent: artex-selfupdate</text>
+  <text class="t" x="280" y="412" font-size="14">HTTPS to GitHub, for update checks and downloads</text>
+  <text class="t mute" x="44" y="442" font-size="13">The hard-coded update source is Autumn-27/artex</text>
+</svg>
