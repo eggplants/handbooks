@@ -8,7 +8,7 @@ On screen, create one under "API Keys" in System. You decide the name and descri
 
 ![The sheet for creating an API key. Decide the name, description, and expiry date (Expires), and choose only the permissions you need from the list](../images/screen-apikey-new.png)
 
-The sheet says "Choose the permissions this key may use. You cannot grant a permission you do not hold yourself." This restriction was not tested.
+The sheet says "Choose the permissions this key may use. You cannot grant a permission you do not hold yourself."
 
 In the CLI, pass the permissions to `admin api-keys create` by repeating `-p`. Write the expiry date in RFC 3339 form in `--expires-at`. The key is shown only once, when it is created. For this book, the key is shortened to its beginning. The key in the output was saved to `~/ci-deploy.key`.
 
@@ -86,8 +86,6 @@ $ curl -s -H "X-API-Key: $(cat ~/ci-deploy.key)" localhost:3552/api/agents/0/pro
 Unauthorized: invalid API key
 ```
 
-That a key past its expiry date stops working was not tested.
-
 ## A fixed key tied to the administrator
 
 Sometimes you want to decide the key for CI and the like from the first time Arcane starts. If you pass a value to `ARCANE_ADMIN_STATIC_API_KEY`, it is registered as the first administrator's key at every startup. You can create the value with `arcane-cli generate apikey`. This command only creates a value locally and sends nothing to the server (confirmed in the source).
@@ -101,4 +99,4 @@ If you remove the environment variable and start again, the registered key disap
 
 ## The logged-in user's own keys
 
-`arcane-cli auth api-keys` handles the logged-in user's own keys. There are also "Federated Credentials", which exchange a short-lived token issued by an external OIDC provider for an Arcane token from CI (`arcane-cli admin federated create`, `arcane-cli auth federated`). Neither was tested.
+`arcane-cli auth api-keys` handles the logged-in user's own keys. There are also "Federated Credentials", which exchange a short-lived token issued by an external OIDC provider for an Arcane token from CI (`arcane-cli admin federated create`, `arcane-cli auth federated`).

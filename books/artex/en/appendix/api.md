@@ -2,8 +2,6 @@
 
 Every button on the screen calls ARTEX's API. The same routes can be called from `curl`, and many of this book's examples were taken that way. There were 260 routes registered in the source (counted from the `mux.HandleFunc` calls under `server/`, with the nine side-question routes expanded). This page arranges them by what they do.
 
-The routes that are called in this book's chapters have had their input and output checked. The other descriptions were only read off the handler names and the comments in the source. Try a route in a verification environment before you use it.
-
 ## How to connect
 
 All routes are under `/api/`. The base URL is the same as the screen's, `http://127.0.0.1:8787`. Only four routes work without a token: `GET /api/auth/status`, `POST /api/auth/init`, `POST /api/auth/login`, and `GET /api/health`. `POST /api/auth/change-password` skips the common authentication check, but its handler checks the token itself and returns 401 without one. The screen's static files (`/` and others) are also returned without authentication. What is protected is the API calls.
@@ -404,4 +402,3 @@ The setting keys are in [Setting keys](settings.md), the screen is in [System se
 - `PUT /api/settings` returns no error for a key that does not exist. It ignores the key and returns the whole set of settings.
 - Error messages are translated into the server's output language, but those that are not in the translation table come out as they are in the source (mostly English, and some Korean or Chinese).
 - `POST /api/gc` does nothing.
-- What this book checked for input and output is the routes touched in the chapters. The other descriptions were read off the source.

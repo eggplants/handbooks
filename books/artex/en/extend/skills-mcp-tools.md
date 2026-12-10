@@ -216,7 +216,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/mcp | jq -
 
 According to the source, an MCP tool is not put into the agent's first prompt together with its schema. Only the name appears in a "deferred tools" section, and the agent looks up the contents with a search tool before calling the tool. When a server cannot be connected, ARTEX's log says `连接失败` (Chinese for "connection failed"), and the run continues without that server.
 
-If a skill points to a server with `mcps`, that server's tools stay locked until the skill is loaded, and loading the skill unlocks them. When a server is both shown directly and tied to a skill, the skill side takes priority. This part comes only from reading the source. It was not run with a real model.
+If a skill points to a server with `mcps`, that server's tools stay locked until the skill is loaded, and loading the skill unlocks them. When a server is both shown directly and tied to a skill, the skill side takes priority (according to the source).
 
 ## Skills: hand over a written procedure
 

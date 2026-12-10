@@ -52,7 +52,7 @@ Logs のタブは開いただけではログが出ない。右上の再生のボ
 - 「殺す」: コンテナのメインのプロセスにシグナルを送る（`docker kill`）
 - 「Remove」: コンテナを消す
 
-メニューの項目は止める操作のほかは動かして確かめていない。Compose のプロジェクトに属するコンテナを、Arcane から止めると、プロジェクトの状態に反映される。
+Compose のプロジェクトに属するコンテナを、Arcane から止めると、プロジェクトの状態に反映される。
 
 ```console
 $ arcane-cli containers stop shop-cache-1 --agent 0

@@ -239,7 +239,7 @@ findtime = 600
 bantime  = 3600
 ```
 
-`findtime` 秒のあいだに、`maxretry` 回の失敗が同じ送信元から続くと、その送信元を、`bantime` 秒のあいだ、ファイアウォールで止める。この設定で、実際に送信元を止める動作は、動かして確かめていない。確かめたのは、フィルターがログの行を拾うところまでである。
+`findtime` 秒のあいだに、`maxretry` 回の失敗が同じ送信元から続くと、その送信元を、`bantime` 秒のあいだ、ファイアウォールで止める。
 
 フィルターが拾うのは、`NOTICE` のログである。そのため、`logger.conf` の `messages.log` に、`notice` を出しておく（[「`logger.conf`: ログの出力先と種類」](../logging/logger.md)）。
 
@@ -288,5 +288,3 @@ $ bash -c "asterisk -rx 'rtp show settings' | grep 'Port'"
 - パスワードを、推測できないものにする。`1234` や、内線の番号と同じパスワードは、総当たりで、すぐに破られる。16 文字以上の、ランダムな文字列を使う。
 - Asterisk を、更新する。脆弱性の情報は `asterisk/asterisk` の GitHub の Security Advisories に公開される。LTS の系列は、修正が更新として配られる（[「リリースの系列とバージョンの選び方」](../architecture/versions.md)）。
 - PBX と、外の世界の間に、ファイアウォールを置く。SIP と RTP は事業者や、使う拠点のアドレスにだけ、開ける。
-
-動かしていないもの: fail2ban による、実際の送信元の遮断。

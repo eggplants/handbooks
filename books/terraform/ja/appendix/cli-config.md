@@ -299,7 +299,7 @@ $ terraform init -no-color | grep -E 'Installing|Installed'
 
 ### ほかの取得方法
 
-`network_mirror` は、https で配信されるミラーから取得する。`url` に、ミラーの URL を書く。`http` の URL は使えず、`the mirror must be at an https: URL` というエラーになる。`terraform providers mirror` が書き出したディレクトリを、静的なファイルサーバーで公開すれば、ネットワークミラーになる。本書では動かしていない。
+`network_mirror` は、https で配信されるミラーから取得する。`url` に、ミラーの URL を書く。`http` の URL は使えず、`the mirror must be at an https: URL` というエラーになる。`terraform providers mirror` が書き出したディレクトリを、静的なファイルサーバーで公開すれば、ネットワークミラーになる。
 
 ```hcl
 provider_installation {
@@ -313,7 +313,7 @@ provider_installation {
 
 ## 認証情報
 
-プライベートなレジストリのプロバイダーやモジュールを使うときは、レジストリのホスト名ごとに、トークンを渡す。渡し方は主に三つある。本書では動かしていない。レジストリとアカウントが要るためである。
+プライベートなレジストリのプロバイダーやモジュールを使うときは、レジストリのホスト名ごとに、トークンを渡す。渡し方は主に三つある。
 
 | 渡し方 | 書き方 |
 |---|---|

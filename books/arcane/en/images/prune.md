@@ -76,7 +76,7 @@ The stopped container `stopped-one` and the unused network `idle-net` were delet
 
 ## Prune on a schedule
 
-You can also run prune without pressing it by hand. This feature was not tested. If you enable "Scheduled Prune" under "Automations" in Settings, Arcane deletes unused containers, images, volumes, networks, and build cache on a fixed schedule, with a range for each item. It is disabled by default, and the schedule is every day at 0:00 (`0 0 * * *`).
+You can also run prune without pressing it by hand. If you enable "Scheduled Prune" under "Automations" in Settings, Arcane deletes unused containers, images, volumes, networks, and build cache on a fixed schedule, with a range for each item. It is disabled by default, and the schedule is every day at 0:00 (`0 0 * * *`).
 
 ![Automations in Settings. The Scheduled Prune switch is off by default](../images/screen-settings-automations.png)
 

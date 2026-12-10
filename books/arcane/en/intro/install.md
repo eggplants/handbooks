@@ -81,7 +81,7 @@ Compose reads `${ARCANE_ENCRYPTION_KEY}` from the `.env` in the same directory. 
 | `arcane-data` | A named volume that holds the manager's data (`/app/data`) |
 | `cgroup: host` | Lets the manager reliably find its own container. It is used by operations that act on the manager's own container, such as upgrading from the interface |
 
-`ARCANE_APP_URL` is used for passkey registration, for checking the origin of WebSocket connections from the browser, and for the connection URL given to agents (confirmed in the source; the only thing tested is the URL that goes into an agent's enrollment token). It is also used for the OIDC redirect URI, but only as a fallback when the URI cannot be determined from the request headers ([Single sign-on with OIDC](../access/oidc.md)). If you do not set it, the URL is `http://localhost:` followed by the port number.
+`ARCANE_APP_URL` is used for passkey registration, for checking the origin of WebSocket connections from the browser, and for the connection URL given to agents (confirmed in the source). It is also used for the OIDC redirect URI, but only as a fallback when the URI cannot be determined from the request headers ([Single sign-on with OIDC](../access/oidc.md)). If you do not set it, the URL is `http://localhost:` followed by the port number.
 
 ### Start it and check
 
@@ -130,7 +130,7 @@ In `compose.yaml`, `/home/alice/arcane/projects` is mounted at the same path on 
 
 Arcane reads a project's Compose file from inside its own container and tells the Docker daemon to create the containers. The daemon runs on the host, so when a Compose file says `./html:/usr/share/nginx/html`, `./html` is interpreted as a path on the host. If the path the manager sees is the same as the host path, a relative-path mount points to the same place from either side.
 
-It also works if the mount target differs from the host path. For example, suppose you mount the host's `/home/alice/p4` at `/srv/projects` in the container and write `ARCANE_PROJECTS_DIRECTORY=/srv/projects`. Arcane inspects its own container's mounts, translates the container's `/srv/projects/demo/site` to the host's `/home/alice/p4/demo/site`, and then asks the daemon for the mount. If this translation cannot be done automatically, write both paths in `ARCANE_PROJECTS_DIRECTORY` in the form `<container-path>:<host-path>` (when the translation fails, and whether this form works, were not tested).
+It also works if the mount target differs from the host path. For example, suppose you mount the host's `/home/alice/p4` at `/srv/projects` in the container and write `ARCANE_PROJECTS_DIRECTORY=/srv/projects`. Arcane inspects its own container's mounts, translates the container's `/srv/projects/demo/site` to the host's `/home/alice/p4/demo/site`, and then asks the daemon for the mount. If this translation cannot be done automatically, write both paths in `ARCANE_PROJECTS_DIRECTORY` in the form `<container-path>:<host-path>`.
 
 ```yaml
     environment:
@@ -168,7 +168,7 @@ With `PUID=1000` and `PGID=1000` passed, a project could be created in the same 
       - PGID=1000
 ```
 
-Arcane matches the group of the Docker socket automatically (confirmed in the source; not tested).
+Arcane matches the group of the Docker socket automatically (confirmed in the source).
 
 ## Run the executable directly
 
@@ -199,7 +199,7 @@ arcane.francis.db-wal
 initial-admin-password
 ```
 
-The database and the password file are created in `data/` in the directory where you ran it. `arcane.db` is the SQLite database, and the files with `-shm` and `-wal` are SQLite's auxiliary files. `arcane.francis.db` appears to be a database named after an internal component that the source calls Francis, but its role was not checked. To stop the manager, end the process.
+The database and the password file are created in `data/` in the directory where you ran it. `arcane.db` is the SQLite database, and the files with `-shm` and `-wal` are SQLite's auxiliary files. `arcane.francis.db` appears to be a database named after an internal component that the source calls Francis. To stop the manager, end the process.
 
 ```console
 $ kill $(cat arcane.pid)

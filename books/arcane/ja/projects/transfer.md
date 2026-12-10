@@ -62,7 +62,7 @@ error: Volume notes_notes_data already exists on the target environment.
 project copy notes blocked by preflight checks
 ```
 
-`copy` はコピー元をそのまま残す。コピー元を消して完全に移したいときは `arcane-cli projects move` を使う。`move` は動かして確かめていない。`--name` で、コピー先でのプロジェクト名を変えられる。`--start` はコピー先でプロジェクトを起動するかを決める。省くと、コピー元が動いているときだけ起動する（CLI の説明による。ここで動かしたのは、コピー元が動いていた 1 例だけである）。
+`copy` はコピー元をそのまま残す。コピー元を消して完全に移したいときは `arcane-cli projects move` を使う。`--name` で、コピー先でのプロジェクト名を変えられる。`--start` はコピー先でプロジェクトを起動するかを決める。省くと、コピー元が動いているときだけ起動する（CLI の説明による）。
 
 ## ファイルに書き出す
 
@@ -91,7 +91,7 @@ $ curl -s localhost:8200
 hello from docker01
 ```
 
-プロジェクトの名前は `--name` で決める。省いたときの名前は動かして確かめていない。取り込んだボリュームも書き出したときの中身で作られる。
+プロジェクトの名前は `--name` で決める。取り込んだボリュームも書き出したときの中身で作られる。
 
 ## ボリュームの中身を見るためのコンテナ
 

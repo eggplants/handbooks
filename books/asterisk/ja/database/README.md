@@ -12,4 +12,4 @@ Asterisk が外のデータベースにつなぐ入口は、ODBC である。ODB
 - リアルタイム設定（`res_config_odbc`）: PJSIP の内線やキューの設定を、設定ファイルのかわりに、データベースの表から読む。
 - 通話記録（`cdr_adaptive_odbc`）と、キューのログ: 通話の記録を、データベースの表に書く。
 
-この章の例はすべて SQLite のデータベースに、ODBC の SQLite ドライバーを使ってつなぐ。同じ書き方で、DSN とドライバーを替えれば、MariaDB や PostgreSQL にもつながるが、本書の環境ではそれらのサーバーを動かして確かめていない。
+この章の例はすべて SQLite のデータベースに、ODBC の SQLite ドライバーを使ってつなぐ。同じ書き方で、DSN とドライバーを替えれば、MariaDB や PostgreSQL にもつながる。

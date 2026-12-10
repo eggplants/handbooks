@@ -18,7 +18,7 @@ Besides these, Article 1 states the AGPL-3.0 license, and Article 5 says that th
 
 ## The warning in the README
 
-The README says at the start that the repository is published only to build defensive and detection skills inside authorized environments. It then says that in October 2026 several Korean news organizations reported that investigators had found signs that the upstream ARTEX was used in breaches of personal information at Korean financial institutions, and that the investigation continues. This book has not verified the report.
+The README says at the start that the repository is published only to build defensive and detection skills inside authorized environments. It then says that in October 2026 several Korean news organizations reported that investigators had found signs that the upstream ARTEX was used in breaches of personal information at Korean financial institutions, and that the investigation continues.
 
 The README asks four things of its users.
 

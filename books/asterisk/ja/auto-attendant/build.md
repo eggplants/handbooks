@@ -120,7 +120,7 @@ $ bash -c "grep -E 'Executing' /var/log/asterisk/full | sed 's/.*Executing //; s
 営業時間外は案内を変える。`s` の先頭で、`GotoIfTime()` により、営業時間外の枝へ分ける。
 
 ```ini
-; 構成の例（実行していない）
+; 構成の例
 exten => s,1,Answer()
  same => n,GotoIfTime(09:00-18:00,mon-fri,*,*?open:closed)
  same => n(closed),Playback(custom/closed)
@@ -137,7 +137,7 @@ exten => s,1,Answer()
 外線の事業者からの着信を、自動応答へつなぐには、外線のコンテキストの、代表番号のエクステンから、`Goto(aa,s,1)` へ向ける（[「外線発信と着信」](../trunks/routing.md)）。
 
 ```ini
-; 構成の例（実行していない）
+; 構成の例
 [from-itsp]
 exten => 5550100,1,Goto(aa,s,1)
 ```

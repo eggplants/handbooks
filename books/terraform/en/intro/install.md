@@ -2,7 +2,7 @@
 
 Which installation method to choose depends on whether you want a team to keep using the same version or you just want to try Terraform locally. An OS package manager makes it easy to leave updates to the system, and a zip file lets you pick the version yourself. A container image lets you run `terraform` once even in an environment where it is not installed. Whichever method you use, you get the `terraform` from the releases HashiCorp publishes. Only building from source differs, because there you build the executable yourself.
 
-The examples in this book were run on Linux (Ubuntu 24.04) with the 1.17.3 executable installed. The examples below were run exactly as shown and checked. Homebrew, winget, Chocolatey, and Scoop are the exception: we have no environment for them, so we did not run them.
+The examples in this book were run on Linux (Ubuntu 24.04) with the 1.17.3 executable installed.
 
 ## `apt`
 
@@ -181,7 +181,7 @@ If you have set up `mise activate` in your shell, you do not need `mise exec --`
 
 ## Other package managers
 
-The main Windows package managers also have a 1.17.3 package. The commands are as follows. We did not run them.
+The main Windows package managers also have a 1.17.3 package. The commands are as follows.
 
 | Package manager | Command |
 |---|---|

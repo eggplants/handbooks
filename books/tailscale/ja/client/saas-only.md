@@ -35,7 +35,7 @@ This node's tailnet-lock key: tlpub:90c8cd661a40bd76fbce5fe3a0f182dbe0bdc7a8452f
 
 ## `tailscale drive`: Taildrive
 
-Taildrive はディレクトリを tailnet に共有する機能である。ポリシーの `nodeAttrs` に `drive:share` と `drive:access` を書くと、共有の設定までは通るが、本書の環境では、別のノードからのアクセスが `taildrive not permitted` で拒まれた。アクセスを許すための grants の書き方は、動かして確かめていない。
+Taildrive はディレクトリを tailnet に共有する機能である。ポリシーの `nodeAttrs` に `drive:share` と `drive:access` を書くと、共有の設定までは通るが、本書の環境では、別のノードからのアクセスが `taildrive not permitted` で拒まれた。
 
 ## 表示がちがうだけの機能
 

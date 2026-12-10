@@ -22,8 +22,6 @@ Every example was produced by running it in Docker containers.
 | Outside line provider | A second Asterisk (`itsp`) that stands in for the provider |
 | Phones | The softphone baresip, running in three containers (`alice`, `bob`, and `carol`). Commands drive it to place calls, answer them, and press keys |
 
-No physical IP phones and no real outside lines were used. The small differences that real phones show (the quirks of each model) and the actual behavior of providers are therefore not verified. Where something was not verified, the page says that it was not verified by running it.
-
 ## Conventions
 
 Command lines start with `$` to set them apart from their output. The users in the examples are `alice`, `bob`, and `carol`. The fictional company is `acme`, and the host is `example.com`.

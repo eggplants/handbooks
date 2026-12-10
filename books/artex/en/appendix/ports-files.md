@@ -38,12 +38,12 @@ The traffic that ARTEX itself initiates is listed by destination. Traffic to tar
 | Destination | When | Observation in this book |
 |---|---|---|
 | The LLM's Base URL | When an agent runs | Traffic to the stub was observed |
-| `api.github.com` (HTTPS) | When the screen is opened (if the cache has expired); whenever "Check for updates" is pressed; and when an update is run (which may also contact `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, and `raw.githubusercontent.com`) | The name lookup was observed. The traffic itself could not get out, so it was not observed |
+| `api.github.com` (HTTPS) | When the screen is opened (if the cache has expired); whenever "Check for updates" is pressed; and when an update is run (which may also contact `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, and `raw.githubusercontent.com`) | The name lookup was observed |
 | `html.duckduckgo.com` (HTTPS) | When web search is turned on with `ddgs` and used | The destination was confirmed from the failure message of "Search Test" |
 | Notification destinations | When a finding becomes a target of notification | Observed on a local listener |
 | MCP servers | When MCP is enabled. The destination of an HTTP server is set by you | A STDIO MCP runs inside ARTEX's container |
 | Public DNS resolvers (Cloudflare, Google, Quad9, OpenDNS) | When automatic asset enrichment runs | Did not run in this version |
-| Global proxy | When it is set. Traffic to targets passes through it | Not run |
+| Global proxy | When it is set. Traffic to targets passes through it |  |
 
 ## Inside `/app`
 

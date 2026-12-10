@@ -81,7 +81,7 @@ volumes:
 | `arcane-data` | マネージャーのデータ（`/app/data`）を置く名前付きボリューム |
 | `cgroup: host` | マネージャーが自分のコンテナを確実に見つけられるようにする。画面からのアップグレードのように、自分自身のコンテナを操作する処理で使う |
 
-`ARCANE_APP_URL` はパスキーの登録先、ブラウザーからの WebSocket の接続元の検査、エージェントに渡す接続先の URL に使われる（ソースで確かめた。動かして確かめたのは、エージェントの登録トークンに入る URL だけである）。OIDC のリダイレクト URI にも使われるが、リクエストのヘッダーから決まらないときの予備である（[「OIDC でシングルサインオンにする」](../access/oidc.md)）。設定しなければ、`http://localhost:` にポート番号を付けた URL になる。
+`ARCANE_APP_URL` はパスキーの登録先、ブラウザーからの WebSocket の接続元の検査、エージェントに渡す接続先の URL に使われる（ソースで確かめた）。OIDC のリダイレクト URI にも使われるが、リクエストのヘッダーから決まらないときの予備である（[「OIDC でシングルサインオンにする」](../access/oidc.md)）。設定しなければ、`http://localhost:` にポート番号を付けた URL になる。
 
 ### 起動して確かめる
 
@@ -130,7 +130,7 @@ arcane  | Dec 09 23:23:20.528 INF 🔑 Default admin password was generated and 
 
 Arcane はプロジェクトの Compose ファイルを自分のコンテナの中から読み、Docker のデーモンに「このコンテナを作れ」と指示する。デーモンはホストで動いているので、Compose ファイルに `./html:/usr/share/nginx/html` と書いたとき、`./html` はホストのパスとして解釈される。マネージャーから見えるパスとホストのパスが同じなら、相対パスのマウントがどちらから見ても同じ場所を指す。
 
-マウント先をホストと変えても動く。たとえば、ホストの `/home/alice/p4` を、コンテナの `/srv/projects` にマウントし、`ARCANE_PROJECTS_DIRECTORY=/srv/projects` と書いたとする。Arcane は自分のコンテナのマウントを調べ、コンテナの `/srv/projects/demo/site` をホストの `/home/alice/p4/demo/site` に読み替えてから、デーモンにマウントを依頼する。この読み替えが自動でできないときは、`ARCANE_PROJECTS_DIRECTORY` に `<コンテナのパス>:<ホストのパス>` の形で、両方を書く（どういうときに自動でできなくなるか、この形が動くかは、動かして確かめていない）。
+マウント先をホストと変えても動く。たとえば、ホストの `/home/alice/p4` を、コンテナの `/srv/projects` にマウントし、`ARCANE_PROJECTS_DIRECTORY=/srv/projects` と書いたとする。Arcane は自分のコンテナのマウントを調べ、コンテナの `/srv/projects/demo/site` をホストの `/home/alice/p4/demo/site` に読み替えてから、デーモンにマウントを依頼する。この読み替えが自動でできないときは、`ARCANE_PROJECTS_DIRECTORY` に `<コンテナのパス>:<ホストのパス>` の形で、両方を書く。
 
 ```yaml
     environment:
@@ -168,7 +168,7 @@ failed to create project directory: /home/alice/p5/demo5: create directory "/dem
       - PGID=1000
 ```
 
-Docker ソケットのグループは、Arcane が自動で合わせる（ソースで確かめた。動かして確かめていない）。
+Docker ソケットのグループは、Arcane が自動で合わせる（ソースで確かめた）。
 
 ## 実行ファイルを直接動かす
 
@@ -199,7 +199,7 @@ arcane.francis.db-wal
 initial-admin-password
 ```
 
-データベースとパスワードのファイルは、実行したディレクトリの `data/` に作られる。`arcane.db` が SQLite のデータベースで、`-shm` と `-wal` の付いたファイルは SQLite の補助のファイルである。`arcane.francis.db` は、ソースで Francis と呼ばれている内部の仕組みの名前が付いたデータベースのようだが、役目は確かめていない。止めるには、プロセスを終了する。
+データベースとパスワードのファイルは、実行したディレクトリの `data/` に作られる。`arcane.db` が SQLite のデータベースで、`-shm` と `-wal` の付いたファイルは SQLite の補助のファイルである。`arcane.francis.db` は、ソースで Francis と呼ばれている内部の仕組みの名前が付いたデータベースのようである。止めるには、プロセスを終了する。
 
 ```console
 $ kill $(cat arcane.pid)

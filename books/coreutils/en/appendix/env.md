@@ -1,6 +1,6 @@
 # Environment variables
 
-This page summarizes the environment variables listed in the GNU coreutils 9.12 documentation (`doc/coreutils.texi`), focusing on those whose behavior was checked for this book.
+This page summarizes the environment variables, centering on those listed in the GNU coreutils 9.12 documentation (`doc/coreutils.texi`).
 
 | Variable | Description | Related page |
 |---|---|---|

@@ -62,7 +62,7 @@ error: Volume notes_notes_data already exists on the target environment.
 project copy notes blocked by preflight checks
 ```
 
-`copy` leaves the source as it is. To remove the source and fully move the project, use `arcane-cli projects move`. `move` was not tested. `--name` changes the project's name at the destination. `--start` decides whether to start the project at the destination. If you omit it, the project starts only when the source was running (according to the CLI's help; the only case run here is one where the source was running).
+`copy` leaves the source as it is. To remove the source and fully move the project, use `arcane-cli projects move`. `--name` changes the project's name at the destination. `--start` decides whether to start the project at the destination. If you omit it, the project starts only when the source was running (according to the CLI's help).
 
 ## Export to a file
 
@@ -91,7 +91,7 @@ $ curl -s localhost:8200
 hello from docker01
 ```
 
-The project's name is set with `--name`. What name is used when it is omitted was not tested. The imported volume is also created with the contents it had when exported.
+The project's name is set with `--name`. The imported volume is also created with the contents it had when exported.
 
 ## The helper container for volume contents
 

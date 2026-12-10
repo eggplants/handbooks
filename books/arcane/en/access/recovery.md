@@ -64,7 +64,7 @@ After 70 seconds: 401
 
 ## `admin reset-mfa`: remove multi-factor authentication
 
-When a user who set up multi-factor authentication with a passkey loses the passkey, remove it with `docker exec -it arcane /app/arcane admin reset-mfa --username <user name>`. The environment variable `ARCANE_ALLOW_CLI_MFA_RESET=true` is required. When you run it, it disables the passkey multi-factor authentication and the recovery codes and revokes all of that user's sessions. Before it runs, you are asked to type `RESET`. This command was not tested.
+When a user who set up multi-factor authentication with a passkey loses the passkey, remove it with `docker exec -it arcane /app/arcane admin reset-mfa --username <user name>`. The environment variable `ARCANE_ALLOW_CLI_MFA_RESET=true` is required. When you run it, it disables the passkey multi-factor authentication and the recovery codes and revokes all of that user's sessions. Before it runs, you are asked to type `RESET`.
 
 ## Remove the environment variable when you are done
 

@@ -72,6 +72,6 @@ $ arcane-cli networks get backnet --agent 0
 
 外したあとの `networks get` では `Containers` が 1 になり、`backnet` につながっているのは `na` だけである。
 
-`networks create` は `--driver`、`--subnet`、`--gateway`、`--ip-range`、`--internal`（外部につながらないネットワーク）、`--ipv6`、`--attachable`、`--label`、`--opt` のフラグを取る。ここで動かしたのは `--name` だけである。画面から作る手順は動かして確かめていない。
+`networks create` は `--driver`、`--subnet`、`--gateway`、`--ip-range`、`--internal`（外部につながらないネットワーク）、`--ipv6`、`--attachable`、`--label`、`--opt` のフラグを取る。
 
 プロジェクトのコンテナのネットワークは、`compose.yaml` の `networks` で決める。ここでの操作は `docker run` で動かしたコンテナのような、Compose の外のコンテナに使う。

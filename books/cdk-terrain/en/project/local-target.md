@@ -18,7 +18,7 @@ $ jq .terraform.backend cdktf.out/stacks/hello/cdk.tf.json
 }
 ```
 
-If you run `cdktn init` on a terminal without `--local`, it asks `Do you want to continue with Terraform Cloud remote state management?`. If you choose `Y`, it opens a browser, logs in to HCP Terraform (formerly Terraform Cloud), and has you choose an organization and a workspace. The `main.ts` then gets code like the following, which uses `cdktn`'s `CloudBackend`. This book does not use an HCP Terraform account, so it did not run this procedure. The behavior described up to here, and the code below, were confirmed by reading the `cdktn` source.
+If you run `cdktn init` on a terminal without `--local`, it asks `Do you want to continue with Terraform Cloud remote state management?`. If you choose `Y`, it opens a browser, logs in to HCP Terraform (formerly Terraform Cloud), and has you choose an organization and a workspace. The `main.ts` then gets code like the following, which uses `cdktn`'s `CloudBackend`. The behavior described up to here, and the code below, were confirmed by reading the `cdktn` source.
 
 ```ts
 const stack = new MyStack(app, "hello");

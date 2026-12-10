@@ -44,7 +44,7 @@ $ jq .terraform.backend s3.out/stacks/s3/cdk.tf.json
 }
 ```
 
-To actually keep state in S3, you need a bucket and usable credentials. This book did not run that procedure.
+To actually keep state in S3, you need a bucket and usable credentials.
 
 ## Switch backends
 

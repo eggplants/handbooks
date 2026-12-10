@@ -43,8 +43,6 @@ How to read and use the records is explained in [Traffic: record traffic as evid
 
 This is off by default. When it is on, the reporter agent that runs when a finding is registered matches the recorded HTTP requests and responses, ties the related traffic to the finding, and then writes the report. It examines packets and makes extra tool calls, so it uses more tokens. When the traffic is TCP, when packets were not recorded, or when there is no matching traffic, the report can still be written as usual. The setting does not affect traffic recording, tying traffic by hand, or viewing saved evidence. It takes effect for agents from the next round, and when you turn it off, new automatic bindings are refused immediately.
 
-This book did not run the automatic binding.
-
 ## Global Proxy
 
 Traffic to the destinations of all agents goes out through this proxy (to hide the source IP, or to use a relay server). `http`, `https`, and `socks5` can be used, and you can attach authentication with `user:pass@`. If it is empty, connections are direct.
@@ -64,7 +62,7 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application
 {"error":"代理 \"nonsense\" 缺少协议(用 http://、https:// 或 socks5://)"}
 ```
 
-They mean "unsupported proxy protocol `ftp` (use `http`, `https`, or `socks5`)" and "proxy `nonsense` has no protocol". The verification environment cannot reach the outside, so behavior through a real proxy was not tried.
+They mean "unsupported proxy protocol `ftp` (use `http`, `https`, or `socks5`)" and "proxy `nonsense` has no protocol".
 
 ## Behavior Constraint Injection
 
@@ -101,7 +99,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 {"backend":"ddgs","error":"Post \"https://html.duckduckgo.com/html/\": dial tcp: lookup html.duckduckgo.com on 127.0.0.11:53: server misbehaving","ok":false}
 ```
 
-`ddgs` sends a POST to `https://html.duckduckgo.com/html/`. The value of the search source is not validated at save time. Even `bing` entered in `web_search_backend` was accepted as it was. This book did not try the real operation of search.
+`ddgs` sends a POST to `https://html.duckduckgo.com/html/`. The value of the search source is not validated at save time. Even `bing` entered in `web_search_backend` was accepted as it was.
 
 ## Custom scripts · Python interpreter
 

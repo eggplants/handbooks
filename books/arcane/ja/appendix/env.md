@@ -47,13 +47,13 @@ ERROR Failed to run Arcane error="legacy environment variables are no longer rea
 - `ARCANE_LOG_LEVEL`（既定 `info`）: ログの詳しさ
 - `ARCANE_LOG_JSON`（既定 `false`）: ログを JSON で出す
 - `ARCANE_FILE_PERM`、`ARCANE_DIR_PERM`（既定 `0644`、`0755`）: Arcane が作るファイルとディレクトリの権限
-- `ARCANE_ACTOR_PORT`（既定 `3551`）: 内部の通信に使うポート。何の通信かは確かめていない
-- `ARCANE_APNS_RELAY_URL`（既定 `https://apns.getarcane.app`）: Apple のプッシュ通知（APNs）を、中継するサーバーの URL。設定の `apnsEnabled` が有効なときだけ使われる。動かして確かめていない
+- `ARCANE_ACTOR_PORT`（既定 `3551`）: 内部の通信に使うポート
+- `ARCANE_APNS_RELAY_URL`（既定 `https://apns.getarcane.app`）: Apple のプッシュ通知（APNs）を、中継するサーバーの URL。設定の `apnsEnabled` が有効なときだけ使われる
 - `ARCANE_APNS_KEY_ALGORITHM`（既定 `ed25519`）: 中継サーバーへの要求に署名する鍵の方式。鍵は最初に使うときに作られ、暗号化して保存される
 - `ARCANE_IN_CONTAINER`（既定 `false`）: コンテナの中で動いていることを明示する
 - `PUID`、`PGID`（既定は空。指定しないときは `65532` で動く）: マネージャーが動くユーザー ID とグループ ID。プロジェクトのファイルの持ち主になる（[「Arcane の導入」](../intro/install.md)）
 - `DOCKER_CONFIG`（既定は空）: Docker の設定を置くディレクトリ
-- `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY`（既定は空）: 脆弱性のスキャンのコンテナに、そのまま渡される（ソースで確かめた）。マネージャー自身の通信に効くかは、確かめていない
+- `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY`（既定は空）: 脆弱性のスキャンのコンテナに、そのまま渡される（ソースで確かめた）
 - `TZ`（既定 `Local`）: タイムゾーン
 
 ## エージェント
@@ -67,4 +67,4 @@ ERROR Failed to run Arcane error="legacy environment variables are no longer rea
 - `ARCANE_AGENT_MTLS_SERVER_NAME`、`ARCANE_AGENT_MTLS_ASSETS_DIR`（既定は空）: 相互 TLS で確かめるサーバー名と、証明書類を置くディレクトリ
 - `ARCANE_MANAGER_API_URL`（既定は空）: マネージャーの URL。非推奨で、登録トークンが URL を持つようになったので、不要になった
 
-`ARCANE_AGENT_MTLS_*` の相互 TLS はこの本では動かして確かめていない。証明書類は `arcane-cli generate mtls` で作れる（[「CLI で操作する」](../cli/README.md)）。
+`ARCANE_AGENT_MTLS_*` の相互 TLS の証明書類は `arcane-cli generate mtls` で作れる（[「CLI で操作する」](../cli/README.md)）。

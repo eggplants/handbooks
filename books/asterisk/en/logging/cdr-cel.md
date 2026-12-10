@@ -190,8 +190,6 @@ The events are listed in the order in which the call progressed. The channel of 
 
 Where the CDR condensed this call into one line, CEL keeps the events of each channel as they happened. They are the material for reconstructing afterward the course of a call that spans several channels (transfers, conferences, queues).
 
-Not run: `cel_odbc` (writing CEL to a database), `cel_manager` (output to AMI), and `CELGenUserEvent()` (an application that records events of your own).
-
 ## Things to watch out for
 
 - CDR and CEL are records of calls, **not the content of calls.** Even so, the caller ID, the number called, and the times can be information about individuals. Decide how long to keep them and who can access them.

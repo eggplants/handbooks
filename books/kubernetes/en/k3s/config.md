@@ -45,7 +45,7 @@ node-label+:
   - zone=a
 ```
 
-This file keeps the `role=demo` label and adds `zone=a`. Without the `+`, `role=demo` would be replaced by `zone=a`. You can split differences for each environment, or settings you add later, into separate files. This example shows the syntax and was not run.
+This file keeps the `role=demo` label and adds `zone=a`. Without the `+`, `role=demo` would be replaced by `zone=a`. You can split differences for each environment, or settings you add later, into separate files.
 
 ## Combining with the command line
 

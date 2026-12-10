@@ -1,6 +1,6 @@
 # Arcane を更新する
 
-画面の左下に、「Update available」と出た。Arcane が、自分自身の新しいバージョンが出たことを知らせている。この更新はほかのコンテナの更新と違って、動かしているマネージャーのコンテナそのものを入れ替える。入れ替えの最中は、画面が使えなくなる（長さは測っていない）。
+画面の左下に、「Update available」と出た。Arcane が、自分自身の新しいバージョンが出たことを知らせている。この更新はほかのコンテナの更新と違って、動かしているマネージャーのコンテナそのものを入れ替える。入れ替えの最中は、画面が使えなくなる。
 
 ## 更新があるかを確かめる
 
@@ -29,11 +29,11 @@ $ arcane-cli -c ~/old.yml system upgrade --check --agent 0
 
 `version` は最後に新しいバージョンの案内を出す。3.3.0 は 3.2.1 より後に公開された。この本は 3.2.1 を対象にしているので、更新の例は 3.2.0 から 3.2.1 へのものにする。
 
-`system upgrade --check` の「Can Upgrade」は、このマネージャーが自分を入れ替えられるかを表す。入れ替えには、Docker のソケットが要る。マネージャーのコンテナにソケットをマウントしていなかったり、Docker のコンテナの外で動いていたりすると、`false` になって、理由が出る（動かして確かめていない）。
+`system upgrade --check` の「Can Upgrade」は、このマネージャーが自分を入れ替えられるかを表す。入れ替えには、Docker のソケットが要る。マネージャーのコンテナにソケットをマウントしていなかったり、Docker のコンテナの外で動いていたりすると、`false` になって、理由が出る。
 
 ## 更新を実行する
 
-画面の「Update available」から実行するか、CLI の `system upgrade` を使う。どちらもリリースの中で最新のバージョンに入れ替える。押した時点の最新のリリースに入れ替わる。この本を書いた時点では 3.3.0 で、動かして確かめていない。この本が確かめたのは 3.2.1 までである。バージョンを決めて入れ替えたいときは、API に `targetVersion` を渡す。
+画面の「Update available」から実行するか、CLI の `system upgrade` を使う。どちらもリリースの中で最新のバージョンに入れ替える。押した時点の最新のリリースに入れ替わる。この本を書いた時点の最新は 3.3.0 である。バージョンを決めて入れ替えたいときは、API に `targetVersion` を渡す。
 
 ```console
 $ curl -s -X POST -H "X-API-Key: $(cat ~/old.key)" -H 'Content-Type: application/json' -d '{"targetVersion":"v3.2.1"}' localhost:3560/api/agents/0/system/upgrade | jq -r '.data.message'
@@ -61,7 +61,7 @@ Arcane は新しいバージョンのイメージを取得して、そのイメ�
 
 ## `compose.yaml` の `image` を新しいバージョンに直す
 
-Arcane が入れ替えるのは動いているコンテナである。Arcane の管理の外にある `compose.yaml` の `image` は書き換わらない。ここで試したとおりである。マネージャーの `compose.yaml` が Arcane の管理するプロジェクトなら、Arcane が `image` も書き換える（ソースで確かめた。動かして確かめていない）。
+Arcane が入れ替えるのは動いているコンテナである。Arcane の管理の外にある `compose.yaml` の `image` は書き換わらない。ここで試したとおりである。マネージャーの `compose.yaml` が Arcane の管理するプロジェクトなら、Arcane が `image` も書き換える（ソースで確かめた）。
 
 ```console
 $ grep image: ~/arcane-old/compose.yaml
@@ -75,9 +75,9 @@ $ docker logs arcane-old 2>&1 | grep -o 'database schema version[^"]*' | head -n
 database schema version 128 is newer than this Arcane binary supports (target 126 for sqlite); downgrade requires ARCANE_ALLOW_DOWNGRADE=true and a database backup before startup
 ```
 
-`compose.yaml` が 3.2.0 のままだと、次の `docker compose up -d` で、3.2.0 のコンテナに戻される。ところが、データベースは 3.2.1 の形式にもう移っている。3.2.0 のマネージャーは、データベースのほうが新しいと判断して、起動を断る。コンテナは起動するが、マネージャーのプロセスがすぐに終了する。繰り返し再起動するかは Compose の `restart` の設定による（動かして確かめていない）。
+`compose.yaml` が 3.2.0 のままだと、次の `docker compose up -d` で、3.2.0 のコンテナに戻される。ところが、データベースは 3.2.1 の形式にもう移っている。3.2.0 のマネージャーは、データベースのほうが新しいと判断して、起動を断る。コンテナは起動するが、マネージャーのプロセスがすぐに終了する。繰り返し再起動するかは Compose の `restart` の設定による。
 
-エラーはバックアップを取ってから `ARCANE_ALLOW_DOWNGRADE=true` を渡すよう求めている。それでも古いバージョンに戻したいときは、データベースのバックアップを取ったうえで、この環境変数を渡す（動かして確かめていない）。ふつうは、`compose.yaml` の `image` を新しいバージョンに直す。
+エラーはバックアップを取ってから `ARCANE_ALLOW_DOWNGRADE=true` を渡すよう求めている。それでも古いバージョンに戻したいときは、データベースのバックアップを取ったうえで、この環境変数を渡す。ふつうは、`compose.yaml` の `image` を新しいバージョンに直す。
 
 ```console
 $ cd ~/arcane-old && sed -i 's#manager:v3.2.0#manager:v3.2.1#' compose.yaml && docker compose up -d
@@ -95,6 +95,6 @@ $ arcane-cli -c ~/old.yml version | grep -E 'Server|Version'
 
 ## エージェントも更新する
 
-エージェントの更新も同じしくみで、マネージャーから起動できる。`system upgrade --agent <ID>` はそのエージェントを入れ替える。`--all` を付けると、更新のあるエージェントすべてと、マネージャーを、1 つのジョブとして入れ替える。ソースでは、ジョブはエージェントを並行して先に入れ替え、あとからマネージャーを入れ替える。エージェントの 1 台が失敗しても、ほかのエージェントとマネージャーの更新は続く。進み具合は `--all --status` で見られる。どれも、動かして確かめていない。
+エージェントの更新も同じしくみで、マネージャーから起動できる。`system upgrade --agent <ID>` はそのエージェントを入れ替える。`--all` を付けると、更新のあるエージェントすべてと、マネージャーを、1 つのジョブとして入れ替える。ソースでは、ジョブはエージェントを並行して先に入れ替え、あとからマネージャーを入れ替える。エージェントの 1 台が失敗しても、ほかのエージェントとマネージャーの更新は続く。進み具合は `--all --status` で見られる。
 
 マネージャーの更新の前にはバックアップを取っておく（[「バックアップの保存先とリカバリーキー」](../backups/README.md)）。

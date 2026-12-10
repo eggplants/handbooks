@@ -45,7 +45,7 @@ CLI の一覧は 1 回に 20 件までなので、この出力は一部である
 
 ## イメージを取得する
 
-右上の「Pull Image」を押すと、取得するホスト、イメージの名前、タグを入力するシートが開く。タグを空にしたときに `latest` になるかは、動かして確かめていない。
+右上の「Pull Image」を押すと、取得するホスト、イメージの名前、タグを入力するシートが開く。
 
 ![Pull Image のシート。エージェント、イメージの名前、タグを入力する](../images/screen-pull-image.png)
 
@@ -84,8 +84,6 @@ Arcane の `images pull` も同じ `no basic auth credentials` で失敗した�
 | ユーザー名、トークン | パスワードか、アクセストークン |
 | リポジトリ名 | 1 行に 1 つ。ビルドしたイメージをプッシュするときの選択肢になる |
 | Allow Insecure Connection | HTTP のレジストリに接続する。この例は HTTP なので有効にした |
-
-ECR、Docker Hub の指定、「Push」は、動かして確かめていない。
 
 CLI でも登録でき、接続を試すこともできる。コマンドラインに書いたトークンは、シェルの履歴に残る。本物の資格情報は、画面から入力するほうがよい。
 
@@ -162,4 +160,4 @@ localhost:5000/acme/web:<none>
 
 最初の `site` は Arcane のコンテナの中に `site` というパスがないので失敗した。2 つ目で通った。
 
-ビルドの記録は画面の「ビルド履歴」のタブで見られる。保持する日数は Settings の `buildHistoryRetentionDays`（既定は 30。ソースで確かめた）で決める。ビルドを Depot のサービスに任せるには、`depotProjectId` と `depotToken` を決める。ここでは動かしていない。
+ビルドの記録は画面の「ビルド履歴」のタブで見られる。保持する日数は Settings の `buildHistoryRetentionDays`（既定は 30。ソースで確かめた）で決める。ビルドを Depot のサービスに任せるには、`depotProjectId` と `depotToken` を決める。

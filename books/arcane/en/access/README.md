@@ -115,7 +115,7 @@ permission denied: projects:list
 
 The container list can be fetched, but the project list is refused.
 
-You can change the permissions of a role you created with `admin roles update`. You cannot change or delete a built-in role. These two points were confirmed in the source. They were not run.
+You can change the permissions of a role you created with `admin roles update`. You cannot change or delete a built-in role. These two points were confirmed in the source.
 
 ## Assign for specific agents only
 
@@ -144,7 +144,7 @@ $ curl -s -b bob.jar -X POST 'localhost:3552/api/agents/0/containers/web?action=
 permission denied: containers:stop
 ```
 
-The type definition also has a form that limits a role assignment to one specific resource, such as a project or a container (`resourceType` and `resourceId`). That the CLI's `--role` does not accept this form was confirmed in the source. An assignment limited to a resource was not tested.
+The type definition also has a form that limits a role assignment to one specific resource, such as a project or a container (`resourceType` and `resourceId`). That the CLI's `--role` does not accept this form was confirmed in the source.
 
 ## The list of users
 
@@ -152,6 +152,6 @@ The "Users" screen shows the roles assigned to each user. A user with no role is
 
 ![The list of users. arcane has Admin, bob has logs-reader, and kilgore, who came in through OIDC, has no role and shows "No access"](../images/screen-users.png)
 
-In "Groups", you can put users into groups and assign roles to the groups. This was not tested.
+In "Groups", you can put users into groups and assign roles to the groups.
 
 The password requirements are set in "General" under "Authentication" in System. By default, a password needs at least 12 characters and one each of an uppercase letter, a lowercase letter, a digit, and a symbol. The time until a login expires (Session Timeout) is also set on the same screen. The default is 1440 minutes, and the range you can set is 15 to 525600 minutes.

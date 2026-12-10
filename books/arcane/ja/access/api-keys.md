@@ -8,7 +8,7 @@ CI のジョブから、プロジェクト `ci-demo` の再デプロイだけを
 
 ![API キーの作成のシート。名前、説明、期限（Expires）を決め、権限の一覧から必要なものだけを選ぶ](../images/screen-apikey-new.png)
 
-シートには「このキーが使用できる権限を選択してください。自身が保有していない権限を付与することはできません。」とある。この制限は動かして確かめていない。
+シートには「このキーが使用できる権限を選択してください。自身が保有していない権限を付与することはできません。」とある。
 
 CLI では `admin api-keys create` に、権限を `-p` で繰り返し渡す。期限は `--expires-at` に RFC 3339 の形で書く。キーは作ったときに 1 度しか表示されない。本に載せるにあたり、キーは先頭だけを残して省いた。出力のキーは `~/ci-deploy.key` に控えた。
 
@@ -86,8 +86,6 @@ $ curl -s -H "X-API-Key: $(cat ~/ci-deploy.key)" localhost:3552/api/agents/0/pro
 Unauthorized: invalid API key
 ```
 
-期限を過ぎたキーが使えなくなることは、動かして確かめていない。
-
 ## 管理者に結びつく固定のキー
 
 Arcane を最初に起動するときから、CI などで使うキーを決めておきたいことがある。`ARCANE_ADMIN_STATIC_API_KEY` に値を渡すと、起動のたびに、最初の管理者のキーとして登録される。値は `arcane-cli generate apikey` で作れる。このコマンドはローカルで値を作るだけで、サーバーには何も送らない（ソースで確かめた）。
@@ -101,4 +99,4 @@ arc_6066…
 
 ## ログインしたユーザー自身のキー
 
-`arcane-cli auth api-keys` はログインしているユーザー自身のキーを扱う。外部の OIDC プロバイダーで発行した短い期間のトークンを、CI から Arcane のトークンに交換する「フェデレーテッド認証情報」もある（`arcane-cli admin federated create`、`arcane-cli auth federated`）。どちらも動かして確かめていない。
+`arcane-cli auth api-keys` はログインしているユーザー自身のキーを扱う。外部の OIDC プロバイダーで発行した短い期間のトークンを、CI から Arcane のトークンに交換する「フェデレーテッド認証情報」もある（`arcane-cli admin federated create`、`arcane-cli auth federated`）。

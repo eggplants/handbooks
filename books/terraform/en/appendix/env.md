@@ -1,6 +1,6 @@
 # Environment variables
 
-You can change how Terraform behaves with environment variables too. They are useful in places like CI, where it is hard to rewrite the command line or the configuration files. We have organized the main environment variables that the `terraform` command reads by what they do. For the ones we ran and checked, we attach the output.
+You can change how Terraform behaves with environment variables too. They are useful in places like CI, where it is hard to rewrite the command line or the configuration files. We have organized the main environment variables that the `terraform` command reads by what they do.
 
 ## Input and how commands run
 

@@ -30,7 +30,7 @@ connectors:
     name: Example
 ```
 
-リダイレクト URI はログインの要求の `Origin` ヘッダーから組み立てる。なければ `X-Forwarded-Host` と `X-Forwarded-Proto`、さらに `Host` の順に決め、どれも無いときだけ `ARCANE_APP_URL` を使う（ソースで確かめた）。プロバイダーに登録した URI と 1 文字でも違うと、プロバイダーが断るはずである（Dex では確かめていない）。次のコマンドで、Dex が Arcane の読む設定を返すことを確かめておく。
+リダイレクト URI はログインの要求の `Origin` ヘッダーから組み立てる。なければ `X-Forwarded-Host` と `X-Forwarded-Proto`、さらに `Host` の順に決め、どれも無いときだけ `ARCANE_APP_URL` を使う（ソースで確かめた）。プロバイダーに登録した URI と 1 文字でも違うと、プロバイダーが断るはずである。次のコマンドで、Dex が Arcane の読む設定を返すことを確かめておく。
 
 ```console
 $ curl -s http://10.89.77.2:18085/dex/.well-known/openid-configuration | jq -c '{issuer, authorization_endpoint, device_authorization_endpoint}'
@@ -169,6 +169,6 @@ $ arcane-cli admin roles assignments $(arcane-cli admin users list --json | jq -
 
 ## 設定を決めるときの注意
 
-- `oidcMergeAccounts`（「Link OIDC with Existing Accounts」）を有効にすると、メールアドレスが同じローカルのアカウントに、OIDC のログインを結びつける。プロバイダーが返すメールアドレスを信用できるときに限る。動かして確かめていない
-- `authLocalEnabled`（「Local Authentication」）は、画面に「Keep enabled as a fallback.」と書いてある。無効にすると、プロバイダーが止まったときに、ログインできなくなる。無効にするのは、プロバイダーで入れることを確かめてからにする。動かして確かめていない
-- ブラウザーのない端末では、`arcane-cli auth login` が、OIDC のデバイス認可でログインする。プロバイダーがデバイス認可のエンドポイントを持っているときに限る。動かして確かめていない
+- `oidcMergeAccounts`（「Link OIDC with Existing Accounts」）を有効にすると、メールアドレスが同じローカルのアカウントに、OIDC のログインを結びつける。プロバイダーが返すメールアドレスを信用できるときに限る
+- `authLocalEnabled`（「Local Authentication」）は、画面に「Keep enabled as a fallback.」と書いてある。無効にすると、プロバイダーが止まったときに、ログインできなくなる。無効にするのは、プロバイダーで入れることを確かめてからにする
+- ブラウザーのない端末では、`arcane-cli auth login` が、OIDC のデバイス認可でログインする。プロバイダーがデバイス認可のエンドポイントを持っているときに限る

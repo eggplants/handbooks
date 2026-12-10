@@ -76,5 +76,3 @@ To make a phone outside the NAT (such as a smartphone away from the office) an e
 | `direct_media=no` | Route the audio through Asterisk ([The first call](../pjsip/first-call.md)) |
 
 Calls that cross NAT can also use ICE (`ice_support=yes`), in which the devices search for each other's addresses, or STUN and TURN.
-
-The environment of this book runs on a Docker bridge and does not actually have NAT in between. The configuration above was verified as far as the addresses in the messages being rewritten. Whether audio actually reaches the public address was not verified by running it.

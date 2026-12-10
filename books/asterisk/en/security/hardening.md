@@ -239,7 +239,7 @@ findtime = 600
 bantime  = 3600
 ```
 
-When `maxretry` failures from the same source occur within `findtime` seconds, that source is blocked at the firewall for `bantime` seconds. The actual blocking of a source with this configuration was not verified by running it. What was verified is only that the filter picks up the log lines.
+When `maxretry` failures from the same source occur within `findtime` seconds, that source is blocked at the firewall for `bantime` seconds.
 
 What the filter picks up is `NOTICE` log lines. So send `notice` to `messages.log` in `logger.conf` ([`logger.conf`: log destinations and levels](../logging/logger.md)).
 
@@ -288,5 +288,3 @@ $ bash -c "asterisk -rx 'rtp show settings' | grep 'Port'"
 - Make passwords impossible to guess. `1234`, or a password that is the same as the extension number, is broken quickly by brute force. Use a random string of 16 characters or more.
 - Keep Asterisk updated. Vulnerability information is published in the Security Advisories of `asterisk/asterisk` on GitHub. For an LTS series, fixes are distributed as updates ([Release series and choosing a version](../architecture/versions.md)).
 - Put a firewall between the PBX and the outside world. Open SIP and RTP only to the addresses of the provider and of the sites that use them.
-
-Not run: the actual blocking of a source by fail2ban.

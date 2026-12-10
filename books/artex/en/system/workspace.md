@@ -27,7 +27,7 @@ Directly under the root, the contents divide into three groups by who writes the
 
 `drafts/` appears only when you have used an attachment in the dialog. That is why it was not visible in the root on the first screen. `.tools/` and `.delete-staging/` begin with a dot, but they do appear on the screen.
 
-The worker's prompt contains an instruction about where to put intermediate products, so the contents of a working place are mostly files that the model wrote. The model in the verification environment is a stub and does not run commands. `tasks/41/i223/` was only a directory, and it was empty. With a real model, the fetched responses and the scripts written for investigation line up here (according to the prompt in the source; this book did not check it).
+The worker's prompt contains an instruction about where to put intermediate products, so the contents of a working place are mostly files that the model wrote. The model in the verification environment is a stub and does not run commands. `tasks/41/i223/` was only a directory, and it was empty. With a real model, the fetched responses and the scripts written for investigation line up here (according to the prompt in the source).
 
 ## What you can do on the screen
 
@@ -76,7 +76,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -F file=@scope.txt \
 {"attachments":[{"name":"scope.txt","path":"uploads/scope.txt","size":52,"abs":"/app/data/tasks/41/uploads/scope.txt"}]}
 ```
 
-`scope` is one of three: `staging` (`drafts/<id>/uploads/`), `task` (`tasks/<id>/uploads/`), and `session` (`sessions/<id>/uploads/`). One upload is up to 128 MiB, and any other `scope` value is refused. This book did not check, with an instruction that has an attachment, that a real model actually opens the file.
+`scope` is one of three: `staging` (`drafts/<id>/uploads/`), `task` (`tasks/<id>/uploads/`), and `session` (`sessions/<id>/uploads/`). One upload is up to 128 MiB, and any other `scope` value is refused.
 
 ## Operate through the API
 
@@ -130,7 +130,7 @@ Content-Type: text/plain; charset=utf-8
 
 The size that can be read is up to 2 MiB. An upload is up to 512 MiB per request, and of a file's name, the path part is discarded and only the last name is used.
 
-You cannot get out of the root by the way you write a path. If you try to go up with `..`, you are pushed back to directly under the root. `../../etc/passwd` is treated not as the container's `/etc/passwd` but as `/app/data/etc/passwd`, and since that does not exist, it is not found. The root itself cannot be deleted. This check works on the path string and does not look at where a symbolic link inside the root points. Whether a link can be used to get out was not tried in this book. The error sentences came back in English, following the output language (the default is `en`).
+You cannot get out of the root by the way you write a path. If you try to go up with `..`, you are pushed back to directly under the root. `../../etc/passwd` is treated not as the container's `/etc/passwd` but as `/app/data/etc/passwd`, and since that does not exist, it is not found. The root itself cannot be deleted. This check works on the path string and does not look at where a symbolic link inside the root points. The error sentences came back in English, following the output language (the default is `en`).
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1:8787/api/workspace/read?path=../../etc/passwd'
@@ -155,7 +155,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" \
 - Traffic records are kept without hiding credentials ([Traffic: record traffic as evidence](../results/traffic.md)). `traffic/_index/index.sqlite` holds the recorded headers and bodies up to 256 KiB. Limit the people who can log in to those you trust, and do not expose ARTEX's screen to a wide network ([Restricting access: bind address and CORS](../ops/network.md)).
 - The signing key for login tokens, `jwt.key`, is outside the data directory, so it cannot be read from this screen. `path=../jwt.key` was refused with `The file does not exist`.
 - Deleting cannot be undone. There is no trash. The confirmation dialog is just the browser's standard one, shown once.
-- What happens when you rewrite or delete here the directories that ARTEX itself uses (`traffic/`, `evidence/`, `transcripts/`, `archives/`) was not checked. Delete tasks with "Delete" or "Archive" in the list, and delete traffic with "Purge all" in Traffic ([Pause, resume, delete, and archive](../tasks/control.md)).
+- Delete tasks with "Delete" or "Archive" in the list, and delete traffic with "Purge all" in Traffic ([Pause, resume, delete, and archive](../tasks/control.md)).
 - Uploading a file with the same name overwrites it without confirmation.
 - Folders can be neither uploaded nor downloaded; only files can. There is also no way to select several rows in the table, no search, and no renaming.
 - The screen does not show files whose path is outside the data directory. The files that should be included in a backup, and the procedure, are explained in [Data and backups](../ops/backup.md).

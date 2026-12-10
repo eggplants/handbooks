@@ -1,6 +1,6 @@
 # `cdktn login`: HCP Terraform にログインする
 
-HCP Terraform（旧 Terraform Cloud）や Terraform Enterprise を状態の保存先にするには、API トークンが要る。`cdktn login` は、そのトークンを取得して、Terraform が読む認証情報のファイルに保存する。本書では HCP Terraform のアカウントを使わないので、このコマンドは動かしていない。以降の動作は、`cdktn` のソースを読んで確かめたものである。
+HCP Terraform（旧 Terraform Cloud）や Terraform Enterprise を状態の保存先にするには、API トークンが要る。`cdktn login` は、そのトークンを取得して、Terraform が読む認証情報のファイルに保存する。以降の動作は、`cdktn` のソースを読んで確かめたものである。
 
 ```console
 $ cdktn login

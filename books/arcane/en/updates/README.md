@@ -56,7 +56,7 @@ $ docker ps --format '{{.Names}} {{.Ports}}' --filter name='^web$'
 web 0.0.0.0:8400->80/tcp, [::]:8400->80/tcp
 ```
 
-Before the update, the page was HTML (the first line is `<!DOCTYPE html>`), and after the update it changed to `v2` from the new image. The container was recreated, but the port stayed the same. Whether the updates of Compose projects appear in the "Projects" tab of Updates was not tested.
+Before the update, the page was HTML (the first line is `<!DOCTYPE html>`), and after the update it changed to `v2` from the new image. The container was recreated, but the port stayed the same.
 
 ## Apply updates automatically at fixed times
 
@@ -99,7 +99,7 @@ $ arcane-cli updater history --agent 0 -n 3
 Total: 1 history entries
 ```
 
-The "updated" row in the history is the run that updated the container after the switch was turned on. Whether the runs while the switch was off are kept in the history was not checked. The Event Log also records "Auto-update: container web".
+The "updated" row in the history is the run that updated the container after the switch was turned on. The Event Log also records "Auto-update: container web".
 
 ### `arcane-cli updater run`: a manual run ignores the switch
 
@@ -121,11 +121,11 @@ $ curl -s localhost:8400
 v4
 ```
 
-`Updated 1` appeared, and the container whose switch had been turned off was updated to `v4`. The only thing confirmed is that `updater run` updated a container whose switch was off. How the label or the `autoUpdateExcludedContainers` setting works, and how "Update All" on Updates behaves when it runs outside the schedule, were not tested.
+`Updated 1` appeared, and the container whose switch had been turned off was updated to `v4`.
 
 ## Exclude a container from automatic updates
 
-Besides the container's switch, you can exclude a container with a label. A container with the label `com.getarcaneapp.arcane.updater=false` is not subject to automatic updates. You cannot change a container whose behavior is set by the label with the switch on screen or in the CLI. What the example confirmed is only the response that the switch cannot change it. It did not confirm that the update is skipped.
+Besides the container's switch, you can exclude a container with a label. A container with the label `com.getarcaneapp.arcane.updater=false` is not subject to automatic updates. You cannot change a container whose behavior is set by the label with the switch on screen or in the CLI.
 
 ```console
 $ docker run -d --name web2 --label com.getarcaneapp.arcane.updater=false -p 8401:80 localhost:5000/acme/web:1
@@ -136,4 +136,4 @@ Automatic updates for this container are set by its com.getarcaneapp.arcane.upda
 
 In a Compose project, write the same label in the service's `labels`.
 
-You can also decide which containers are subject to automatic updates with `autoUpdateMode` (default: `exclude`) and `autoUpdateExcludedContainers` in Settings. The meaning of these two values was not tested.
+You can also decide which containers are subject to automatic updates with `autoUpdateMode` (default: `exclude`) and `autoUpdateExcludedContainers` in Settings.

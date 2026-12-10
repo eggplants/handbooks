@@ -2,7 +2,7 @@
 
 There are four ways to install ARTEX: run the official image with Docker Compose, build the image from source, run the distributed binary directly, or leave it to the installation script. Whichever you start with, the steps after startup are the same.
 
-The examples in this book were run on an image built from source. The official image `ghcr.io/jiwoochris/artex-global` is a binary published by a third party, and it was not pulled for the verification in this book. The upstream Docker Hub image `autumn27/artex` has been taken down, so the `docker compose up -d` procedure works only with a Compose file that points to the global edition's image.
+The examples in this book were run on an image built from source. The official image `ghcr.io/jiwoochris/artex-global` is a binary published by a third party. The upstream Docker Hub image `autumn27/artex` has been taken down, so the `docker compose up -d` procedure works only with a Compose file that points to the global edition's image.
 
 ## Docker Compose
 
@@ -132,7 +132,7 @@ If `NODE_ENV=production` is set in your shell, `npm ci` skips the development de
 
 `install.sh` first has you choose between running everything in Docker and compiling and running locally. On the Docker path (and on the local path, when you choose to start PostgreSQL in Docker), it checks whether Docker and Docker Compose are present. If it does not find them on Linux, it asks for confirmation, runs the script at `https://get.docker.com` to install Docker, and adds your user to the `docker` group with `sudo`. On macOS, it tells you to install Docker Desktop and exits.
 
-If you choose to run everything in Docker, it creates `.env` if it does not exist yet, asks for the PostgreSQL password (it generates a random one if you leave it blank) and an Anthropic API key (it can be left blank), pulls the image, and starts it. An existing `.env` is used as it is, with no questions. If you choose to compile and run locally, you choose between using an existing PostgreSQL and starting one in Docker, and it writes the connection target to `config.json`. If Go is not installed, it stops there. It does not check the Go version, but 1.26 or later is required. If Go is installed, it builds a binary with the screen embedded when `npm` is present and a binary with the API only when it is not, and starts `./artex` directly. It does not go through `start.sh`, so ARTEX is not restarted after an update from the screen. The prompts are in Korean. The script installs Docker on the host and uses `sudo`, so this book did not run it.
+If you choose to run everything in Docker, it creates `.env` if it does not exist yet, asks for the PostgreSQL password (it generates a random one if you leave it blank) and an Anthropic API key (it can be left blank), pulls the image, and starts it. An existing `.env` is used as it is, with no questions. If you choose to compile and run locally, you choose between using an existing PostgreSQL and starting one in Docker, and it writes the connection target to `config.json`. If Go is not installed, it stops there. It does not check the Go version, but 1.26 or later is required. If Go is installed, it builds a binary with the screen embedded when `npm` is present and a binary with the API only when it is not, and starts `./artex` directly. It does not go through `start.sh`, so ARTEX is not restarted after an update from the screen. The prompts are in Korean.
 
 ## Check that it started
 

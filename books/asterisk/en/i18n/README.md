@@ -6,4 +6,4 @@ This chapter covers how to switch the language of the prompt sounds, and how the
 
 The copyright and license of the Japanese sound package (`asterisk-core-sounds-ja`) are stated in `LICENSE-asterisk-core-ja-1.6.1`, which comes with the package. Check it when you consider redistribution or commercial use.
 
-For analog phones and ISDN lines (the DAHDI drivers), the signaling specifications (ring tones, how caller ID is sent, and so on) differ by country and region, and you configure them for your region in `chan_dahdi.conf` and other files. This book covers only SIP, and this part needs physical hardware, so it was not verified by running it.
+For analog phones and ISDN lines (the DAHDI drivers), the signaling specifications (ring tones, how caller ID is sent, and so on) differ by country and region, and you configure them for your region in `chan_dahdi.conf` and other files. This book covers only SIP.

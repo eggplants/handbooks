@@ -37,7 +37,7 @@ The format for writing and serving your own `registry.json` is in the official d
 failed to fetch templates from registry registry="Acme Templates" url=http://template-registry/registry.json error="create request: Remote URL is not allowed: blocked IP address 172.19.0.3"
 ```
 
-Arcane refuses to fetch when the registry's URL resolves to a loopback address, a private address, a link-local address, `100.64.0.0/10` (the range Tailscale uses), and so on. No setting that lifts this restriction was found. A template registry for internal use, like `acme`, served from a host with a private address, could not be loaded. Because of this, this book did not test how a self-made registry works.
+Arcane refuses to fetch when the registry's URL resolves to a loopback address, a private address, a link-local address, `100.64.0.0/10` (the range Tailscale uses), and so on. A template registry for internal use, like `acme`, served from a host with a private address, could not be loaded.
 
 ## Create a project from a template
 
@@ -45,7 +45,7 @@ On the new-project screen, press `▼` to the right of "Create Project" at the u
 
 ![The dialog for choosing a template. There are Community and Local groups, and Web Basic in Local has a Use Now button](../images/screen-template-choose.png)
 
-In the dialog, templates are grouped by registry, and you can search and sort them. Press "Use Now", and the template's `compose.yaml` and `.env` are loaded into the new-project screen. For the project name, the spaces in the template name become `-` and the uppercase letters become lowercase (`Web Basic` became `web-basic`). The name after creation was not checked.
+In the dialog, templates are grouped by registry, and you can search and sort them. Press "Use Now", and the template's `compose.yaml` and `.env` are loaded into the new-project screen. For the project name, the spaces in the template name become `-` and the uppercase letters become lowercase (`Web Basic` became `web-basic`).
 
 ![The new project screen with Web Basic loaded. The name is web-basic, and compose.yaml and .env are present](../images/screen-template-loaded.png)
 

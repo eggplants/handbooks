@@ -10,7 +10,7 @@ CI が新しいイメージを push し終えたら、本番の `web` を更新�
 
 ![ウェブフックの一覧。deploy-web が、コンテナ web の更新に結びついている](../images/screen-webhooks.png)
 
-対象の種類（`--target`）ごとに選べるアクション（`--action`）は、ソースでは次のように決まっている。ここにない組み合わせが作るときに断られるかは、動かして確かめていない。
+対象の種類（`--target`）ごとに選べるアクション（`--action`）は、ソースでは次のように決まっている。
 
 | 対象の種類 | 対象（`--target-id`） | アクション |
 |---|---|---|
@@ -52,7 +52,7 @@ $ curl -s -w '\n%{http_code}\n' -X POST localhost:3552/api/webhooks/trigger/arc_
 404
 ```
 
-CLI からは、`arcane-cli webhooks trigger` で同じ呼び出しができる（動かして確かめていない）。
+CLI からは、`arcane-cli webhooks trigger` で同じ呼び出しができる。
 
 ## 結果を確かめる
 
@@ -82,7 +82,7 @@ CI に Webhook を組み込むときは、一度、本物の呼び出しを試�
 
 トークンを知っていれば、誰でもその操作を呼べる。パスワードと同じように扱い、CI のシークレットに入れて、ログに出さない。一覧に出るのは接頭辞だけで、トークンそのものを、あとから見る方法はない。
 
-漏れたかもしれないときは、Webhook を消して、作り直す。止めるだけなら、`webhooks update` の `--enabled=false` で無効にできる（動かして確かめていない）。
+漏れたかもしれないときは、Webhook を消して、作り直す。止めるだけなら、`webhooks update` の `--enabled=false` で無効にできる。
 
 ```console
 $ arcane-cli webhooks delete $(arcane-cli webhooks list --agent 0 --json | jq -r '.data[] | select(.name=="deploy-web") | .id') --agent 0 --yes

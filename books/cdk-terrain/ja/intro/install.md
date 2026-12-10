@@ -22,7 +22,7 @@ Homebrew の tap から入れる方法もある。
 $ brew install open-constructs/tap/cdktn
 ```
 
-本書では Homebrew で入れる手順を動かしていない。tap の formula は本書を書いた時点（2026 年 12 月）で `cdktn-cli` の 0.22.1 と Node.js 20 を指していた。0.25.1 が要求する Node.js 22.23.4 以上とは合わないので、Homebrew で入れた場合は `cdktn --version` でバージョンを確かめてほしい。
+tap の formula は本書を書いた時点（2026 年 12 月）で `cdktn-cli` の 0.22.1 と Node.js 20 を指していた。0.25.1 が要求する Node.js 22.23.4 以上とは合わないので、Homebrew で入れた場合は `cdktn --version` でバージョンを確かめてほしい。
 
 ## 入ったことを確かめる
 

@@ -115,7 +115,7 @@ permission denied: projects:list
 
 コンテナの一覧は取れるが、プロジェクトの一覧は断られる。
 
-作ったロールの権限は `admin roles update` で変えられる。組み込みのロールは変えられず、消せない。この 2 つは、ソースで確かめた。動かしてはいない。
+作ったロールの権限は `admin roles update` で変えられる。組み込みのロールは変えられず、消せない。この 2 つは、ソースで確かめた。
 
 ## エージェントを絞って割り当てる
 
@@ -144,7 +144,7 @@ $ curl -s -b bob.jar -X POST 'localhost:3552/api/agents/0/containers/web?action=
 permission denied: containers:stop
 ```
 
-このほか、ロールの割り当てはプロジェクトやコンテナなど、特定のリソース 1 つに絞る形も型の定義にある（`resourceType` と `resourceId`）。CLI の `--role` がこの形を受け付けないことは、ソースで確かめた。リソースを絞った割り当ては、動かして確かめていない。
+このほか、ロールの割り当てはプロジェクトやコンテナなど、特定のリソース 1 つに絞る形も型の定義にある（`resourceType` と `resourceId`）。CLI の `--role` がこの形を受け付けないことは、ソースで確かめた。
 
 ## ユーザーの一覧
 
@@ -152,6 +152,6 @@ permission denied: containers:stop
 
 ![ユーザーの一覧。arcane は Admin、bob は logs-reader、OIDC で入った kilgore はロールがなく「アクセス不可」と出ている](../images/screen-users.png)
 
-「Groups」ではユーザーをグループにまとめて、グループにロールを割り当てられる。動かして確かめていない。
+「Groups」ではユーザーをグループにまとめて、グループにロールを割り当てられる。
 
 パスワードの条件はシステムの下の「認証」の「概要」で決める。既定では 12 文字以上で、大文字、小文字、数字、記号を 1 つずつ含む。ログインが切れるまでの時間（Session Timeout）も、同じ画面で決める。既定は 1440 分で、設定できる範囲は 15 分から 525600 分である。

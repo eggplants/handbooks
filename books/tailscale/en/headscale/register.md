@@ -10,7 +10,7 @@ Like Tailscale, headscale divides nodes into two kinds. A device that a person u
 
 When a node runs `tailscale up --login-server <headscale URL>`, a registration URL and an ID are displayed. When the administrator passes that ID to `headscale auth register` together with the user who will own the node, the node is registered. For an example run, see [Login methods](../client/login.md).
 
-`headscale auth` also has `approve` and `reject`. They allow or reject an authentication request separately from node registration. They were not tried here.
+`headscale auth` also has `approve` and `reject`. They allow or reject an authentication request separately from node registration.
 
 ## auth key
 

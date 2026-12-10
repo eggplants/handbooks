@@ -29,7 +29,7 @@ $ brew install imagemagick
 $ brew install ghostscript
 ```
 
-Homebrew の `imagemagick` は本書の執筆時点（2026 年 12 月）で 7.1.2-36 である。本書の実行例を Homebrew 上では動かしていない。
+Homebrew の `imagemagick` は本書の執筆時点（2026 年 12 月）で 7.1.2-36 である。
 
 ## Windows
 
@@ -41,7 +41,7 @@ Homebrew の `imagemagick` は本書の執筆時点（2026 年 12 月）で 7.1.
 > choco install imagemagick
 ```
 
-インストーラーはリリースページの `ImageMagick-7.1.2-36-Q16-HDRI-x64-dll.exe` のように、画素の精度（`Q8`、`Q16`、`Q16-HDRI`）と CPU、`dll` か `static` かが名前に入っている。本書の Windows のコマンドは動かしていない。
+インストーラーはリリースページの `ImageMagick-7.1.2-36-Q16-HDRI-x64-dll.exe` のように、画素の精度（`Q8`、`Q16`、`Q16-HDRI`）と CPU、`dll` か `static` かが名前に入っている。
 
 ## 公式の実行ファイル: AppImage と portable の tarball
 

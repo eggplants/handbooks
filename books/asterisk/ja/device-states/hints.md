@@ -72,6 +72,6 @@ Changing lunch to NOT_INUSE
 
 ## 電話機のランプに出す
 
-電話機がヒントの状態を表示するには、電話機がヒントを購読する必要がある。購読は、SIP の `SUBSCRIBE`（Event: `dialog`）で行い、Asterisk の側は、`res_pjsip_exten_state` が応える。`endpoint` の `allow_subscribe` は既定で有効で、購読する電話機の側に、監視する内線を設定する。本書の環境の電話機（baresip）は、この購読に対応しないので、ランプの表示は、動かして確かめていない。
+電話機がヒントの状態を表示するには、電話機がヒントを購読する必要がある。購読は、SIP の `SUBSCRIBE`（Event: `dialog`）で行い、Asterisk の側は、`res_pjsip_exten_state` が応える。`endpoint` の `allow_subscribe` は既定で有効で、購読する電話機の側に、監視する内線を設定する。
 
 ヒントの状態を、`Dial()` のオプションで、電話機の鳴らし方に使うこともできる。キューのメンバーの状態もデバイスの状態から作られる（[「キューの調整」](../queues/advanced.md)）。

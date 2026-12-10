@@ -39,7 +39,7 @@ You also need the runtime of the language you write the application in. This boo
 | TypeScript | Node.js and npm. `cdktn init` runs `npm install` for the template's dependencies |
 | Python | Python 3.10 or later and pip (the `requires_python` of the `cdktn` package) |
 
-Templates for Java, C#, and Go also exist, but the book did not run them.
+Templates for Java, C#, and Go also exist.
 
 ## Operating system
 

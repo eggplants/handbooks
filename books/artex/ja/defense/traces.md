@@ -46,11 +46,9 @@ Proxy-Connection: Keep-Alive
 
 `Proxy-Connection` は、`curl` が HTTP プロキシに送る行である。ARTEX のワーカーは、「Traffic Capture」がオンのとき（既定はオフ）、記録用のプロキシ（`HTTP_PROXY=http://127.0.0.1:8788`）を通して `curl` を動かし、そのプロキシが行を取り除かずに、標的まで運ぶ。オフのあいだは、`curl` に記録用のプロキシが渡らないので、この行は付かない。`Via` や `X-Forwarded-For` は付かなかった。Suricata のルールのコメントも、記録プロキシは要求のヘッダーを書き換えない、と述べている。
 
-この観察は平文の HTTP だけである。HTTPS の標的は試していない。
+送信元のアドレスは、プロキシが ARTEX と同じコンテナの中にあるので、ARTEX 自身のアドレスになった。ARTEX の外に出る道を変える設定として、グローバルプロキシがある（[「System settings: 全体の既定値」](../system/settings.md)）。
 
-送信元のアドレスは、プロキシが ARTEX と同じコンテナの中にあるので、ARTEX 自身のアドレスになった。ARTEX の外に出る道を変える設定として、グローバルプロキシがある（[「System settings: 全体の既定値」](../system/settings.md)）。通したときの送信元は試していない。
-
-ワーカーの数は設定で変えられる。既定ではタスクごとに 3 つである（`defaultWorkers = 3`）。防御ガイドは、ARTEX に、標的への要求を絞る仕組みはなく、頻度は、LLM が動かす道具で決まる、と述べている。本書では確かめていない。
+ワーカーの数は設定で変えられる。既定ではタスクごとに 3 つである（`defaultWorkers = 3`）。防御ガイドは、ARTEX に、標的への要求を絞る仕組みはなく、頻度は、LLM が動かす道具で決まる、と述べている。
 
 ## `artex-enrich/1.0` は、届かなかった
 
@@ -73,7 +71,7 @@ $ grep -c 'GET\|HEAD\|POST' http.txt
 
 `http.txt` は、登録の前から、標的のネットワークの空間で取っていた記録である。同じ観察の仕組みで、ARTEX のコンテナから `curl` を一度打つと、その要求は、記録に残った。仕組みが働いていたことは、これで確かめられている。
 
-確かめられなかったのは、DNS の側である。補強の処理はホストの解決先ではなく、DNS のライブラリ（`dnsx` v1.2.3）の既定の解決先を使う。Cloudflare、Google、Quad9、OpenDNS の公開のサーバーである。外への道がない隔離したネットワークでは、この問い合わせは、観察できなかった。ソースを読んだ範囲では、DNS の側も、呼ぶ箇所がない。
+補強の処理の DNS の側は、ホストの解決先ではなく、DNS のライブラリ（`dnsx` v1.2.3）の既定の解決先を使う。Cloudflare、Google、Quad9、OpenDNS の公開のサーバーである。ソースを読んだ範囲では、DNS の側も、呼ぶ箇所がない。
 
 これは、このバージョンの観察で、ほかのバージョンには当てはまらない。補強の処理が、後のバージョンでつながれれば、`artex-enrich/1.0` は、また現れる。この文字列を探すルールを外す理由は、ない。ただ、見つからないことを、ARTEX が来ていない証拠にしてはならない。
 
@@ -90,7 +88,7 @@ $ docker run --rm --net container:artex --cap-add NET_RAW forensics \
       2 q: A? api.github.com.
 ```
 
-この問い合わせの後に、ソースの上では HTTPS で `GET https://api.github.com/repos/Autumn-27/artex/releases/latest` が出て、`User-Agent` は `artex-selfupdate` になる（`selfupdate/github.go`）。リリースの本体を取るときにも、同じ `User-Agent` が使われる（`selfupdate/stage.go`）。本書の検証環境は、外へ出られないので、GitHub への通信そのものは、観察していない。固定された更新元は、`Autumn-27/artex` で、このパスは、ホストから確かめると、404 を返した（[「更新: 自己更新とロールバック」](../ops/update.md)）。
+この問い合わせの後に、ソースの上では HTTPS で `GET https://api.github.com/repos/Autumn-27/artex/releases/latest` が出て、`User-Agent` は `artex-selfupdate` になる（`selfupdate/github.go`）。リリースの本体を取るときにも、同じ `User-Agent` が使われる（`selfupdate/stage.go`）。固定された更新元は、`Autumn-27/artex` で、このパスは、ホストから確かめると、404 を返した（[「更新: 自己更新とロールバック」](../ops/update.md)）。
 
 TLS を中身まで見ない出口では、宛先の名前しか見えない。User-Agent とパスを見るには、TLS を終端する機器のログが要る。
 

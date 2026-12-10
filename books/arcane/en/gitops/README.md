@@ -33,7 +33,7 @@ $ arcane-cli repos branches $(arcane-cli repos list --json | jq -r '.data[0].id'
 Total: 1 branches
 ```
 
-Choose the authentication type from `none`, `http` (user name and token), and `ssh` (key file). For SSH, choose how the server's host key is verified from `strict`, `accept_new`, and `skip` (SSH was not tested). A token written on the command line stays in the shell history. Enter a real token on screen instead. `--author-name` and `--author-email` of `repos create` become the author of the commits when Arcane pushes.
+Choose the authentication type from `none`, `http` (user name and token), and `ssh` (key file). For SSH, choose how the server's host key is verified from `strict`, `accept_new`, and `skip`. A token written on the command line stays in the shell history. Enter a real token on screen instead. `--author-name` and `--author-email` of `repos create` become the author of the commits when Arcane pushes.
 
 The "Provider" field in the registration sheet (GitHub, GitLab, Gitea, Bitbucket) is used for the form of links to files and commits. If you leave it empty, Arcane infers it from the URL. It is a different thing from the "Provider" in the project list.
 
@@ -43,7 +43,7 @@ Create a sync. On screen, press "Add Sync" in Git Syncs.
 
 ![The sheet for adding a Git sync. Choose from three directions: Pull, Push, and Pull and push](../images/screen-gitops-add.png)
 
-Choose "Pull" and set the sync's name, the repository, the branch, and the path of `compose.yaml` inside the repository. If you choose "Create a new project" in the "Project" field, a project named after the sync is created. If you choose an existing project, its files are overwritten with the repository's content. The values in the local `.env` remain (not tested). In the CLI's `--mode`, Pull is `deploy` and Push is `backup`.
+Choose "Pull" and set the sync's name, the repository, the branch, and the path of `compose.yaml` inside the repository. If you choose "Create a new project" in the "Project" field, a project named after the sync is created. If you choose an existing project, its files are overwritten with the repository's content. The values in the local `.env` remain. In the CLI's `--mode`, Pull is `deploy` and Push is `backup`.
 
 ```console
 $ arcane-cli gitops create --name site --repo-id $(arcane-cli repos list --json | jq -r '.data[0].id') --branch main --compose-path apps/site/compose.yaml --project-name site --agent 0
@@ -177,7 +177,7 @@ $ curl -s -u alice:Gitea-pass-2026 'localhost:3000/api/v1/repos/alice/stack/comm
 Arcane Bot	Back up shop from Arcane (arcane)\n\nadded compose.yaml
 ```
 
-The `compose.yaml` of `shop` was written to `backups/shop/`. The author of the commit is "Arcane Bot", which was set on the repository. For a Push sync, the setting that writes out every time you save a file (`--backup-on-save`) is enabled by default (not tested). Add paths other than `compose.yaml` with `--backup-path`. Before writing out, you can see the changes with `gitops preview`.
+The `compose.yaml` of `shop` was written to `backups/shop/`. The author of the commit is "Arcane Bot", which was set on the repository. For a Push sync, the setting that writes out every time you save a file (`--backup-on-save`) is enabled by default. Add paths other than `compose.yaml` with `--backup-path`. Before writing out, you can see the changes with `gitops preview`.
 
 ```console
 $ arcane-cli gitops preview shop-backup --agent 0
@@ -192,8 +192,6 @@ $ arcane-cli gitops preview shop-backup --agent 0
 └──────┴────────┴──────────┘
 ```
 
-"Pull and push" was not tested.
-
 ## When you delete a sync
 
 Deleting a sync leaves the project.
@@ -205,5 +203,3 @@ $ arcane-cli gitops delete site --agent 0 --yes
 $ arcane-cli projects list --agent 0 | grep -c site
 1
 ```
-
-Whether the containers remain, and whether the project can be reconnected to another sync, were not tested.

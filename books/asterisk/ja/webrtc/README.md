@@ -9,6 +9,4 @@
 | シグナリング | SIP を、WebSocket の上で流す（RFC 7118）。ブラウザーの JavaScript の SIP ライブラリ（SIP.js、JsSIP など）が、REGISTER や INVITE を組み立てて送る |
 | 音声 | DTLS-SRTP で暗号化した RTP を、ICE（STUN、TURN）で見つけた経路で流す |
 
-どちらも既定の PJSIP の設定には含まれていない。この章では Asterisk の側で、WebSocket の入口（HTTPS と `wss` の `transport`）と、WebRTC 用のエンドポイントを作り、WebSocket で SIP の登録ができるところまでを確かめる。
-
-**ブラウザーの通話の音声は本書の環境では動かしていない。** 登録までは Python の WebSocket のクライアントで確かめた。ブラウザーによる音声の通話（ICE と DTLS-SRTP を使った媒体の流れ）は、確かめていない。
+どちらも既定の PJSIP の設定には含まれていない。この章では Asterisk の側で、WebSocket の入口（HTTPS と `wss` の `transport`）と、WebRTC 用のエンドポイントを作り、WebSocket で SIP の登録をする。

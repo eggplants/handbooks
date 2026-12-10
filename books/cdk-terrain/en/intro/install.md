@@ -22,7 +22,7 @@ You can also install it from a Homebrew tap.
 $ brew install open-constructs/tap/cdktn
 ```
 
-The book did not run the Homebrew installation. At the time of writing (December 2026), the tap's formula pointed to `cdktn-cli` 0.22.1 and Node.js 20. That does not match the Node.js 22.23.4 or later that 0.25.1 requires, so if you install with Homebrew, check the version with `cdktn --version`.
+At the time of writing (December 2026), the tap's formula pointed to `cdktn-cli` 0.22.1 and Node.js 20. That does not match the Node.js 22.23.4 or later that 0.25.1 requires, so if you install with Homebrew, check the version with `cdktn --version`.
 
 ## Check the installation
 

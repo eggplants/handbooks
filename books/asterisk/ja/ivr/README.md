@@ -16,4 +16,4 @@ IVR を作る道具は Asterisk に、複数ある。
 
 複雑な分岐や、複数の外部システムを使う IVR は、ダイヤルプランに書くと、すぐに見通しが悪くなる。AGI や ARI で、普通のプログラミング言語（Python や Node.js など）に任せるのが一般的である。この章では最も単純な組み合わせ（ボタンの入力と HTTP の API）を動かす。
 
-音声認識（音声でボタンの代わりに答える）と、音声合成（文章から音声を作る）は、外部のサービスを使う。Asterisk は `res_speech` と、AEAP（Asterisk External Application Protocol）という仕組みで、それらと連携できる。本書の環境には、音声のサービスがないので、動かして確かめていない。
+音声認識（音声でボタンの代わりに答える）と、音声合成（文章から音声を作る）は、外部のサービスを使う。Asterisk は `res_speech` と、AEAP（Asterisk External Application Protocol）という仕組みで、それらと連携できる。

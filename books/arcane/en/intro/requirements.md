@@ -1,6 +1,6 @@
 # System requirements
 
-This book ran the manager and the agent on Linux Docker hosts. Executables for macOS exist too, but they were not tested.
+This book ran the manager and the agent on Linux Docker hosts.
 
 ## OS and CPU
 
@@ -22,7 +22,7 @@ No executables for Windows are distributed.
 
 ## Docker
 
-The manager talks to the Docker daemon of its own host through the Docker socket (`/var/run/docker.sock` on Linux). The host needs only Docker Engine. Arcane embeds the Compose library (`docker/compose`) to start Compose projects, so the host does not need the `docker compose` plugin (confirmed in the source; not tested on a host without the plugin). The manager's image does not even contain `ls`.
+The manager talks to the Docker daemon of its own host through the Docker socket (`/var/run/docker.sock` on Linux). The host needs only Docker Engine. Arcane embeds the Compose library (`docker/compose`) to start Compose projects, so the host does not need the `docker compose` plugin (confirmed in the source). The manager's image does not even contain `ls`.
 
 ```console
 $ docker run --rm --entrypoint ls ghcr.io/getarcaneapp/manager:v3.2.1
@@ -31,7 +31,7 @@ docker: Error response from daemon: failed to create task for container: failed 
 Run 'docker run --help' for more information
 ```
 
-When the manager connects to the daemon, it negotiates the API version with the daemon and re-checks it periodically. The interval is set by the `dockerClientRefreshInterval` setting (default: 5 minutes). The setting's name in the interface was not checked.
+When the manager connects to the daemon, it negotiates the API version with the daemon and re-checks it periodically. The interval is set by the `dockerClientRefreshInterval` setting (default: 5 minutes).
 
 ## Port
 

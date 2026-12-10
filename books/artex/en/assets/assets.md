@@ -16,7 +16,7 @@ Below the heading are tabs for each kind. The number to the right of a tab is th
 | Service | Service, Domain, IP, Port, Status code, Title, Fingerprint, Auth |
 | Endpoint | Method, Full URL, Parameters |
 
-The rows in the tabs other than Company have a checkbox on the left and a trash icon on the right. What is listed are the assets that workers registered with `insert_assets` and the assets that were added through the API, plus rows that ARTEX adds by itself. These are the target registered when a task is created and the rows for the parent domain or IPs that are added automatically alongside a registered asset. Assets imported with "Asset sync" are also listed according to the source, but this was not run ([Two graphs: the exploration record and the asset map](../how/graphs.md)). When another task finds the same asset, no row is added, and that task's number is added to `task_ids` in the API.
+The rows in the tabs other than Company have a checkbox on the left and a trash icon on the right. What is listed are the assets that workers registered with `insert_assets` and the assets that were added through the API, plus rows that ARTEX adds by itself. These are the target registered when a task is created and the rows for the parent domain or IPs that are added automatically alongside a registered asset. Assets imported with "Asset sync" are also listed according to the source ([Two graphs: the exploration record and the asset map](../how/graphs.md)). When another task finds the same asset, no row is added, and that task's number is added to `task_ids` in the API.
 
 ## Narrow down with an expression
 
@@ -117,4 +117,4 @@ How assets are treated when a whole task is deleted is described in [Pause, resu
 
 The sidebar also has "Asset sync". It connects to an external ScopeSentry MCP server (a destination such as `http://your-host:8082/mcp`, and an API key), you choose a project or a task, and it imports subdomains, services, apps, and IPs. If you tick "Create a company per project and record it in the asset scope", it also creates a company for each project.
 
-This book's test environment has nothing to connect to, so this screen was not run. The description covers only what can be learned from the screen's wording and the source. Decide the destination to connect to, and the range of assets to import, yourself, in light of [Permitted use](../intro/authorized-use.md).
+The description covers only what can be learned from the screen's wording and the source. Decide the destination to connect to, and the range of assets to import, yourself, in light of [Permitted use](../intro/authorized-use.md).

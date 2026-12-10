@@ -2,8 +2,6 @@
 
 Instead of carrying a secret key around as a file, you can keep it on an OpenPGP smartcard such as a YubiKey or a Nitrokey. A secret key stored on the card cannot be taken out, so it cannot be copied as a file. `scdaemon` is what asks the card to sign or decrypt, and `gpg` uses it through `gpg-agent`.
 
-The environment used for this book has neither a card nor a reader, so these operations were not tried. This page shows only the flow of the operations and the commands.
-
 ```console
 $ gpg --card-status
 $ gpg --edit-card

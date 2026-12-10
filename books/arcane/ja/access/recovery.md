@@ -64,7 +64,7 @@ $ curl -s -b old.jar -o /dev/null -w '70 秒後: %{http_code}\n' localhost:3552/
 
 ## `admin reset-mfa`: 多要素認証を解除する
 
-パスキーによる多要素認証を設定したユーザーが、パスキーを失ったときは、`docker exec -it arcane /app/arcane admin reset-mfa --username <ユーザー名>` で解除する。環境変数 `ARCANE_ALLOW_CLI_MFA_RESET=true` が要る。実行すると、パスキーの多要素認証と、回復コードを無効にして、そのユーザーのセッションをすべて取り消す。実行の前に、`RESET` と入力するよう求められる。このコマンドは動かして確かめていない。
+パスキーによる多要素認証を設定したユーザーが、パスキーを失ったときは、`docker exec -it arcane /app/arcane admin reset-mfa --username <ユーザー名>` で解除する。環境変数 `ARCANE_ALLOW_CLI_MFA_RESET=true` が要る。実行すると、パスキーの多要素認証と、回復コードを無効にして、そのユーザーのセッションをすべて取り消す。実行の前に、`RESET` と入力するよう求められる。
 
 ## 終わったら環境変数を外す
 

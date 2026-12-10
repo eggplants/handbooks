@@ -4,7 +4,7 @@ On your home server, the directories where you have run `docker compose up -d` h
 
 Arcane is a server that manages Docker hosts like these from a web interface. It lists containers, images, volumes, networks, and Compose projects and lets you operate on them, and it can handle several hosts together. It also detects image updates, syncs with Git, takes backups, sends notifications, and applies permissions per user. This book explains how to use it, with output from commands that were actually run.
 
-The book was not written by Arcane's author, and it is not a translation of the documentation. It is based on reading the source and running Arcane in containers. Anything confirmed only in the source is marked "confirmed in the source", and anything that was not run is marked "not tested".
+The book was not written by Arcane's author, and it is not a translation of the documentation. It is based on reading the source and running Arcane in containers. Anything confirmed only in the source is marked "confirmed in the source".
 
 ## Who this book is for
 

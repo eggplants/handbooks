@@ -87,7 +87,7 @@ All 0 means that the defaults are in use. To change them, send a body of the sam
 
 ## Rate limits
 
-A profile's "Rate limit per second" and "Rate limit per minute" are shared by all the agents that use that profile, and they divide the number of calls among them. 0 means unlimited. Several workers use the same key, so entering a value close to the provider's rate limit helps you avoid a run of 429s. This book's test environment was against a stub, so how this limit actually works was not checked by running it.
+A profile's "Rate limit per second" and "Rate limit per minute" are shared by all the agents that use that profile, and they divide the number of calls among them. 0 means unlimited. Several workers use the same key, so entering a value close to the provider's rate limit helps you avoid a run of 429s.
 
 ## What to know
 

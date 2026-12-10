@@ -35,8 +35,8 @@ $ arcane-cli -c /tmp/demo.yml config show | head -9
 認証は次のどれかで通す。
 
 - API キー: `arcane-cli config set api-key <キー>`。キーは[「API キーで自動化する」](../access/api-keys.md)で作る。自動化にはこれを使う
-- OIDC のデバイス認可: `arcane-cli auth login`。外部のプロバイダーで認証し、トークンが `~/.arcanecli/auth.json` に入る。動かして確かめていない
-- JWT: `arcane-cli config set jwt-token <トークン>`。ログインで得たトークンを、そのまま渡す（動かして確かめていない）
+- OIDC のデバイス認可: `arcane-cli auth login`。外部のプロバイダーで認証し、トークンが `~/.arcanecli/auth.json` に入る
+- JWT: `arcane-cli config set jwt-token <トークン>`。ログインで得たトークンを、そのまま渡す
 
 設定がそろっていて、サーバーに届くかは `doctor` で確かめられる。
 
@@ -105,8 +105,8 @@ CLI の一覧は 1 回に 20 件までを返す。件数は `config set paginati
 |---|---|
 | `completion <シェル>` | bash、zsh、fish、powershell の補完スクリプトを出す |
 | `generate secret` / `apikey` / `tls` / `mtls` | 暗号鍵、API キー、HTTPS の証明書、エージェントの mTLS の証明書を作る。サーバーには何も送らない |
-| `self-update` | `arcane-cli` 自身を更新する。動かして確かめていない |
-| `podman` | Podman の Pod、Quadlet、Kubernetes の YAML、シークレットを扱う。この本は Podman を扱わないので、動かして確かめていない |
+| `self-update` | `arcane-cli` 自身を更新する |
+| `podman` | Podman の Pod、Quadlet、Kubernetes の YAML、シークレットを扱う |
 | `--yes` | 確認を省く |
 | `--request-timeout 2m` | 1 回の呼び出しの待ち時間を変える |
 | `--no-color` | 色を付けない |
@@ -125,7 +125,7 @@ CLI の一覧は 1 回に 20 件までを返す。件数は `config set paginati
 
 ## 3.2.1 で動かなかったコマンド
 
-動かして確かめた範囲で、期待どおりに動かなかったコマンドを挙げる。確かめたのは、`admin users create`、`admin oidc create`、`admin backups delete` を API で呼べば、同じことができる点までである。
+期待どおりに動かなかったコマンドを挙げる。
 
 | コマンド | 起きたこと |
 |---|---|

@@ -58,6 +58,6 @@ want to check it when you get a chance.  Thanks!
 | IMAP | メールサーバー（IMAP）のメールボックスに保存する。メールの受信箱で、録音を聞ける |
 | データベース（ODBC） | データベースの表に、録音を保存する |
 
-IMAP と ODBC の保存先は `app_voicemail` の別のモジュール（`app_voicemail_imap`、`app_voicemail_odbc`）で、ビルドのときに選ぶ。サンプルの `modules.conf` はこの二つを `noload` にしている（[「モジュール: 機能を足し引きする単位」](../architecture/modules.md)）。本書の環境はどちらもビルドしていないので、動かして確かめていない。
+IMAP と ODBC の保存先は `app_voicemail` の別のモジュール（`app_voicemail_imap`、`app_voicemail_odbc`）で、ビルドのときに選ぶ。サンプルの `modules.conf` はこの二つを `noload` にしている（[「モジュール: 機能を足し引きする単位」](../architecture/modules.md)）。
 
 録音のファイルは、通話の内容を含むので、保存先のディレクトリは、`asterisk` ユーザー以外が読めないようにする。

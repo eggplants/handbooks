@@ -299,7 +299,7 @@ It was fetched from the mirror even though we wrote no configuration.
 
 ### Other installation methods
 
-`network_mirror` fetches from a mirror served over https. Write the mirror's URL in `url`. An `http` URL cannot be used and gives the error `the mirror must be at an https: URL`. If you serve the directory that `terraform providers mirror` wrote from a static file server, it becomes a network mirror. We did not run this in this book.
+`network_mirror` fetches from a mirror served over https. Write the mirror's URL in `url`. An `http` URL cannot be used and gives the error `the mirror must be at an https: URL`. If you serve the directory that `terraform providers mirror` wrote from a static file server, it becomes a network mirror.
 
 ```hcl
 provider_installation {
@@ -313,7 +313,7 @@ provider_installation {
 
 ## Credentials
 
-When you use providers or modules from a private registry, you pass a token for each registry hostname. There are three main ways to pass it. We did not run them in this book, because they need a registry and an account.
+When you use providers or modules from a private registry, you pass a token for each registry hostname. There are three main ways to pass it.
 
 | How to pass it | How to write it |
 |---|---|

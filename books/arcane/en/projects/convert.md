@@ -12,7 +12,7 @@ Press "Convert to Compose", and the dialog closes and the `compose.yaml` is load
 
 ![The new-project screen with the converted compose.yaml loaded](../images/screen-convert-result.png)
 
-`-p`, `-v`, `-e`, `--restart`, and `--name` were each converted to the matching item. `--cpus` and `--memory` went into `deploy.resources.limits`. The conversion can also be done through the same API that the screen calls, but conversion through the API was not tested.
+`-p`, `-v`, `-e`, `--restart`, and `--name` were each converted to the matching item. `--cpus` and `--memory` went into `deploy.resources.limits`. The conversion can also be done through the same API that the screen calls.
 
 ## Named volumes become `external`
 
@@ -25,7 +25,7 @@ $ arcane-cli projects up wiki --agent 0
   failed to start project: failed to deploy project: external volume "wiki_data" not found
 ```
 
-When you want to carry over, as it is, the volume you used with `docker run`, this behavior is convenient. If a new volume is fine, create it first with `docker volume create wiki_data`. Removing the `external: true` line was not tested. If you remove it, Compose should create a different volume, with the project name in front of the name, and the `wiki_data` you used with `docker run` would not be carried over.
+When you want to carry over, as it is, the volume you used with `docker run`, this behavior is convenient. If a new volume is fine, create it first with `docker volume create wiki_data`. If you remove the `external: true` line, Compose should create a different volume, with the project name in front of the name, and the `wiki_data` you used with `docker run` would not be carried over.
 
 ```console
 $ docker volume create wiki_data

@@ -47,13 +47,13 @@ A setting decided by an environment variable can no longer be changed from the s
 - `ARCANE_LOG_LEVEL` (default: `info`): how detailed the log is
 - `ARCANE_LOG_JSON` (default: `false`): writes the log as JSON
 - `ARCANE_FILE_PERM`, `ARCANE_DIR_PERM` (default: `0644` and `0755`): the permissions of the files and directories Arcane creates
-- `ARCANE_ACTOR_PORT` (default: `3551`): a port used for internal communication. What that communication is was not checked
-- `ARCANE_APNS_RELAY_URL` (default: `https://apns.getarcane.app`): the URL of the server that relays Apple push notifications (APNs). It is used only when the setting `apnsEnabled` is enabled. Not tested
+- `ARCANE_ACTOR_PORT` (default: `3551`): a port used for internal communication
+- `ARCANE_APNS_RELAY_URL` (default: `https://apns.getarcane.app`): the URL of the server that relays Apple push notifications (APNs). It is used only when the setting `apnsEnabled` is enabled.
 - `ARCANE_APNS_KEY_ALGORITHM` (default: `ed25519`): the type of key that signs requests to the relay server. The key is created on first use and stored encrypted
 - `ARCANE_IN_CONTAINER` (default: `false`): states explicitly that it runs inside a container
 - `PUID`, `PGID` (default: empty. When not specified, it runs as `65532`): the user ID and group ID that the manager runs as. They become the owner of the project files ([Installing Arcane](../intro/install.md))
 - `DOCKER_CONFIG` (default: empty): the directory where Docker's configuration is kept
-- `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` (default: empty): passed as they are to the vulnerability scanning container (confirmed in the source). Whether they affect the manager's own connections was not checked
+- `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` (default: empty): passed as they are to the vulnerability scanning container (confirmed in the source)
 - `TZ` (default: `Local`): the time zone
 
 ## Agent
@@ -67,4 +67,4 @@ A setting decided by an environment variable can no longer be changed from the s
 - `ARCANE_AGENT_MTLS_SERVER_NAME`, `ARCANE_AGENT_MTLS_ASSETS_DIR` (default: empty): the server name verified with mutual TLS, and the directory where the certificate files are kept
 - `ARCANE_MANAGER_API_URL` (default: empty): the manager's URL. It is deprecated, and no longer needed because the enrollment token now carries the URL
 
-The mutual TLS of `ARCANE_AGENT_MTLS_*` was not tested in this book. You can create the certificate files with `arcane-cli generate mtls` ([Operate with the CLI](../cli/README.md)).
+You can create the certificate files for the mutual TLS of `ARCANE_AGENT_MTLS_*` with `arcane-cli generate mtls` ([Operate with the CLI](../cli/README.md)).

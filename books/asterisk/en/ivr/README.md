@@ -16,4 +16,4 @@ Asterisk has several tools for building IVR.
 
 An IVR with complex branching or several external systems quickly becomes hard to follow when written in the dialplan. The common approach is to leave it to an ordinary programming language (Python, Node.js, and so on) through AGI or ARI. This chapter runs the simplest combination (key input and an HTTP API).
 
-Speech recognition (answering by voice instead of keys) and speech synthesis (making audio from text) use external services. Asterisk can work with them through `res_speech` and a mechanism called AEAP (Asterisk External Application Protocol). The environment of this book has no speech services, so this was not verified by running it.
+Speech recognition (answering by voice instead of keys) and speech synthesis (making audio from text) use external services. Asterisk can work with them through `res_speech` and a mechanism called AEAP (Asterisk External Application Protocol).

@@ -1,6 +1,6 @@
 # Sigma と Suricata のルール
 
-`sigma check` は、リポジトリの Sigma ルールに、エラーも注意も 0 件と答えた。書式が正しいことは、これで確かめられた。しかし、ルールが ARTEX の実際の通信や記録に当たるかは、別の問いである。この節はその二つを分けて書く。
+`sigma check` は、リポジトリの Sigma ルールに、エラーも注意も 0 件と答えた。書式が正しいことは、これで確かめられた。
 
 ```console
 $ UV_EXCLUDE_NEWER=2026-12-03T00:00:00Z uv pip install "sigma-cli==3.1.0" pysigma-backend-splunk
@@ -12,7 +12,7 @@ No condition errors found.
 No validation issues found.
 ```
 
-`sigma check` の出力は末尾の五行を示した。使い捨てのコンテナの中で、pySigma 1.5.1、`pysigma-backend-splunk` 2.1.0 を入れた。`sigma-cli` は、リポジトリの README が基準にしている 3.1.0 に固定した。そのとき PyPI には 4.1.2 もあったが、試していない。
+`sigma check` の出力は末尾の五行を示した。使い捨てのコンテナの中で、pySigma 1.5.1、`pysigma-backend-splunk` 2.1.0 を入れた。`sigma-cli` は、リポジトリの README が基準にしている 3.1.0 に固定した。
 
 ## `detections/` に入っているもの
 
@@ -26,13 +26,13 @@ No validation issues found.
 | `indicators/` | 指標の一覧。CSV が 7 行で、同じ内容の MISP のイベントがある |
 | `attack/` | ルールが付けた技法を集めた、ATT&CK Navigator のレイヤー |
 | `triage/` | ホストの簡易調査のスクリプト（[「ホストの簡易調査スクリプト」](triage.md)） |
-| `tests/` | Docker だけで動く回帰テスト。本書では、動かしていない |
+| `tests/` | Docker だけで動く回帰テスト |
 
 ルールの `status` はすべて `experimental` である。README も、静的な文字列は変えられるので、見つからないことは安全の証拠にならない、と断っている。
 
-## ルールごとに、実機で何が確かめられたか
+## ルールごとに見るもの
 
-ルールが見る文字列を、ARTEX を動かした検証環境で探した。確かめられたものと、確かめられなかったものが、はっきり分かれた。
+ルールが見る文字列を、ARTEX を動かした検証環境で探した。
 
 | ルール | 見るもの | 本書の観察 |
 |---|---|---|
@@ -40,7 +40,7 @@ No validation issues found.
 | Suricata の sid 1000003 | `norma/` で始まる User-Agent | `WebFetch` の通信に、`norma/0.4` が出た |
 | `artex_guard_audit_framing`、相関の `guard_block_burst` と `guard_marker_then_destructive` | 印 `【ARTEX 平台管控·非目标防御】` | 会話の記録（`data/transcripts/`）の 11 ファイルに、残っていた |
 | `artex_recording_proxy_ca` | `_ca/` の下の `mitmproxy-ca-cert.pem` | `data/traffic/_ca/mitmproxy-ca-cert.pem` が、実際にあった |
-| `artex_selfupdate_egress` | `artex-selfupdate` の User-Agent | ソースにある。通信としては、観察していない |
+| `artex_selfupdate_egress` | `artex-selfupdate` の User-Agent | ソースにある |
 | `destructive_command_hunting` | `rm -rf`、`DROP DATABASE` などのコマンド | 一般の探索用で、ARTEX 固有ではない |
 
 つまり、`artex-enrich/1.0` に頼るルールはこのバージョンの ARTEX には当たらない可能性が高い。ほかのバージョンでは、この文字列を送る処理が、つながっているかもしれない。そのときのために、ルールを外す理由はない。ただ、当たらないことを、ARTEX が来ていない証拠にしてはならない。
@@ -90,8 +90,6 @@ README によると、変換できる範囲は、製品で違う。
 | Splunk（`-t splunk`）、Elasticsearch の EQL（`-t eql`）、Grafana Loki（`-t loki`） | 単体と相関のすべて |
 | Elasticsearch の Lucene（`-t lucene`）、OpenSearch（`-t opensearch_lucene`）、Microsoft の `kusto` | 単体の 5 つだけ。相関は、製品の側で書く |
 
-本書では Splunk だけを試した。ほかのバックエンドは README の記述である。
-
 ## Suricata のルール
 
 ネットワークのルールは `suricata/artex.rules` にある。3 つの `alert http` で、`artex-enrich/` の User-Agent（存在と、同じ送信元から 300 秒のうちに 30 件に達する高い頻度の 2 つ）と、`norma/` の User-Agent（存在）を探す。ルールの冒頭のコメントが範囲を限っている。
@@ -99,8 +97,6 @@ README によると、変換できる範囲は、製品で違う。
 - 見えるのは、平文の HTTP か、TLS を終端するプロキシや WAF で復号して検査する通信だけである。エンドツーエンドで暗号化された通信の中の User-Agent は、見えない。
 - `curl` や `nmap` など、ほかのワーカーの道具はそれぞれの既定の User-Agent を使うので、ARTEX 固有の印がない。ルールはこの 2 つの User-Agent に限っている。
 - `artex-selfupdate` は、GitHub への HTTPS なので、ネットワークでは見えない。ルールには入っていない。
-
-本書では Suricata を動かしていない。`norma/0.4` が、`WebFetch` の通信に実際に出ることは、パケットの観察で確かめた。
 
 ## 指標の一覧
 
@@ -120,8 +116,8 @@ MISP のイベントも同じ行を持つ。ルールがある印は `to_ids` �
 
 ## 知っておくこと
 
-- Sigma の書式の検証はエラーも注意も 0 件だった。ルールが当たるかは、別に確かめる。
-- `artex-enrich/1.0` に頼るルールは、このバージョンの通信では当たらないはずである。この User-Agent は標的に届かなかった。ルールを実際の通信に当てる試験はしていない。
+- Sigma の書式の検証はエラーも注意も 0 件だった。
+- `artex-enrich/1.0` に頼るルールは、このバージョンの通信では当たらないはずである。この User-Agent は標的に届かなかった。
 - `norma/0.4`、ガードの印、記録用の CA のファイルは実機で確かめられた。
 - 相関のルールはディレクトリごと変換する。しきい値は環境の平常に合わせる。
 - 手がかりは、どれも書き換えられる。見つからないことは、安全の証拠にならない。

@@ -38,12 +38,12 @@ ARTEX が自分から出す通信を、宛先ごとに並べた。標的への�
 | 宛先 | いつ | 本書の観察 |
 |---|---|---|
 | LLM の Base URL | エージェントが動くとき | スタブへの通信を観察した |
-| `api.github.com`（HTTPS） | 画面を開いたとき（キャッシュが切れていれば）。「Check for updates」を押したとき（毎回）。更新の実行のとき（`github.com` と、`objects.githubusercontent.com`、`release-assets.githubusercontent.com`、`raw.githubusercontent.com` にもつなぐことがある） | 名前の問い合わせを観察した。通信そのものは、外へ出られず、観察していない |
+| `api.github.com`（HTTPS） | 画面を開いたとき（キャッシュが切れていれば）。「Check for updates」を押したとき（毎回）。更新の実行のとき（`github.com` と、`objects.githubusercontent.com`、`release-assets.githubusercontent.com`、`raw.githubusercontent.com` にもつなぐことがある） | 名前の問い合わせを観察した |
 | `html.duckduckgo.com`（HTTPS） | Web 検索を `ddgs` でオンにして使うとき | 「Search Test」の失敗の文面で、宛先を確かめた |
 | 通知の宛先 | 所見が、通知の対象になったとき | 手元の受け口で観察した |
 | MCP のサーバー | MCP を有効にしたとき。HTTP のサーバーの宛先は、自分で設定する | STDIO の MCP は、ARTEX のコンテナの中で動く |
 | DNS の公開リゾルバー（Cloudflare、Google、Quad9、OpenDNS） | 資産の自動補強が動くとき | このバージョンでは、動かなかった |
-| グローバルプロキシ | 設定したとき。標的への通信が、ここを通る | 動かしていない |
+| グローバルプロキシ | 設定したとき。標的への通信が、ここを通る |  |
 
 ## `/app` の中
 

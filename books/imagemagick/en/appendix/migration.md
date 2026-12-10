@@ -1,6 +1,6 @@
 # Migrating from ImageMagick 6
 
-You want to run a script written for ImageMagick 6 on 7. In most cases it works just by changing the leading `convert` to `magick`. There are, however, a few specifications whose results or behavior change in 7. This appendix goes through the changes listed in the official documentation that we confirmed by running them.
+You want to run a script written for ImageMagick 6 on 7. In most cases it works just by changing the leading `convert` to `magick`. There are, however, a few specifications whose results or behavior change in 7. This appendix goes through the changes listed in the official documentation.
 
 What we compared were the `imagemagick` package of Ubuntu 24.04 (6.9.12-98 Q16) and the 7.1.2-36 (Q16-HDRI) of this book. The results for 6 were obtained by running in a separate container and are shown in `text` blocks. The results for 7 are output from the same environment as the earlier examples.
 
@@ -132,7 +132,7 @@ In 7, the value 1.49412, which exceeds 1, remained. It is clamped to 1 when writ
 
 ## Other changes the official documentation lists
 
-The following changes are in the official documentation (Porting to ImageMagick Version 7), and this book has not verified them by running anything.
+The following changes are in the official documentation (Porting to ImageMagick Version 7).
 
 - An image can have a read mask and a write mask (`-read-mask`, `-write-mask`). For compatibility, `-mask` can also be used.
 - Curly braces `{` `}` can save and restore the settings of an image. For the image list, the parentheses `\(` `\)` do the same job.

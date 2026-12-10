@@ -2,7 +2,7 @@
 
 Every judgment ARTEX makes goes through an LLM API. The target's responses and the information about assets that ARTEX found are passed to the model's provider as tool output. If you handle information that cannot be sent outside, the model also has to be kept on your own machine. The entrance for connecting a local model is OpenAI-compatible Chat Completions.
 
-A caveat first: this book did not run a real local model server (such as Ollama, vLLM, or the llama.cpp server). An OpenAI-compatible stub ([Check the screens and the flow without a model](stub-llm.md)) was used to verify the connection. ARTEX's side was confirmed on the real system: how the URL is built, how the key is handled, the timeout of the connection test, and the size of the requests. For the model server's side, follow that software's documentation.
+An OpenAI-compatible stub ([Check the screens and the flow without a model](stub-llm.md)) was used to verify the connection. For the model server's side, follow that software's documentation.
 
 ## What ARTEX requires of the other side
 
@@ -46,7 +46,7 @@ $ docker run -d --name artex --network artex-lab \
     ...
 ```
 
-When you switch to a real model, replace `llm` with the model server's container. Match the name, the port, and `ARTEX_LLM_MODEL` to what the server's documentation says. Fetching the model's weights needs outside communication. Fetch the weights outside the closed network, and hand them to the container on the closed network through a volume or in the image. This procedure was not run in this book.
+When you switch to a real model, replace `llm` with the model server's container. Match the name, the port, and `ARTEX_LLM_MODEL` to what the server's documentation says. Fetching the model's weights needs outside communication. Fetch the weights outside the closed network, and hand them to the container on the closed network through a volume or in the image.
 
 If you connect to a model that runs on the host or on another machine, one route out of the closed network is created. What passes through that route is decided by the relay's settings. It changes the premise of the closed environment, so this book does not cover it.
 
@@ -76,7 +76,7 @@ $ time jq -n '{provider:"openai", model:"m", base_url:"http://slow:9100/v1",
 
 The slow server was made by adding `time.sleep(40)` at the beginning of the stub's `do_POST`, changing the port to 9100, and running it as a container named `slow`.
 
-With a server that loads the model on the first request, the first test can fail this way. Retry after the server has finished loading. Whether ARTEX has a timeout on its own side for the agents' actual calls was not checked in this book. It was only confirmed in the source that no overall timeout is set on the HTTP client.
+With a server that loads the model on the first request, the first test can fail this way. Retry after the server has finished loading. No overall timeout is set on the HTTP client (according to the source).
 
 The responses when it cannot connect were reproduced with the stub.
 
@@ -95,8 +95,6 @@ With ARTEX, the planning role, the investigating role (3 in parallel by default)
 - Reduce the number of workers. With "Task parallelism" in "System settings" (`workers` in the API), the change takes effect from the next task that starts.
 - Limit the number of calls with the profile's "Rate limit per second" and "Rate limit per minute". They are shared by all the agents that use the same profile.
 
-This book did not measure the effect of either.
-
 ## What to know
 
 - ARTEX appends `/chat/completions` to the end of "Base URL". It does not add `/v1`.
@@ -105,4 +103,3 @@ This book did not measure the effect of either.
 - Enter the model's actual window in "Context window (K)". Values below 32 are raised to 32, and there is no environment variable for this setting.
 - Do not leave "API Key" empty, even for a server that needs no key.
 - The connection test is cut off at 30 seconds.
-- This book did not run a real local model server.

@@ -57,5 +57,3 @@ The dialplan alone does not make emergency calling work.
 - Check whether the provider supports emergency numbers under your contract. Some IP telephony contracts do not support them.
 - The location of the caller has to be conveyed to the emergency service. Unless the PBX side keeps a record of where in the building each internal phone is, the location does not reach the emergency service. Asterisk has the `res_geolocation` module for handling location information, but using it requires support from the provider.
 - When the PBX is down because of a power outage or an internet failure, no calls work, emergency calls included. Keep a line that does not go through the PBX (such as a mobile phone) for emergencies.
-
-The content of this section cannot be run in the test environment of this book (a real emergency service, location information, and provider support). Only the commands and the thinking are given.

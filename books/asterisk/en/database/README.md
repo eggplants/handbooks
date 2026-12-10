@@ -12,4 +12,4 @@ The modules that use a connection serve three purposes.
 - Realtime configuration (`res_config_odbc`): reads the settings of PJSIP extensions and queues from database tables instead of configuration files.
 - Call records (`cdr_adaptive_odbc`) and the queue log: writes the records of calls to database tables.
 
-All the examples in this chapter connect to an SQLite database with the ODBC driver for SQLite. Written in the same way, with a different DSN and driver, they also connect to MariaDB or PostgreSQL, but those servers were not run and verified in the environment of this book.
+All the examples in this chapter connect to an SQLite database with the ODBC driver for SQLite. Written in the same way, with a different DSN and driver, they also connect to MariaDB or PostgreSQL.

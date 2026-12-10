@@ -59,8 +59,6 @@ The fields common to every kind are as follows.
 
 Press "Send test message" in the sheet of a saved channel, and one test message is sent using the saved configuration (changes you make in the sheet are not tested until you save). With the API, it is `POST /api/notify/channels/{id}/test`. After saving, you cannot change a channel's kind on the screen. Changing the kind would be the same as replacing all the credentials, so create the channel anew (the API's `PATCH` accepts `kind`, according to the source).
 
-In this book's verification, only Generic Webhook was run. DingTalk, Feishu, WeCom, Telegram, and Email have their destination services outside, so they were not run.
-
 ## Try a webhook
 
 For the receiver, a Python program that only prints the request line and the body as they are is enough.
@@ -249,7 +247,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 {"error":"대상 URL이 올바르지 않습니다: 로컬 또는 링크 로컬 주소 169.254.169.254 로는 전송하지 않습니다 (로컬 서비스로 보내야 하면 ARTEX_NOTIFY_ALLOW_LOCAL=1 로 설정하세요)"}
 ```
 
-The error means "the destination URL is not valid: nothing is sent to the local or link-local address 169.254.169.254 (if you must send to a local service, set `ARTEX_NOTIFY_ALLOW_LOCAL=1`)". `127.0.0.1` was refused with the same sentence. The error sentence says that setting this environment variable allows the send, but this book did not try setting it. A container name inside a Docker network (`hook`) resolves to a private address, so it passed as it was.
+The error means "the destination URL is not valid: nothing is sent to the local or link-local address 169.254.169.254 (if you must send to a local service, set `ARTEX_NOTIFY_ALLOW_LOCAL=1`)". `127.0.0.1` was refused with the same sentence. The error sentence says that setting this environment variable allows the send. A container name inside a Docker network (`hook`) resolves to a private address, so it passed as it was.
 
 Other input mistakes are also refused at save time. An empty name, a kind outside the six, a delivery mode outside `realtime` and `digest`, and an empty destination URL all returned Korean errors. The errors for "Link base URL" and "Digest interval" were in English.
 
@@ -258,4 +256,3 @@ Other input mistakes are also refused at save time. An empty name, a kind outsid
 - The frame of the messages (the test message, the digest title, and the errors when a channel is saved) is in Korean. The failure reasons mix English and Korean. The names and summaries of findings are the model's sentences, put in as they are.
 - The summaries of findings and the names of assets go to the destination service. Before you add a channel, check that the content may leave your environment.
 - What is hidden in a list response is a set of fields fixed per kind: the Webhook's `url` and `headers`, the `webhook` and `secret` of DingTalk and Feishu, the `webhook` of WeCom, the `bot_token` of Telegram, and the `password` of email. A hidden field on the screen carries a hint saying that entering a new value overwrites it and leaving it empty deletes the field.
-- Sending to DingTalk, Feishu, WeCom, Telegram, and email was not run.

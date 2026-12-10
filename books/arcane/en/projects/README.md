@@ -8,7 +8,7 @@ As projects accumulate, you want to tell at a glance which ones are running and 
 
 The top row shows counts across the projects of all hosts: total, running, stopped, and archived. The search box and the filters ("Agent", "Tags", "Labels", "Updates", and "Status"; "Tags" appears after you tag a project) narrow the table. The table's columns are "Agent", "Name", "Tags", "Working Directory", "Provider", "Status", "Updates", and "Created". A project whose "Provider" is `Local` has its `compose.yaml` in a directory on the host. A project synced from a Git repository has a provider other than `Local` ([Sync with a Git repository](../gitops/README.md)).
 
-Press "Update Projects" at the upper right, and a confirmation dialog appears. According to the dialog, Arcane checks all images for updates and redeploys the projects that are waiting for an update, on the agent selected on the screen. This was not tested ([Detect image updates and apply them](../updates/README.md)).
+Press "Update Projects" at the upper right, and a confirmation dialog appears. According to the dialog, Arcane checks all images for updates and redeploys the projects that are waiting for an update, on the agent selected on the screen ([Detect image updates and apply them](../updates/README.md)).
 
 ## Tag projects
 

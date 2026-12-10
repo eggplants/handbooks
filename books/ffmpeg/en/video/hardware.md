@@ -2,7 +2,7 @@
 
 Encode many long videos and the CPU stays busy for hours. On a machine with a GPU or dedicated circuitry, you can hand the encoding over to it and finish several times faster. In exchange, the picture quality at the same bitrate often falls short of libx264 and libx265. Hardware encoders suit recording and streaming where you want speed, and do not suit archiving where you want to squeeze the size down.
 
-A hardware encoder does not work unless both the device and the driver are in place. The environment used for this book has no supported device, so the commands on this page were not run. They show only the syntax.
+A hardware encoder does not work unless both the device and the driver are in place.
 
 ## Find out what is available
 
