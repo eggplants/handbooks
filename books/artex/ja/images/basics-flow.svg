@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img" aria-labelledby="title desc">
+  <title id="title">最初の所見を読むまでの四つの手順</title>
+  <desc id="desc">起動した ARTEX をブラウザで開いたあと、1 初回設定でパスワードを決め、2 LLM の接続を登録し、3 Tasks で目標を書いて走らせ、4 Findings で所見とレポートを読む。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .step{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .num{fill:#3f7bdc}
+    .w{fill:#ffffff}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="206" rx="20"/>
+
+  <rect class="step" x="24" y="40" width="138" height="130" rx="14"/>
+  <circle class="num" cx="50" cy="66" r="14"/>
+  <text class="t w b" x="50" y="71" font-size="14" text-anchor="middle">1</text>
+  <text class="t b" x="93" y="72" font-size="16" text-anchor="start">初回設定</text>
+  <text class="t mute" x="93" y="110" font-size="13" text-anchor="middle">管理者の</text>
+  <text class="t mute" x="93" y="130" font-size="13" text-anchor="middle">パスワードを決める</text>
+
+  <rect class="step" x="202" y="40" width="138" height="130" rx="14"/>
+  <circle class="num" cx="228" cy="66" r="14"/>
+  <text class="t w b" x="228" y="71" font-size="14" text-anchor="middle">2</text>
+  <text class="t b" x="258" y="72" font-size="16" text-anchor="start">LLM</text>
+  <text class="t mute" x="271" y="110" font-size="13" text-anchor="middle">モデルへの接続を</text>
+  <text class="t mute" x="271" y="130" font-size="13" text-anchor="middle">登録する</text>
+
+  <rect class="step" x="380" y="40" width="138" height="130" rx="14"/>
+  <circle class="num" cx="406" cy="66" r="14"/>
+  <text class="t w b" x="406" y="71" font-size="14" text-anchor="middle">3</text>
+  <text class="t b" x="436" y="72" font-size="16" text-anchor="start">Tasks</text>
+  <text class="t mute" x="449" y="110" font-size="13" text-anchor="middle">目標を書いて</text>
+  <text class="t mute" x="449" y="130" font-size="13" text-anchor="middle">走らせる</text>
+
+  <rect class="step" x="558" y="40" width="138" height="130" rx="14"/>
+  <circle class="num" cx="584" cy="66" r="14"/>
+  <text class="t w b" x="584" y="71" font-size="14" text-anchor="middle">4</text>
+  <text class="t b" x="614" y="72" font-size="16" text-anchor="start">Findings</text>
+  <text class="t mute" x="627" y="110" font-size="13" text-anchor="middle">所見とレポートを</text>
+  <text class="t mute" x="627" y="130" font-size="13" text-anchor="middle">読む</text>
+
+  <path class="arrow" d="M166 105H194"/>
+  <path class="arrow" d="M344 105H372"/>
+  <path class="arrow" d="M522 105H550"/>
+</svg>

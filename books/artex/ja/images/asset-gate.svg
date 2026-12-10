@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">資産のチェックが効く場所と、効かない場所</title>
+  <desc id="desc">エージェントの insert_assets と、資産に結びつけた add_intent は、資産のチェックを通る。チェックは、ブロックのルールを先に、許可のルールを次に照らし、通れば登録または意図の作成、当たれば拒否して理由を返す。ワーカーのコマンドと、API からの資産の登録は、チェックを通らない。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .out{fill:#ffffff;stroke:#cfcfcf;stroke-width:2;stroke-dasharray:6 6}
+    .zone{fill:#f3f7fd;stroke:#b9cdea;stroke-width:2}
+    .step{fill:#ffffff;stroke:#d6e2f0;stroke-width:2}
+    .okbox{fill:#ffffff;stroke:#2f9e6e;stroke-width:3}
+    .ngbox{fill:#ffffff;stroke:#3f7bdc;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .green{fill:#2f9e6e}
+    .blue{fill:#3f7bdc}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="326" rx="20"/>
+
+  <!-- 入口: チェックを通る二つ -->
+  <rect class="white" x="24" y="26" width="226" height="56" rx="12"/>
+  <text class="t m b" x="137" y="50" font-size="16" text-anchor="middle">insert_assets</text>
+  <text class="t mute" x="137" y="70" font-size="13" text-anchor="middle">エージェントが資産を登録する</text>
+
+  <rect class="white" x="24" y="98" width="226" height="56" rx="12"/>
+  <text class="t m b" x="137" y="122" font-size="16" text-anchor="middle">add_intent</text>
+  <text class="t mute" x="137" y="142" font-size="13" text-anchor="middle">asset_ids で資産に結びつける</text>
+
+  <path class="arrow" d="M254 54H292"/>
+  <path class="arrow" d="M254 126H292"/>
+
+  <!-- チェック -->
+  <rect class="zone" x="296" y="22" width="224" height="152" rx="16"/>
+  <text class="t b" x="408" y="46" font-size="16" text-anchor="middle">資産のチェック</text>
+  <rect class="step" x="310" y="58" width="196" height="50" rx="10"/>
+  <text class="t b" x="408" y="80" font-size="14" text-anchor="middle">1 ブロックのルール</text>
+  <text class="t mute" x="408" y="99" font-size="13" text-anchor="middle">全体と、このタスクの Intercept</text>
+  <rect class="step" x="310" y="116" width="196" height="50" rx="10"/>
+  <text class="t b" x="408" y="138" font-size="14" text-anchor="middle">2 許可のルール</text>
+  <text class="t mute" x="408" y="157" font-size="13" text-anchor="middle">このタスクに Allow があるとき</text>
+
+  <!-- 出口 -->
+  <path class="arrowg" d="M524 66H556"/>
+  <rect class="okbox" x="560" y="26" width="136" height="64" rx="12"/>
+  <text class="t b green" x="628" y="52" font-size="14" text-anchor="middle">通れば</text>
+  <text class="t" x="628" y="74" font-size="13" text-anchor="middle">登録する、作る</text>
+
+  <path class="arrowb" d="M524 130H556"/>
+  <rect class="ngbox" x="560" y="98" width="136" height="64" rx="12"/>
+  <text class="t b blue" x="628" y="124" font-size="14" text-anchor="middle">当たれば</text>
+  <text class="t" x="628" y="146" font-size="13" text-anchor="middle">拒否して理由を返す</text>
+
+  <!-- チェックの外 -->
+  <rect class="out" x="24" y="196" width="226" height="48" rx="12"/>
+  <text class="t m b" x="137" y="226" font-size="16" text-anchor="middle">Bash の curl など</text>
+
+  <rect class="out" x="24" y="258" width="226" height="48" rx="12"/>
+  <text class="t m b" x="137" y="288" font-size="16" text-anchor="middle">POST /api/assets</text>
+
+  <path class="arrow" d="M254 220H292"/>
+  <path class="arrow" d="M254 282H292"/>
+
+  <rect class="out" x="296" y="196" width="400" height="110" rx="16"/>
+  <text class="t b" x="496" y="226" font-size="16" text-anchor="middle">チェックの外</text>
+  <text class="t" x="496" y="254" font-size="14" text-anchor="middle">コマンドの通信は、ルールに関係なく出ていく</text>
+  <text class="t" x="496" y="278" font-size="14" text-anchor="middle">API で入れた資産は、ブロック中の対象でも入る</text>
+</svg>
