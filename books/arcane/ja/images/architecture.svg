@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370" role="img" aria-labelledby="title desc">
+  <title id="title">Arcane の三つの部品</title>
+  <desc id="desc">ブラウザーと CLI はマネージャーの画面と API を使う。マネージャーは同じホストの Docker を直接操作する。別のホストでは、エージェントがマネージャーにつないで、そのホストの Docker を操作する。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .mgr{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .host{fill:#ffffff;stroke:#d9a43a;stroke-width:3;stroke-dasharray:10 6}
+    .dock{fill:#ffd98a;stroke:#d9a43a;stroke-width:3}
+    .agent{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowg{fill:none;stroke:#2f9e6e;stroke-width:4;stroke-linecap:round;marker-end:url(#ag)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e6e"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="366" rx="20"/>
+
+  <!-- 利用者 -->
+  <rect class="white" x="24" y="62" width="112" height="84" rx="12"/>
+  <rect x="38" y="76" width="84" height="10" rx="5" fill="#d6e2f0"/>
+  <rect x="38" y="96" width="56" height="10" rx="5" fill="#d6e2f0"/>
+  <text class="t b" x="80" y="132" font-size="17" text-anchor="middle">ブラウザー</text>
+  <rect class="white" x="24" y="202" width="112" height="84" rx="12"/>
+  <text class="t m b" x="38" y="240" font-size="22">$ _</text>
+  <text class="t m b" x="80" y="276" font-size="15" text-anchor="middle">arcane-cli</text>
+
+  <path class="arrow" d="M140 104H212"/>
+  <path class="arrow" d="M140 244L212 190"/>
+
+  <!-- マネージャー -->
+  <rect class="mgr" x="216" y="70" width="162" height="220" rx="16"/>
+  <text class="t b" x="297" y="104" font-size="19" text-anchor="middle">マネージャー</text>
+  <text class="t m" x="297" y="132" font-size="16" text-anchor="middle">arcane</text>
+  <rect class="white" x="232" y="152" width="130" height="40" rx="8"/>
+  <text class="t" x="297" y="179" font-size="16" text-anchor="middle">画面と API</text>
+  <rect class="white" x="232" y="204" width="130" height="40" rx="8"/>
+  <text class="t m" x="297" y="231" font-size="16" text-anchor="middle">:3552</text>
+  <text class="t mute" x="297" y="274" font-size="14" text-anchor="middle">管理の中心</text>
+
+  <!-- 同じホスト -->
+  <rect class="host" x="500" y="26" width="196" height="128" rx="14"/>
+  <text class="t mute" x="512" y="50" font-size="14">マネージャーと同じホスト</text>
+  <rect class="dock" x="540" y="68" width="116" height="62" rx="10"/>
+  <text class="t m b" x="598" y="107" font-size="19" text-anchor="middle">Docker</text>
+  <path class="arrow" d="M382 120H532"/>
+
+  <!-- 別のホスト -->
+  <rect class="host" x="500" y="190" width="196" height="160" rx="14"/>
+  <text class="t mute" x="512" y="214" font-size="14">別のホスト</text>
+  <rect class="agent" x="524" y="226" width="148" height="44" rx="10"/>
+  <text class="t m b" x="598" y="255" font-size="16" text-anchor="middle">arcane-agent</text>
+  <rect class="dock" x="540" y="286" width="116" height="48" rx="10"/>
+  <text class="t m b" x="598" y="317" font-size="18" text-anchor="middle">Docker</text>
+  <path class="arrowg" d="M518 246L384 212"/>
+  <text class="t b" x="440" y="300" font-size="14" text-anchor="middle" style="fill:#2f9e6e">エージェントから</text>
+  <text class="t b" x="440" y="320" font-size="14" text-anchor="middle" style="fill:#2f9e6e">つなぐ</text>
+</svg>

@@ -5,6 +5,7 @@
 <!-- handbooks:start -->
 | Handbook | Project |
 |---|---|
+| [Arcane handbook](books/arcane/) | [getarcaneapp/arcane](https://github.com/getarcaneapp/arcane) |
 | [ARTEX handbook](books/artex/) | [jiwoochris/artex-global](https://github.com/jiwoochris/artex-global) |
 | [Asterisk handbook](books/asterisk/) | [asterisk/asterisk](https://github.com/asterisk/asterisk) |
 | [CDK Terrain handbook](books/cdk-terrain/) | [open-constructs/cdk-terrain](https://github.com/open-constructs/cdk-terrain) |

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">マネージャーの入れ替え</title>
+  <desc id="desc">古いマネージャーのコンテナ（v3.2.0）の名前を変えて止め、新しいイメージ（v3.2.1）から、同じ名前と設定のコンテナを作る。入れ替えを受け持つコンテナ（upgrader）は、新しいイメージから起動する。データのボリュームは、新しいコンテナに引き継がれる。</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .ok{fill:#dff3e4;stroke:#3a9a5b;stroke-width:3}
+    .warn{fill:#fde6d9;stroke:#e0763a;stroke-width:3}
+    .app{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+    .arrowg{fill:none;stroke:#3a9a5b;stroke-width:4;stroke-linecap:round;marker-end:url(#ahg)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a9a5b"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="286" rx="20"/>
+  <text class="t b" x="24" y="38" font-size="15">入れ替える前</text>
+  <rect class="white" x="24" y="52" width="170" height="72" rx="12"/>
+  <text class="t m b" x="109" y="82" font-size="15" text-anchor="middle">arcane-old</text>
+  <text class="t mute" x="109" y="106" font-size="12" text-anchor="middle">manager:v3.2.0</text>
+
+  <path class="arrow" d="M202 88H240"/>
+
+  <text class="t b" x="250" y="38" font-size="15">入れ替えているあいだ</text>
+  <rect class="white" x="250" y="52" width="210" height="72" rx="12"/>
+  <text class="t m b" x="355" y="82" font-size="14" text-anchor="middle">arcane-old-old-…</text>
+  <text class="t mute" x="355" y="106" font-size="12" text-anchor="middle">v3.2.0。名前を変えて止める</text>
+  <rect class="app" x="250" y="136" width="210" height="72" rx="12"/>
+  <text class="t m b" x="355" y="166" font-size="14" text-anchor="middle">arcane-old-upgrader-…</text>
+  <text class="t mute" x="355" y="190" font-size="12" text-anchor="middle">v3.2.1 のイメージから起動</text>
+
+  <path class="arrowb" d="M468 172H512"/>
+
+  <text class="t b" x="520" y="38" font-size="15">入れ替えたあと</text>
+  <rect class="ok" x="520" y="136" width="176" height="72" rx="12"/>
+  <text class="t m b" x="608" y="166" font-size="15" text-anchor="middle">arcane-old</text>
+  <text class="t mute" x="608" y="190" font-size="12" text-anchor="middle">manager:v3.2.1</text>
+
+  <rect class="white" x="24" y="226" width="672" height="48" rx="10"/>
+  <text class="t mute" x="360" y="247" font-size="12" text-anchor="middle">データのボリューム（/app/data）は、新しいコンテナに引き継がれる。</text>
+  <text class="t mute" x="360" y="265" font-size="12" text-anchor="middle">終わると、upgrader のコンテナと、名前を変えた古いコンテナは消える。</text>
+</svg>
