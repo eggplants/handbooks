@@ -26,6 +26,8 @@ terraform {
 
 `source` は、プロバイダーのソースアドレスである。`version` は、受け入れるバージョンの範囲で、[「型制約とバージョン制約」](../expr/constraints.md)で見た書き方を使う。
 
+Terraform 1.17.0 からは、`const = true` を付けた変数と、その変数だけから作ったローカル値を、`source` と `version` に書ける。ふつうの変数を書くと、`Only literal values and const variables can be evaluated during init.` というエラーになる。`const` の使い方は、モジュールの取得元で見る（[「`source`: モジュールの取得元」](../modules/source.md)）。
+
 ## 書かなかったとき
 
 `required_providers` に書かないプロバイダーも、リソースの種類の名前から推測されて、使える。`random_pet` を使うと、Terraform は、`random` というローカル名で、`hashicorp/random` を探す。

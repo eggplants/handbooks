@@ -72,7 +72,7 @@ $ TF_CLI_ARGS_plan='-var env=ci' terraform plan -no-color -var env=dev | grep '+
       + input  = "dev: default"
 ```
 
-名前にサブコマンドを付けない `TF_CLI_ARGS` はすべてのサブコマンドに足される。そのサブコマンドが受け付けないオプションが入っていると、`Failed to parse command-line flags` で失敗する。オプションを足したいサブコマンドが決まっているなら、`TF_CLI_ARGS_サブコマンド名` を使う。
+名前にサブコマンドを付けない `TF_CLI_ARGS` はすべてのサブコマンドに足される。そのサブコマンドが受け付けないオプションが入っていると、失敗する。エラーの文言はサブコマンドで違い、`version` や `output` なら `Failed to parse command-line flags`、`fmt` なら `flag provided but not defined` と出る。オプションを足したいサブコマンドが決まっているなら、`TF_CLI_ARGS_サブコマンド名` を使う。
 
 ### `TF_WORKSPACE`
 
@@ -90,7 +90,7 @@ $ terraform workspace list
   staging
 ```
 
-`staging` を作っていなかったのに、二つ目の `apply` は空の状態に、リソースをすべて作った。ワークスペースも作られた。名前を打ち間違えても同じことが起きるので、気づかないうちに、別の状態へ反映してしまう。`TF_WORKSPACE` が設定されていると、`workspace new` と `workspace select` は、エラーで断られる。
+`staging` を作っていなかったのに、二つ目の `apply` は空の状態に、リソースをすべて作った。ワークスペースも作られた。名前を打ち間違えても同じことが起きるので、気づかないうちに、別の状態へ反映してしまう。`TF_WORKSPACE` が設定されていると、`workspace select` はエラーで断られる。`workspace new` も、`TF_WORKSPACE` と違う名前を作ろうとすると断られる。
 
 ## `TF_DATA_DIR`: `.terraform` の置き場所
 
@@ -135,7 +135,7 @@ Error: Required plugins are not installed
 
 | 変数 | 働き |
 |---|---|
-| `TF_LOG` | ログのレベル。`TRACE`、`DEBUG`、`INFO`、`WARN`、`ERROR`、`OFF`。`JSON` は、`TRACE` のログを JSON で出す。設定しなければ、ログは出ない |
+| `TF_LOG` | ログのレベル。`TRACE`、`DEBUG`、`INFO`、`WARN`、`ERROR`、`OFF`。`JSON` は、`TRACE` のログを JSON で出す。`TF_LOG_CORE` と `TF_LOG_PROVIDER` も設定しなければ、ログは出ない |
 | `TF_LOG_PATH` | ログを書くファイル。ファイルがあれば、追記する。設定すると、ログは標準エラー出力に出なくなる |
 | `TF_LOG_CORE` | Terraform 本体のログのレベル。`TF_LOG` が空のときに使われる |
 | `TF_LOG_PROVIDER` | プロバイダーのログのレベル。`TF_LOG` と別に決められる |
@@ -177,7 +177,7 @@ $ TF_VAR_env=s3cret TF_LOG=info terraform plan -no-color 2>&1 | grep 'CLI args' 
 |---|---|
 | `TF_CLI_CONFIG_FILE` | CLI 設定ファイルの場所（[「CLI 設定ファイル」](cli-config.md)） |
 | `TF_PLUGIN_CACHE_DIR` | プラグインキャッシュのディレクトリ（[「プラグインキャッシュで `terraform init` を速くする」](../recipes/plugin-cache.md)） |
-| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | `1` などで、キャッシュをロックファイルの検査より優先する（同上） |
+| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | 空でも `0` でもない値で、キャッシュをロックファイルの検査より優先する。`false` でも有効になる（同上） |
 | `TF_TOKEN_ホスト名` | レジストリのトークン。ホスト名の `.` を `_` に、`-` を `__` に置き換える（[「CLI 設定ファイル」](cli-config.md)） |
 | `CHECKPOINT_DISABLE` | 空でない値で、バージョン確認の問い合わせを止める（[「動作環境」](../intro/requirements.md)） |
 | `TF_REGISTRY_CLIENT_TIMEOUT` | レジストリへの問い合わせの待ち時間（秒）。既定は 10 |

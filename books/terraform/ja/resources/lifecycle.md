@@ -9,6 +9,7 @@
 | `ignore_changes` | 指定した引数の差を、無視する |
 | `replace_triggered_by` | 指定したリソースが変わったときに、作り直す |
 | `destroy` | `false` にすると、削除せずに、管理だけをやめる |
+| `action_trigger` | リソースの変更に合わせて、アクションを呼ぶ（[「`action`: アクションとプロビジョナー」](../actions/README.md)） |
 | `precondition`、`postcondition` | 前提と結果を確かめる（[「`precondition` / `postcondition` / `check`: 前提と結果を確かめる」](conditions.md)） |
 
 ## `create_before_destroy`: 新しいものを先に作る
@@ -27,6 +28,8 @@ resource "terraform_data" "app" {
   triggers_replace = "v1"
 }
 ```
+
+この設定を反映してから、`triggers_replace` を `"v2"` に書き換えて、もう一度反映する。
 
 ```console
 $ terraform apply -auto-approve | grep -E 'Creating|Destroying|complete'
@@ -48,6 +51,8 @@ resource "terraform_data" "app" {
   }
 }
 ```
+
+この設定を反映してから、`triggers_replace` を `"v3"` に書き換えて、もう一度反映する。
 
 ```console
 $ terraform apply -auto-approve | grep -E 'Creating|Destroying|complete'
@@ -88,6 +93,8 @@ resource "local_file" "f" {
 }
 ```
 
+この設定を反映してから、`content` を `"v2\n"` に書き換えて、もう一度反映する。
+
 ```console
 $ ls
 f.txt  main.tf  terraform.tfstate
@@ -107,7 +114,7 @@ main.tf  terraform.tfstate  terraform.tfstate.backup
 
 ## `prevent_destroy`: 削除を止める
 
-`prevent_destroy = true` を付けたリソースを削除する計画は、エラーになる。消してはいけないデータを誤って削除しないための設定である。
+`prevent_destroy = true` を付けたリソースを削除する計画は、エラーになる。作り直す計画も、古いものの削除を含むので、止まる。消してはいけないデータを誤って削除しないための設定である。
 
 ```console
 $ cd ..
@@ -178,7 +185,7 @@ resource "terraform_data" "config" {
 }
 ```
 
-設定の `input` を `"v2"` に書き換えたあと、`terraform plan` を実行する。
+この設定を反映してから、`input` を `"v2"` に書き換えて、`terraform plan` を実行する。
 
 ```console
 $ terraform plan
@@ -194,7 +201,7 @@ found no differences, so no changes are needed.
 
 ## `replace_triggered_by`: 別のリソースの変更で作り直す
 
-`replace_triggered_by` に、リソースか、リソースの属性を並べると、それが更新されたとき、または作り直されたときに、このリソースを作り直す。参照では結び付かない、二つのリソースを連動させるときに使う。
+`replace_triggered_by` に、リソースか、リソースの属性を並べる。リソースを並べると、そのリソースが更新されたとき、または作り直されたときに、このリソースを作り直す。属性を並べると、その属性の値が変わったときだけ、作り直す。参照先が作り直されても、その属性の値が同じなら、作り直さない。参照では結び付かない、二つのリソースを連動させるときに使う。
 
 ```console
 $ cd ..
@@ -216,7 +223,7 @@ resource "terraform_data" "app" {
 }
 ```
 
-`release` の `input` を変える。
+この設定を反映してから、`release` の `input` を変える。
 
 ```console
 $ terraform plan -no-color | grep -E '^  # |^Plan:'

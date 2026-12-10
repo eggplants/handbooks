@@ -8,9 +8,11 @@
 | `postcondition` | `lifecycle` ブロック | エラーにして、止める |
 | `check` | トップレベル | 警告を出すだけで、止めない |
 
+`terraform plan -refresh-only` の実行中は、`precondition` と `postcondition` の失敗もエラーではなく警告になる。
+
 ## `precondition`: 作る前に確かめる
 
-`precondition` は、リソースを作ったり、更新したりする前に評価する。`condition` が `true` にならなければ、`error_message` をエラーにして止まる。ほかのリソースの値がこのリソースの前提を満たしているかを確かめるときに使う。
+`precondition` は、リソースを作ったり、更新したりする前に評価する。変更のない `plan` や `apply` でも、毎回評価する。`condition` が `true` にならなければ、`error_message` をエラーにして止まる。ほかのリソースの値がこのリソースの前提を満たしているかを確かめるときに使う。
 
 ```console
 $ mkdir conditions
@@ -81,7 +83,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 
 ## `postcondition`: 作ったあとに確かめる
 
-`postcondition` は、リソースやデータソースの、作成や読み取りが終わったあとに評価する。条件の式では `self` で、そのリソース自身の属性を参照できる。`data` ブロックでも使える。
+`postcondition` は、リソースやデータソースの、作成や読み取りが終わったあとに評価する。計画の段階でも、値が分かっていれば評価して、失敗すれば、計画がエラーで止まる。条件の式では `self` で、そのリソース自身の属性を参照できる。`data` ブロックでも使える。
 
 ```hcl
 terraform {

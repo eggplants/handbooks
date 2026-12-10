@@ -197,7 +197,7 @@ $ terraform init -no-color | grep -E 'Installing|Installed'
 - Installed hashicorp/time v0.14.2 (signed by HashiCorp)
 ```
 
-`random` はミラーから、`time` はレジストリから取得された。取得方法は書いた順に試される。`direct` を先に書けば、レジストリが優先される。
+`random` はミラーから、`time` はレジストリから取得された。同じバージョンが複数の取得方法にあるときは、先に書いた取得方法が使われる。`direct` を先に書けば、同じバージョンはレジストリから取得される。一方、取得するバージョンは、すべての取得方法にあるバージョンのなかから、制約に合う最新のものが選ばれる。ミラーにないバージョンのほうが新しければ、ミラーを先に書いても、そのバージョンはレジストリから取得される。
 
 `filesystem_mirror`、`network_mirror`、`direct` には、`include` と `exclude` で、対象のプロバイダーを絞る引数がある。値には `registry.terraform.io/hashicorp/*` のように、`*` が使える。たとえば、`hashicorp` のプロバイダーを、ミラーからだけ取得させるなら、次のように書く。
 
@@ -279,7 +279,7 @@ may have different platforms supported.
 
 ### 設定を書かずに使える場所
 
-`provider_installation` を書かなければ、Terraform は決まったディレクトリをミラーとして先に探す。そこになければ、レジストリから取得する。Linux では作業ディレクトリの `terraform.d/plugins`、`~/.terraform.d/plugins`、`~/.local/share/terraform/plugins`、`/usr/local/share/terraform/plugins`、`/usr/share/terraform/plugins` の順に探す。ディレクトリの中は、`terraform providers mirror` が書き出した形と同じにする。
+`provider_installation` を書かなければ、Terraform は決まったディレクトリをミラーとして先に探す。そのプロバイダーがどのディレクトリにもなければ、レジストリから取得する。ディレクトリに一つでもバージョンがあれば、レジストリには問い合わせないので、制約に合うバージョンがないと、`init` は失敗する。Linux では作業ディレクトリの `terraform.d/plugins`、`~/.terraform.d/plugins`、`~/.local/share/terraform/plugins`、`/usr/local/share/terraform/plugins`、`/usr/share/terraform/plugins` の順に探す。ディレクトリの中は、`terraform providers mirror` が書き出した形と同じにする。
 
 設定ファイルを消して、ミラーを `~/.terraform.d/plugins` に置いてみる。
 
@@ -309,16 +309,16 @@ provider_installation {
 }
 ```
 
-`dev_overrides` は、プロバイダーを開発する人が、ローカルでビルドした結果を使うための設定である。バージョンの制約もチェックサムの検査も飛ばして、指定したディレクトリのプロバイダーを使う。コマンドを実行するたびに、`Provider development overrides are in effect` という警告が出る。ほかの取得方法より前に書く。リリースされたプロバイダーの配布には、ミラーを使う。
+`dev_overrides` は、プロバイダーを開発する人が、ローカルでビルドした結果を使うための設定である。バージョンの制約もチェックサムの検査も飛ばして、指定したディレクトリのプロバイダーを使う。`init`、`validate`、`plan`、`apply`、`destroy` などを実行すると、`Provider development overrides are in effect` という警告が出る。`version` や `fmt` では出ない。ほかの取得方法より前に書く。リリースされたプロバイダーの配布には、ミラーを使う。
 
 ## 認証情報
 
-プライベートなレジストリのプロバイダーやモジュールを使うときは、レジストリのホスト名ごとに、トークンを渡す。渡し方は三つある。本書では動かしていない。レジストリとアカウントが要るためである。
+プライベートなレジストリのプロバイダーやモジュールを使うときは、レジストリのホスト名ごとに、トークンを渡す。渡し方は主に三つある。本書では動かしていない。レジストリとアカウントが要るためである。
 
 | 渡し方 | 書き方 |
 |---|---|
 | CLI 設定ファイル | `credentials "registry.example.com" { token = "..." }` |
 | 環境変数 | `TF_TOKEN_registry_example_com`。ホスト名の `.` を `_` に、`-` を `__` に置き換える |
-| `terraform login ホスト名` | レジストリが対応していれば、トークンを取得して、`~/.terraform.d/credentials.tfrc.json` に保存する。`terraform logout` で消す |
+| `terraform login ホスト名` | レジストリが対応していれば、トークンを取得する。`credentials_helper` を設定していなければ、`~/.terraform.d/credentials.tfrc.json` に保存する。`terraform logout` で消す |
 
 設定ファイルに書いたトークンは、平文で残る。ファイルの権限に気をつけて、リポジトリには入れない。

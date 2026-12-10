@@ -135,7 +135,7 @@ Planning failed. Terraform encountered an error while generating this plan.
 ╵
 ```
 
-`validation` の条件には、その変数自身（`var.<名前>`）を必ず含める。そのうえで、ほかの変数、ローカル値、データソース、リソースも参照できる（1.9 以降）。作ったあとの結果や、設定の外の事情を確かめるのは、`precondition`、`postcondition`、`check` の役目である（[「`precondition` / `postcondition` / `check`: 前提と結果を確かめる」](../resources/conditions.md)）。
+`validation` の条件には、その変数自身（`var.<名前>`）を必ず含める。そのうえで、ほかの変数、ローカル値、データソース、リソースも参照できる。この書き方は Terraform 1.9 で加わった。作ったあとの結果や、設定の外の事情を確かめるのは、`precondition`、`postcondition`、`check` の役目である（[「`precondition` / `postcondition` / `check`: 前提と結果を確かめる」](../resources/conditions.md)）。
 
 ## `sensitive`: 値を伏せる
 

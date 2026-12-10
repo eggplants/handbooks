@@ -28,7 +28,7 @@ $ ls -sh "$(which terraform)"
 124M /usr/local/bin/terraform
 ```
 
-`not a dynamic executable` は、共有ライブラリを読み込まない静的リンクの実行ファイルだという意味である。サイズは 124 MB ほどある。
+`not a dynamic executable` は、共有ライブラリを読み込まない静的リンクの実行ファイルだという意味である。サイズは 124 MiB（約 130 MB）ほどある。
 
 ほかに必要になるのは、使う機能に応じた次のものである。
 
