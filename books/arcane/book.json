@@ -1,0 +1,14 @@
+{
+  "title": "Arcane handbook",
+  "description": "Unofficial Arcane Handbook",
+  "language": "en",
+  "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
+  "pluginsConfig": {
+    "handbooks": {
+      "project": "https://github.com/getarcaneapp/arcane"
+    }
+  },
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
