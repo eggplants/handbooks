@@ -177,7 +177,7 @@ Where sensitive information is left behind is summarized in [Handling sensitive 
 |---|---|
 | `TF_CLI_CONFIG_FILE` | The location of the CLI configuration file ([The CLI configuration file](cli-config.md)) |
 | `TF_PLUGIN_CACHE_DIR` | The plugin cache directory ([Speed up `terraform init` with the plugin cache](../recipes/plugin-cache.md)) |
-| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | With any value other than empty or `0`, gives the cache priority over the lock file check. `false` also enables it (see the same page) |
+| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | With any value other than empty or `0`, uses the package in the cache as it is for a provider that the lock file has no record of. `false` also enables it (see the same page) |
 | `TF_TOKEN_hostname` | A registry token. In the hostname, replace `.` with `_` and `-` with `__` ([The CLI configuration file](cli-config.md)) |
 | `CHECKPOINT_DISABLE` | With any non-empty value, stops the version check request ([Operating environment](../intro/requirements.md)) |
 | `TF_REGISTRY_CLIENT_TIMEOUT` | How long to wait for a request to the registry, in seconds. The default is 10 |

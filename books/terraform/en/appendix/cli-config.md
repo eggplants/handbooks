@@ -63,7 +63,7 @@ There are some problems with the CLI configuration:
 | Setting | What it does |
 |---|---|
 | `plugin_cache_dir` | The directory of the shared provider cache ([Speed up `terraform init` with the plugin cache](../recipes/plugin-cache.md)) |
-| `plugin_cache_may_break_dependency_lock_file` | Gives the cache priority over the lock file check (see the same page) |
+| `plugin_cache_may_break_dependency_lock_file` | Uses the package in the cache as it is for a provider that the lock file has no record of (see the same page) |
 | `provider_installation` | Where providers are fetched from (covered in this chapter) |
 | `credentials "hostname"` | A registry token (covered in this chapter) |
 | `credentials_helper "name"` | Receives the token from an external command |

@@ -178,7 +178,7 @@ $ grep -c 'h1:' .terraform.lock.hcl
 
 `Installing` was displayed. `h1:` is now on 4 lines. For each of the two providers, the rewritten value and the value for the current environment are listed side by side.
 
-### Give priority to the cache
+### Use the cache without a record
 
 When you want to use the package in the cache as it is for a provider that the lock file has no record of, write `plugin_cache_may_break_dependency_lock_file = true` in the CLI configuration file. Putting `1` in the environment variable `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` does the same.
 
@@ -218,7 +218,7 @@ provider "registry.terraform.io/hashicorp/time" {
 
 The cache was used even without a lock file. However, the lock file got only one `h1:` per provider and no `zh:`. `h1:` is a checksum computed from the package on the current machine, and it does not include entries for other platforms. If you share the lock file across several platforms, do not use this setting. Record the entries for the platforms you need with `terraform providers lock` beforehand.
 
-With this setting, the package in the cache is used only when the lock file has no record of the provider. As in the previous section, when `h1:` is recorded and does not match the package in the cache, enabling it does not make Terraform fetch the provider again, and `init` stops with an error. The message says `doesn't match any of the checksums recorded in the dependency lock file`. You decide which one to treat as correct, by removing the record from the lock file or by removing the mismatched package from the cache.
+With this setting, the package in the cache is used only when the lock file has no record of the provider. As in the example above, when `h1:` is recorded and does not match the package in the cache, enabling it does not make Terraform fetch the provider again, and `init` stops with an error. The message says `doesn't match any of the checksums recorded in the dependency lock file`. You decide which one to treat as correct, by removing the record from the lock file or by removing the mismatched package from the cache.
 
 ## Cautions when using it
 
