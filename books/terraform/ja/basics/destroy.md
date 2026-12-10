@@ -168,9 +168,9 @@ Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
 
 `# (because local_file.greeting is not in configuration)` は、設定にないために削除される、という理由の説明である。`random_pet.name` は、設定にあるので残る。
 
-## 指定したものだけを削除する
+## 指定したものを削除する
 
-`-target` を使うと、設定をそのままにして、指定したものだけを削除できる。設定を消して `apply` する方法が使えないときの手段だが、警告が出るとおり、例外的な機能である。
+`-target` を使うと、設定をそのままにして、指定したものを削除できる。指定したものに依存するものも、いっしょに削除される。設定を消して `apply` する方法が使えないときの手段だが、警告が出るとおり、例外的な機能である。
 
 ```console
 $ terraform destroy -target=local_file.greeting
@@ -239,7 +239,7 @@ local_file.greeting: Destruction complete after 0s
 Destroy complete! Resources: 1 destroyed.
 ```
 
-警告は、この計画が設定の全体を反映したものではないと伝えている。`random_pet.name` は残り、設定にある `local_file.greeting` は、次に `terraform plan` を実行すると、また作る計画に出てくる。`-target` で状態と設定がずれたままにすると、あとの作業が分かりにくくなる。
+警告は、この計画が設定の全体を反映したものではないと伝えている。`local_file.greeting` に依存するものはないので、削除されるのはそれだけである。`random_pet.name` は残り、設定にある `local_file.greeting` は、次に `terraform plan` を実行すると、また作る計画に出てくる。`-target` で状態と設定がずれたままにすると、あとの作業が分かりにくくなる。
 
 ## 削除を防ぐ
 
@@ -247,4 +247,4 @@ Destroy complete! Resources: 1 destroyed.
 
 ## 主なオプション
 
-`terraform destroy` は、`apply` と同じオプションを受け付ける。`-auto-approve` を付けると承認を省ける。ただし、削除は取り消せないので、自動化の中でも、削除の対象を確かめてから使う。
+`terraform destroy` は、`apply` のオプションのうち、`-destroy`、`-refresh-only`、`-replace` を除いたものを受け付ける。計画ファイルは受け取れない。`-auto-approve` を付けると承認を省ける。ただし、削除は取り消せないので、自動化の中でも、削除の対象を確かめてから使う。

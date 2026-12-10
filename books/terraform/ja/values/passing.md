@@ -8,7 +8,7 @@
 |---|---|---|
 | 1（低い） | `default` | 宣言に書いた既定値 |
 | 2 | 環境変数 `TF_VAR_<名前>` | シェルから渡す |
-| 3 | `terraform.tfvars`、`terraform.tfvars.json` | 作業ディレクトリに置くと自動で読む |
+| 3 | `terraform.tfvars`、`terraform.tfvars.json` | 作業ディレクトリに置くと自動で読む。同じ変数が両方にあれば、`.json` のほうが勝つ |
 | 4 | `*.auto.tfvars`、`*.auto.tfvars.json` | 同上。ファイル名の辞書順に読む |
 | 5（高い） | `-var-file=...`、`-var name=value` | コマンドラインに書いた順に読む。あとのものが勝つ |
 
@@ -91,7 +91,7 @@ $ echo 'var.name' | terraform console -var name=first -var name=second
 
 ## 変数定義ファイルの書き方
 
-`.tfvars` ファイルは `名前 = 値` を並べただけの、HCL の簡単な形式である。`variable` や `resource` のようなブロックは書けない。値の型は HCL の式として書く。
+`.tfvars` ファイルは `名前 = 値` を並べただけの、HCL の簡単な形式である。`variable` や `resource` のようなブロックは書けない。値は HCL の式として書けるが、関数の呼び出しと、ほかの値への参照は書けない。
 
 ```hcl
 name = "from-complex"

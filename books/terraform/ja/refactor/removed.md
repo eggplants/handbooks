@@ -323,4 +323,4 @@ $ terraform plan -no-color | grep -E 'No changes|^Plan:'
 No changes. Your infrastructure matches the configuration.
 ```
 
-`state rm` は、実行したその場で、状態を書き換える。書き換える前の状態は `terraform.tfstate.<時刻>.backup` というファイルに、保存される。計画は表示されないので、実行する前に、アドレスを `terraform state list` で確かめる。
+`state rm` は、実行したその場で、状態を書き換える。ローカルの状態では、書き換える前の状態が `terraform.tfstate.<UNIX 時刻>.backup` というファイルに、保存される。計画は表示されないので、実行する前に、アドレスを `terraform state list` で確かめる。`-dry-run` を付けると、状態を書き換えずに、外すものだけを表示する。

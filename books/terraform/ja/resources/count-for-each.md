@@ -86,7 +86,7 @@ resource "terraform_data" "item" {
 }
 ```
 
-インスタンスは `terraform_data.item["alpha"]` のように、キーつきのアドレスで指す。
+インスタンスは `terraform_data.item["alpha"]` のように、キーつきのアドレスで指す。この設定は、`terraform init` と `terraform apply` で反映してから、`terraform console` で確かめる。
 
 ```console
 $ echo 'terraform_data.item["beta"].output' | terraform console
@@ -181,7 +181,7 @@ $ terraform plan
 
 エラーは、渡された値が `tuple` 型だと指摘している。`toset()` でリストを集合に変換する。集合は要素の重複を取り除くので、リストの要素が重複しているとき、重複したものは一つにまとまる。
 
-もう一つの条件は、`for_each` の値（キーの集合）が計画の時点で決まっていることである。`apply` のあとでしか決まらない値をキーにすると、インスタンスの数が決まらないので、エラーになる。
+もう一つの条件は、`for_each` の値（キーの集合）が計画の時点で決まっていることである。`apply` のあとでしか決まらない値をキーにすると、インスタンスの数が決まらないので、エラーになる。このほか、機密の値や、機密の値から導いた値は、インスタンスのキーとして露出するおそれがあるので、`for_each` には使えない。
 
 ```hcl
 resource "random_pet" "name" {

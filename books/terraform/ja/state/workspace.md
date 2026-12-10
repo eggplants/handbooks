@@ -21,6 +21,8 @@ output "name" {
 }
 ```
 
+この設定は、`default` ワークスペースに、`terraform init` と `terraform apply` で反映してある。いまのワークスペースと、出力値を確かめる。
+
 ```console
 $ terraform workspace show
 default
@@ -28,7 +30,7 @@ $ terraform output name
 "app-default"
 ```
 
-新しいワークスペースを作ると、そのまま、作ったワークスペースに切り替わる。新しいワークスペースの状態は空である。
+新しいワークスペースを作ると、そのまま、作ったワークスペースに切り替わる。新しいワークスペースの状態は、ふつうは空である（`-state=ファイル` を付けると、既存の状態ファイルの状態を、新しいワークスペースにコピーできる）。
 
 ```console
 $ terraform workspace new staging
@@ -95,7 +97,7 @@ $ find . -name 'terraform.tfstate' | sort
 
 ## 削除する
 
-ワークスペースを削除するには、別のワークスペースに切り替えてから、`workspace delete` を実行する。状態にリソースが残っているワークスペースは、削除できない。リソースが残ったまま状態を消すと、実物が、管理されないまま残るからである。
+ワークスペースを削除するには、別のワークスペースに切り替えてから、`workspace delete` を実行する。状態にリソースが残っているワークスペースは、既定では削除できない。リソースが残ったまま状態を消すと、実物が、管理されないまま残るからである。`-force` を付けると削除できるが、実物は残る。`default` と、選んでいるワークスペースは、`-force` を付けても削除できない。
 
 ```console
 $ terraform workspace delete staging

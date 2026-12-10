@@ -1,12 +1,12 @@
 # `-json`: 機械が読む形で出す
 
-人が読む出力は、スクリプトで処理するには向かない。文言が変わると、`grep` で切り出していた行が見つからなくなる。`-json` を付けると、同じ内容を JSON で出せる。この形式は、読む側が組み立てやすいように、項目の名前と構造が決まっている。
+人が読む出力は、スクリプトで処理するには向かない。文言が変わると、`grep` で切り出していた行が見つからなくなる。`-json` を付けると、同じ内容を JSON で出せる。この形式は、プログラムが読み取りやすいように、項目の名前と構造が決まっている。
 
 `-json` には二つの出し方がある。
 
 | 出し方 | 使うコマンド | 形 |
 |---|---|---|
-| 経過を流す | `plan`、`apply`、`init` | 1 行に一つの JSON を、処理の順に出す |
+| 経過を流す | `plan`、`apply`、`init`、`test`、`query` | 1 行に一つの JSON を、処理の順に出す |
 | 結果をまとめて出す | `show`、`output`、`validate`、`version` など | 全体を一つの JSON にして出す |
 
 この章の例では `jq` で JSON から必要な部分を取り出す。
@@ -53,7 +53,7 @@ $ terraform plan -json | head -1
 {"@level":"info","@message":"Terraform 1.17.3","@module":"terraform.ui","@timestamp":"2026-12-09T21:59:22.936164Z","terraform":"1.17.3","type":"version","ui":"1.3"}
 ```
 
-どの行にも、`@level`、`@message`、`@module`、`@timestamp`、`type` がある。`@message` は、人が読む形式での、同じ内容である。`type` が、その行の種類を表す。計画では、次の種類が出る。
+どの行にも、`@level`、`@message`、`@module`、`@timestamp`、`type` がある。`@message` は、人が読む形式での、同じ内容である。`type` が、その行の種類を表す。この例のように状態が空のときの計画では、次の種類が出る。既存のリソースがあるときは、リフレッシュの経過を表す `refresh_start` と `refresh_complete` も出る。
 
 ```console
 $ terraform plan -json | jq -r '.type' | sort | uniq -c
@@ -63,7 +63,7 @@ $ terraform plan -json | jq -r '.type' | sort | uniq -c
       1 version
 ```
 
-`planned_change` は、リソースごとの計画で、`change_summary` が、`Plan: 2 to add ...` に当たる集計である。それぞれの中身を取り出す。
+`planned_change` は、リソースごとの計画で、`change_summary` が、`Plan: 1 to add ...` に当たる集計である。それぞれの中身を取り出す。
 
 ```console
 $ terraform plan -json | jq -c 'select(.type=="planned_change") | {addr: .change.resource.addr, action: .change.action}'
@@ -72,7 +72,7 @@ $ terraform plan -json | jq -c 'select(.type=="change_summary") | .changes'
 {"add":1,"change":0,"import":0,"remove":0,"action_invocation":0,"action_fail":0,"operation":"plan"}
 ```
 
-`apply -json` は、さらに `apply_start` と `apply_complete` を出す。
+`apply -json` は、さらに `apply_start` と `apply_complete` を出す。`-json` では承認を聞けないので、`-auto-approve` か保存した計画が要る。どちらもなければ、`Plan file or auto-approve required` というエラーで終わる。
 
 ```console
 $ terraform apply -auto-approve -json | jq -r '.type' | uniq
@@ -184,7 +184,7 @@ renewed-anteater
 
 ## `-json` を出せるコマンド
 
-`-help` に `-json` が載っているコマンドは、次のとおりである。`plan` と `apply` は `-help` には載っていないが、使える。
+`-json` を受け付ける主なコマンドは、次のとおりである。`plan` と `apply` は `-help` には載っていないが、使える。
 
 | コマンド | JSON の内容 |
 |---|---|
@@ -196,10 +196,11 @@ renewed-anteater
 | `version` | Terraform とプロバイダーのバージョン |
 | `providers schema` | プロバイダーのスキーマ |
 | `state show` | 一つのリソースの状態 |
+| `state identities` | リソースのアイデンティティの一覧（`-json` が必須） |
 | `modules` | モジュールの呼び出しの一覧 |
 | `workspace list` | ワークスペースの一覧 |
 | `metadata functions` | 組み込み関数の名前と、引数、戻り値の型 |
 | `test` | テストの経過 |
 | `query` | リソースの検出の結果（本書では扱わない） |
 
-JSON には、`format_version` が入っているものが多い。出力の形が変わることがあるので、読む側は形式のバージョンを確かめてから、処理する。
+JSON には、`format_version` が入っているものが多い。出力の形が変わることがあるので、読むプログラムは形式のバージョンを確かめてから処理する。

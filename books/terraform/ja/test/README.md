@@ -2,7 +2,7 @@
 
 設定を書き換えたあとで、期待した値になっているか、不正な入力が拒まれるかを、確かめたいことがある。`terraform plan` の出力を目で読む代わりに、期待を書いたファイルを用意して、`terraform test` に確かめさせられる。
 
-テストは `.tftest.hcl` という拡張子のファイルに書く。Terraform は設定のルートのディレクトリと、`tests` ディレクトリから、このファイルを探す。ファイルの中に、`run` ブロックを並べる。`run` ブロックがテストの一つの段階である。
+テストは `.tftest.hcl`（JSON で書くときは `.tftest.json`）という拡張子のファイルに書く。Terraform は設定のルートのディレクトリと、`tests` ディレクトリから、このファイルを探す。ファイルの中に、`run` ブロックを並べる。`run` ブロックがテストの一つの段階である。
 
 ## テスト対象の設定を用意する
 
@@ -119,7 +119,7 @@ main.tf  tests
 
 ## テストが失敗したとき
 
-期待する値を、わざと間違えて、失敗の出方を見る。テストファイルを一つ足して、`-filter` で、そのファイルだけを実行する。`terraform test` は、`-filter` がなければ、`tests` の中のすべてのファイルを実行する。
+期待する値を、わざと間違えて、失敗の出方を見る。テストファイルを一つ足して、`-filter` で、そのファイルだけを実行する。`terraform test` は、`-filter` がなければ、設定のルートと `tests` の中の、すべてのテストファイルを実行する。
 
 ```hcl
 variables {
@@ -160,7 +160,7 @@ tests/fail.tftest.hcl... fail
 Failure! 0 passed, 1 failed.
 ```
 
-どの `condition` が、どんな値で失敗したかが、`Diff` に出る。`actual` が実際の値、`expected` が期待した値である。失敗があると、終了コードは、0 以外になる。
+どの `condition` が失敗したかが出る。`==` で書いた `condition` では、左辺が `actual`、右辺が `expected` として、`Diff` に出る。この例では、左辺が実際の値なので、`actual` が実際の値、`expected` が期待した値になる。`contains()` のように関数で書いた `condition` には、`Diff` が出ない。失敗があると、終了コードは、0 以外になる。
 
 ```console
 $ terraform test -filter=tests/fail.tftest.hcl -no-color > /dev/null 2>&1; echo $?
@@ -278,7 +278,7 @@ tests/override.tftest.hcl... pass
 Success! 1 passed, 0 failed.
 ```
 
-`override_data` と `override_module` もデータソースと、モジュールを、同じように差し替える。
+`override_data` と `override_module` も、データソースと、モジュールを、差し替える。`override_data` は `values` を、`override_module` は、固定する出力値を `outputs` に書く。
 
 ## オプション
 
@@ -286,11 +286,11 @@ Success! 1 passed, 0 failed.
 
 | オプション | 働き |
 |---|---|
-| `-filter=ファイル` | 指定したテストファイルだけを実行する。複数回書ける |
+| `-filter=ファイル` | 指定したテストファイルだけを実行する。複数回書ける。パスは設定のルートからの相対で書く。一致するファイルがなくても、警告が出るだけで成功になる |
 | `-verbose` | `run` ごとに、計画または状態を表示する |
 | `-json` | 経過を、行ごとの JSON で出す |
 | `-junit-xml=パス` | JUnit XML 形式のレポートを、ファイルに保存する |
-| `-test-directory=パス` | テストファイルを探すディレクトリを変える（既定は `tests`） |
+| `-test-directory=パス` | `tests` のかわりに、テストファイルを探すディレクトリを指す（相対パスだけ）。ルートのディレクトリも、いつも探される |
 | `-var`、`-var-file` | 変数の値を渡す |
 | `-parallelism=n` | 一つの `run` の中で、同時に実行する操作の数 |
 

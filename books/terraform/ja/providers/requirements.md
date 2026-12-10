@@ -41,7 +41,7 @@ $ terraform init -no-color | grep -E 'Finding|Installing|Installed'
 - Installed hashicorp/random v3.9.1 (signed by HashiCorp)
 ```
 
-`version` を書かなかったので、`Finding latest version` と表示され、最新のバージョンが選ばれた。推測されるのは、`hashicorp/` の名前空間のプロバイダーだけである。ほかの提供元のプロバイダーは `required_providers` で `source` を明示しなければ、見つけられない。
+`version` を書かなかったので、`Finding latest version` と表示され、最新のバージョンが選ばれた。推測されるのは、`hashicorp/` の名前空間のプロバイダーと、組み込みの `terraform` プロバイダーだけである。ほかの提供元のプロバイダーは `required_providers` で `source` を明示しなければ、見つけられない。
 
 `required_providers` は、書いておくほうがよい。設定が必要とするプロバイダーを、読む人が `terraform` ブロックで確かめられる。バージョンの範囲を決めておくと、新しいメジャーバージョンが出ても、ある日突然、動作が変わることがない。
 

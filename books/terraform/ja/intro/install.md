@@ -248,7 +248,7 @@ on linux_amd64
 
 ## ソースからのビルド
 
-ソースから作るには、`go.mod` が求めるバージョンの Go が要る。1.17.3 では Go 1.26.11 である。タグを取得して、`go build` する。
+ソースから作るには、`go.mod` が求めるバージョンの Go が要る。1.17.3 では Go 1.26.11 である。タグを取得して、`go build` する。各行の `cd terraform &&` は、コマンドごとに元のディレクトリから実行したための書き方である。同じシェルに続けて入力するときは、最初に一度 `cd terraform` すれば、以降は省ける。
 
 ```console
 $ git -c advice.detachedHead=false clone -q --depth 1 --branch v1.17.3 https://github.com/hashicorp/terraform

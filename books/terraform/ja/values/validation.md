@@ -135,7 +135,7 @@ Planning failed. Terraform encountered an error while generating this plan.
 ╵
 ```
 
-`validation` で調べられるのは、渡された値だけである。リソースの状態や、外部の情報を使う確認は、`precondition` や `check` で行う（[「`precondition` / `postcondition` / `check`: 前提と結果を確かめる」](../resources/conditions.md)）。
+`validation` の条件には、その変数自身（`var.<名前>`）を必ず含める。そのうえで、ほかの変数、ローカル値、データソース、リソースも参照できる（1.9 以降）。作ったあとの結果や、設定の外の事情を確かめるのは、`precondition`、`postcondition`、`check` の役目である（[「`precondition` / `postcondition` / `check`: 前提と結果を確かめる」](../resources/conditions.md)）。
 
 ## `sensitive`: 値を伏せる
 
@@ -171,7 +171,7 @@ $ terraform plan -var password=hunter2
 ╵
 ```
 
-出力値が機密の変数から作られているのに、`sensitive` を付けていないと、エラーになる。うっかり値を表示してしまうことを防ぐためである。
+ルートモジュールの出力値が機密の変数から作られているのに、`sensitive` を付けていないと、エラーになる。子モジュールの出力値では、エラーにならない。うっかり値を表示してしまうことを防ぐためである。
 
 出力値に `sensitive = true` を付ければ、エラーはなくなる。
 
@@ -207,7 +207,7 @@ $ terraform output -raw echo
 hunter2
 ```
 
-`terraform output` は `<sensitive>` と表示するが、出力値の名前を指定して `-raw` か `-json` を付けると、値が出る。`sensitive` は、**画面とログに出さない**ための印である。値は状態ファイルに、平文で残る。
+引数なしの `terraform output` だけが `<sensitive>` と表示する。出力値の名前を指定するか、`-raw` か `-json` を付けると、値が出る。`sensitive` は、**画面とログに出さない**ための印である。値は状態ファイルに、平文で残る。
 
 ```console
 $ grep -A3 '"echo"' terraform.tfstate
@@ -236,7 +236,7 @@ variable "farewell" {
 }
 ```
 
-どちらにも `null` を渡す。`null` は、`-var` では書けない（文字列 `"null"` になる）ので、`.tfvars` ファイルに書く。
+どちらにも `null` を渡す。`null` は、`-var` では書けない（`string` の変数では文字列 `"null"` になり、`number` の変数では型のエラーになる）ので、`.tfvars` ファイルに書く。
 
 ```hcl
 greeting = null

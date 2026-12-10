@@ -2,7 +2,7 @@
 
 ## 状態ファイルを読む
 
-状態ファイルは JSON である。前のページと同じ設定を作って、中身を読む。
+状態ファイルは JSON である。`random_pet` を一つ作る設定を反映して、中身を読む。
 
 ```console
 $ mkdir file-demo
@@ -55,8 +55,9 @@ $ jq 'del(.resources)' terraform.tfstate
 | `lineage` | この状態の系統を表す ID。状態を作ったときに決まり、変わらない |
 | `outputs` | 出力値 |
 | `resources` | リソースのリスト |
+| `check_results` | `check` ブロックの検査の結果（`check` ブロックがなければ `null`） |
 
-`serial` と `lineage` は誤った状態で上書きしてしまうことを防ぐために使われる。`lineage` が違う状態を、別の状態に重ねようとすると、Terraform は止まる。
+`serial` と `lineage` は誤った状態で上書きしてしまうことを防ぐために使われる。`lineage` が違う状態を、いまの状態の上に書き込もうとすると、Terraform は止まる。
 
 `resources` の中身はリソースごとに、種類、名前、プロバイダー、インスタンスの属性を持っている。
 
@@ -85,6 +86,7 @@ $ jq '.resources[0] | {mode, type, name, provider, attributes: .instances[0].att
 
 | コマンド | 働き |
 |---|---|
+| `state identities` | リソースのアイデンティティの一覧（`-json` が必須） |
 | `state list` | 状態にあるリソースのアドレスを、一覧にする |
 | `state show ADDR` | 一つのリソースの属性を表示する |
 | `state mv SRC DEST` | リソースのアドレスを変える |
@@ -182,8 +184,8 @@ $ terraform state pull | jq '{serial, lineage, resources: (.resources | length)}
 }
 ```
 
-`state push` は、状態を置き換える。誤った状態で上書きすると、リソースの記録が失われる。使うのは、障害の復旧など、手順が決まっているときだけにする。
+`state push` は、状態を置き換える。誤った状態で上書きすると、リソースの記録が失われる。使うのは、障害の復旧など、手順が決まっているときだけにする。`lineage` が違う状態や、`serial` が小さい状態は、既定では拒まれる。`-force` を付けると、その確認を飛ばして上書きしてしまう。
 
 ## バックアップ
 
-ローカルの状態では、状態を書き換えるコマンドが、書き換える前の状態を、バックアップとして残す。`terraform apply` は、`terraform.tfstate.backup`（1 世代前のコピー）を残す。`state mv` と `state rm` は `terraform.tfstate.<UNIX 時刻>.backup` という名前のファイルを作る。バックアップの置き場所は `-backup` で変えられる。リモートのバックエンドの状態はバックエンドの機能（S3 のバージョニングなど）で、世代を残す。
+ローカルの状態では、状態を書き換えるコマンドが、書き換える前の状態を、バックアップとして残す。`terraform apply` は、`terraform.tfstate.backup`（1 世代前のコピー）を残す。`state mv`、`state rm`、`state replace-provider` は `terraform.tfstate.<UNIX 時刻>.backup` という名前のファイルを作る。バックアップの置き場所は `-backup` で変えられる。リモートのバックエンドの状態はバックエンドの機能（S3 のバージョニングなど）で、世代を残す。

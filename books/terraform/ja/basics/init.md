@@ -99,7 +99,7 @@ $ find .terraform -type f
 .terraform/providers/registry.terraform.io/hashicorp/random/3.9.1/linux_amd64/LICENSE.txt
 ```
 
-`.terraform/` の中に、取得したプロバイダーの実行ファイルが入っている。プロバイダーは一つが数十 MB あり、作業ディレクトリごとに複製される。複数の作業ディレクトリで同じプロバイダーを使うなら、取得を共有する方法がある（[「プラグインキャッシュで `terraform init` を速くする」](../recipes/plugin-cache.md)）。`.terraform/` はいつでも `init` で作り直せるので、バージョン管理には入れない。
+`.terraform/` の中に、取得したプロバイダーの実行ファイルが入っている。この例の `random` と `local` はどちらも約 18 MB あり、プロバイダーは作業ディレクトリごとに複製される。複数の作業ディレクトリで同じプロバイダーを使うなら、取得を共有する方法がある（[「プラグインキャッシュで `terraform init` を速くする」](../recipes/plugin-cache.md)）。`.terraform/` はいつでも `init` で作り直せるので、バージョン管理には入れない。
 
 もう一つの `.terraform.lock.hcl` は取得したプロバイダーのバージョンを記録するファイルである。
 
@@ -143,7 +143,7 @@ provider "registry.terraform.io/hashicorp/random" {
 
 ## 何度実行してもよい
 
-`terraform init` は、何度実行してもよい。設定や状態を消さないことは、コマンドのヘルプにも書かれている。ロックファイルに記録があるバージョンは、再取得せずに使う。
+`terraform init` は、何度実行してもよい。設定や状態を消さないことは、コマンドのヘルプにも書かれている。ロックファイルに記録があるバージョンを選び、`.terraform/` にすでに取得してあるものは、再取得せずに使う。ロックファイルだけが残っていて `.terraform/` がなければ、記録のバージョンを取得し直す。
 
 ```console
 $ terraform init
@@ -191,7 +191,7 @@ $ terraform plan
 ╵
 ```
 
-メッセージは `terraform init` を実行するよう案内している。実行すると、足りなかったプロバイダーだけが取得される。
+メッセージは `terraform init -upgrade` を案内しているが、足りないのは新しく足したプロバイダーだけなので、`-upgrade` なしの `terraform init` で足りる。実行すると、足りなかったプロバイダーだけが取得される。
 
 ```console
 $ terraform init
@@ -235,7 +235,7 @@ commands will detect it and remind you to do so if necessary.
 | `-reconfigure` | 保存してあるバックエンドの設定を無視して、設定ファイルのとおりに初期化し直す |
 | `-migrate-state` | バックエンドを変えたとき、既存の状態を新しい置き場所に移す |
 | `-input=false` | 質問を出さない。質問が必要なら、エラーで止まる |
-| `-lockfile=readonly` | ロックファイルを書き換えない。記録と食い違えばエラーにする |
+| `-lockfile=readonly` | ロックファイルを書き換えない。ロックに無いバージョンが必要なら、エラーで止まる |
 | `-plugin-dir=DIR` | `DIR` にあるプロバイダーだけを使い、ネットワークからは取得しない |
 | `-from-module=SOURCE` | 空のディレクトリに、モジュールの中身を複製してから初期化する |
 | `-get=false` | モジュールを取得しない |

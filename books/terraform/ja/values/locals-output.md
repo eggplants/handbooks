@@ -94,6 +94,8 @@ info = {
 | `value` | 返す値（必須） |
 | `description` | 出力値の説明 |
 | `sensitive` | `true` にすると、画面で値を伏せる |
+| `deprecated` | 非推奨にして、子モジュールの出力なら、呼び出し側に警告を出す（ルートモジュールの出力には付けられない） |
+| `type` | 値の型を指定する |
 | `precondition` | 出力する前に確かめる条件（[「`precondition` / `postcondition` / `check`: 前提と結果を確かめる」](../resources/conditions.md)） |
 | `depends_on` | 出力が依存するものを明示する |
 | `ephemeral` | `true` にすると、値を状態ファイルに記録しない。子モジュールの出力にだけ使える（[「機密情報の扱い」](../secrets/README.md)） |

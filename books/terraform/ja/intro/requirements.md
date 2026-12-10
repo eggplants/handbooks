@@ -15,7 +15,7 @@
 | OpenBSD | 386、amd64 |
 | Solaris | amd64 |
 
-Windows の arm64 は 1.15.0 から、Linux の s390x は 1.16.0 から、ビルド済みの実行ファイルが配布されている。実行ファイルは `GOOS_GOARCH` の形で名前が付き、`terraform version` の 2 行目（`on linux_amd64` など）で、手元のものを確かめられる。
+Windows の arm64 は 1.15.0 から、Linux の s390x は 1.15.4 から、ビルド済みの実行ファイルが配布されている。配布される zip は `terraform_1.17.3_linux_amd64.zip` のように、バージョンと `GOOS_GOARCH` を名前に含む。手元の実行ファイルの `GOOS_GOARCH` は、`terraform version` の 2 行目（`on linux_amd64` など）で確かめられる。
 
 ## 実行ファイルのほかに要るもの
 
@@ -33,7 +33,7 @@ $ ls -sh "$(which terraform)"
 ほかに必要になるのは、使う機能に応じた次のものである。
 
 - `git`: `source` に Git のリポジトリを指定したモジュールを取得するときに、`terraform` が `git` コマンドを呼び出す。`PATH` に `git` がない環境で `terraform init` を実行すると、取得は失敗する。
-- ネットワーク: プロバイダーとモジュールを取得する `terraform init` で使う。ネットワークから切り離された環境でも、取得済みのものを置いたミラーがあれば使える（[「CLI 設定ファイル」](../appendix/cli-config.md)）。
+- ネットワーク: プロバイダーとモジュールを取得する `terraform init` で使う。ネットワークから切り離された環境でも、プロバイダーは、取得済みのものを置いたミラーがあれば使える（[「CLI 設定ファイル」](../appendix/cli-config.md)）。モジュールにはミラーの設定がないので、ネットワークの内側に取得元を用意するか、ローカルのパスに置く。
 
 `git` がないときの様子を確かめてみよう。`terraform` だけを置いたディレクトリを `PATH` にして、Git から取得するモジュールを宣言する。
 
@@ -84,10 +84,10 @@ $ TF_LOG=debug terraform init 2>&1 | grep -oE 'https://[a-z.]+' | sort | uniq -c
       2 https://releases.hashicorp.com
 ```
 
-`registry.terraform.io` にはプロバイダーのバージョンと配布先を問い合わせる。プロバイダーの配布物は `releases.hashicorp.com` から取得する。HashiCorp 以外が配布するプロバイダーなら、取得先は別の場所になる。
+`registry.terraform.io` にはプロバイダーのバージョンと配布先を問い合わせる。プロバイダーの配布物は `releases.hashicorp.com` から取得する。HashiCorp 以外が配布するプロバイダーなら、取得先は別の場所になる。この数え方では、次の節の Checkpoint への問い合わせを `CHECKPOINT_DISABLE=1` で止めてある。
 
 ## 新しいバージョンの確認
 
-`terraform` は、コマンドを実行すると、HashiCorp の Checkpoint というサービスに、新しいバージョンが出ていないかと、お知らせがないかを問い合わせる。結果は `~/.terraform.d/checkpoint_cache` に保存され、問い合わせの重複を除くための乱数の識別子が `~/.terraform.d/checkpoint_signature` に書かれる。新しいバージョンが出ていると、`terraform version` の末尾に更新の案内が付く。
+`terraform` は、コマンドを実行すると、HashiCorp の Checkpoint というサービスに、新しいバージョンが出ていないかと、お知らせがないかを問い合わせる。結果は `~/.terraform.d/checkpoint_cache`（Windows では `%APPDATA%\terraform.d`）に保存され、問い合わせの重複を除くための乱数の識別子が `~/.terraform.d/checkpoint_signature` に書かれる。新しいバージョンが出ていると、`terraform version` の末尾に更新の案内が付く。
 
 この問い合わせは止められる。環境変数 `CHECKPOINT_DISABLE` に空でない値を入れるか、CLI 設定ファイルに `disable_checkpoint = true` を書くと、問い合わせは行われず、`~/.terraform.d` も作られない。`CHECKPOINT_DISABLE=0` でも止まる。値が何であっても、空でなければ止める設定になるからである。ネットワークに出られない環境や、実行例の出力を安定させたいときに使う。本書の実行例はすべて `CHECKPOINT_DISABLE=1` で実行した。

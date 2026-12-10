@@ -71,7 +71,7 @@ pet = "hot-hamster"
 
 ## 計画ファイルの中身を読む
 
-計画ファイルは、人が読む形式ではない。内容は `terraform show` で読む。
+計画ファイルは、人が読む形式ではない。内容は `terraform show` で読む。反映が済んだ状態では差がなくなるので、先に `terraform destroy -auto-approve` で作ったものを消してから、もう一度計画を保存する。
 
 ```console
 $ terraform plan -out=tfplan -no-color > /dev/null

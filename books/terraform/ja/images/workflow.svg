@@ -50,7 +50,7 @@
   <path class="arrow" d="M276 110L301 110"/>
   <path class="arrow" d="M419 110L444 110"/>
   <path class="arrow" d="M562 110L587 110"/>
-  <text class="t mute" x="217" y="64" font-size="14" text-anchor="middle">最初に一度</text>
+  <text class="t mute" x="217" y="64" font-size="14" text-anchor="middle">最初に実行</text>
   <text class="t blue b" x="360" y="64" font-size="14" text-anchor="middle">何も変えない</text>
   <text class="t green b" x="503" y="64" font-size="14" text-anchor="middle">実際に変える</text>
   <text class="t green b" x="646" y="64" font-size="14" text-anchor="middle">実際に変える</text>

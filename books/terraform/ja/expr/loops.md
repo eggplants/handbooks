@@ -20,7 +20,7 @@ $ echo '5 > 10 ? "big" : "small"' | terraform console
 "small"
 ```
 
-二つの値は同じ型でなければならない。型がそろわないと、エラーになる。
+二つの値は、同じ型か、共通の型に変換できる型でなければならない。変換できないときは、エラーになる。
 
 ```console
 $ echo 'true ? [1] : { a = 1 }' | terraform console
@@ -35,7 +35,7 @@ $ echo 'true ? [1] : { a = 1 }' | terraform console
 ╵
 ```
 
-条件式はリソースを作るかどうかを切り替える `count = var.enabled ? 1 : 0` の形でよく使う（[「`count` / `for_each`: 同じものを複数作る」](../resources/count-for-each.md)）。値が `null` のときの既定値には、条件式を書かずに、`coalesce()` や `try()` を使うほうが短くなる（[「関数」](functions.md)）。
+条件式はリソースを作るかどうかを切り替える `count = var.enabled ? 1 : 0` の形でよく使う（[「`count` / `for_each`: 同じものを複数作る」](../resources/count-for-each.md)）。値が `null` のときの既定値には、条件式を書かずに、`coalesce()` を使うほうが短くなる。`try()` が既定値に替えるのは、`null` ではなく、エラーになる式である（[「関数」](functions.md)）。
 
 ## `for` 式
 
@@ -112,7 +112,7 @@ $ echo '{for s in ["apple", "avocado", "banana"] : substr(s, 0, 1) => s...}' | t
 
 ## スプラット式
 
-リソースを `count` や `for_each` で複数作ったとき、全インスタンスの同じ属性を、リストに集めたいことがある。スプラット式 `[*]` はリストの各要素から、同じ属性を取り出す。
+リソースを `count` で複数作ったとき、全インスタンスの同じ属性を、リストに集めたいことがある。スプラット式 `[*]` はリストの各要素から、同じ属性を取り出す。`for_each` で作ったリソースはマップなので、`[*]` は直接は使えない。`values(リソース)[*].属性` か、`for` 式を使う。
 
 ```console
 $ echo '[{ name = "web", port = 80 }, { name = "db", port = 5432 }][*].name' | terraform console

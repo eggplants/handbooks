@@ -1,6 +1,6 @@
 # `resource`: 管理するものを宣言する
 
-`resource` ブロックは Terraform に管理させるものを一つ宣言する。種類とラベルは、`resource "<種類>" "<名前>"` の形で書く。種類はそのリソースを提供するプロバイダーの名前で始まる（`local_file` なら `local`）。
+`resource` ブロックは Terraform に管理させるものを一つ宣言する。種類と名前は、`resource "<種類>" "<名前>"` の形で書く。種類はそのリソースを提供するプロバイダーの名前で始まる（`local_file` なら `local`）。
 
 ## 宣言する
 
@@ -33,7 +33,7 @@ resource "local_file" "greeting" {
 }
 ```
 
-`random_pet.name` を、`local_file.greeting` の `content` が参照している。リソースの値を参照するときは、`<種類>.<名前>.<属性>` と書く。
+`random_pet.name` を、`local_file.greeting` の `content` が参照している。リソースの値を参照するときは、`<種類>.<名前>.<属性>` と書く。この設定は、`terraform init` と `terraform apply` で反映したものとして、次へ進む。
 
 ## 引数と属性
 
@@ -63,7 +63,7 @@ resource "local_file" "greeting" {
 }
 ```
 
-`random_pet.name` の `length` と `separator` が引数で、`id` が、作ったあとに決まった属性である。`separator` は書かなかったが、プロバイダーが既定値 `"-"` を補って、属性として記録している。`local_file.greeting` の `content_sha1` や `id` も作ったあとに決まる属性である。
+`random_pet.name` の `length` と `separator` が引数で、`id` が、作ったあとに決まった属性である。`separator` は書かなかったが、プロバイダーが既定値 `"-"` を補って、属性として記録している。`local_file.greeting` の `content_sha1`（出力では省略した）や `id` も作ったあとに決まる属性である。
 
 ほかのリソースの属性を引数に使うと、`terraform` は、参照している側が参照されている側に依存するものとして、作る順番を決める（[「参照と依存関係」](dependencies.md)）。
 

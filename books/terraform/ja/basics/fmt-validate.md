@@ -35,7 +35,7 @@ resource "local_file" "greeting" {
 }
 ```
 
-何も変えずに差分を見るには、`-diff` と `-write=false` を付ける。
+何も変えずに差分を見るには、`-diff` と `-write=false` を付ける。`-diff` は外部の `diff` コマンドを呼ぶので、`PATH` に `diff` が要る。
 
 ```console
 $ terraform fmt -diff -write=false
@@ -60,7 +60,7 @@ main.tf
  }
 ```
 
-`-` の行が今の書き方、`+` の行が整えた書き方である。字下げは 2 スペースにそろい、連続する属性の `=` はブロックの中で縦にそろう。`=` の前後の空白は一つになる。書式を整えるだけで、属性の順序は入れ替えない。
+`-` の行が今の書き方、`+` の行が整えた書き方である。字下げは 2 スペースにそろい、連続する属性の `=` はブロックの中で縦にそろう。`=` の後ろの空白は一つになり、前の空白は `=` をそろえる分だけになる。中心は空白の整理で、属性の順序は入れ替えない。ただし、`"${var.x}"` から `${}` を外して `var.x` にしたり、`type = "string"` を `type = string` にしたりといった、式の書き換えもする。
 
 何も付けずに実行すると、ファイルを書き換えて、書き換えたファイルの名前を表示する。
 
@@ -72,7 +72,7 @@ $ terraform fmt
 
 整った状態で実行し直すと、何も表示されない。書き換えたファイルがなかったからである。
 
-`terraform fmt` は、作業ディレクトリの `.tf`、`.tfvars`、`.tftest.hcl` を対象にする。サブディレクトリも含めるには `-recursive` を付ける。JSON 形式のファイル（`.tf.json` など）は書き換えない。
+`terraform fmt` は、作業ディレクトリの `.tf`、`.tfvars`、`.tftest.hcl`、`.tfmock.hcl`、`.tfquery.hcl` を対象にする。サブディレクトリも含めるには `-recursive` を付ける。JSON 形式のファイル（`.tf.json` など）は書き換えない。
 
 CI で、整っていないファイルがあれば失敗させたいときは、`-check` を付ける。整っていないファイルの名前を表示し、終了コード 3 で終わる。
 
@@ -213,7 +213,7 @@ $ terraform validate
 ╵
 ```
 
-エラーは複数あれば、まとめて報告される。エディターや CI から使うなら、`-json` を付けると、機械が読める形で出る。
+エラーは複数あれば、まとめて報告される。ただし、構文エラーがあると、ほかの検査に進まず、構文エラーだけが先に出る。エディターや CI から使うなら、`-json` を付けると、機械が読める形で出る。
 
 ```console
 $ terraform validate -json | jq -c '{valid, error_count, diagnostics: [.diagnostics[] | {severity, summary}]}'
@@ -222,7 +222,7 @@ $ terraform validate -json | jq -c '{valid, error_count, diagnostics: [.diagnost
 
 ## `validate` が確かめないこと
 
-`validate` は、外の世界を調べない。設定の文法は正しくても、実行すると失敗する設定は書ける。たとえば、存在しないファイルを読むデータソースである。
+`validate` は、外の世界を調べない（例外は、バックエンドが HCP Terraform で、必須の `const` 変数に値を渡していないときである。このときは、ワークスペースの変数を取得しにいく）。設定の文法は正しくても、実行すると失敗する設定は書ける。たとえば、存在しないファイルを読むデータソースである。
 
 ```hcl
 terraform {
@@ -260,7 +260,7 @@ Planning failed. Terraform encountered an error while generating this plan.
 ╵
 ```
 
-`validate` は通り、`plan` が、ファイルを読もうとして失敗する。ファイルが存在するかどうかは、設定の外の事情だからである。`plan` は、実行の途中で `validate` と同じ確認を含んでいるので、`validate` を通らない設定が `plan` を通ることはない。
+`validate` は通り、`plan` が、ファイルを読もうとして失敗する。ファイルが存在するかどうかは、設定の外の事情だからである。`plan` は、設定本体については、実行の途中で `validate` と同じ確認を含んでいる。テストファイル（`*.tftest.hcl`）の検査は含まないので、テストファイルの誤りは、`validate` だけが見つける。
 
 実行の前に確かめることを順に並べると、次のようになる。
 
@@ -268,4 +268,4 @@ Planning failed. Terraform encountered an error while generating this plan.
 2. `terraform validate`: 文法と参照が正しいか
 3. `terraform plan`: 外の世界を含めて、実行できるか
 
-`terraform validate` は、`-var` と `-var-file` も受け付ける。`plan` と違って、普通の変数には値を要求しない。値を渡す必要が出てくるのは、設定を読み込む前に値が決まっていなければならない変数だけである（[「`variable`: 入力を受け取る」](../values/variable.md)）。
+`terraform validate` は、`-var` と `-var-file` も受け付ける。`plan` と違って、普通の変数には値を要求しない。渡した値も普通の変数の検証には使われないので、`validation` ブロックの条件は評価されない。値を渡す必要が出てくるのは、設定を読み込む前に値が決まっていなければならない変数だけである（[「`variable`: 入力を受け取る」](../values/variable.md)）。

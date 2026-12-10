@@ -30,7 +30,7 @@ resource "local_file" "b" {
 }
 ```
 
-ここから、二つのずれを作る。設定の側では `b.txt` の内容を変える。
+この設定を `terraform init` と `terraform apply` で反映したところから、二つのずれを作る。設定の側では `b.txt` の内容を変える。
 
 ```hcl
 terraform {
@@ -67,7 +67,7 @@ Plan: 2 to add, 0 to change, 1 to destroy.
 
 ## `-target`: 対象を絞る
 
-`-target=アドレス` を付けると、指定したリソースと、それが依存するものだけを、計画の対象にする。`b` だけを指定する。
+`-target=アドレス` を付けると、指定したリソースと、それが依存するものだけを、計画の対象にする（`-destroy` の計画では、指定したリソースに依存するものが入る）。`b` だけを指定する。
 
 ```console
 $ terraform plan -target=local_file.b -no-color | grep -E '^  # |^Plan:'
@@ -117,7 +117,7 @@ $ terraform plan -refresh=false -no-color | grep -E 'Refreshing state|^  # |^Pla
 Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
-`-minimal-refresh` は、設定の変更で、計画に変更が入るリソースだけを、リフレッシュする。`b` だけがリフレッシュされた。`a` は、リフレッシュされないので、消えたことに気づかない。
+`-minimal-refresh` は、記録されている状態のまま先に計画を立て、変更が入ったリソースだけをリフレッシュして、計画を立て直す。削除するリソースはリフレッシュされない。この例で変更が入るのは、設定を変えた `b` だけなので、`b` だけがリフレッシュされた。`a` は、リフレッシュされないので、消えたことに気づかない。
 
 ```console
 $ terraform plan -minimal-refresh -no-color | grep -E 'Refreshing state|^  # |^Plan:'
@@ -140,7 +140,7 @@ Note: Objects have changed outside of Terraform
 |---|---|---|
 | 指定なし | すべて | 気づく |
 | `-refresh=false` | なし | 気づかない |
-| `-minimal-refresh` | 計画に変更が入るものだけ | 変更が入るものだけ気づく |
+| `-minimal-refresh` | 最初の計画で変更が入るものだけ（削除するものは除く） | 変更が入るものだけ気づく |
 | `-refresh-only` | すべて | 気づく（状態にだけ取り込む） |
 
 リフレッシュは実物の API を呼ぶので、リソースが多いと時間がかかる。リフレッシュを省くと計画が速くなるが、古い記録を元に、計画を立てることになる。
@@ -149,7 +149,7 @@ Note: Objects have changed outside of Terraform
 
 Terraform は、依存の関係がないリソースを、同時に操作する。同時に操作する数の上限は、既定で 10 である。`-parallelism=n` で、この上限を変える。
 
-三つの待機リソースを使う。依存の関係がないので、同時に作ると、一つ分の時間で終わる。
+三つの待機リソースを使う（`terraform init` は済ませてある）。依存の関係がないので、同時に作ると、一つ分の時間で終わる。
 
 ```console
 $ mkdir ../run-parallel
@@ -184,7 +184,7 @@ $ SECONDS=0; terraform apply -auto-approve -no-color > /dev/null; echo "${SECOND
 3 秒
 ```
 
-いったん削除してから、`-parallelism=1` で、一つずつ作る。
+`terraform destroy -auto-approve` で作ったものを削除してから、`-parallelism=1` で、一つずつ作る。
 
 ```console
 $ SECONDS=0; terraform apply -auto-approve -parallelism=1 -no-color > /dev/null; echo "${SECONDS} 秒"
@@ -195,7 +195,7 @@ $ SECONDS=0; terraform apply -auto-approve -parallelism=1 -no-color > /dev/null;
 
 ## `-input=false`: 質問しない
 
-値が決まっていない変数があると、Terraform は、端末から値を聞く。答える人がいない CI では、聞かずに、エラーで終わるほうが分かりやすい。`-input=false` を付けると、質問を出さずに、エラーで終わる。
+値が決まっていない変数があると、Terraform は、端末から値を聞く。答える人がいない CI では、聞かずに、エラーで終わるほうが分かりやすい。`-input=false` を付けると、質問を出さずに、エラーで終わる。止まるのは変数の値などの質問で、`apply` の承認の質問は止まらない。承認を省くには、`-auto-approve` か保存した計画を使う。
 
 ```console
 $ mkdir ../run-input

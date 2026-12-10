@@ -47,7 +47,7 @@ $ jq -r '.resources[0].instances[0].attributes.result' terraform.tfstate
 | 計画ファイル（`terraform plan -out`） | 計画に含まれる値 |
 | `terraform output -json`、`terraform show -json` | 状態の値 |
 | `.terraform/terraform.tfstate` | `-backend-config` で渡したバックエンドの引数（接続文字列、パスワード） |
-| ログ（`TF_LOG`） | 実行したコマンドの引数（`-var` の値）。状態に入っている値が載ることもある |
+| ログ（`TF_LOG`） | 実行したコマンドの引数（`-var` の値） |
 | シェルの履歴、プロセスの一覧 | `-var` で渡した値 |
 
 状態ファイルは機密情報を含む前提で、保存先のアクセス制限と暗号化で守る（[「`backend`: 状態の置き場所を変える」](../state/backend.md)）。`.gitignore` に `*.tfstate` と `*.tfstate.*` を書いて、バージョン管理に入れない。
@@ -97,8 +97,8 @@ $ grep conn_str .terraform/terraform.tfstate
 
 機密情報を状態にも計画にも書かない、という守り方もある。Terraform には、そのための仕組みが三つある。
 
-- `ephemeral` ブロック（一時的なリソース）。`plan` と `apply` のあいだだけ存在する値を作る。
-- 書き込み専用の属性（write-only 属性）。リソースに値を渡すが、状態には記録されない。名前が `_wo` で終わる。
+- `ephemeral` ブロック（一時的なリソース）。`plan` や `apply` の実行中だけ存在する値を作る。
+- 書き込み専用の属性（write-only 属性）。リソースに値を渡すが、状態には記録されない。プロバイダーは、慣習として、名前を `_wo` で終わらせる。
 - `ephemeral = true` の入力変数と、子モジュールの出力値。
 
 一時的な値は、使える場所が限られている。書き込み専用の属性や、ほかの一時的なリソースの設定など、状態に残らない場所にだけ渡せる。
@@ -155,7 +155,7 @@ $ grep -c 'PRIVATE KEY' terraform.tfstate
 0
 ```
 
-`0` で、秘密鍵は状態ファイルに書かれていない。同じことを、一時的ではないリソース `tls_private_key` で行うと、秘密鍵が状態に残る。
+`0` で、秘密鍵は状態ファイルに書かれていない。同じことを、一時的ではないリソース `tls_private_key` で行うと、秘密鍵が状態に残る。ここでは、次の設定を `terraform init` と `terraform apply` で反映してから調べる。
 
 ```console
 $ cd ..
@@ -229,7 +229,7 @@ $ terraform plan
 
 `terraform_data` の `input` は値を状態に記録する属性なので、一時的な値を渡せない。
 
-書き込み専用の属性は、値が状態に残らないので、あとから値が変わったことを、Terraform が検出できない。値を更新したいときは、対になる `_wo_version` 属性（先の例では `private_key_pem_wo_version`）の数を上げる。Terraform はその数の変化を見て、更新が必要だと判断する。
+書き込み専用の属性は、値が状態に残らないので、あとから値が変わったことを、Terraform が検出できない。値を更新したいときは、対になる属性（慣習として `_wo_version` で終わる名前で、先の例では `private_key_pem_wo_version`）の数を上げる。Terraform はその数の変化を見て、更新が必要だと判断する。
 
 入力変数にも `ephemeral = true` を付けられる。値は状態にも計画にも書かれない。渡せる場所は一時的なリソースと同じ規則に従う。
 
@@ -246,7 +246,7 @@ variable "api_token" {
 
 | 守りたいこと | 使うもの |
 |---|---|
-| 画面やログに、値を出したくない | `sensitive = true` |
+| 画面に、値を出したくない | `sensitive = true` |
 | 状態ファイルを読まれたときも、値を守りたい | 状態の保存先の暗号化とアクセス制限 |
 | 値を、状態にも計画にも残したくない | `ephemeral` と、書き込み専用の属性 |
 | 値を、設定ファイルに書きたくない | 環境変数、または、シークレット管理の一時的なリソース |

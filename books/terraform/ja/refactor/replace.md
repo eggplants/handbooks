@@ -68,9 +68,9 @@ Plan: 2 to add, 1 to change, 2 to destroy.
 
 `terraform_data.b` は、指定していないのに、`must be replaced` になった。`a` が作り直されると、`id` が変わる（`known after apply`）。`triggers_replace` は、値が変わると、リソースの作り直しを要求する属性なので、`b` も作り直される。
 
-`terraform_data.d` は、作り直されない。`input` の値は変わるが、`input` は、値が変わっても、その場で更新できる属性である。ほかのリソースにも広がるのは、参照する属性が作り直しを要求する属性のときだけである。
+`terraform_data.d` は、作り直されない。`input` の値は変わるが、`input` は、値が変わっても、その場で更新できる属性である。参照を通して、ほかのリソースにも作り直しが広がるのは、参照する属性が作り直しを要求する属性のときだけである。属性を参照していなくても、`replace_triggered_by` を付けたリソースは、指定したリソースが作り直されると、作り直される（[「`lifecycle`: 作り直しと削除の振る舞いを変える」](../resources/lifecycle.md)）。
 
-`-replace` は、`plan` にも `apply` にも付けられる。複数のリソースを作り直すときは、`-replace` を、何度も書く。
+`-replace` は、`plan` にも `apply` にも付けられる。ただし、計画ファイルを渡す `apply` は、`-replace` を付けても無視する（エラーにも警告にもならない）。作り直しは、計画ファイルを作る `plan` に付ける。複数のリソースを作り直すときは、`-replace` を、何度も書く。
 
 ## インスタンスを指定する
 
@@ -86,9 +86,9 @@ Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
 
 `random_pet.c["y"]` は、そのまま残っている。指定した一つだけが作り直された。
 
-## アドレスを間違えてもエラーにならない
+## 存在しないアドレスは、エラーにならない
 
-存在しないアドレスを指定しても、Terraform はエラーも警告も出さない。ただ、作り直しの対象が無いまま、計画を立てる。
+書き方が正しいアドレスなら、該当するリソースが存在しなくても、Terraform はエラーも警告も出さない。ただ、作り直しの対象が無いまま、計画を立てる。
 
 ```console
 $ terraform plan -replace=random_pet.zzz -no-color | grep -E 'No changes|Plan:'
@@ -96,6 +96,8 @@ No changes. Your infrastructure matches the configuration.
 ```
 
 `No changes` のまま、終了コード 0 で終わる。自動化に組み込むときは、`plan` の出力で、意図した作り直しが計画に入っているかを確かめる。
+
+書き方そのものが誤っているアドレス（`zzz` のようにリソースの形をしていないもの）は、`Invalid force-replace address` というエラーになる。`count` や `for_each` のリソースを、キーなしで指定したときは、`Incompletely-matched force-replace resource instance` という警告が出る。
 
 ## ほかの計画の種類とは組み合わせられない
 
@@ -151,4 +153,4 @@ $ terraform plan -no-color | grep -E 'No changes|^Plan:'
 No changes. Your infrastructure matches the configuration.
 ```
 
-`taint` は、状態を、その場で書き換える。状態を共有していると、印を付けたあとに、別の人が `apply` を実行したときも、作り直しが実行される。`-replace` は、状態に何も書かず、その `plan` と `apply` だけで有効になる。作り直しをそのとき 1 回だけにしたいときは、`-replace` を使う。
+`taint` は、状態を、その場で書き換える。状態を共有していると、印を付けたあとに、別の人が `apply` を実行したときも、作り直しが実行される。`-replace` は、状態に印を残さず、その `plan` と `apply` だけで有効になる。作り直しをそのとき 1 回だけにしたいときは、`-replace` を使う。

@@ -4,7 +4,7 @@ Terraform を動かすと、作業ディレクトリに、設定ファイル以�
 
 ## 一覧
 
-自分で書くファイルは次の四種類である。
+自分で書くファイルの主なものは、次の四種類である。本書で扱わない `*.tfquery.hcl` や `*.tfmigrate.hcl` もある。
 
 | ファイル | 中身 | バージョン管理 |
 |---|---|---|
@@ -25,7 +25,7 @@ Terraform が作るファイルは、次のとおりである。バージョン�
 | `terraform.tfstate.backup` | `apply` | 一つ前の状態 |
 | `terraform.tfstate.UNIX時刻.backup` | `state` のコマンド | 書き換える前の状態 |
 | `terraform.tfstate.d/` | `workspace new` | ワークスペースごとの状態 |
-| `.terraform.tfstate.lock.info` | 状態のロック | ロックの情報。操作が終われば消える |
+| `.terraform.tfstate.lock.info` | 状態のロック | ロックの情報。操作が終われば消える（強制終了されると残る） |
 | 計画ファイル | `plan -out` | 保存した計画。名前は `-out` に渡したもの |
 
 状態ファイルと計画ファイルには、機密情報が平文で入りうる（[「機密情報の扱い」](../secrets/README.md)）。`.terraform/` にも、`-backend-config` で渡した値が入る。

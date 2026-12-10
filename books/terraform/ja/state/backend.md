@@ -9,16 +9,16 @@
 | 種類 | 状態の置き場所 | ロック |
 |---|---|---|
 | `local` | ローカルのファイル | ある（ファイルのロック） |
-| `s3` | Amazon S3 | ある |
+| `s3` | Amazon S3 | `use_lockfile = true` のとき（`dynamodb_table` でも可だが、非推奨） |
 | `gcs` | Google Cloud Storage | ある |
 | `azurerm` | Azure Blob Storage | ある |
 | `pg` | PostgreSQL | ある |
-| `http` | HTTP のサーバー（REST） | サーバーが対応していれば |
+| `http` | HTTP のサーバー（REST） | `lock_address` と `unlock_address` を設定したとき |
 | `kubernetes` | Kubernetes の Secret | ある |
 | `consul` | Consul の KV ストア | ある |
-| `cloud`、`remote` | HCP Terraform、Terraform Enterprise | ある |
+| `remote` | HCP Terraform、Terraform Enterprise | ある |
 
-`s3`、`gcs`、`azurerm` のように、クラウド事業者のストレージを使うものが、チームでは多く使われる。ほかに、`cos`、`oss`、`oci`、`inmem` がある。`inmem` は、テスト用で、プロセスの中だけに状態を持つ。例には手元で動かせる `local` と `pg` を使う。
+`s3`、`gcs`、`azurerm` のように、クラウド事業者のストレージを使うものが、チームでは多く使われる。ほかに、`cos`、`oss`、`oci`、`inmem` がある。`inmem` は、テスト用で、プロセスの中だけに状態を持つ。HCP Terraform と Terraform Enterprise には、`backend` ブロックのかわりに、`terraform` ブロックの中の `cloud` ブロックでも接続できる（`backend "cloud"` とは書けない）。例には手元で動かせる `local` と `pg` を使う。
 
 ## `local`: ファイルの場所を変える
 

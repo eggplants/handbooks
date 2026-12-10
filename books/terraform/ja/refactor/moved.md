@@ -230,7 +230,7 @@ Plan: 0 to add, 0 to change, 0 to destroy.
 
 ## リソースの種類を変える
 
-プロバイダーが対応していれば、`moved` で、リソースの種類を変えることもできる。`null` プロバイダーの `null_resource` は `terraform_data` に置き換えられた。`terraform_data` は、`null_resource` からの移行に対応している。
+プロバイダーが対応していれば、`moved` で、リソースの種類を変えることもできる。`null` プロバイダーの `null_resource` は、`terraform_data` で代えられる。`terraform_data` は、`null_resource` からの移行に対応している。
 
 ```console
 $ cd ..

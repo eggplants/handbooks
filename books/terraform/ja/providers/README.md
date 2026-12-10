@@ -4,7 +4,7 @@ Terraform の本体はクラウドや SaaS のことを何も知らない。リ�
 
 ![init はレジストリからプロバイダーを取得して .terraform/providers/ に置き、ロックファイルに記録する。plan や apply では、本体がそのプロバイダーを子のプロセスとして起動して依頼し、プロバイダーがサービスの API を呼び出す](../images/provider-install.svg)
 
-プロバイダーは Terraform 本体とは別の実行ファイルである。本体はプロバイダーを子のプロセスとして起動し、通信を介して依頼を送る。プロバイダーが提供するのは、リソース、データソース、関数、一時的なリソース、アクションである。リソースの種類の名前はプロバイダーの名前で始まる。`random_pet` は `random` プロバイダー、`local_file` は `local` プロバイダーのリソースである。
+プロバイダーは Terraform 本体とは別の実行ファイルである。本体はプロバイダーを子のプロセスとして起動し、通信を介して依頼を送る。プロバイダーが提供するのは、リソース、データソース、関数、一時的なリソース、アクションなどである。リソースの種類の名前はプロバイダーの名前で始まる。`random_pet` は `random` プロバイダー、`local_file` は `local` プロバイダーのリソースである。
 
 ## プロバイダーを導入する
 
@@ -59,7 +59,7 @@ total 18M
 
 `terraform-provider-random_v3.9.1_x5` が、プロバイダーの実行ファイルである。`terraform apply` のときに、本体がこのファイルを起動する。
 
-使っているプロバイダーのバージョンは、`terraform version` と、`terraform providers` で確かめられる。
+使っているプロバイダーのバージョンは `terraform version` で、設定が必要とするプロバイダーは `terraform providers` で確かめられる。
 
 ```console
 $ terraform version

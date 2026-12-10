@@ -76,14 +76,14 @@ $ terraform plan -var name=Terra | grep greeting
 | `description` | 変数の説明。質問や、ドキュメントに使われる |
 | `validation` | 値が満たすべき条件（[「`validation` / `sensitive` / `nullable`: 入力の条件を決める」](validation.md)） |
 | `sensitive` | `true` にすると、計画や出力で値を伏せる |
-| `nullable` | `false` にすると、`null` を渡せなくする |
+| `nullable` | `false` にすると、`null` が渡されたときに `default` を使う（`default` がなければエラーになる） |
 | `ephemeral` | `true` にすると、値を状態ファイルや計画に記録しない（[「機密情報の扱い」](../secrets/README.md)） |
 | `deprecated` | 非推奨にして、値が渡されたときに警告を出す |
 | `const` | `true` にすると、設定を読み込む段階で使える変数になる |
 
 `type` を省くと、どんな型の値でも受け付ける。入力のミスを早く見つけられるように、`type` は書いておく。型の書き方は[「型制約とバージョン制約」](../expr/constraints.md)で扱う。
 
-`-var` で渡す値は、`type` が `string` のときは、書いたとおりの文字列として扱われる。`list`、`map`、`object` のような複合型のときは、HCL の式として読まれる。
+`-var` で渡す値は、`type` が `string`、`number`、`bool` のとき、または `type` を省いたときは、書いたとおりのリテラルとして扱われる（`type` を省いた変数には、文字列が渡る）。`list`、`map`、`object` のような複合型や `any` のときは、HCL の式として読まれる。
 
 ```console
 $ terraform plan -var 'name=["a"]' | grep greeting
@@ -139,4 +139,4 @@ state, without changing any real infrastructure.
 
 ## 変数の名前の規則
 
-変数の名前には、リソースと同じ識別子の規則が使える。ただし、`source` や `count` など、`module` ブロックの引数と同じ名前は、使えない（[「ブロックと引数の書き方」](../config/syntax.md)）。
+変数の名前には、リソースと同じ識別子の規則が使える。ただし、`source` や `count` など、`module` ブロックで特別な意味を持つ名前は、使えない（[「ブロックと引数の書き方」](../config/syntax.md)）。

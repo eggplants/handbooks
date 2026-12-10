@@ -91,7 +91,7 @@ Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
 2 秒
 ```
 
-二つとも 2 秒で終わり、全体でも 2 秒ほどで済んだ。順番に作っていれば 4 秒かかる。`-parallelism=1` を付けると、同時に実行する数が 1 になり、順番に作る。
+二つとも 2 秒で終わり、全体でも 2 秒ほどで済んだ。順番に作っていれば 4 秒かかる。`-parallelism=1` を付けると、同時に実行する数が 1 になり、順番に作る。先に `terraform destroy -auto-approve` で作ったものを消してから、もう一度反映する。
 
 ```console
 $ SECONDS=0; terraform apply -auto-approve -parallelism=1 | grep complete; echo "${SECONDS} 秒"

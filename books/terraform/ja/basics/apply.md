@@ -1,6 +1,6 @@
 # `terraform apply`: 計画を反映する
 
-`terraform apply` は、計画を立て、承認を得て、実際に反映し、結果を状態ファイルに書く。実際にものを作り、変え、消すのは、`apply` と `destroy` だけである。
+`terraform apply` は、計画を立て、承認を得て、実際に反映し、結果を状態ファイルに書く。実際にものを作り、変え、消すのは、`apply` と `destroy` である。あとの章で扱う `terraform test` も、既定では実物を作って消す。
 
 ## 反映する
 
@@ -218,7 +218,7 @@ Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
 
 ## 途中で失敗したとき
 
-`apply` は、全体を一括で取り消せる単位としては扱わない。リソースごとに順に反映するので、途中で失敗しても、そこまでに作ったものは取り消されずに残る。失敗の様子を見るために、書き込めないディレクトリにファイルを作らせてみる。
+`apply` は、全体を一括で取り消せる単位としては扱わない。リソースごとに、依存の順に反映する（依存のないものは同時に反映する）ので、途中で失敗しても、そこまでに作ったものは取り消されずに残る。失敗の様子を見るために、`broken` ディレクトリを作って `terraform init` を済ませ、その中の書き込めない `locked` ディレクトリにファイルを作らせてみる。
 
 ```console
 $ cd ..
@@ -307,7 +307,7 @@ $ terraform state list
 random_pet.name
 ```
 
-`terraform state list` は、状態ファイルに記録されているリソースの一覧を表示する。失敗した `local_file.greeting` は載っていない。原因を取り除いて、もう一度 `apply` を実行すると、残りの作業だけが行われる。
+`terraform state list` は、状態ファイルに記録されているリソースの一覧を表示する。失敗した `local_file.greeting` は載っていない。原因を取り除いて、もう一度 `apply` を実行すると、残りの作業だけが行われる。ただし、これは、ものを作れなかった失敗の場合である。作ったあとで失敗したもの（プロビジョナーの失敗など）は、`tainted` として状態に残り、次の `apply` は、それを削除して作り直す。
 
 ```console
 $ chmod 755 locked
@@ -357,7 +357,7 @@ Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 | `-destroy` | 管理しているものをすべて削除する（`terraform destroy` と同じ） |
 | `-refresh-only` | 状態の記録だけを実物に合わせる。実物は変えない |
 | `-backup=PATH` | 反映の前の状態ファイルの控えを置く場所 |
-| `-input=false` | 質問を出さない |
-| `-compact-warnings` | 警告を要約だけで表示する |
-| `-lock=false`、`-lock-timeout=DURATION` | 状態のロックを取らない、または取れるまで待つ |
+| `-input=false` | 変数の値などの入力を求めない。承認の質問は残るので、省くには `-auto-approve` か保存した計画を使う |
+| `-compact-warnings` | エラーがないときの警告を、要約だけで表示する |
+| `-lock=false`、`-lock-timeout=DURATION` | 状態のロックを取らない、または取れるまで、指定した時間を上限に待つ |
 | `-parallelism=N` | 同時に反映する数。既定は 10 |

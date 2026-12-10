@@ -37,12 +37,12 @@ $ terraform plan
 │
 │ Error message: resource temporarily unavailable
 │ Lock Info:
-│   ID:        b8fbbd3a-bdb8-df18-699f-7af0665d3b84
+│   ID:        f466a29c-beae-128a-a73f-cd660f161279
 │   Path:      terraform.tfstate
 │   Operation: OperationTypeApply
 │   Who:       alice@tfbook
 │   Version:   1.17.3
-│   Created:   2026-12-09 21:47:42.468572094 +0000 UTC
+│   Created:   2026-12-10 01:13:22.430340394 +0000 UTC
 │   Info:
 │
 │
@@ -58,11 +58,12 @@ $ terraform plan
 | 項目 | 意味 |
 |---|---|
 | `ID` | ロックの ID。`force-unlock` で使う |
-| `Path` | ロックしている状態 |
+| `Path` | ロックしている状態（バックエンドによっては空） |
 | `Operation` | 実行中の操作 |
 | `Who` | 実行している人とホスト |
 | `Version` | 実行している Terraform のバージョン |
 | `Created` | ロックを取った時刻 |
+| `Info` | 補足の情報（この例では空） |
 
 `-lock-timeout` を付けると、ロックが開くのを、指定した時間だけ待つ。待っても開かなければ、同じエラーになる。
 
@@ -74,12 +75,12 @@ Acquiring state lock. This may take a few moments...
 │
 │ Error message: resource temporarily unavailable
 │ Lock Info:
-│   ID:        b8fbbd3a-bdb8-df18-699f-7af0665d3b84
+│   ID:        f466a29c-beae-128a-a73f-cd660f161279
 │   Path:      terraform.tfstate
 │   Operation: OperationTypeApply
 │   Who:       alice@tfbook
 │   Version:   1.17.3
-│   Created:   2026-12-09 21:47:42.468572094 +0000 UTC
+│   Created:   2026-12-10 01:13:22.430340394 +0000 UTC
 │   Info:
 │
 │
@@ -96,7 +97,7 @@ Acquiring state lock. This may take a few moments...
 
 ロックは、実行が終わるときに解放される。しかし、`terraform` のプロセスが強制終了されたり、ネットワークが切れたりすると、ロックが解放されないまま残ることがある。残ったロックのせいで、次の実行が永久に始められない。このロックは `terraform force-unlock` で、強制的に解放する。
 
-この状況を、手元で再現するために、ロックを、プロセスの外に持つバックエンドが要る。`http` バックエンドは状態の読み書きと、ロックの取得と解放を、HTTP のサーバーに任せる。ここでは、試験のために、このバックエンドの約束を満たす、小さなサーバーを書く。
+この状況を、手元で再現するために、ロックを、プロセスの外に持つバックエンドが要る。`local` バックエンドのロックは、OS が持つので、プロセスが強制終了されれば解放される。`http` バックエンドは状態の読み書きと、ロックの取得と解放を、HTTP のサーバーに任せる。ここでは、試験のために、状態の読み書きとロックだけを実装した、小さなサーバーを書く。`http` バックエンドがロックを使うのは、`lock_address` と `unlock_address` を書いたときだけである。
 
 ```python
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -122,7 +123,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(404)
 
     def do_POST(self):  # 状態を保存する
-        states[self.path] = self.body()
+        states[self.path.split("?")[0]] = self.body()
         self.reply(200)
 
     def do_LOCK(self):  # ロックを取る。取れなければ、持ち主の情報を返す
@@ -141,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
 HTTPServer(("127.0.0.1", 28081), Handler).serve_forever()
 ```
 
-このサーバーはメモリの中に、状態とロックを持つ。`LOCK` が、すでにロックされた場所に来たら、状態コード 423 と、ロックの持ち主の情報を返す。`terraform` は、この情報を、`Lock Info` として表示する。
+このサーバーはメモリの中に、状態とロックを持つ。`LOCK` が、すでにロックされた場所に来たら、状態コード 423 と、ロックの持ち主の情報を返す。`terraform` は、この情報を、`Lock Info` として表示する。ロックを持つ実行は、状態を送るときに、パスの後ろに `?ID=` とロックの ID を付けるので、`do_POST` は、その部分を落としてから、状態を保存する。
 
 ```console
 $ mkdir ../lock-http
@@ -179,14 +180,14 @@ $ terraform plan -no-color
 Error: Error acquiring the state lock
 
 Error message: HTTP remote state already locked:
-ID=0a0e335c-22d7-cfc8-9eb5-abe90666e9b6
+ID=8638e648-36b8-1798-04b3-da531c859f88
 Lock Info:
-  ID:        0a0e335c-22d7-cfc8-9eb5-abe90666e9b6
+  ID:        8638e648-36b8-1798-04b3-da531c859f88
   Path:
   Operation: OperationTypeApply
   Who:       alice@tfbook
   Version:   1.17.3
-  Created:   2026-12-09 21:48:05.075883874 +0000 UTC
+  Created:   2026-12-10 01:13:45.124762123 +0000 UTC
   Info:
 
 
@@ -196,10 +197,10 @@ again. For most commands, you can disable locking with the "-lock=false"
 flag, but this is not recommended.
 ```
 
-エラーに表示されている ID を使って、ロックを強制的に解放する。`force-unlock` は、確認を求める。
+エラーに表示されている ID を使って、ロックを強制的に解放する。`force-unlock` は、確認を求める（`-force` を付けると、確認を省く）。
 
 ```console
-$ terraform force-unlock 0a0e335c-22d7-cfc8-9eb5-abe90666e9b6
+$ terraform force-unlock 8638e648-36b8-1798-04b3-da531c859f88
 Do you really want to force-unlock?
   Terraform will remove the lock on the remote state.
   This will allow local Terraform commands to modify this state, even though it

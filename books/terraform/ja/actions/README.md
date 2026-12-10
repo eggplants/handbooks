@@ -104,7 +104,7 @@ hello from an action
 
 
 Action complete: action.local_command.hello (triggered by terraform_data.app)
-terraform_data.app: Creation complete after 0s [id=506afddb-900f-7562-0bd6-7dad15c28d50]
+terraform_data.app: Creation complete after 0s [id=23a1cf45-2185-f0f5-bc25-4c7bea685228]
 
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed. Actions: 1 invoked.
 ```
@@ -129,7 +129,7 @@ hello from an action
 
 
 Action complete: action.local_command.hello (triggered by terraform_data.app)
-terraform_data.app: Modifications complete after 0s [id=506afddb-900f-7562-0bd6-7dad15c28d50]
+terraform_data.app: Modifications complete after 0s [id=23a1cf45-2185-f0f5-bc25-4c7bea685228]
 
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed. Actions: 1 invoked.
 ```
@@ -162,7 +162,7 @@ Only one action can be invoked at a time.
 
 ### 条件を付ける
 
-`condition` が `false` なら、アクションは呼ばれない。変数 `notify` で、呼ぶかどうかを切り替える。
+`condition` が `false` なら、アクションは呼ばれない。変数 `notify` で、呼ぶかどうかを切り替える。`condition` は、`before_destroy` や `after_destroy` を含む `action_trigger` には書けない（`Condition on destroy action` というエラーになる）。
 
 ```console
 $ cd ..
@@ -221,7 +221,7 @@ hello
 
 
 Action complete: action.local_command.hello (triggered by terraform_data.app)
-terraform_data.app: Creation complete after 0s [id=5d2f0775-ae4b-0c51-abfc-d43fc116fd10]
+terraform_data.app: Creation complete after 0s [id=bfc6d9cf-aeb8-f9bb-8f7c-27a6a7359106]
 
 Apply complete! Resources: 1 added, 0 changed, 1 destroyed. Actions: 1 invoked.
 ```
@@ -288,7 +288,7 @@ No changes. Your infrastructure matches the configuration.
 
 `halt` では、反映が失敗として終わる（終了コード 1）。しかし、リソースは状態に残った。次の計画に、変更はない。失敗したアクションは自動ではやり直されない。
 
-`on_failure = continue` は、失敗を警告に変えて、反映を続ける。
+`on_failure = continue` は、失敗を警告に変えて、反映を続ける。前の例で作ったリソースを `terraform destroy` で消してから、設定を次のように書き換えて、新しく作る。
 
 ```hcl
 terraform {
@@ -320,16 +320,16 @@ resource "terraform_data" "app" {
 ```
 
 ```console
-$ terraform apply -auto-approve -no-color | grep -E '^Warning|Apply complete'
+$ terraform apply -auto-approve -no-color > apply.log 2>&1; echo $?
+0
+$ grep -E '^Warning|Apply complete' apply.log
 Warning: Command Execution Failed
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed. Actions: 1 invoked, 1 failed.
-$ terraform apply -auto-approve -no-color > /dev/null 2>&1; echo $?
-0
 ```
 
-警告が出て、`Actions: 1 invoked, 1 failed.` と数えられる。終了コードは 0 である。
+終了コードは 0 で、警告が出て、`Actions: 1 invoked, 1 failed.` と数えられる。
 
-`on_failure = taint` は、作成したばかりのリソースに、「壊れている」という印を付ける。次の計画で、リソースが作り直しの対象になり、アクションも、もう一度呼ばれる。
+`on_failure = taint` は、作成したばかりのリソースに、「壊れている」という印を付ける。次の計画で、リソースが作り直しの対象になり、アクションも、もう一度呼ばれる。ここでも、先に `terraform destroy` でリソースを消してから、設定を書き換えて、新しく作る。
 
 ```hcl
 terraform {
@@ -373,6 +373,8 @@ Plan: 1 to add, 0 to change, 1 to destroy. Actions: 1 to invoke.
 | `halt`（既定） | 失敗で終わる | 状態に残る | 変更なし |
 | `continue` | 警告を出して続ける | 状態に残る | 変更なし |
 | `taint` | 失敗で終わる | 印が付く | 作り直す |
+
+表は、作成のときの動きである。削除のとき（`before_destroy`、`after_destroy`）に呼ばれたアクションが失敗した場合は、`halt` でも、反映は止まらない。失敗は警告になり、`terraform destroy` は続いて、終了コード 0 で終わる。
 
 ## プロビジョナー
 
@@ -467,7 +469,7 @@ $ terraform plan -no-color | grep -E 'tainted|Plan:'
 Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
-リソースは状態に残るが、`tainted` の印が付いて、次の計画で、作り直しの対象になる。
+リソースは状態に残るが、`tainted` の印が付いて、次の計画で、作り直しの対象になる。プロビジョナーにも `on_failure` があり、`continue` にすると、失敗を無視して続ける（既定は `fail`）。削除時のプロビジョナーが失敗したときは、`terraform destroy` が失敗で終わり、リソースは状態に残るが、印は付かない。
 
 ## どちらを使うか
 
@@ -476,6 +478,6 @@ Plan: 1 to add, 0 to change, 1 to destroy.
 | 書く場所 | `action` ブロックと、リソースの `action_trigger` | リソースの中の `provisioner` ブロック |
 | 呼ばれる時点 | 作成、更新、削除の前後。`-invoke` で、単独でも呼べる | 作成時と削除時 |
 | 計画への表示 | `Actions: 1 to invoke` と出る | 出ない |
-| 失敗したとき | `on_failure` で選べる | リソースに印が付く |
+| 失敗したとき | `on_failure` で、`halt`、`continue`、`taint` から選べる | 作成時は、リソースに印が付く。`on_failure = continue` で、失敗を無視することもできる |
 
 どちらの結果も状態には残らない。コマンドの結果を、Terraform が管理したいときは、そのコマンドに当たるリソースを、プロバイダーが持っていないかを、先に調べる。プロビジョナーの結果を Terraform が確かめられないことは、上で見たとおりである。

@@ -88,8 +88,9 @@ $ terraform show -json tfplan | jq -c '.resource_changes[] | {address, actions: 
 | `["delete", "create"]` | 削除してから作る（作り直し） |
 | `["create", "delete"]` | 作ってから削除する（`create_before_destroy` の作り直し） |
 | `["forget"]` | 状態から外す（`removed` ブロックの `destroy = false`） |
+| `["read"]` | データソースを読む（読み取りが `apply` まで延びるとき） |
 
-`action_reason` は、削除や作り直しの理由である。上の出力に出てきたのは、設定から消えたための `delete_because_no_resource_config` と、値を変えられないための `replace_because_cannot_update` である。`-replace` で指定したときは `replace_by_request`、印が付いていたときは `replace_because_tainted` になる。
+`action_reason` は、そのアクションになった理由である。削除や作り直しの理由が多いが、データソースの読み取りが `apply` まで延びるときにも、`read_because_config_unknown` のような値が付く。上の出力に出てきたのは、設定から消えたための `delete_because_no_resource_config` と、値を変えられないための `replace_because_cannot_update` である。`-replace` で指定したときは `replace_by_request`、印が付いていたときは `replace_because_tainted` になる。
 
 削除を含む変更は `actions` に `"delete"` を含むものである。作り直しも含まれる。
 
@@ -109,8 +110,9 @@ random_pet.replace_me
 set -eu
 
 plan=$1
-found=$(terraform show -json "$plan" | jq -r '
-  .resource_changes[]
+json=$(terraform show -json "$plan")
+found=$(printf '%s' "$json" | jq -r '
+  (.resource_changes // [])[]
   | select(.change.actions | index("delete"))
   | "  \(.address)  (\(.action_reason // "-"))"')
 
@@ -121,7 +123,7 @@ if [ -n "$found" ] && [ "${ALLOW_DESTROY:-no}" != "yes" ]; then
 fi
 ```
 
-`jq` の `// "-"` は、値が `null` のときの代わりの値である。
+`jq` の `// "-"` と `// []` は、値が `null` のときの代わりの値である。`resource_changes` は、リソースが一つもない計画の JSON には出ないので、`// []` で空の配列にしている。`terraform show` の結果は、パイプではなく、別の代入で受ける。パイプでつなぐと、`terraform show` が失敗しても、`sh` は、最後の `jq` の終了コードしか見ないので、壊れた計画ファイルを、検査が通してしまう。
 
 先ほどの計画を検査する。
 
@@ -149,7 +151,7 @@ $ ALLOW_DESTROY=yes sh check-plan.sh tfplan; echo "終了コード: $?"
 | `.address` | リソースのアドレス |
 | `.type` | リソースの種類 |
 | `.change.actions` | 計画される操作 |
-| `.action_reason` | 削除や作り直しの理由 |
+| `.action_reason` | そのアクションになった理由（ないときもある） |
 
 リソースの種類で絞るときは、`.type` を使う。たとえば、`random_pet` への変更が何件あるかを数える。
 
@@ -207,9 +209,10 @@ resource "terraform_data" "update_me" {
 
 ```console
 $ terraform plan -out=tfplan -no-color > /dev/null
-$ sh check-plan.sh tfplan && terraform apply -no-color tfplan | tail -1; echo "終了コード: $?"
-Apply complete! Resources: 1 added, 1 changed, 0 destroyed.
+$ sh check-plan.sh tfplan && terraform apply -no-color tfplan > apply.log; echo "終了コード: $?"
 終了コード: 0
+$ tail -1 apply.log
+Apply complete! Resources: 1 added, 1 changed, 0 destroyed.
 ```
 
 `new` を作り、`update_me` を更新するだけの計画なので、検査を通って、反映された。

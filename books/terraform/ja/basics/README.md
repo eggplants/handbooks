@@ -4,7 +4,7 @@ Terraform の作業は設定ファイルを書き、`terraform init`、`terrafor
 
 ![書く、init、plan、apply の順に進み、直したくなったら書く段階に戻る。要らなくなったら destroy で片づける](../images/workflow.svg)
 
-`terraform init` は作業ディレクトリごとに最初に一度だけ実行する準備で、`plan` と `apply` が日々の作業の中心になる。`plan` は何も変えずに計画を見せるだけなので、何度実行しても安全である。実際に変えるのは `apply` と `destroy` の二つだけである。
+`terraform init` は作業ディレクトリごとに最初に実行する準備で、モジュール、プロバイダー、バックエンドの設定を変えたら、もう一度実行する。日々の作業の中心は `plan` と `apply` である。`plan` は何も変えずに計画を見せるだけなので、何度実行しても安全である。インフラを実際に変えるのは `apply` と `destroy` で、あとの章で扱う `terraform test` も、既定では実物を作って消す。
 
 ## 作業ディレクトリ
 
@@ -22,6 +22,6 @@ Terraform はコマンドを実行したディレクトリ（作業ディレク�
 
 ## この章の例
 
-この章は乱数で二語の名前を作る `random_pet` と、その名前を書いた文章をファイルに書き出す `local_file` を使う。どちらも `hashicorp` が配布しているプロバイダーで、手元のファイルしか触らない。クラウドのアカウントは要らず、失って困るものも作らない。
+この章は乱数で二語の名前を作る `random_pet` と、その名前を書いた文章をファイルに書き出す `local_file` を使う（`terraform init` のページには、時刻を記録する `time_static` も出てくる）。どちらも `hashicorp` が配布しているプロバイダーで、手元のファイルしか触らない。クラウドのアカウントは要らず、失って困るものも作らない。
 
 次のページから、準備の `terraform init`、書いた設定の点検にあたる `terraform fmt` と `terraform validate`、計画を見る `terraform plan`、反映する `terraform apply`、片づける `terraform destroy` の順に進む。

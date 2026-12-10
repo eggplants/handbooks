@@ -93,7 +93,7 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 - `# local_file.greeting will be created` は、リソースのアドレスと、何が起きるかを一行で言う。計画の中では、まずこの行だけを拾って読めば全体がつかめる。
 - `+ resource "local_file" "greeting" {` 以下は、そのリソースが持つ属性の一覧である。行頭の `+` は新しく設定される属性であることを示す。
 - `(known after apply)` は、実際に作ってみないと決まらない値である。`random_pet` の名前を参照している `content` も、名前が決まるまで値が決まらない。
-- 最後の `Plan: 3 to add, 0 to change, 0 to destroy.` が操作の数の合計である。
+- 最後の `Plan: 3 to add, 0 to change, 0 to destroy.` は、作る操作、更新する操作、削除する操作の数である。
 
 計画の末尾の `Note: You didn't use the -out option` は、この計画を保存していないので、あとで `terraform apply` を実行すると、その時点の状態で計画を立て直すことを知らせている。計画を保存して、その内容のとおりに反映する方法は、[「`-out`: 計画を保存して反映する」](../run/plan-file.md)で扱う。
 
@@ -163,11 +163,11 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 計画には、操作の種類が二つ出る。
 
 - `~`（update in-place）: 既存のものを、その場で更新する。`terraform_data.note` の `input` が `"v1" -> "v2"` に変わる。`->` の左が今の値、右が変更後の値である。
-- `-/+`（replace）: 既存のものを削除して、作り直す。`local_file.greeting` の `content` を変えたので、ファイルを作り直す計画になっている。`# forces replacement` が付いた属性が作り直しの原因である。プロバイダーは属性ごとに、変えたときにその場で更新できるか、作り直しが要るかを決めている。
+- `-/+`（replace）: 既存のものを削除して、作り直す。`local_file.greeting` の `content` を変えたので、ファイルを作り直す計画になっている。`# forces replacement` が付いた属性が作り直しの原因である。プロバイダーは属性ごとに、変えたときにその場で更新できるか、作り直しが要るかを決めている。最後の `Plan: 1 to add, 1 to change, 1 to destroy.` では、作り直しが、作る操作と削除する操作の両方に数えられている。
 
 作り直しは、更新よりも影響が大きい。計画に `-/+` や `-` が出たら、実行の前に、何が消え、何が作り直されるのかを必ず確かめる。
 
-計画に出る記号は次のとおりである。
+計画に出る主な記号は次のとおりである。
 
 | 記号 | 意味 |
 |---|---|
@@ -180,7 +180,7 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 
 ## 終了コードで違いを知る
 
-`-detailed-exitcode` を付けると、変更があるかどうかが終了コードに出る。CI で、「計画に差があるか」を判定するときに使う（[「`jq` で計画を検査して CI で止める」](../recipes/plan-guard.md)）。
+`-detailed-exitcode` を付けると、変更があるかどうかが終了コードに出る。CI で、「計画に差があるか」を判定するときに使う。差の中身まで調べて止めたいときは、`-json` と `jq` を使う（[「`jq` で計画を検査して CI で止める」](../recipes/plan-guard.md)）。
 
 | 終了コード | 意味 |
 |---|---|
@@ -217,7 +217,7 @@ $ terraform plan -detailed-exitcode -var-file=missing.tfvars > /dev/null 2>&1; e
 
 ## 外で変わったものを見る
 
-状態ファイルは、前回の `apply` が作ったものを記録している。そのため、`terraform` を介さずに、誰かが実物を変えたり消したりすることがある。`plan` は、計画を立てる前に、状態ファイルの記録を実物に合わせて更新する（リフレッシュ）。作ったファイルを、`terraform` の外で消してみる。
+状態ファイルは、前回の `apply` の時点の記録である。一方で、`terraform` を介さずに、誰かが実物を変えたり消したりすることがある。`plan` は、計画を立てる前に、実物を調べて、状態の記録を実物に合わせる（リフレッシュ）。この更新はメモリの上だけで行われ、状態ファイルは書き換わらない。作ったファイルを、`terraform` の外で消してみる。
 
 ```console
 $ rm greeting.txt
@@ -257,7 +257,7 @@ Note: You didn't use the -out option to save this plan, so Terraform can't
 guarantee to take exactly these actions if you run "terraform apply" now.
 ```
 
-計画は `local_file.greeting` を作り直すと言っている。一方で、「ファイルが外で消された」という説明は出てこない。通常の計画は外で起きた変化のうち、設定のほかの場所から参照されている属性の変化だけを、「Objects have changed outside of Terraform」に載せる。この例では、`local_file.greeting` の属性を参照する式がどこにもない。別のリソースが `local_file.greeting.content_md5` を参照していれば、その属性の変化は報告される。
+計画は `local_file.greeting` を作る（`+ create`）と言っている。一方で、「ファイルが外で消された」という説明は出てこない。通常の計画は外で起きた変化のうち、計画で変わるリソースや出力が参照している属性の変化だけを、「Objects have changed outside of Terraform」に載せる。この例では、`local_file.greeting` の属性を参照する式がどこにもない。別のリソースが `local_file.greeting.content_md5` を参照していて、その変化で更新される計画になれば、その属性の変化は報告される。
 
 外で変わったものを、すべて確かめるには、`-refresh-only` を付ける。
 
@@ -305,7 +305,7 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 
 ## 主なオプション
 
-計画を作るオプションは `terraform apply` と `terraform destroy` でも同じように使える。
+この表のオプションの多くは、`terraform apply` と `terraform destroy` でも使える。`-out`、`-detailed-exitcode`、`-generate-config-out` は `plan` だけのオプションで、`destroy` は、さらに `-destroy`、`-refresh-only`、`-replace` も受け付けない。
 
 | オプション | 働き |
 |---|---|
@@ -316,11 +316,11 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 | `-refresh=false` | 計画の前のリフレッシュを飛ばす。速くなるが、古い記録に基づく計画になりうる |
 | `-minimal-refresh` | 最初の計画で変わっていなかったものは、リフレッシュを飛ばす |
 | `-replace=ADDRESS` | 指定したリソースを作り直す計画にする（[「`-replace`: 作り直す」](../refactor/replace.md)） |
-| `-target=ADDRESS` | 指定したリソースと、それが依存するものだけを対象にする。例外的な場面のための機能である |
+| `-target=ADDRESS` | 指定したリソースと、それが依存するものだけを対象にする（`destroy` では、指定したリソースと、それに依存するものが対象になる）。例外的な場面のための機能である |
 | `-detailed-exitcode` | 終了コードで、差の有無を知らせる |
-| `-lock=false`、`-lock-timeout=DURATION` | 状態のロックを取らない、または取れるまで待つ（[「ロックと `terraform force-unlock`」](../state/locking.md)） |
+| `-lock=false`、`-lock-timeout=DURATION` | 状態のロックを取らない、または取れるまで、指定した時間を上限に待つ（[「ロックと `terraform force-unlock`」](../state/locking.md)） |
 | `-parallelism=N` | 同時に実行する操作の数。既定は 10 |
-| `-input=false` | 質問を出さない |
+| `-input=false` | 変数の値などの入力を求めない。`apply` と `destroy` の承認の質問は残る |
 | `-compact-warnings` | エラーがないときの警告を、要約だけで表示する |
 | `-no-color` | 色を付けない |
 | `-generate-config-out=PATH` | `import` ブロックのリソースについて、設定を生成する（実験的） |

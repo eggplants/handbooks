@@ -138,9 +138,9 @@ $ terraform validate
 
 ## 名前の付け方
 
-リソースや変数に付ける名前（識別子）には、英字、数字、アンダースコア（`_`）、ハイフン（`-`）が使え、数字から始めることはできない。大文字と小文字は区別される。慣習としてはアンダースコアで区切った小文字にする。
+リソースや変数に付ける名前（識別子）には、文字（英字のほか、日本語などの文字も使える）、数字、アンダースコア（`_`）、ハイフン（`-`）が使え、数字とハイフンから始めることはできない。大文字と小文字は区別される。慣習としてはアンダースコアで区切った小文字にする。
 
-`source`、`version`、`count`、`for_each`、`depends_on`、`providers`、`ignore_nested_deprecations`、`lifecycle`、`locals`、`provider` は、`module` ブロックの中で特別な意味を持つ。モジュールの入力変数にこの名前を付けると、呼び出す側が値を渡せなくなるので、変数の名前には使えない。
+`source`、`version`、`count`、`for_each`、`depends_on`、`providers`、`ignore_nested_deprecations`、`lifecycle`、`locals`、`provider`、`_` は、`module` ブロックの中で特別な意味を持つ。モジュールの入力変数にこの名前を付けると、呼び出す側が値を渡せなくなるので、変数の名前には使えない。
 
 ```hcl
 variable "count" {}
@@ -172,7 +172,7 @@ $ terraform validate
 | `module.network.id` | モジュール `network` の出力値 |
 | `each.key`、`each.value` | `for_each` の、いま処理している要素 |
 | `count.index` | `count` の、いま処理している番号 |
-| `self` | プロビジョナーと `postcondition` の中での、そのリソース自身 |
+| `self` | プロビジョナー、`postcondition`、`action_trigger` の `condition`（`before_create` を除く）の中での、そのリソース自身 |
 | `path.module`、`path.root`、`path.cwd` | モジュール、ルートモジュール、作業ディレクトリのパス |
 | `terraform.workspace` | 選んでいるワークスペースの名前 |
 
@@ -244,4 +244,4 @@ Note: You didn't use the -out option to save this plan, so Terraform can't
 guarantee to take exactly these actions if you run "terraform apply" now.
 ```
 
-`.tf.json` のリソースが `.tf` のリソースと一緒に、計画に出る。ただし、人が読み書きする設定は、HCL で書く。JSON にはコメントを書けず、`terraform fmt` も書式を整えない。
+`.tf.json` のリソースが `.tf` のリソースと一緒に、計画に出る。ただし、人が読み書きする設定は、HCL で書く。JSON には HCL のようなコメントの構文がなく（`"//"` という名前のプロパティが、コメントとして無視される）、`terraform fmt` も書式を整えない。
