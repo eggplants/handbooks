@@ -167,7 +167,7 @@ $ grep -c '"h1:' .terraform.lock.hcl
 4
 ```
 
-The `h1:` lines grew to four: one for the environment where we ran it and one for each of the three platforms we specified. To avoid the lock file being rewritten each time someone runs `init` in a different environment, register all the environments the team uses together with `providers lock`.
+The `h1:` lines grew to four: one for the environment where we ran it and one for each of the three platforms we specified. To avoid the lock file being rewritten each time someone runs `init` in a different environment, register all the environments the team uses in one go with `providers lock`.
 
 ## Use the lock file without rewriting it
 

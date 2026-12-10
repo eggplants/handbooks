@@ -26,6 +26,8 @@ The keys `random` and `local` are **local names**. A local name is the name that
 
 `source` is the provider's source address. `version` is the range of versions to accept, written the way [Type constraints and version constraints](../expr/constraints.md) showed.
 
+Since Terraform 1.17.0, you can write a variable with `const = true`, and a local value built only from such variables, in `source` and `version`. If you write an ordinary variable, you get the error `Only literal values and const variables can be evaluated during init.` For how to use `const`, see the module source page ([`source`: where a module comes from](../modules/source.md)).
+
 ## When you leave it out
 
 A provider that you do not write in `required_providers` can still be used, because Terraform infers it from the resource type name. If you use `random_pet`, Terraform looks for `hashicorp/random` under the local name `random`.
@@ -41,7 +43,7 @@ $ terraform init -no-color | grep -E 'Finding|Installing|Installed'
 - Installed hashicorp/random v3.9.1 (signed by HashiCorp)
 ```
 
-Because we did not write `version`, `Finding latest version` is displayed and the newest version was selected. Only providers in the `hashicorp/` namespace are inferred. Providers from other publishers cannot be found unless you state `source` explicitly in `required_providers`.
+Because we did not write `version`, `Finding latest version` is displayed and the newest version was selected. Only providers in the `hashicorp/` namespace, and the built-in `terraform` provider, are inferred. Providers from other publishers cannot be found unless you state `source` explicitly in `required_providers`.
 
 It is better to write `required_providers`. Someone reading the configuration can check which providers it needs in the `terraform` block. If you set a version range, behavior does not suddenly change one day when a new major version is released.
 

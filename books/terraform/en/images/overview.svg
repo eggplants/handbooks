@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" width="720" height="336" role="img" aria-labelledby="title desc">
   <title id="title">The three things Terraform compares</title>
-  <desc id="desc">The flow in which the shape written in configuration files is checked against the recorded state and the real infrastructure, and operations that close the differences are run.</desc>
+  <desc id="desc">The flow in which the shape written in configuration files is checked against the recorded state and the real things, and operations that close the differences are run.</desc>
   <style>
     .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
     .t{font-family:system-ui,"Helvetica Neue",Arial,"Noto Sans",sans-serif;fill:#3b3b3b}

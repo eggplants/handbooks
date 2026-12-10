@@ -9,6 +9,7 @@ How a resource behaves when it is created, updated, and deleted is decided by th
 | `ignore_changes` | Ignores differences in the listed arguments |
 | `replace_triggered_by` | Replaces this resource when the listed resources change |
 | `destroy` | When `false`, stops managing the resource without deleting it |
+| `action_trigger` | Invokes actions along with changes to the resource ([`action`: actions and provisioners](../actions/README.md)) |
 | `precondition`, `postcondition` | Verify assumptions and results ([`precondition` / `postcondition` / `check`: verify assumptions and results](conditions.md)) |
 
 ## `create_before_destroy`: create the new one first
@@ -27,6 +28,8 @@ resource "terraform_data" "app" {
   triggers_replace = "v1"
 }
 ```
+
+Apply this configuration first, then rewrite `triggers_replace` to `"v2"` and apply once more.
 
 ```console
 $ terraform apply -auto-approve | grep -E 'Creating|Destroying|complete'
@@ -48,6 +51,8 @@ resource "terraform_data" "app" {
   }
 }
 ```
+
+Apply this configuration first, then rewrite `triggers_replace` to `"v3"` and apply once more.
 
 ```console
 $ terraform apply -auto-approve | grep -E 'Creating|Destroying|complete'
@@ -88,6 +93,8 @@ resource "local_file" "f" {
 }
 ```
 
+Apply this configuration first, then rewrite `content` to `"v2\n"` and apply once more.
+
 ```console
 $ ls
 f.txt  main.tf  terraform.tfstate
@@ -107,7 +114,7 @@ main.tf  terraform.tfstate  terraform.tfstate.backup
 
 ## `prevent_destroy`: stop deletion
 
-A plan that deletes a resource with `prevent_destroy = true` fails with an error. It is a setting to keep you from accidentally deleting data that must not be deleted.
+A plan that deletes a resource with `prevent_destroy = true` fails with an error. A plan that replaces it also stops, because it includes deleting the old one. It is a setting to keep you from accidentally deleting data that must not be deleted.
 
 ```console
 $ cd ..
@@ -156,7 +163,7 @@ Plan: 0 to add, 0 to change, 1 to destroy.
 ╵
 ```
 
-The error shows that deletion was stopped and the address of the resource it stopped. However, what it protects is only plans run with this configuration. If you delete the whole `resource` block from the configuration, the `lifecycle` setting disappears with it, so the plan to delete is not stopped.
+The error shows that deletion was stopped and the address of the resource it stopped. However, the protection applies only to plans made from this configuration. If you delete the whole `resource` block from the configuration, the `lifecycle` setting disappears with it, so the plan to delete is not stopped.
 
 ## `ignore_changes`: ignore differences
 
@@ -178,7 +185,7 @@ resource "terraform_data" "config" {
 }
 ```
 
-After rewriting `input` in the configuration to `"v2"`, run `terraform plan`.
+After applying this configuration and rewriting `input` to `"v2"`, run `terraform plan`.
 
 ```console
 $ terraform plan
@@ -194,7 +201,7 @@ Although `input` changed from `"v1"` to `"v2"`, the plan changes nothing. With `
 
 ## `replace_triggered_by`: replace because another resource changed
 
-If you list resources or attributes of resources in `replace_triggered_by`, this resource is replaced when any of them is updated or replaced. Use it to link two resources that are not tied together by a reference.
+You can list resources or attributes of resources in `replace_triggered_by`. If you list a resource, this resource is replaced when that resource is updated or replaced. If you list an attribute, this resource is replaced only when the value of that attribute changes. Even if the resource it belongs to is replaced, this resource is not replaced as long as the value of that attribute stays the same. Use it to link two resources that are not tied together by a reference.
 
 ```console
 $ cd ..
@@ -216,7 +223,7 @@ resource "terraform_data" "app" {
 }
 ```
 
-Change the `input` of `release`.
+Apply this configuration first, then change the `input` of `release`.
 
 ```console
 $ terraform plan -no-color | grep -E '^  # |^Plan:'

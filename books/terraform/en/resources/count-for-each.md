@@ -86,7 +86,7 @@ resource "terraform_data" "item" {
 }
 ```
 
-You point to an instance with an address that has a key, such as `terraform_data.item["alpha"]`.
+You point to an instance with an address that has a key, such as `terraform_data.item["alpha"]`. Apply this configuration with `terraform init` and `terraform apply` first, then check it with `terraform console`.
 
 ```console
 $ echo 'terraform_data.item["beta"].output' | terraform console
@@ -181,7 +181,7 @@ $ terraform plan
 
 The error points out that the value passed is of type `tuple`. Use `toset()` to convert the list into a set. A set removes duplicate elements, so if the list has duplicates, they are merged into one.
 
-Another condition is that the value of `for_each` (the set of keys) must be known at the time of the plan. If you use a value that is known only after `apply` as a key, the number of instances cannot be decided, so it is an error.
+Another condition is that the value of `for_each` (the set of keys) must be known at the time of the plan. If you use a value that is known only after `apply` as a key, the number of instances cannot be decided, so it is an error. In addition, a sensitive value, or a value derived from one, cannot be used in `for_each`, because it could be exposed as an instance key.
 
 ```hcl
 resource "random_pet" "name" {

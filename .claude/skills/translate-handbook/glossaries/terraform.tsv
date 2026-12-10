@@ -106,6 +106,7 @@ CLI 設定ファイル	The CLI configuration file	appendix/cli-config.md
 リフレッシュ	refresh
 印	mark	tainted mark on a resource
 上書きファイル	override file
+差し替える	override	terraform test: override_* blocks and mock providers swap a real provider, resource, data source, or module for fixed values (not the override file)
 作業ディレクトリ	working directory
 バージョン管理	version control
 式	expression	条件式 = conditional expression; スプラット式 = splat expression; for 式 = for expression

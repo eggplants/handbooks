@@ -8,9 +8,11 @@ You can write into the configuration what the configuration assumes and what the
 | `postcondition` | `lifecycle` block | Raises an error and stops |
 | `check` | Top level | Only shows a warning and does not stop |
 
+During `terraform plan -refresh-only`, a failure of `precondition` and `postcondition` is a warning, not an error.
+
 ## `precondition`: check before creating
 
-`precondition` is evaluated before a resource is created or updated. If the `condition` does not become `true`, Terraform stops with the `error_message` as the error. Use it to check whether the values of other resources satisfy the assumptions of this resource.
+`precondition` is evaluated before a resource is created or updated. It is evaluated on every `plan` and `apply`, even when nothing changes. If the `condition` does not become `true`, Terraform stops with the `error_message` as the error. Use it to check whether the values of other resources satisfy the assumptions of this resource.
 
 ```console
 $ mkdir conditions
@@ -81,7 +83,7 @@ The error shows the location of the failed condition, the values used in the con
 
 ## `postcondition`: check after creating
 
-`postcondition` is evaluated after a resource or data source has been created or read. In the condition expression, `self` refers to the resource's own attributes. It also works in `data` blocks.
+`postcondition` is evaluated after a resource or data source has been created or read. At the plan stage too, it is evaluated when the values are already known, and if it fails there, the plan stops with an error. In the condition expression, `self` refers to the resource's own attributes. It also works in `data` blocks.
 
 ```hcl
 terraform {

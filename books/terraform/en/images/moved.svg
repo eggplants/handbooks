@@ -53,6 +53,6 @@
   <circle class="sgreen" cx="590" cy="276" r="24"/>
   <text class="t b" x="590" y="281" font-size="14" text-anchor="middle">Real</text>
   <text class="t mute m" x="590" y="320" font-size="13" text-anchor="middle">sterling-cheetah</text>
-  <text class="t b" x="360" y="282" font-size="15" text-anchor="middle">Not recreated</text>
+  <text class="t b" x="360" y="282" font-size="15" text-anchor="middle">Not replaced</text>
   <text class="t mute" x="360" y="304" font-size="14" text-anchor="middle">Still the same real resource</text>
 </svg>

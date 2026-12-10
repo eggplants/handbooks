@@ -1,6 +1,6 @@
 # `terraform plan`: preview the changes
 
-`terraform plan` matches the configuration files, the state file, and the real infrastructure, and shows what would happen if you ran `apply` as a plan. It only displays the plan and changes nothing. For that reason it is safe to run any number of times, and it is the thing you always read before `apply`.
+`terraform plan` compares the configuration files, the state file, and the real things, and shows what would happen if you ran `apply` as a plan. It only displays the plan and changes nothing. For that reason it is safe to run any number of times, and it is the thing you always read before `apply`.
 
 ## The first plan
 
@@ -93,7 +93,7 @@ Read the plan in this order.
 - `# local_file.greeting will be created` gives the address of the resource and what happens to it, in one line. In a plan, picking out and reading only these lines gives you the whole picture.
 - Below `+ resource "local_file" "greeting" {` is the list of attributes the resource has. A `+` at the start of a line marks an attribute that is newly set.
 - `(known after apply)` is a value that is not decided until the resource is actually created. `content`, which refers to the name from `random_pet`, also stays undecided until the name is decided.
-- `Plan: 3 to add, 0 to change, 0 to destroy.` at the end is the total number of operations.
+- `Plan: 3 to add, 0 to change, 0 to destroy.` at the end gives the number of create, update, and destroy operations.
 
 `Note: You didn't use the -out option` at the end of the plan says that this plan has not been saved, so if you run `terraform apply` later, Terraform builds the plan again from the state at that time. [`-out`: save a plan and apply it](../run/plan-file.md) covers how to save a plan and apply exactly what it says.
 
@@ -163,11 +163,11 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 Two kinds of operation appear in the plan.
 
 - `~` (update in-place): Updates an existing resource in place. The `input` of `terraform_data.note` changes as `"v1" -> "v2"`. The left of `->` is the current value, and the right is the value after the change.
-- `-/+` (replace): Deletes an existing resource and creates it again. Because we changed `content` of `local_file.greeting`, the plan is to replace the file. The attribute marked `# forces replacement` is the cause of the replacement. For each attribute, the provider decides whether changing it can be done in place or needs a replacement.
+- `-/+` (replace): Deletes an existing resource and creates it again. Because we changed `content` of `local_file.greeting`, the plan is to replace the file. The attribute marked `# forces replacement` is the cause of the replacement. For each attribute, the provider decides whether changing it can be done in place or needs a replacement. In the final `Plan: 1 to add, 1 to change, 1 to destroy.`, the replacement is counted both as a create operation and as a destroy operation.
 
 A replacement has a bigger impact than an update. When `-/+` or `-` appears in a plan, always check what will be deleted and what will be replaced before you run it.
 
-The symbols that appear in a plan are as follows.
+The main symbols that appear in a plan are as follows.
 
 | Symbol | Meaning |
 |---|---|
@@ -180,7 +180,7 @@ The symbols that appear in a plan are as follows.
 
 ## Learn about differences from the exit code
 
-With `-detailed-exitcode`, whether there are changes shows up in the exit code. Use it in CI to decide whether "the plan has differences" ([Inspect a plan with `jq` and stop CI](../recipes/plan-guard.md)).
+With `-detailed-exitcode`, whether there are changes shows up in the exit code. Use it in CI to decide whether "the plan has differences". When you want to look into what the differences are and stop on them, use `-json` and `jq` ([Inspect a plan with `jq` and stop CI](../recipes/plan-guard.md)).
 
 | Exit code | Meaning |
 |---|---|
@@ -217,7 +217,7 @@ $ terraform plan -detailed-exitcode -var-file=missing.tfvars > /dev/null 2>&1; e
 
 ## See what changed outside
 
-The state file records what the previous `apply` created. For that reason, someone may change or delete the real thing without going through `terraform`. Before it builds a plan, `plan` updates the record in the state file to match the real thing (refresh). Let's delete the file we created from outside `terraform`.
+The state file is a record as of the previous `apply`. Meanwhile, someone may change or delete the real thing without going through `terraform`. Before it builds a plan, `plan` checks the real thing and brings the record in line with it (refresh). This update happens only in memory, and the state file is not rewritten. Let's delete the file we created from outside `terraform`.
 
 ```console
 $ rm greeting.txt
@@ -257,7 +257,7 @@ Note: You didn't use the -out option to save this plan, so Terraform can't
 guarantee to take exactly these actions if you run "terraform apply" now.
 ```
 
-The plan says it will create `local_file.greeting` again. It does not, however, explain that "the file was deleted from outside". Of the changes that happened outside, an ordinary plan lists under "Objects have changed outside of Terraform" only the changes to attributes that are referenced from somewhere else in the configuration. In this example, no expression refers to an attribute of `local_file.greeting`. If another resource referred to `local_file.greeting.content_md5`, the change in that attribute would be reported.
+The plan says it will create `local_file.greeting` again (`+ create`). It does not, however, explain that "the file was deleted from outside". Of the changes that happened outside, an ordinary plan lists under "Objects have changed outside of Terraform" only the changes to attributes that are referenced by the resources or outputs the plan changes. In this example, no expression refers to an attribute of `local_file.greeting`. If another resource referred to `local_file.greeting.content_md5` and the plan updated it because of that change, the change in that attribute would be reported.
 
 To check everything that changed outside, add `-refresh-only`.
 
@@ -305,7 +305,7 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 
 ## Main options
 
-The options that build a plan work the same way with `terraform apply` and `terraform destroy`.
+Most of the options in this table also work with `terraform apply` and `terraform destroy`. `-out`, `-detailed-exitcode`, and `-generate-config-out` are `plan`-only options, and `destroy` also rejects `-destroy`, `-refresh-only`, and `-replace`.
 
 | Option | What it does |
 |---|---|
@@ -316,11 +316,11 @@ The options that build a plan work the same way with `terraform apply` and `terr
 | `-refresh=false` | Skips the refresh before planning. It is faster, but the plan may be based on an outdated record |
 | `-minimal-refresh` | Skips the refresh of anything that did not change in the first plan |
 | `-replace=ADDRESS` | Makes the plan replace the given resource ([`-replace`: replace a resource](../refactor/replace.md)) |
-| `-target=ADDRESS` | Limits the operation to the given resource and what it depends on. It is a feature for exceptional situations |
+| `-target=ADDRESS` | Limits the operation to the given resource and what it depends on (with `destroy`, the given resource and what depends on it). It is a feature for exceptional situations |
 | `-detailed-exitcode` | Reports whether there are differences through the exit code |
-| `-lock=false`, `-lock-timeout=DURATION` | Does not take the state lock, or waits until it can be taken ([Locking and `terraform force-unlock`](../state/locking.md)) |
+| `-lock=false`, `-lock-timeout=DURATION` | Does not take the state lock, or keeps trying to take it for up to the given time ([Locking and `terraform force-unlock`](../state/locking.md)) |
 | `-parallelism=N` | The number of operations to run at the same time. The default is 10 |
-| `-input=false` | Does not ask questions |
+| `-input=false` | Does not ask for input such as variable values. The approval question of `apply` and `destroy` remains |
 | `-compact-warnings` | Shows only a summary of warnings when there are no errors |
 | `-no-color` | Does not add color |
 | `-generate-config-out=PATH` | Generates configuration for the resources of `import` blocks (experimental) |

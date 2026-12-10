@@ -1,6 +1,6 @@
 # `terraform apply`: apply the plan
 
-`terraform apply` builds a plan, gets your approval, applies it for real, and writes the result to the state file. Only `apply` and `destroy` actually create, change, or delete things.
+`terraform apply` builds a plan, gets your approval, applies it for real, and writes the result to the state file. `apply` and `destroy` are what actually create, change, or delete things. `terraform test`, covered in a later chapter, also creates and removes real things by default.
 
 ## Apply
 
@@ -218,7 +218,7 @@ If there are no differences, nothing happens. If there are, Terraform shows the 
 
 ## When it fails partway
 
-`apply` does not treat the whole run as one unit that can be rolled back. It applies resource by resource in order, so if it fails partway, what was created up to that point is not undone and stays. To see how a failure looks, let's make it create a file in a directory it cannot write to.
+`apply` does not treat the whole run as one unit that can be rolled back. It applies resource by resource, following the dependencies (resources with no dependency between them are applied at the same time), so if it fails partway, what was created up to that point is not undone and stays. To see how a failure looks, let's create a `broken` directory, run `terraform init` in it, and make it create a file in the `locked` directory inside it, which it cannot write to.
 
 ```console
 $ cd ..
@@ -307,7 +307,7 @@ $ terraform state list
 random_pet.name
 ```
 
-`terraform state list` shows the list of resources recorded in the state file. The failed `local_file.greeting` is not in it. Remove the cause and run `apply` again, and only the remaining work is done.
+`terraform state list` shows the list of resources recorded in the state file. The failed `local_file.greeting` is not in it. Remove the cause and run `apply` again, and only the remaining work is done. This holds, however, when the resource could not be created. A resource that fails after it was created (for example, because of a provisioner failure) stays in the state marked `tainted`, and the next `apply` destroys it and creates it again.
 
 ```console
 $ chmod 755 locked
@@ -357,7 +357,7 @@ The options about plans (`-var`, `-replace`, `-target`, `-refresh-only`, and so 
 | `-destroy` | Deletes everything that is managed (the same as `terraform destroy`) |
 | `-refresh-only` | Updates only the record in the state to match the real thing. Does not change the real thing |
 | `-backup=PATH` | Where to put a backup of the state file from before the apply |
-| `-input=false` | Does not ask questions |
-| `-compact-warnings` | Shows warnings as a summary only |
-| `-lock=false`, `-lock-timeout=DURATION` | Does not take the state lock, or waits until it can be taken |
+| `-input=false` | Does not ask for input such as variable values. The approval question remains, so use `-auto-approve` or a saved plan to skip it |
+| `-compact-warnings` | Shows only a summary of warnings when there are no errors |
+| `-lock=false`, `-lock-timeout=DURATION` | Does not take the state lock, or keeps trying to take it for up to the given time |
 | `-parallelism=N` | The number of operations to apply at the same time. The default is 10 |

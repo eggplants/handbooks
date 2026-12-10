@@ -49,7 +49,7 @@
   <rect x="76" y="204" width="628" height="44" rx="12" fill="#cddfff" stroke="#cfcfcf" stroke-width="2"/>
   <text class="t mute b" x="96" y="232" font-size="17" text-anchor="start">4</text>
   <text class="t m b" x="130" y="232" font-size="16" text-anchor="start">*.auto.tfvars</text>
-  <text class="t" x="350" y="232" font-size="15" text-anchor="start">Read in the dictionary order of file names</text>
+  <text class="t" x="350" y="232" font-size="15" text-anchor="start">Read in alphabetical order of file names</text>
   <rect x="76" y="256" width="628" height="44" rx="12" fill="#b4cffb" stroke="#3f7bdc" stroke-width="3"/>
   <text class="t mute b" x="96" y="284" font-size="17" text-anchor="start">5</text>
   <text class="t m b" x="130" y="284" font-size="16" text-anchor="start">-var-file / -var</text>

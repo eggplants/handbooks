@@ -168,9 +168,9 @@ Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
 
 `# (because local_file.greeting is not in configuration)` explains the reason for the deletion: the resource is not in the configuration. `random_pet.name` stays because it is in the configuration.
 
-## Delete only what you name
+## Delete what you name
 
-With `-target`, you can delete only the named resource and leave the configuration as it is. It is a means for when deleting from the configuration and running `apply` is not an option, but as the warning says, it is a feature for exceptional cases.
+With `-target`, you can delete the named resource and leave the configuration as it is. Whatever depends on the named resource is deleted along with it. It is a means for when deleting from the configuration and running `apply` is not an option, but as the warning says, it is a feature for exceptional cases.
 
 ```console
 $ terraform destroy -target=local_file.greeting
@@ -239,7 +239,7 @@ local_file.greeting: Destruction complete after 0s
 Destroy complete! Resources: 1 destroyed.
 ```
 
-The warning says that this plan does not apply the whole configuration. `random_pet.name` remains, and `local_file.greeting`, which is still in the configuration, appears in the next `terraform plan` as something to create again. If you leave the state and the configuration out of step through `-target`, later work becomes harder to follow.
+The warning says that this plan does not apply the whole configuration. Nothing depends on `local_file.greeting`, so it is the only thing deleted. `random_pet.name` remains, and `local_file.greeting`, which is still in the configuration, appears in the next `terraform plan` as something to create again. If you leave the state and the configuration out of step through `-target`, later work becomes harder to follow.
 
 ## Prevent deletion
 
@@ -247,4 +247,4 @@ Put `prevent_destroy = true` in the `lifecycle` block of anything that must not 
 
 ## Main options
 
-`terraform destroy` accepts the same options as `apply`. With `-auto-approve` you can skip approval. Because deletion cannot be undone, though, check what will be deleted before you use it, even inside automation.
+`terraform destroy` accepts the options of `apply` except `-destroy`, `-refresh-only`, and `-replace`. It does not accept a plan file. With `-auto-approve` you can skip approval. Because deletion cannot be undone, though, check what will be deleted before you use it, even inside automation.

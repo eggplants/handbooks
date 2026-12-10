@@ -8,7 +8,7 @@ You can pass values to the input variables of the root module in several ways. W
 |---|---|---|
 | 1 (lowest) | `default` | The default value written in the declaration |
 | 2 | The environment variable `TF_VAR_<name>` | Passed from the shell |
-| 3 | `terraform.tfvars`, `terraform.tfvars.json` | Read automatically when placed in the working directory |
+| 3 | `terraform.tfvars`, `terraform.tfvars.json` | Read automatically when placed in the working directory. If both define the same variable, the `.json` file wins |
 | 4 | `*.auto.tfvars`, `*.auto.tfvars.json` | Same. Read in alphabetical order of file name |
 | 5 (highest) | `-var-file=...`, `-var name=value` | Read in the order written on the command line. Later ones win |
 
@@ -91,7 +91,7 @@ $ echo 'var.name' | terraform console -var name=first -var name=second
 
 ## How to write a variable definition file
 
-A `.tfvars` file is a simple HCL format that is just a list of `name = value` lines. You cannot write blocks such as `variable` or `resource`. Write the values as HCL expressions.
+A `.tfvars` file is a simple HCL format that is just a list of `name = value` lines. You cannot write blocks such as `variable` or `resource`. Values can be written as HCL expressions, but function calls and references to other values are not allowed.
 
 ```hcl
 name = "from-complex"

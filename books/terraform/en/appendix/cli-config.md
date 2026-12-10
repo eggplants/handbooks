@@ -45,7 +45,7 @@ $ TF_LOG=debug terraform version 2>&1 | grep -E 'Loading CLI|Not reading' | cut 
 [DEBUG] Not reading CLI config directory because config location is overridden by environment variable
 ```
 
-If you specify a file that does not exist in `TF_CLI_CONFIG_FILE`, a warning appears. In that case the other configuration files are not read either, so none of the settings you wrote in the files are used.
+If `TF_CLI_CONFIG_FILE` points to a file that does not exist, a warning appears. In that case the other configuration files are not read either, so none of the settings you wrote in the files are used.
 
 ```console
 $ export TF_CLI_CONFIG_FILE=/home/alice/typo.tfrc
@@ -140,7 +140,7 @@ $ terraform init -no-color | grep -E 'Installing|Installed'
 - Installed hashicorp/random v3.9.1 (unauthenticated)
 ```
 
-The mirror has no signature information, so it displays `unauthenticated` instead of `signed by HashiCorp`. The package's correctness is checked with the checksums in the lock file. If it matches none of the checksums in the lock file, `init` stops.
+The mirror has no signature information, so Terraform shows `unauthenticated` instead of `signed by HashiCorp`. The package's correctness is checked with the checksums in the lock file. If it matches none of the checksums in the lock file, `init` stops.
 
 ### Providers that are not in the mirror
 
@@ -197,7 +197,7 @@ $ terraform init -no-color | grep -E 'Installing|Installed'
 - Installed hashicorp/time v0.14.2 (signed by HashiCorp)
 ```
 
-`random` was fetched from the mirror and `time` from the registry. The installation methods are tried in the order you wrote them. If you write `direct` first, the registry takes priority.
+`random` was fetched from the mirror and `time` from the registry. When the same version is available through more than one installation method, the one you wrote first is used. If you write `direct` first, that same version is fetched from the registry. The version itself, however, is chosen from the versions available through all the installation methods: the newest one that satisfies the constraints. If a newer version exists that the mirror does not have, it is fetched from the registry even when the mirror is written first.
 
 `filesystem_mirror`, `network_mirror`, and `direct` have the arguments `include` and `exclude`, which narrow down the target providers. In the value you can use `*`, as in `registry.terraform.io/hashicorp/*`. For example, to have the `hashicorp` providers fetched only from the mirror, write the following.
 
@@ -242,7 +242,7 @@ A lock file made from a mirror contains only `h1:` checksums and no `zh:`.
 
 ### A mirror for another platform
 
-`terraform providers mirror` collects only the packages for the platform of the machine it ran on. When, for example, you use a mirror made on the Mac you develop on in Linux CI, specify all the platforms you will use with `-platform`. If you forget, there is no package for the environment you use, and `init` fails.
+`terraform providers mirror` collects only the packages for the platform of the machine it ran on. For example, if you build the mirror on the Mac you develop on and use it in Linux CI, specify all the platforms you will use with `-platform`. If you forget, there is no package for the environment you use, and `init` fails.
 
 ```console
 $ cd ../app
@@ -279,7 +279,7 @@ The environment where we ran this example is `linux_amd64`. The mirror has only 
 
 ### Places you can use without writing any configuration
 
-If you do not write `provider_installation`, Terraform first looks in certain directories as mirrors. If the provider is not there, it fetches it from the registry. On Linux, it looks in this order: `terraform.d/plugins` in the working directory, `~/.terraform.d/plugins`, `~/.local/share/terraform/plugins`, `/usr/local/share/terraform/plugins`, and `/usr/share/terraform/plugins`. Inside a directory, use the same layout that `terraform providers mirror` writes.
+If you do not write `provider_installation`, Terraform first looks in certain directories as mirrors. If the provider is not in any of them, it fetches it from the registry. If a directory has even one version of the provider, Terraform does not query the registry, so `init` fails when no version satisfies the constraints. On Linux, it looks in this order: `terraform.d/plugins` in the working directory, `~/.terraform.d/plugins`, `~/.local/share/terraform/plugins`, `/usr/local/share/terraform/plugins`, and `/usr/share/terraform/plugins`. Inside a directory, use the same layout that `terraform providers mirror` writes.
 
 Let's delete the configuration file and put the mirror in `~/.terraform.d/plugins`.
 
@@ -299,7 +299,7 @@ It was fetched from the mirror even though we wrote no configuration.
 
 ### Other installation methods
 
-`network_mirror` fetches from a mirror served over https. Write the mirror's URL in `url`. An `http` URL cannot be used and gives the error `the mirror must be at an https: URL`. If you publish the directory that `terraform providers mirror` wrote through a static file server, it becomes a network mirror. We did not run this in this book.
+`network_mirror` fetches from a mirror served over https. Write the mirror's URL in `url`. An `http` URL cannot be used and gives the error `the mirror must be at an https: URL`. If you serve the directory that `terraform providers mirror` wrote from a static file server, it becomes a network mirror. We did not run this in this book.
 
 ```hcl
 provider_installation {
@@ -309,16 +309,16 @@ provider_installation {
 }
 ```
 
-`dev_overrides` is a setting for people who develop providers to use what they built locally. It skips both the version constraint and the checksum check, and uses the provider in the specified directory. Every time you run a command, the warning `Provider development overrides are in effect` appears. Write it before the other installation methods. To distribute released providers, use a mirror.
+`dev_overrides` is a setting for people who develop providers to use what they built locally. It skips both the version constraint and the checksum check, and uses the provider in the specified directory. When you run `init`, `validate`, `plan`, `apply`, `destroy`, and similar commands, the warning `Provider development overrides are in effect` appears. It does not appear for `version` or `fmt`. Write it before the other installation methods. To distribute released providers, use a mirror.
 
 ## Credentials
 
-When you use providers or modules from a private registry, you pass a token for each registry hostname. There are three ways to pass it. We did not run them in this book, because they need a registry and an account.
+When you use providers or modules from a private registry, you pass a token for each registry hostname. There are three main ways to pass it. We did not run them in this book, because they need a registry and an account.
 
 | How to pass it | How to write it |
 |---|---|
 | The CLI configuration file | `credentials "registry.example.com" { token = "..." }` |
 | An environment variable | `TF_TOKEN_registry_example_com`. In the hostname, replace `.` with `_` and `-` with `__` |
-| `terraform login hostname` | If the registry supports it, it obtains a token and saves it to `~/.terraform.d/credentials.tfrc.json`. Remove it with `terraform logout` |
+| `terraform login hostname` | If the registry supports it, it obtains a token. Unless you have set `credentials_helper`, it saves the token to `~/.terraform.d/credentials.tfrc.json`. Remove it with `terraform logout` |
 
 A token written in a configuration file stays in plain text. Watch the file's permissions, and do not put it in a repository.

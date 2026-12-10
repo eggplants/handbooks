@@ -1,12 +1,12 @@
 # `-json`: machine-readable output
 
-Output meant for people is not suited to processing in scripts. When the wording changes, the lines you were cutting out with `grep` are no longer found. With `-json`, you can get the same content as JSON. This format fixes the names and structure of its fields so that the reading side can build on them easily.
+Output meant for people is not suited to processing in scripts. When the wording changes, the lines you were cutting out with `grep` are no longer found. With `-json`, you can get the same content as JSON. This format fixes the names and structure of its fields so that programs that read it can parse it easily.
 
 `-json` produces output in two ways.
 
 | How it is produced | Commands | Shape |
 |---|---|---|
-| Streams progress | `plan`, `apply`, `init` | One JSON object per line, in the order of processing |
+| Streams progress | `plan`, `apply`, `init`, `test`, `query` | One JSON object per line, in the order of processing |
 | Prints the result as a whole | `show`, `output`, `validate`, `version`, and others | The whole result as a single JSON document |
 
 The examples in this chapter use `jq` to extract the parts we need from the JSON.
@@ -53,7 +53,7 @@ $ terraform plan -json | head -1
 {"@level":"info","@message":"Terraform 1.17.3","@module":"terraform.ui","@timestamp":"2026-12-09T21:59:22.936164Z","terraform":"1.17.3","type":"version","ui":"1.3"}
 ```
 
-Every line has `@level`, `@message`, `@module`, `@timestamp`, and `type`. `@message` is the same content in a form people can read. `type` tells what kind of line it is. A plan produces these types.
+Every line has `@level`, `@message`, `@module`, `@timestamp`, and `type`. `@message` is the same content in a form people can read. `type` tells what kind of line it is. When the state is empty, as in this example, a plan produces these types. When resources already exist, `refresh_start` and `refresh_complete`, which report the progress of the refresh, also appear.
 
 ```console
 $ terraform plan -json | jq -r '.type' | sort | uniq -c
@@ -63,7 +63,7 @@ $ terraform plan -json | jq -r '.type' | sort | uniq -c
       1 version
 ```
 
-`planned_change` is the plan for each resource, and `change_summary` is the tally that corresponds to `Plan: 2 to add ...`. Let's pull out the contents of each.
+`planned_change` is the plan for each resource, and `change_summary` is the tally that corresponds to `Plan: 1 to add ...`. Let's pull out the contents of each.
 
 ```console
 $ terraform plan -json | jq -c 'select(.type=="planned_change") | {addr: .change.resource.addr, action: .change.action}'
@@ -72,7 +72,7 @@ $ terraform plan -json | jq -c 'select(.type=="change_summary") | .changes'
 {"add":1,"change":0,"import":0,"remove":0,"action_invocation":0,"action_fail":0,"operation":"plan"}
 ```
 
-`apply -json` also prints `apply_start` and `apply_complete`.
+`apply -json` also prints `apply_start` and `apply_complete`. With `-json` it cannot ask for approval, so it needs `-auto-approve` or a saved plan. Without either, it ends with the error `Plan file or auto-approve required`.
 
 ```console
 $ terraform apply -auto-approve -json | jq -r '.type' | uniq
@@ -184,7 +184,7 @@ renewed-anteater
 
 ## Commands that can print `-json`
 
-The commands that list `-json` in `-help` are as follows. `plan` and `apply` are not listed in `-help`, but they accept it.
+The main commands that accept `-json` are as follows. `plan` and `apply` are not listed in `-help`, but they accept it.
 
 | Command | What the JSON contains |
 |---|---|
@@ -196,10 +196,11 @@ The commands that list `-json` in `-help` are as follows. `plan` and `apply` are
 | `version` | The versions of Terraform and providers |
 | `providers schema` | The providers' schemas |
 | `state show` | The state of one resource |
+| `state identities` | The list of resource identities (`-json` is required) |
 | `modules` | The list of module calls |
 | `workspace list` | The list of workspaces |
 | `metadata functions` | The names of built-in functions and the types of their arguments and return values |
 | `test` | Progress of tests |
 | `query` | The results of resource discovery (not covered in this book) |
 
-Many of these JSON documents include `format_version`. The shape of the output can change, so the reading side should check the format version before processing.
+Many of these JSON documents include `format_version`. The shape of the output can change, so a program that reads it should check the format version before processing.

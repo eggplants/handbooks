@@ -7,7 +7,7 @@ The center of a Terraform configuration is two things: resources and data source
 | Purpose | Declares what to manage | Reads information about something that already exists |
 | Recorded in state | Yes | Yes (a snapshot of the value that was read) |
 | `apply` | Creates, changes, and deletes | Only reads. Changes nothing |
-| Symbols in a plan | `+` `~` `-` `-/+` | `<=` |
+| Symbols in a plan | `+` `~` `-` `-/+` `+/-` | `<=` (only when the read is put off until `apply`) |
 | Reference | `local_file.greeting` | `data.local_file.motd` |
 
 In both cases, the provider decides the type (`local_file`, `random_pet`). The person writing the configuration chooses the name, so that it can be referred to within the configuration.

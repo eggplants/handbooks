@@ -323,4 +323,4 @@ $ terraform plan -no-color | grep -E 'No changes|^Plan:'
 No changes. Your infrastructure matches the configuration.
 ```
 
-`state rm` rewrites the state on the spot. The state from before the rewrite is saved in a file named `terraform.tfstate.<time>.backup`. No plan is shown, so check the address with `terraform state list` before you run it.
+`state rm` rewrites the state on the spot. With local state, the state from before the rewrite is saved in a file named `terraform.tfstate.<UNIX time>.backup`. No plan is shown, so check the address with `terraform state list` before you run it. With `-dry-run`, it shows only what would be removed, without rewriting the state.

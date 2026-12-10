@@ -20,7 +20,7 @@ $ echo '5 > 10 ? "big" : "small"' | terraform console
 "small"
 ```
 
-The two values must have the same type. If the types do not match, it is an error.
+The two values must have the same type, or types that can be converted to a common type. If they cannot be converted, it is an error.
 
 ```console
 $ echo 'true ? [1] : { a = 1 }' | terraform console
@@ -35,7 +35,7 @@ $ echo 'true ? [1] : { a = 1 }' | terraform console
 ╵
 ```
 
-A conditional expression is often used in the form `count = var.enabled ? 1 : 0`, which switches whether a resource is created ([`count` / `for_each`: create several of the same thing](../resources/count-for-each.md)). For a default used when a value is `null`, `coalesce()` or `try()` is shorter than a conditional expression ([Functions](functions.md)).
+A conditional expression is often used in the form `count = var.enabled ? 1 : 0`, which switches whether a resource is created ([`count` / `for_each`: create several of the same thing](../resources/count-for-each.md)). For a default used when a value is `null`, `coalesce()` is shorter than a conditional expression. What `try()` replaces with a default is an expression that fails, not a `null` ([Functions](functions.md)).
 
 ## `for` expressions
 
@@ -112,7 +112,7 @@ $ echo '{for s in ["apple", "avocado", "banana"] : substr(s, 0, 1) => s...}' | t
 
 ## Splat expressions
 
-When you have created several instances of a resource with `count` or `for_each`, you may want to gather the same attribute from all of them into a list. The splat expression `[*]` pulls the same attribute out of each element of a list.
+When you have created several instances of a resource with `count`, you may want to gather the same attribute from all of them into a list. The splat expression `[*]` pulls the same attribute out of each element of a list. A resource created with `for_each` is a map, so `[*]` cannot be used on it directly. Use `values(RESOURCE)[*].attribute` or a `for` expression.
 
 ```console
 $ echo '[{ name = "web", port = 80 }, { name = "db", port = 5432 }][*].name' | terraform console

@@ -76,14 +76,14 @@ These are the arguments you can write in a `variable` block.
 | `description` | A description of the variable. Used in the prompt and in documentation |
 | `validation` | A condition the value must satisfy ([`validation` / `sensitive` / `nullable`: set conditions on input](validation.md)) |
 | `sensitive` | When `true`, hides the value in plans and output |
-| `nullable` | When `false`, `null` cannot be passed |
+| `nullable` | When `false`, a passed `null` is replaced by the `default` (it is an error if there is no `default`) |
 | `ephemeral` | When `true`, the value is not recorded in the state file or plans ([Handling sensitive information](../secrets/README.md)) |
 | `deprecated` | Marks the variable as deprecated and shows a warning when a value is passed |
 | `const` | When `true`, the variable can be used at the stage where the configuration is loaded |
 
 If you omit `type`, a value of any type is accepted. Write `type` so that mistakes in input are caught early. How to write types is covered in [Type constraints and version constraints](../expr/constraints.md).
 
-A value passed with `-var` is treated as the string exactly as written when `type` is `string`. For complex types such as `list`, `map`, and `object`, it is read as an HCL expression.
+A value passed with `-var` is treated as a literal exactly as written when `type` is `string`, `number`, or `bool`, or when `type` is omitted (a variable without `type` receives a string). For complex types such as `list`, `map`, and `object`, and for `any`, it is read as an HCL expression.
 
 ```console
 $ terraform plan -var 'name=["a"]' | grep greeting
@@ -131,7 +131,7 @@ state, without changing any real infrastructure.
 ─────────────────────────────────────────────────────────────────────────────
 ```
 
-The warning conveys the `deprecated` text as it is. If you do not pass a value, no warning appears. If you set it on an input variable of a module, the warning appears for the side that calls the module.
+The warning conveys the `deprecated` text as it is. If you do not pass a value, no warning appears. If you set it on an input variable of a module, the warning appears for the caller of the module.
 
 ## `const`: a variable whose value is needed before loading
 
@@ -139,4 +139,4 @@ There are places where the value must be known at the stage where the configurat
 
 ## Rules for variable names
 
-Variable names follow the same identifier rules as resources. However, you cannot use names that are the same as the arguments of a `module` block, such as `source` and `count` ([Writing blocks and arguments](../config/syntax.md)).
+Variable names follow the same identifier rules as resources. However, you cannot use names that have a special meaning in a `module` block, such as `source` and `count` ([Writing blocks and arguments](../config/syntax.md)).

@@ -17,7 +17,7 @@ State can be restructured in two ways.
 
 The commands in the right column rewrite the state on the spot. No plan is shown, so you cannot check what the rewrite does in a review.
 
-The left column shows the restructuring in `plan`. You can check it and then apply it with `apply`. Of these, `moved`, `import`, and `removed` stay in the configuration as blocks. The same restructuring is applied to other states that use the same configuration (other workspaces or other environments) when `apply` runs on those states. If several states share one configuration, the block approach is the better fit.
+The left column shows the restructuring in `plan`. You can check it and then apply it with `apply`. Of these, `moved`, `import`, and `removed` stay in the configuration as blocks. The same restructuring is applied to other states that use the same configuration (other workspaces or other environments) when `apply` runs on those states. If several states share one configuration, the block approach is the better fit. However, `import` tries to import the real thing with the same ID in the other states too, so when each state has a different real thing, do not put it in the shared configuration.
 
 ## Check with `plan` first
 

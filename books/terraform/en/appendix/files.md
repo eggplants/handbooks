@@ -4,7 +4,7 @@ When you run Terraform, files other than configuration files appear in the worki
 
 ## The list
 
-The files you write yourself are of the following four kinds.
+The main files you write yourself are of the following four kinds. There are also `*.tfquery.hcl` and `*.tfmigrate.hcl` files, which this book does not cover.
 
 | File | Contents | Version control |
 |---|---|---|
@@ -25,7 +25,7 @@ The files that Terraform creates are as follows. The only one that goes into ver
 | `terraform.tfstate.backup` | `apply` | The previous state |
 | `terraform.tfstate.UNIX_TIME.backup` | `state` commands | The state before it was rewritten |
 | `terraform.tfstate.d/` | `workspace new` | The state for each workspace |
-| `.terraform.tfstate.lock.info` | State locking | Information about the lock. It disappears when the operation finishes |
+| `.terraform.tfstate.lock.info` | State locking | Information about the lock. It disappears when the operation finishes (it stays if the process is killed) |
 | A plan file | `plan -out` | The saved plan. Its name is the one you passed to `-out` |
 
 State files and plan files can contain sensitive information in plain text ([Handling sensitive information](../secrets/README.md)). `.terraform/` contains the values passed with `-backend-config` too.

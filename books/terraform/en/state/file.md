@@ -2,7 +2,7 @@
 
 ## Read the state file
 
-The state file is JSON. Create the same configuration as on the previous page and read its contents.
+The state file is JSON. Apply a configuration that creates one `random_pet`, and read the contents.
 
 ```console
 $ mkdir file-demo
@@ -55,8 +55,9 @@ $ jq 'del(.resources)' terraform.tfstate
 | `lineage` | An ID for the lineage of this state. It is decided when the state is created and does not change |
 | `outputs` | Output values |
 | `resources` | The list of resources |
+| `check_results` | The results of the checks in `check` blocks (`null` when there are no `check` blocks) |
 
-`serial` and `lineage` are used to keep you from overwriting with the wrong state. If you try to lay a state with a different `lineage` over another state, Terraform stops.
+`serial` and `lineage` are used to keep you from overwriting with the wrong state. If you try to write a state with a different `lineage` over the current state, Terraform stops.
 
 Each entry in `resources` holds the resource's type, name, provider, and instance attributes.
 
@@ -85,6 +86,7 @@ The `terraform state` subcommands let you inspect and change the state safely.
 
 | Command | What it does |
 |---|---|
+| `state identities` | The list of resource identities (`-json` is required) |
 | `state list` | Lists the addresses of the resources in the state |
 | `state show ADDR` | Displays the attributes of one resource |
 | `state mv SRC DEST` | Changes the address of a resource |
@@ -182,8 +184,8 @@ $ terraform state pull | jq '{serial, lineage, resources: (.resources | length)}
 }
 ```
 
-`state push` replaces the state. Overwriting with the wrong state loses the records of resources. Use it only when you have a settled procedure, such as recovering from a failure.
+`state push` replaces the state. Overwriting with the wrong state loses the records of resources. Use it only when you have a settled procedure, such as recovering from a failure. A state with a different `lineage`, or with a smaller `serial`, is rejected by default. With `-force`, the check is skipped and the state is overwritten.
 
 ## Backups
 
-With local state, commands that rewrite the state keep the state from before the rewrite as a backup. `terraform apply` leaves `terraform.tfstate.backup` (a copy of the previous generation). `state mv` and `state rm` create a file named `terraform.tfstate.<UNIX time>.backup`. You can change where backups go with `-backup`. For the state of a remote backend, generations are kept by a feature of the backend (such as S3 versioning).
+With local state, commands that rewrite the state keep the state from before the rewrite as a backup. `terraform apply` leaves `terraform.tfstate.backup` (a copy of the previous generation). `state mv`, `state rm`, and `state replace-provider` create a file named `terraform.tfstate.<UNIX time>.backup`. You can change where backups go with `-backup`. For the state of a remote backend, generations are kept by a feature of the backend (such as S3 versioning).

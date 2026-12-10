@@ -2,12 +2,15 @@
 
 Sometimes you want to bring a resource that was created outside Terraform under Terraform's management: a server made by hand in a console, a network made by another tool, or a resource whose state was lost. For such resources, the real thing exists but the state has no record of it. An `import` block links the real thing to a resource in the configuration and records it in the state.
 
-An `import` block takes two arguments.
+The arguments of an `import` block are as follows. Exactly one of `id` and `identity` is required.
 
 | Argument | Meaning |
 |---|---|
-| `to` | The address of the resource to import into |
+| `to` | The address of the resource to import into (required) |
 | `id` | The identifier that points to the real thing to import |
+| `identity` | Points to the real thing by its identity instead of `id` |
+| `for_each` | Imports several real things from one block |
+| `provider` | Selects the provider configuration to use for the import, by alias |
 
 The form of `id` differs by resource type. For a server, it is that server's ID. What form it takes is written in the "Import" section of the resource in the provider's documentation.
 
@@ -73,9 +76,9 @@ No changes. Your infrastructure matches the configuration.
 
 After the import, `plan` says `No changes`. The configuration and the real thing match.
 
-## Check for differences after importing
+## Check for differences between the real thing and the configuration
 
-If the attributes of the imported resource disagree with the configuration, the `plan` after the import shows a difference. Fix the mismatch on the configuration side. If you `apply` without fixing it, the real thing is rewritten or replaced.
+If the attributes of the real thing to import disagree with the configuration, the `plan` shows not only the import but also a difference to rewrite or replace. Fix the mismatch on the configuration side. If you `apply` without fixing it, the real thing is rewritten or replaced.
 
 ```console
 $ cd ..
@@ -153,7 +156,7 @@ Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.
 
 ## Generate the configuration
 
-When the real thing has many attributes, writing the `resource` block by hand is tedious. With `terraform plan -generate-config-out=FILE`, Terraform reads the real thing named in the `import` block and writes the `resource` block to a file. Only import targets that have no `resource` block in the configuration are written. If the output file already exists, it stops with an error, `Target generated file already exists`.
+When the real thing has many attributes, writing the `resource` block by hand is tedious. With `terraform plan -generate-config-out=FILE`, Terraform reads the real thing named in the `import` block and writes the `resource` block to a file. Only import targets that have no `resource` block in the configuration are written. The targets are limited to resources of the root module, and it cannot be used with an `import` block that uses `for_each` (write that `resource` block by hand). If the output file already exists, it stops with an error, `Target generated file already exists`.
 
 ```console
 $ cd ..

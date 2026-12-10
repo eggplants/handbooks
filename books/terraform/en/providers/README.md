@@ -4,7 +4,7 @@ Terraform itself knows nothing about clouds or SaaS. How to call the APIs that c
 
 ![init downloads the provider from the registry, places it in .terraform/providers/, and records it in the lock file. In plan and apply, Terraform starts that provider as a child process and sends it requests, and the provider calls the service's API](../images/provider-install.svg)
 
-A provider is an executable separate from Terraform itself. Terraform starts the provider as a child process and sends requests over a communication channel. What a provider offers is resources, data sources, functions, ephemeral resources, and actions. The name of a resource type begins with the provider's name: `random_pet` is a resource of the `random` provider, and `local_file` is a resource of the `local` provider.
+A provider is an executable separate from Terraform itself. Terraform starts the provider as a child process and sends requests over a communication channel. What a provider offers is resources, data sources, functions, ephemeral resources, actions, and more. The name of a resource type begins with the provider's name: `random_pet` is a resource of the `random` provider, and `local_file` is a resource of the `local` provider.
 
 ## Install a provider
 
@@ -59,7 +59,7 @@ total 18M
 
 `terraform-provider-random_v3.9.1_x5` is the provider's executable. At `terraform apply`, Terraform starts this file.
 
-You can check which provider versions you are using with `terraform version` and `terraform providers`.
+You can check which provider versions you are using with `terraform version`, and which providers the configuration needs with `terraform providers`.
 
 ```console
 $ terraform version

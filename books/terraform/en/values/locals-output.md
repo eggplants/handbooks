@@ -94,6 +94,8 @@ These are the arguments of an `output` block.
 | `value` | The value to return (required) |
 | `description` | A description of the output value |
 | `sensitive` | When `true`, hides the value on screen |
+| `deprecated` | Marks it as deprecated; for an output of a child module, the caller gets a warning (it cannot be set on an output of the root module) |
+| `type` | Specifies the type of the value |
 | `precondition` | A condition to check before outputting ([`precondition` / `postcondition` / `check`: verify assumptions and results](../resources/conditions.md)) |
 | `depends_on` | States explicitly what the output depends on |
 | `ephemeral` | When `true`, the value is not recorded in the state file. Usable only for outputs of child modules ([Handling sensitive information](../secrets/README.md)) |

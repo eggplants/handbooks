@@ -30,7 +30,7 @@ resource "local_file" "b" {
 }
 ```
 
-From here, we create two kinds of drift. On the configuration side, we change the contents of `b.txt`.
+Starting from this configuration after `terraform init` and `terraform apply`, we create two kinds of drift. On the configuration side, we change the contents of `b.txt`.
 
 ```hcl
 terraform {
@@ -67,7 +67,7 @@ The plan now includes creating `local_file.a` and replacing `local_file.b`.
 
 ## `-target`: narrow the scope
 
-With `-target=ADDRESS`, only the specified resource and what it depends on become the target of the plan. Let's specify only `b`.
+With `-target=ADDRESS`, only the specified resource and what it depends on become the target of the plan (in a `-destroy` plan, what depends on the specified resource is included instead). Let's specify only `b`.
 
 ```console
 $ terraform plan -target=local_file.b -no-color | grep -E '^  # |^Plan:'
@@ -117,7 +117,7 @@ $ terraform plan -refresh=false -no-color | grep -E 'Refreshing state|^  # |^Pla
 Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
-`-minimal-refresh` refreshes only the resources that get changes in the plan because of changes to the configuration. Only `b` was refreshed. `a` is not refreshed, so it does not notice that it is gone.
+`-minimal-refresh` first builds a plan from the recorded state, then refreshes only the resources that got changes and builds the plan again. Resources that will be destroyed are not refreshed. In this example only `b`, whose configuration we changed, gets a change, so only `b` was refreshed. `a` is not refreshed, so it does not notice that it is gone.
 
 ```console
 $ terraform plan -minimal-refresh -no-color | grep -E 'Refreshing state|^  # |^Plan:'
@@ -140,7 +140,7 @@ Note: Objects have changed outside of Terraform
 |---|---|---|
 | None | Everything | Yes |
 | `-refresh=false` | Nothing | No |
-| `-minimal-refresh` | Only what gets changes in the plan | Only for what gets changes |
+| `-minimal-refresh` | Only what gets changes in the first plan (not what will be destroyed) | Only for what gets changes |
 | `-refresh-only` | Everything | Yes (only brings them into the state) |
 
 A refresh calls the APIs of the real things, so it takes time when there are many resources. Skipping the refresh makes planning faster, but the plan is then built on old records.
@@ -149,7 +149,7 @@ A refresh calls the APIs of the real things, so it takes time when there are man
 
 Terraform operates on resources that have no dependency between them at the same time. The upper limit on how many run at once is 10 by default. Change this limit with `-parallelism=n`.
 
-We use three wait resources. They have no dependencies between them, so creating them at the same time finishes in the time of one.
+We use three wait resources (`terraform init` has already been run). They have no dependencies between them, so creating them at the same time finishes in the time of one.
 
 ```console
 $ mkdir ../run-parallel
@@ -184,7 +184,7 @@ $ SECONDS=0; terraform apply -auto-approve -no-color > /dev/null; echo "${SECOND
 3 seconds
 ```
 
-Delete them once, and then create them one at a time with `-parallelism=1`.
+First delete what was created with `terraform destroy -auto-approve`, then create the resources one at a time with `-parallelism=1`.
 
 ```console
 $ SECONDS=0; terraform apply -auto-approve -parallelism=1 -no-color > /dev/null; echo "${SECONDS} seconds"
@@ -195,7 +195,7 @@ Lowering the limit reduces the number of API calls made at once. Use it when the
 
 ## `-input=false`: do not ask questions
 
-If a variable has no value, Terraform asks for one at the terminal. In CI, where no one is there to answer, it is clearer to end with an error without asking. With `-input=false`, it ends with an error and does not ask.
+If a variable has no value, Terraform asks for one at the terminal. In CI, where no one is there to answer, it is clearer to end with an error without asking. With `-input=false`, it ends with an error and does not ask. What it stops is the questions about values such as variables; the approval question of `apply` is not stopped. To skip the approval, use `-auto-approve` or a saved plan.
 
 ```console
 $ mkdir ../run-input

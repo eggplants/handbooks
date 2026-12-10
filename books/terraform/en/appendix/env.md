@@ -72,7 +72,7 @@ $ TF_CLI_ARGS_plan='-var env=ci' terraform plan -no-color -var env=dev | grep '+
       + input  = "dev: default"
 ```
 
-`TF_CLI_ARGS`, whose name has no subcommand, is added to every subcommand. If it contains an option that a subcommand does not accept, that subcommand fails with `Failed to parse command-line flags`. If you know which subcommand you want to add options to, use `TF_CLI_ARGS_subcommand`.
+`TF_CLI_ARGS`, whose name has no subcommand, is added to every subcommand. If it contains an option that a subcommand does not accept, that subcommand fails. The message differs by subcommand: for `version` or `output` it is `Failed to parse command-line flags`, and for `fmt` it is `flag provided but not defined`. If you know which subcommand you want to add options to, use `TF_CLI_ARGS_subcommand`.
 
 ### `TF_WORKSPACE`
 
@@ -90,7 +90,7 @@ $ terraform workspace list
   staging
 ```
 
-We had not created `staging`, yet the second `apply` created all the resources in an empty state. The workspace was created as well. The same thing happens if you mistype the name, so you can end up applying to a different state without noticing. While `TF_WORKSPACE` is set, `workspace new` and `workspace select` are refused with an error.
+We had not created `staging`, yet the second `apply` created all the resources in an empty state. The workspace was created as well. The same thing happens if you mistype the name, so you can end up applying to a different state without noticing. While `TF_WORKSPACE` is set, `workspace select` is refused with an error. `workspace new` is also refused when you try to create a name different from `TF_WORKSPACE`.
 
 ## `TF_DATA_DIR`: where `.terraform` lives
 
@@ -135,7 +135,7 @@ Error: Required plugins are not installed
 
 | Variable | What it does |
 |---|---|
-| `TF_LOG` | The log level: `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `OFF`. `JSON` prints `TRACE` logs as JSON. If it is not set, no logs are printed |
+| `TF_LOG` | The log level: `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `OFF`. `JSON` prints `TRACE` logs as JSON. If `TF_LOG_CORE` and `TF_LOG_PROVIDER` are not set either, no logs are printed |
 | `TF_LOG_PATH` | The file to write the log to. If the file exists, it appends. When this is set, the log no longer goes to standard error |
 | `TF_LOG_CORE` | The log level for Terraform core. It is used when `TF_LOG` is empty |
 | `TF_LOG_PROVIDER` | The log level for providers. It can be set separately from `TF_LOG` |
@@ -177,7 +177,7 @@ Where sensitive information is left behind is summarized in [Handling sensitive 
 |---|---|
 | `TF_CLI_CONFIG_FILE` | The location of the CLI configuration file ([The CLI configuration file](cli-config.md)) |
 | `TF_PLUGIN_CACHE_DIR` | The plugin cache directory ([Speed up `terraform init` with the plugin cache](../recipes/plugin-cache.md)) |
-| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | With `1` and similar values, gives the cache priority over the lock file check (see the same page) |
+| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | With any value other than empty or `0`, gives the cache priority over the lock file check. `false` also enables it (see the same page) |
 | `TF_TOKEN_hostname` | A registry token. In the hostname, replace `.` with `_` and `-` with `__` ([The CLI configuration file](cli-config.md)) |
 | `CHECKPOINT_DISABLE` | With any non-empty value, stops the version check request ([Operating environment](../intro/requirements.md)) |
 | `TF_REGISTRY_CLIENT_TIMEOUT` | How long to wait for a request to the registry, in seconds. The default is 10 |

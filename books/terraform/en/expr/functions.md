@@ -73,7 +73,7 @@ $ echo 'base64encode("Hello")' | terraform console
 "SGVsbG8="
 ```
 
-IP address calculations are used when you write a network layout into a configuration. `cidrsubnet(parent range, bits to add, N)` splits the parent range and returns the `N`-th range.
+IP address calculations are used when you write a network layout into a configuration. `cidrsubnet(parent range, bits to add, N)` splits the parent range and returns the `N`-th range (counting from 0).
 
 ```console
 $ echo 'cidrsubnet("10.0.0.0/16", 8, 2)' | terraform console
@@ -82,7 +82,7 @@ $ echo 'cidrhost("10.0.2.0/24", 5)' | terraform console
 "10.0.2.5"
 ```
 
-Hashes are used to detect that content has changed. If you want a resource to be updated only when the contents of a file change, pass the result of `filesha256()` to something like `triggers_replace`.
+Hashes are used to detect that content has changed. If you want a resource to be replaced only when the contents of a file change, pass the result of `filesha256()` to something like `triggers_replace`.
 
 ```console
 $ echo 'sha256("hello")' | terraform console
@@ -113,7 +113,7 @@ $ echo 'coalesce("", null, "default")' | terraform console
 
 `coalesce()` skips empty strings and `null` and returns the first value it finds.
 
-`try()` also hides mistakes in the configuration. Even if you misspell something in an expression, inside `try()` the default value is returned without an error. Use it only where the absence of a value is normal.
+`try()` also hides mistakes in the configuration. Even if you misspell the name of an attribute inside a value, a key of a map, or the name of a function, inside `try()` the default value is returned without an error. A reference to a variable or resource that does not exist, or an attribute name that is not in the resource's schema, is still an error inside `try()`. Use it only where the absence of a value is normal.
 
 ## `convert()`: convert to a specified type
 

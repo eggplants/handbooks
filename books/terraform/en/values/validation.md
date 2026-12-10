@@ -135,7 +135,7 @@ Planning failed. Terraform encountered an error while generating this plan.
 ╵
 ```
 
-What `validation` can examine is only the values that were passed in. For checks that use the state of a resource or external information, use `precondition` or `check` ([`precondition` / `postcondition` / `check`: verify assumptions and results](../resources/conditions.md)).
+The condition of a `validation` must include the variable itself (`var.<name>`). Beyond that, it can also refer to other variables, local values, data sources, and resources. This was added in Terraform 1.9. Checking the result after something is created, or circumstances outside the configuration, is the job of `precondition`, `postcondition`, and `check` ([`precondition` / `postcondition` / `check`: verify assumptions and results](../resources/conditions.md)).
 
 ## `sensitive`: hide the value
 
@@ -171,7 +171,7 @@ $ terraform plan -var password=hunter2
 ╵
 ```
 
-If an output value is built from a sensitive variable but is not marked `sensitive`, it is an error. This keeps you from displaying the value by accident.
+If an output value of the root module is built from a sensitive variable but is not marked `sensitive`, it is an error. An output value of a child module does not cause the error. This keeps you from displaying the value by accident.
 
 If you add `sensitive = true` to the output value, the error goes away.
 
@@ -207,7 +207,7 @@ $ terraform output -raw echo
 hunter2
 ```
 
-`terraform output` displays `<sensitive>`, but if you give the name of the output value and add `-raw` or `-json`, the value is printed. `sensitive` is a mark that keeps the value **off the screen and out of logs**. The value stays in the state file in plaintext.
+Only `terraform output` with no arguments displays `<sensitive>`. If you give the name of an output value, or add `-raw` or `-json`, the value is printed. `sensitive` is a mark that keeps the value **off the screen and out of logs**. The value stays in the state file in plaintext.
 
 ```console
 $ grep -A3 '"echo"' terraform.tfstate
@@ -236,7 +236,7 @@ variable "farewell" {
 }
 ```
 
-Pass `null` to both. `null` cannot be written with `-var` (it becomes the string `"null"`), so write it in a `.tfvars` file.
+Pass `null` to both. `null` cannot be written with `-var` (for a `string` variable it becomes the string `"null"`, and for a `number` variable it is a type error), so write it in a `.tfvars` file.
 
 ```hcl
 greeting = null

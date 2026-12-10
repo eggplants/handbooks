@@ -4,7 +4,7 @@ Terraform configuration is written in `*.tf` files in HCL (HashiCorp Configurati
 
 ## The files in a working directory form one configuration
 
-All the `*.tf` files in the working directory are read and form one configuration. You can split them into any number of files, give them any names, and write anything in them. The order has no meaning either. You can refer to something written in another file, and also to something written later in the same file.
+All the `*.tf` files in the working directory are read and form one configuration. You can split them into any number of files and write anything in them. The order has no meaning either. You can refer to something written in another file, and also to something written later in the same file. File names are up to you, with two exceptions. `override.tf` and `*_override.tf` are treated separately, as files that override the configuration in other files, and files whose names start with `.` or end with `~` are not read ([Files in the working directory](../appendix/files.md)).
 
 The following configuration is split into two files. `main.tf` refers to the `random_pet` written in `pet.tf`, and the reference is even written first.
 
@@ -89,7 +89,7 @@ There is no rule for how to split files. These are common ways.
 | `outputs.tf` | `output` blocks |
 | `providers.tf`, `versions.tf` | The `terraform` block (version requirements) and `provider` blocks |
 
-For a small configuration, a single `main.tf` is enough. As it grows, split it by role or by the group of things it manages. Files in subdirectories are not read. To use something placed in a subdirectory, call it as a module ([Modules](../modules/README.md)).
+For a small configuration, a single `main.tf` is enough. As it grows, split it by role or by the group of things it manages. Files in subdirectories are not read (except the `tests/` directory, which `terraform test` reads). To use something placed in a subdirectory, call it as a module ([Modules](../modules/README.md)).
 
 ## Kinds of files
 
@@ -99,9 +99,10 @@ The files Terraform reads in a working directory are determined by their extensi
 |---|---|
 | `.tf` | Configuration written in HCL |
 | `.tf.json` | Configuration written in JSON. It means the same as HCL |
-| `.tfvars`, `.tfvars.json` | Variable values ([Passing variable values and their precedence](../values/passing.md)) |
+| `.tfvars`, `.tfvars.json` | Variable values. Only `terraform.tfvars`, `*.auto.tfvars`, and their `.json` forms are read automatically; pass the others with `-var-file` ([Passing variable values and their precedence](../values/passing.md)) |
 | `.tftest.hcl`, `.tftest.json` | Tests for `terraform test` ([`terraform test`: test a configuration](../test/README.md)) |
-| `.tfquery.hcl` | Searches for `terraform query` (not covered in this book) |
+| `.tfquery.hcl`, `.tfquery.json` | The searches that `terraform query` runs (not covered in this book) |
+| `.tfmigrate.hcl` | State migration (not covered in this book) |
 | `.terraform.lock.hcl` | The record of provider versions |
 
 ## Kinds of blocks
@@ -114,6 +115,7 @@ The contents of a configuration are a sequence of blocks. These are the blocks y
 | `provider` | Provider settings | [Providers](../providers/README.md) |
 | `resource` | Declares something to manage | [Resources and data sources](../resources/README.md) |
 | `data` | Reads existing information | [Resources and data sources](../resources/README.md) |
+| `ephemeral` | A value that exists only while planning and applying (an ephemeral resource) | [Handling sensitive information](../secrets/README.md) |
 | `variable`, `locals`, `output` | Input, a named expression, and output | [Variables and outputs](../values/README.md) |
 | `module` | Calls another configuration as a component | [Modules](../modules/README.md) |
 | `moved`, `import`, `removed` | Restructuring state | [Restructuring state](../refactor/README.md) |

@@ -71,7 +71,7 @@ No confirmation question appeared. A saved plan is treated as already reviewed a
 
 ## Read the contents of a plan file
 
-A plan file is not in a format that people can read. Read its contents with `terraform show`.
+A plan file is not in a format that people can read. Read its contents with `terraform show`. Once the apply is done there are no differences, so first remove what was created with `terraform destroy -auto-approve`, then save a plan again.
 
 ```console
 $ terraform plan -out=tfplan -no-color > /dev/null

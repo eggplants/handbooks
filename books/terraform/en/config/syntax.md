@@ -121,7 +121,7 @@ $ terraform validate
 ╵
 ```
 
-Whether something is an argument or a block is decided by the type of the resource or block. The argument reference (Argument Reference) in a provider's documentation says whether it takes nested blocks. With `terraform providers schema -json`, you can look up the definitions of the providers you have locally by command ([Resources and data sources](../resources/README.md)).
+Whether something is an argument or a block is decided by the type of the resource or block. The argument reference (Argument Reference) in a provider's documentation says whether it takes nested blocks. With `terraform providers schema -json`, you can look up, from the command line, the definitions of the providers you have locally ([Resources and data sources](../resources/README.md)).
 
 ## Comments
 
@@ -138,9 +138,9 @@ You can write comments in a configuration.
 
 ## Naming
 
-Names given to resources and variables (identifiers) can use letters, digits, underscores (`_`), and hyphens (`-`), and cannot start with a digit. Uppercase and lowercase are distinguished. By convention, use lowercase separated by underscores.
+Names given to resources and variables (identifiers) can use letters (including non-ASCII letters), digits, underscores (`_`), and hyphens (`-`), and cannot start with a digit or a hyphen. Uppercase and lowercase are distinguished. By convention, use lowercase separated by underscores.
 
-`source`, `version`, `count`, `for_each`, `depends_on`, `providers`, `ignore_nested_deprecations`, `lifecycle`, `locals`, and `provider` have special meanings inside `module` blocks. If you give an input variable of a module one of these names, the caller can no longer pass a value, so you cannot use them as variable names.
+`source`, `version`, `count`, `for_each`, `depends_on`, `providers`, `ignore_nested_deprecations`, `lifecycle`, `locals`, `provider`, and `_` have special meanings inside `module` blocks. If you give an input variable of a module one of these names, the caller can no longer pass a value, so you cannot use them as variable names.
 
 ```hcl
 variable "count" {}
@@ -172,7 +172,7 @@ In an expression, you can refer to values declared in other blocks by name.
 | `module.network.id` | An output value of the module `network` |
 | `each.key`, `each.value` | The element `for_each` is currently processing |
 | `count.index` | The index `count` is currently processing |
-| `self` | The resource itself, inside provisioners and `postcondition` |
+| `self` | The resource itself, inside provisioners, `postcondition`, and the `condition` of `action_trigger` (except `before_create`) |
 | `path.module`, `path.root`, `path.cwd` | The paths of the module, the root module, and the working directory |
 | `terraform.workspace` | The name of the selected workspace |
 
@@ -244,4 +244,4 @@ Note: You didn't use the -out option to save this plan, so Terraform can't
 guarantee to take exactly these actions if you run "terraform apply" now.
 ```
 
-The resource in `.tf.json` appears in the plan together with the resources in `.tf`. Still, write configuration that people read and write in HCL. JSON cannot hold comments, and `terraform fmt` does not format it.
+The resource in `.tf.json` appears in the plan together with the resources in `.tf`. Still, write configuration that people read and write in HCL. JSON has no comment syntax like HCL's (a property named `"//"` is ignored as a comment), and `terraform fmt` does not format it.

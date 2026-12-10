@@ -222,7 +222,7 @@ Primary key fingerprint: C874 011F 0AB4 0511 0D02  1055 3436 5D94 72D7 468F
      Subkey fingerprint: 374E C75B 4859 1360 4A83  1CC7 C820 C6D5 CD27 AB87
 ```
 
-If `Good signature` appears, the signature is valid. The warning `This key is not certified with a trusted signature!` appears because you have not set your keyring to trust this key. You decide whether the signer is HashiCorp by the fingerprint shown (`Primary key fingerprint`). This fingerprint, `C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F`, is the same as the key embedded in `internal/getproviders/public_keys.go` in the Terraform source, which is used to verify providers marked `signed by HashiCorp`. After verification, unzip the archive and put the executable somewhere on your `PATH`.
+If `Good signature` appears, the signature is valid. The warning `This key is not certified with a trusted signature!` appears because you have not set your keyring to trust this key. You decide whether the signer is HashiCorp by the fingerprint shown (`Primary key fingerprint`). This fingerprint, `C874 011F 0AB4 0511 0D02 1055 3436 5D94 72D7 468F`, is the same as the key that Terraform uses to verify providers marked `signed by HashiCorp`, which is embedded in `internal/getproviders/public_keys.go` in the Terraform source. After verification, unzip the archive and put the executable somewhere on your `PATH`.
 
 ```console
 $ unzip terraform_1.17.3_linux_amd64.zip
@@ -248,7 +248,7 @@ If you have not yet pulled the image, the pull progress appears the first time o
 
 ## Building from source
 
-To build from source, you need the version of Go that `go.mod` asks for. For 1.17.3 that is Go 1.26.11. Fetch the tag and run `go build`.
+To build from source, you need the version of Go that `go.mod` asks for. For 1.17.3 that is Go 1.26.11. Fetch the tag and run `go build`. The `cd terraform &&` at the start of each line is there because each command was run separately from the original directory. If you type them one after another in the same shell, run `cd terraform` once at the start and leave it off after that.
 
 ```console
 $ git -c advice.detachedHead=false clone -q --depth 1 --branch v1.17.3 https://github.com/hashicorp/terraform

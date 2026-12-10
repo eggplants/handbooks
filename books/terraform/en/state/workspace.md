@@ -21,6 +21,8 @@ output "name" {
 }
 ```
 
+This configuration has already been applied to the `default` workspace with `terraform init` and `terraform apply`. Check the current workspace and the output value.
+
 ```console
 $ terraform workspace show
 default
@@ -28,7 +30,7 @@ $ terraform output name
 "app-default"
 ```
 
-When you create a new workspace, you are switched to it right away. The state of a new workspace is empty.
+When you create a new workspace, you are switched to it right away. The state of a new workspace is normally empty (with `-state=FILE`, you can copy the state in an existing state file into the new workspace).
 
 ```console
 $ terraform workspace new staging
@@ -91,11 +93,11 @@ $ find . -name 'terraform.tfstate' | sort
 ./terraform.tfstate.d/staging/terraform.tfstate
 ```
 
-In backends such as `pg` and `s3`, the state goes into the backend under each workspace name (the `name` column of the `states` table we saw in [`backend`: change where state is stored](backend.md) is exactly that).
+In backends such as `pg` and `s3`, the state goes into the backend under each workspace name (the `name` column of the `states` table we saw in [`backend`: change where state is stored](backend.md) holds the workspace names).
 
 ## Delete a workspace
 
-To delete a workspace, switch to another workspace and then run `workspace delete`. A workspace whose state still holds resources cannot be deleted, because deleting the state with resources remaining would leave the real things behind, unmanaged.
+To delete a workspace, switch to another workspace and then run `workspace delete`. By default, a workspace whose state still holds resources cannot be deleted, because deleting the state with resources remaining would leave the real things behind, unmanaged. With `-force` it can be deleted, but the real things remain. The `default` workspace and the workspace you have selected cannot be deleted even with `-force`.
 
 ```console
 $ terraform workspace delete staging

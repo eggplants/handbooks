@@ -9,16 +9,16 @@ You write a backend in a `backend` block inside the `terraform` block. The label
 | Type | Where the state is stored | Locking |
 |---|---|---|
 | `local` | A local file | Yes (file locking) |
-| `s3` | Amazon S3 | Yes |
+| `s3` | Amazon S3 | When `use_lockfile = true` (`dynamodb_table` also works, but is deprecated) |
 | `gcs` | Google Cloud Storage | Yes |
 | `azurerm` | Azure Blob Storage | Yes |
 | `pg` | PostgreSQL | Yes |
-| `http` | An HTTP server (REST) | If the server supports it |
+| `http` | An HTTP server (REST) | When `lock_address` and `unlock_address` are set |
 | `kubernetes` | A Kubernetes Secret | Yes |
 | `consul` | The KV store of Consul | Yes |
-| `cloud`, `remote` | HCP Terraform, Terraform Enterprise | Yes |
+| `remote` | HCP Terraform, Terraform Enterprise | Yes |
 
-Backends that use a cloud provider's storage, such as `s3`, `gcs`, and `azurerm`, are the ones teams most often use. There are also `cos`, `oss`, `oci`, and `inmem`. `inmem` is for testing and keeps the state only inside the process. The examples use `local` and `pg`, which can run locally.
+Backends that use a cloud provider's storage, such as `s3`, `gcs`, and `azurerm`, are the ones teams most often use. There are also `cos`, `oss`, `oci`, and `inmem`. `inmem` is for testing and keeps the state only inside the process. HCP Terraform and Terraform Enterprise can also be connected with a `cloud` block inside the `terraform` block instead of a `backend` block (you cannot write `backend "cloud"`). The examples use `local` and `pg`, which can run locally.
 
 ## `local`: change the file location
 

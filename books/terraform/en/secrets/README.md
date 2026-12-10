@@ -47,7 +47,7 @@ The value that `random_password` generated is readable as it is. Anyone who gets
 | Plan file (`terraform plan -out`) | Values contained in the plan |
 | `terraform output -json`, `terraform show -json` | Values from the state |
 | `.terraform/terraform.tfstate` | Backend arguments passed with `-backend-config` (connection string, password) |
-| Logs (`TF_LOG`) | Arguments of the command that ran (the `-var` values). Values in the state can also appear |
+| Logs (`TF_LOG`) | Arguments of the command that ran (the `-var` values) |
 | Shell history, process list | Values passed with `-var` |
 
 Treat the state file as something that contains sensitive information, and protect it with access restrictions and encryption on where it is stored ([`backend`: change where state is stored](../state/backend.md)). Write `*.tfstate` and `*.tfstate.*` in `.gitignore` so they stay out of version control.
@@ -98,7 +98,7 @@ The password does not stay in `.terraform/` either. However, you need these envi
 Another way to protect sensitive information is to keep it out of both the state and the plan. Terraform has three mechanisms for this.
 
 - `ephemeral` blocks (ephemeral resources). They produce values that exist only during `plan` and `apply`.
-- Write-only attributes. They pass a value to a resource but are not recorded in the state. Their names end in `_wo`.
+- Write-only attributes. They pass a value to a resource but are not recorded in the state. By convention, providers end their names in `_wo`.
 - Input variables and child-module output values with `ephemeral = true`.
 
 Ephemeral values can be used in only a few places. You can pass them only where they do not stay in the state, such as write-only attributes and the configuration of other ephemeral resources.
@@ -155,7 +155,7 @@ $ grep -c 'PRIVATE KEY' terraform.tfstate
 0
 ```
 
-The `0` means the private key is not written in the state file. If you do the same with `tls_private_key`, which is not an ephemeral resource, the private key stays in the state.
+The `0` means the private key is not written in the state file. If you do the same with `tls_private_key`, which is not an ephemeral resource, the private key stays in the state. Here we apply the following configuration with `terraform init` and `terraform apply` and then check.
 
 ```console
 $ cd ..
@@ -229,7 +229,7 @@ $ terraform plan
 
 `input` of `terraform_data` is an attribute that records its value in the state, so it cannot receive an ephemeral value.
 
-Because the value of a write-only attribute is not kept in the state, Terraform cannot detect that it has changed later. When you want to update the value, raise the number in the paired `_wo_version` attribute (in the earlier example, `private_key_pem_wo_version`). Terraform sees the number change and decides that an update is needed.
+Because the value of a write-only attribute is not kept in the state, Terraform cannot detect that it has changed later. When you want to update the value, raise the number in the paired attribute (by convention its name ends in `_wo_version`; in the earlier example, `private_key_pem_wo_version`). Terraform sees the number change and decides that an update is needed.
 
 You can also set `ephemeral = true` on an input variable. Its value is written to neither the state nor the plan. Where it can be passed follows the same rules as for ephemeral resources.
 
@@ -246,7 +246,7 @@ You can set `ephemeral = true` on an output value of a child module too. You can
 
 | What you want to protect | What to use |
 |---|---|
-| You do not want the value to appear on screen or in logs | `sensitive = true` |
+| You do not want the value to appear on screen | `sensitive = true` |
 | You want to protect the value even if the state file is read | Encryption and access restrictions on where the state is stored |
 | You do not want the value to stay in the state or the plan | `ephemeral` and write-only attributes |
 | You do not want to write the value in configuration files | Environment variables, or an ephemeral resource for secrets management |

@@ -35,7 +35,7 @@ resource "local_file" "greeting" {
 }
 ```
 
-To see the differences without changing anything, add `-diff` and `-write=false`.
+To see the differences without changing anything, add `-diff` and `-write=false`. `-diff` calls the external `diff` command, so `diff` must be in your `PATH`.
 
 ```console
 $ terraform fmt -diff -write=false
@@ -60,7 +60,7 @@ main.tf
  }
 ```
 
-Lines starting with `-` show the current way of writing, and lines starting with `+` show the formatted way. Indentation is set to two spaces, and the `=` signs of consecutive attributes line up vertically within a block. The spaces around `=` become one. It only formats; it does not reorder attributes.
+Lines starting with `-` show the current way of writing, and lines starting with `+` show the formatted way. Indentation is set to two spaces, and the `=` signs of consecutive attributes line up vertically within a block. The space after `=` becomes one, and the space before it is only as much as it takes to line the `=` signs up. The core of the work is tidying whitespace, and it does not reorder attributes. It does, however, also rewrite some expressions, such as removing the `${}` from `"${var.x}"` to get `var.x` and turning `type = "string"` into `type = string`.
 
 Run without options, it rewrites the files and prints the names of the files it rewrote.
 
@@ -72,7 +72,7 @@ $ terraform fmt
 
 If you run it again on files that are already formatted, nothing is printed, because no file was rewritten.
 
-`terraform fmt` works on the `.tf`, `.tfvars`, and `.tftest.hcl` files in the working directory. To include subdirectories, add `-recursive`. It does not rewrite JSON-format files (such as `.tf.json`).
+`terraform fmt` works on the `.tf`, `.tfvars`, `.tftest.hcl`, `.tfmock.hcl`, and `.tfquery.hcl` files in the working directory. To include subdirectories, add `-recursive`. It does not rewrite JSON-format files (such as `.tf.json`).
 
 If you want CI to fail when any file is not formatted, add `-check`. It prints the names of the files that are not formatted and exits with exit code 3.
 
@@ -84,7 +84,7 @@ main.tf
 
 ## `terraform validate`: check the configuration
 
-`terraform validate` checks that the configuration is correct as syntax and that its references and types do not contradict one another. It uses information about providers, so run `terraform init` first. If you have not, it complains that a provider is missing, as follows.
+`terraform validate` checks that the configuration is syntactically correct and that its references and types do not contradict one another. It uses information about providers, so run `terraform init` first. If you have not, it complains that a provider is missing, as follows.
 
 ```console
 $ terraform validate
@@ -213,7 +213,7 @@ $ terraform validate
 ╵
 ```
 
-When there are several errors, they are reported together. If you use it from an editor or CI, add `-json` to get output that a machine can read.
+When there are several errors, they are reported together. If there is a syntax error, however, the other checks do not run, and only the syntax error appears first. If you use it from an editor or CI, add `-json` to get output that a machine can read.
 
 ```console
 $ terraform validate -json | jq -c '{valid, error_count, diagnostics: [.diagnostics[] | {severity, summary}]}'
@@ -222,7 +222,7 @@ $ terraform validate -json | jq -c '{valid, error_count, diagnostics: [.diagnost
 
 ## What `validate` does not check
 
-`validate` does not look at the outside world. You can write a configuration whose syntax is correct but which fails when you run it. An example is a data source that reads a file that does not exist.
+`validate` does not look at the outside world (the exception is when the backend is HCP Terraform and you have not passed a value for a required `const` variable; then it fetches the workspace variables). You can write a configuration whose syntax is correct but which fails when you run it. An example is a data source that reads a file that does not exist.
 
 ```hcl
 terraform {
@@ -260,7 +260,7 @@ Planning failed. Terraform encountered an error while generating this plan.
 ╵
 ```
 
-`validate` passes, and `plan` fails when it tries to read the file. Whether the file exists is a matter outside the configuration. `plan` includes the same checks as `validate` partway through, so a configuration that does not pass `validate` never passes `plan`.
+`validate` passes, and `plan` fails when it tries to read the file. Whether the file exists is a matter outside the configuration. For the configuration itself, `plan` includes the same checks as `validate` partway through. It does not check test files (`*.tftest.hcl`), so only `validate` finds mistakes in them.
 
 Putting what you check before running in order gives the following.
 
@@ -268,4 +268,4 @@ Putting what you check before running in order gives the following.
 2. `terraform validate`: Are the syntax and references correct?
 3. `terraform plan`: Can it run, including the outside world?
 
-`terraform validate` also accepts `-var` and `-var-file`. Unlike `plan`, it does not ask for values for ordinary variables. Only the variables whose values must be known before the configuration is loaded need you to pass a value ([`variable`: accept input](../values/variable.md)).
+`terraform validate` also accepts `-var` and `-var-file`. Unlike `plan`, it does not ask for values for ordinary variables. A value you pass is not used to check ordinary variables either, so the conditions of `validation` blocks are not evaluated. Only the variables whose values must be known before the configuration is loaded need you to pass a value ([`variable`: accept input](../values/variable.md)).

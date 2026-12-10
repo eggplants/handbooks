@@ -2,7 +2,7 @@
 
 After you change a configuration, you may want to check that the values are what you expect and that invalid input is rejected. Instead of reading the output of `terraform plan` by eye, you can prepare a file that states your expectations and have `terraform test` check them.
 
-You write tests in files with the extension `.tftest.hcl`. Terraform looks for these files in the root directory of the configuration and in the `tests` directory. Inside a file, you line up `run` blocks. A `run` block is one step of a test.
+You write tests in files with the extension `.tftest.hcl` (`.tftest.json` when you write them in JSON). Terraform looks for these files in the root directory of the configuration and in the `tests` directory. Inside a file, you line up `run` blocks. A `run` block is one step of a test.
 
 ## Prepare the configuration to test
 
@@ -119,7 +119,7 @@ main.tf  tests
 
 ## When a test fails
 
-Let's make the expected value wrong on purpose and see how a failure looks. We add one more test file and run only that file with `-filter`. Without `-filter`, `terraform test` runs every file in `tests`.
+Let's make the expected value wrong on purpose and see how a failure looks. We add one more test file and run only that file with `-filter`. Without `-filter`, `terraform test` runs every test file in the root directory and in `tests`.
 
 ```hcl
 variables {
@@ -160,7 +160,7 @@ tests/fail.tftest.hcl... fail
 Failure! 0 passed, 1 failed.
 ```
 
-The `Diff` shows which `condition` failed and with what values. `actual` is the actual value and `expected` is the value you expected. When there is a failure, the exit code is non-zero.
+The message shows which `condition` failed. With `==` in a `condition`, the left side appears as `actual` and the right side as `expected` in `Diff`. In this example the left side is the actual value, so `actual` is the actual value and `expected` is the value you expected. With a function such as `contains()` in a `condition`, there is no `Diff`. When there is a failure, the exit code is non-zero.
 
 ```console
 $ terraform test -filter=tests/fail.tftest.hcl -no-color > /dev/null 2>&1; echo $?
@@ -205,13 +205,13 @@ you can make it available during the plan phase by setting `override_during =
 plan` in the `override_` block.
 ```
 
-The message points to what to do: remove that value from the `condition`, or check it in a `run` block with `apply`. It also says that a replaced value (an `override_` block, covered in the next section) can be used from the plan stage if you add `override_during = plan`.
+The message points to what to do: remove that value from the `condition`, or check it in a `run` block with `apply`. It also says that an overridden value (an `override_` block, covered in the next section) can be used from the plan stage if you add `override_during = plan`.
 
 ## Test without creating the real thing
 
 By default, `terraform test` actually creates resources. With a configuration that calls a provider's API, the real things are created and deleted on every test. To check only how the configuration is assembled without creating the real thing, use a **mock**.
 
-A `mock_provider` block replaces a provider with a fake. A fake provider does nothing to the real world even when it "creates" resources. For attributes that are computed, `defaults` of `mock_resource` supplies the values.
+A `mock_provider` block swaps a provider for a fake. A fake provider does nothing to the real world even when it "creates" resources. For attributes that are computed, `defaults` of `mock_resource` supplies the values.
 
 ```hcl
 variables {
@@ -246,7 +246,7 @@ Success! 1 passed, 0 failed.
 
 Even in a `run` block with `apply`, the `id` became the mock's value.
 
-To replace just a specific resource instead of a whole provider, use `override_resource`. Write the resource's address in `target` and the values you want to fix in `values`.
+To override just a specific resource instead of a whole provider, use `override_resource`. Write the resource's address in `target` and the values you want to fix in `values`.
 
 ```hcl
 variables {
@@ -278,7 +278,7 @@ tests/override.tftest.hcl... pass
 Success! 1 passed, 0 failed.
 ```
 
-`override_data` and `override_module` replace data sources and modules in the same way.
+`override_data` and `override_module` also override data sources and modules. `override_data` takes `values`, and `override_module` takes the output values to fix in `outputs`.
 
 ## Options
 
@@ -286,11 +286,11 @@ These are the main options of `terraform test`.
 
 | Option | What it does |
 |---|---|
-| `-filter=FILE` | Runs only the specified test files. Can be given several times |
+| `-filter=FILE` | Runs only the specified test files. Can be given several times. Write the path relative to the root of the configuration. If no file matches, you get only a warning and the run succeeds |
 | `-verbose` | Shows the plan or state for each `run` |
 | `-json` | Prints progress as JSON, one object per line |
 | `-junit-xml=PATH` | Saves a report in JUnit XML format to a file |
-| `-test-directory=PATH` | Changes the directory where test files are looked up (default `tests`) |
+| `-test-directory=PATH` | Names the directory to search for test files instead of `tests` (a relative path only). The root directory is always searched too |
 | `-var`, `-var-file` | Passes variable values |
 | `-parallelism=n` | The number of operations run at once within one `run` |
 

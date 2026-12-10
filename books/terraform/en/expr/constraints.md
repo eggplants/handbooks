@@ -16,7 +16,7 @@ In the `type` of a `variable`, you write the type of the value it receives. Type
 | `tuple([T1, T2, ...])` | A sequence with a type decided for each element |
 | `any` | Any type will do |
 
-If you omit `type`, it is the same as `any`. Write `type` so that mistakes in input are caught early.
+If you omit `type`, a value of any type is accepted. It looks the same as `any`, but a value passed with `-var` is read as a string when `type` is omitted, and as an HCL expression with `any`. Write `type` so that mistakes in input are caught early.
 
 You can wrap an object attribute in `optional()` to make it omittable. The second argument can hold the default used when it is omitted.
 
@@ -158,7 +158,7 @@ $ echo 'type(toset(["a"]))' | terraform console
 set(string)
 ```
 
-A literal written with `[...]` becomes a `tuple` even when the element types match. A literal written with `{...}` becomes an `object`. A value becomes a `list(T)` or `map(T)` when you convert it with `tolist()` or `tomap()`, or when the variable's type is set to something like `list(string)` and the value is converted to that type.
+A literal written with `[...]` becomes a `tuple` even when the element types match. A literal written with `{...}` becomes an `object`. A value becomes a `list(T)` or `map(T)` when you convert it with `tolist()` or `tomap()`, when the variable's type is set to something like `list(string)` and the value is converted to that type, and when a function such as `split()` or `sort()` returns it.
 
 ## Version constraints
 
@@ -174,7 +174,7 @@ The versions of Terraform itself, providers, and modules are specified with vers
 | `~> 1.2.3` | `>= 1.2.3, < 1.3.0` |
 | `>= 1.2, < 2.0` | 1.2 or newer and older than 2.0 |
 
-`~>` means that only the rightmost digit may go up, and it is called the "pessimistic constraint". Use it when you want to accept small updates while keeping the major version fixed. A pre-release version (such as `1.2.0-beta1`) is selected only when you name that version directly, with `=` or with no operator. `>=` and `~>` do not select it.
+`~>` means that only the rightmost digit may go up, and it is called the "pessimistic constraint". Use it when you want to accept small updates while keeping the major version fixed. For providers, a pre-release version (such as `1.2.0-beta1`) is selected only when you name that version directly, with `=` or with no operator. `>=` and `~>` do not select it. A constraint that contains a pre-release version cannot be written in `required_version`.
 
 ### `required_version`: the version of Terraform itself
 
@@ -203,7 +203,7 @@ Initializing the backend...
 ╵
 ```
 
-The message shows the required version constraint and the version that is running (`1.17.3`). When a feature you used in the configuration works only on newer versions, write that version or newer in `required_version`. Then, when someone runs the configuration with an older `terraform`, it stops as a version mismatch before a confusing error can appear.
+The message shows the version that is running (`1.17.3`), and the quoted line of the configuration shows the required version constraint. When a feature you used in the configuration works only on newer versions, write that version or newer in `required_version`. Then, when someone runs the configuration with an older `terraform`, it stops as a version mismatch before a confusing error can appear.
 
 ### `required_providers`: the versions of providers
 

@@ -91,7 +91,7 @@ Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
 2 seconds
 ```
 
-Both finish in 2 seconds, and the whole run took about 2 seconds. Created one after another, they would have taken 4 seconds. With `-parallelism=1`, the number that run at once becomes 1, and they are created one at a time.
+Both finish in 2 seconds, and the whole run took about 2 seconds. Created one after another, they would have taken 4 seconds. With `-parallelism=1`, the number that run at once becomes 1, and they are created one at a time. First remove what was created with `terraform destroy -auto-approve`, then apply again.
 
 ```console
 $ SECONDS=0; terraform apply -auto-approve -parallelism=1 | grep complete; echo "${SECONDS} seconds"

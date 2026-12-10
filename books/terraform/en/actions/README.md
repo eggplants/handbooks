@@ -104,7 +104,7 @@ hello from an action
 
 
 Action complete: action.local_command.hello (triggered by terraform_data.app)
-terraform_data.app: Creation complete after 0s [id=506afddb-900f-7562-0bd6-7dad15c28d50]
+terraform_data.app: Creation complete after 0s [id=23a1cf45-2185-f0f5-bc25-4c7bea685228]
 
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed. Actions: 1 invoked.
 ```
@@ -129,7 +129,7 @@ hello from an action
 
 
 Action complete: action.local_command.hello (triggered by terraform_data.app)
-terraform_data.app: Modifications complete after 0s [id=506afddb-900f-7562-0bd6-7dad15c28d50]
+terraform_data.app: Modifications complete after 0s [id=23a1cf45-2185-f0f5-bc25-4c7bea685228]
 
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed. Actions: 1 invoked.
 ```
@@ -162,7 +162,7 @@ Only one action can be invoked at a time.
 
 ### Add a condition
 
-If `condition` is `false`, the action is not invoked. We switch whether to invoke it with the variable `notify`.
+If `condition` is `false`, the action is not invoked. We switch whether to invoke it with the variable `notify`. `condition` cannot be written in an `action_trigger` that includes `before_destroy` or `after_destroy` (it is an error, `Condition on destroy action`).
 
 ```console
 $ cd ..
@@ -221,7 +221,7 @@ hello
 
 
 Action complete: action.local_command.hello (triggered by terraform_data.app)
-terraform_data.app: Creation complete after 0s [id=5d2f0775-ae4b-0c51-abfc-d43fc116fd10]
+terraform_data.app: Creation complete after 0s [id=bfc6d9cf-aeb8-f9bb-8f7c-27a6a7359106]
 
 Apply complete! Resources: 1 added, 0 changed, 1 destroyed. Actions: 1 invoked.
 ```
@@ -288,7 +288,7 @@ No changes. Your infrastructure matches the configuration.
 
 With `halt`, the apply ends as a failure (exit code 1). However, the resource stayed in the state. The next plan has no changes. A failed action is not retried automatically.
 
-`on_failure = continue` turns the failure into a warning and continues the apply.
+`on_failure = continue` turns the failure into a warning and continues the apply. After removing the resource from the previous example with `terraform destroy`, rewrite the configuration as follows and create it anew.
 
 ```hcl
 terraform {
@@ -320,16 +320,16 @@ resource "terraform_data" "app" {
 ```
 
 ```console
-$ terraform apply -auto-approve -no-color | grep -E '^Warning|Apply complete'
+$ terraform apply -auto-approve -no-color > apply.log 2>&1; echo $?
+0
+$ grep -E '^Warning|Apply complete' apply.log
 Warning: Command Execution Failed
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed. Actions: 1 invoked, 1 failed.
-$ terraform apply -auto-approve -no-color > /dev/null 2>&1; echo $?
-0
 ```
 
-A warning appears, and it is counted as `Actions: 1 invoked, 1 failed.` The exit code is 0.
+The exit code is 0, a warning appears, and it is counted as `Actions: 1 invoked, 1 failed.`
 
-`on_failure = taint` marks the resource that was just created as "broken". In the next plan, the resource becomes a target for replacement, and the action is invoked again.
+`on_failure = taint` marks the resource that was just created as "broken". In the next plan, the resource becomes a target for replacement, and the action is invoked again. Here too, first remove the resource with `terraform destroy`, then rewrite the configuration and create it anew.
 
 ```hcl
 terraform {
@@ -373,6 +373,8 @@ Plan: 1 to add, 0 to change, 1 to destroy. Actions: 1 to invoke.
 | `halt` (default) | Ends in failure | Stays in the state | No changes |
 | `continue` | Continues with a warning | Stays in the state | No changes |
 | `taint` | Ends in failure | Gets the mark | Replaces |
+
+The table describes what happens on creation. If an action invoked on deletion (`before_destroy`, `after_destroy`) fails, the apply does not stop even with `halt`. The failure becomes a warning, `terraform destroy` continues, and it ends with exit code 0.
 
 ## Provisioners
 
@@ -467,7 +469,7 @@ $ terraform plan -no-color | grep -E 'tainted|Plan:'
 Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
-The resource stays in the state, but it is marked `tainted` and becomes a target for replacement in the next plan.
+The resource stays in the state, but it is marked `tainted` and becomes a target for replacement in the next plan. Provisioners have `on_failure` too; with `continue`, the failure is ignored and the apply goes on (the default is `fail`). When a provisioner that runs on deletion fails, `terraform destroy` ends in failure, and the resource stays in the state without a mark.
 
 ## Which to use
 
@@ -476,6 +478,6 @@ The resource stays in the state, but it is marked `tainted` and becomes a target
 | Where you write it | `action` blocks, and `action_trigger` in a resource | A `provisioner` block inside a resource |
 | When it is invoked | Before and after create, update, and delete. Can also be invoked on its own with `-invoke` | At creation and at deletion |
 | Shown in the plan | Appears as `Actions: 1 to invoke` | Does not appear |
-| When it fails | You can choose with `on_failure` | The resource gets a mark |
+| When it fails | You can choose from `halt`, `continue`, and `taint` with `on_failure` | On creation, the resource gets a mark. With `on_failure = continue`, the failure can be ignored |
 
 Neither leaves its result in the state. When you want Terraform to manage the result of a command, first check whether a provider has a resource that corresponds to that command. As we saw above, Terraform cannot verify the result of a provisioner.

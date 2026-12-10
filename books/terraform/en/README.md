@@ -6,7 +6,7 @@ If you write down what to build in files, this problem does not arise. Terraform
 
 ![Building through a console leaves the record of what you created only in people's memory. Writing configuration files and building with Terraform records what you created as state](images/before-after.svg)
 
-Terraform itself knows nothing about individual services. A separate component called a provider handles the differences between services. Checking how Terraform works does not require a real cloud. The examples in this book act only on local files, random values, and timestamps, so you can reproduce them without a cloud account.
+Terraform itself knows nothing about individual services. A separate component called a provider handles the differences between services. Checking how Terraform works does not require a real cloud. The examples in this book act on things that stay on your machine, such as local files, random values, and timestamps, so you can reproduce them without a cloud account.
 
 This book explains features by what you want to do, such as "create several of the same thing" or "keep a password out of the state".
 
@@ -22,7 +22,7 @@ The examples were run in an Ubuntu 24.04 Docker container (`linux_amd64`) with t
 
 ## Notation
 
-Input lines of commands start with `$` to set them apart from output. The examples use `alice` as the login name and `/home/alice` as the home directory.
+Input lines of commands start with `$` to set them apart from output. The examples use `alice` as the login name and `/home/alice` as the home directory. Preparation that is not the point of an example, such as the `terraform init` you run first in a new directory, is left out in some places. When you try an example yourself, make sure `terraform init` has been run.
 
 ```console
 $ terraform version
@@ -30,7 +30,7 @@ Terraform v1.17.3
 on linux_amd64
 ```
 
-Terraform adds color even when its output goes to a pipe or a file. In the examples that pass output to `grep` or `sed`, we added `-no-color` so that color control characters do not get mixed in. You do not need it when you run a command directly in a terminal. In examples with long output, we narrowed it down with `grep` or `sed` to the lines worth looking at, or cut the middle with `...`.
+Terraform adds color even when its output goes to a pipe or a file. The output shown in this book has the color control characters removed. Most of the examples that pass output to `grep` or `sed` carry `-no-color` so that the control characters do not get mixed in. You do not need it when you run a command directly in a terminal. In examples with long output, we narrowed it down with `grep` or `sed` to the lines worth looking at, or cut the middle with `...`.
 
 ## What the examples use
 

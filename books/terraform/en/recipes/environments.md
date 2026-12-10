@@ -94,7 +94,7 @@ Terraform will perform the following actions:
 Plan: 0 to add, 1 to change, 0 to destroy.
 ```
 
-The backend is still the development one. The plan became one that rewrites the resource in development's state with production's values. If we had applied it, the development environment would have been overwritten with production's values.
+The backend is still the development one. The plan now rewrites the resource in development's state with production's values. If we had applied it, the development environment would have been overwritten with production's values.
 
 To switch correctly, change the backend settings to production's and run `init` again. `-reconfigure` ignores the saved backend settings and initializes the backend again.
 
@@ -141,7 +141,7 @@ $ sh tf.sh prod plan -no-color | grep -E 'No changes|Plan:'
 No changes. Your infrastructure matches the configuration.
 ```
 
-Just by writing the environment name once, the backend and the variable file both belong to the same environment.
+Write the environment name once, and the backend and the variable file both come from the same environment.
 
 ## Make a directory per environment
 
@@ -235,4 +235,4 @@ app = "size 3"
 
 When you separate the directories, `.terraform/`, the lock file, and the state are separate for each environment. You can use different backend credentials for each environment too. Unless you enter the production directory, production does not change. In return, the `terraform` block and the provider settings are duplicated as many times as there are environments.
 
-With any of the approaches, what you want to separate per environment is, in addition to the values and the state, the backend credentials. If the people who work on development do not hold credentials that can write to production's state, production does not change even when a mix-up happens.
+Whichever approach you use, you also want to separate the backend credentials per environment, in addition to the values and the state. If the people who work on development do not hold credentials that can write to production's state, production does not change even when a mix-up happens.

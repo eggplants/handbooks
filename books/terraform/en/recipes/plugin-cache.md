@@ -1,6 +1,6 @@
 # Speed up `terraform init` with the plugin cache
 
-Every time you run `terraform init`, providers are saved into `.terraform/` in the working directory. If you have 10 working directories that use the same provider, it is downloaded 10 times and uses the disk space of 10 copies. The **plugin cache** is a mechanism that puts a provider in one shared directory, just once, and has each working directory point to it.
+`terraform init` saves providers into `.terraform/` in the working directory. If you have 10 working directories that use the same provider, it is downloaded 10 times and uses the disk space of 10 copies. The **plugin cache** is a mechanism that puts a provider in one shared directory, just once, and has each working directory point to it.
 
 ![Without a plugin cache, each working directory downloads the provider. With a cache, the provider is downloaded only once, and each working directory points to the provider in the cache](../images/plugin-cache.svg)
 
@@ -58,7 +58,7 @@ $ terraform init -no-color | grep -E 'Installing|Installed|Using'
 - Installed hashicorp/random v3.9.1 (signed by HashiCorp)
 ```
 
-The cache was empty, so the providers were downloaded and placed in the cache. Inside the cache, directories are nested in the order of the registry hostname, namespace, provider name, and version.
+The cache was empty, so the providers were downloaded and placed in the cache. Inside the cache, directories are nested in the order of the registry hostname, namespace, provider name, and version, and below that is a directory for the platform, such as `linux_amd64`. The output below goes down to the version directories.
 
 ```console
 $ find /home/alice/.terraform.d/plugin-cache -mindepth 3 -maxdepth 4 | sort
@@ -139,7 +139,7 @@ $ terraform init -no-color | grep -E 'Installing|Installed|Using'
 
 ## The relationship with the lock file
 
-If the lock file has no record of the provider, Terraform does not use the cache, even when the cache has the same version, and installs the provider again. This is because it wants to record as many checksums as possible in the lock file, including those for other platforms.
+If the lock file has no record of the provider, Terraform does not use the package in the cache, even when the cache has the same version. It fetches the provider again from the registry and puts it back into the cache. This is because it wants to record as many checksums as possible in the lock file, including those for other platforms.
 
 ```console
 $ cd ..
@@ -155,9 +155,9 @@ $ grep -c 'zh:' .terraform.lock.hcl
 26
 ```
 
-Even though the providers were in the cache, `Installing` was displayed. The lock file got several checksums beginning with `zh:` for each provider ([The lock file and upgrades](../providers/lock.md)).
+Even though the providers were in the cache, `Installing` was displayed. The package fetched again is placed in the cache, and `.terraform` becomes a link to it. The lock file got several checksums beginning with `zh:` for each provider ([The lock file and upgrades](../providers/lock.md)).
 
-The same thing happens even when the lock file has an `h1:` checksum, if it does not match the package in the cache. The cache is not used, and the provider is fetched again from the registry. This is what happens when you use a lock file made on macOS in Linux CI. To imitate a lock file made in another environment, we try rewriting `h1:` to a different value.
+The same thing happens even when the lock file has an `h1:` checksum, if it does not match the package in the cache. The package in the cache is not used, and the provider is fetched again from the registry. This is what happens when you use a lock file made on macOS in Linux CI. To imitate a lock file made in another environment, we try rewriting `h1:` to a different value.
 
 ```console
 $ cd ..
@@ -180,7 +180,7 @@ $ grep -c 'h1:' .terraform.lock.hcl
 
 ### Give priority to the cache
 
-When you want to give the cache priority over the lock file check, write `plugin_cache_may_break_dependency_lock_file = true` in the CLI configuration file. Putting `1` in the environment variable `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` does the same.
+When you want to use the package in the cache as it is for a provider that the lock file has no record of, write `plugin_cache_may_break_dependency_lock_file = true` in the CLI configuration file. Putting `1` in the environment variable `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` does the same.
 
 ```hcl
 plugin_cache_dir                            = "$HOME/.terraform.d/plugin-cache"
@@ -217,6 +217,8 @@ provider "registry.terraform.io/hashicorp/time" {
 ```
 
 The cache was used even without a lock file. However, the lock file got only one `h1:` per provider and no `zh:`. `h1:` is a checksum computed from the package on the current machine, and it does not include entries for other platforms. If you share the lock file across several platforms, do not use this setting. Record the entries for the platforms you need with `terraform providers lock` beforehand.
+
+With this setting, the package in the cache is used only when the lock file has no record of the provider. As in the previous section, when `h1:` is recorded and does not match the package in the cache, enabling it does not make Terraform fetch the provider again, and `init` stops with an error. The message says `doesn't match any of the checksums recorded in the dependency lock file`. You decide which one to treat as correct, by removing the record from the lock file or by removing the mismatched package from the cache.
 
 ## Cautions when using it
 

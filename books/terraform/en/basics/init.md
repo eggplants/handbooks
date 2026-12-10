@@ -99,7 +99,7 @@ $ find .terraform -type f
 .terraform/providers/registry.terraform.io/hashicorp/random/3.9.1/linux_amd64/LICENSE.txt
 ```
 
-The executables of the downloaded providers are inside `.terraform/`. Each provider is tens of megabytes, and it is copied for every working directory. If several working directories use the same providers, there is a way to share the downloads ([Speed up `terraform init` with the plugin cache](../recipes/plugin-cache.md)). You can rebuild `.terraform/` at any time with `init`, so do not put it under version control.
+The executables of the downloaded providers are inside `.terraform/`. In this example, `random` and `local` are about 18 MB each, and providers are copied for every working directory. If several working directories use the same providers, there is a way to share the downloads ([Speed up `terraform init` with the plugin cache](../recipes/plugin-cache.md)). You can rebuild `.terraform/` at any time with `init`, so do not put it under version control.
 
 The other one, `.terraform.lock.hcl`, is a file that records the versions of the providers that were downloaded.
 
@@ -143,7 +143,7 @@ If you write what to exclude from version control in `.gitignore`, it looks like
 
 ## You can run it any number of times
 
-You can run `terraform init` as many times as you like. The help of the command also says that it does not delete your configuration or state. Versions recorded in the lock file are used without being downloaded again.
+You can run `terraform init` as many times as you like. The help of the command also says that it does not delete your configuration or state. A version recorded in the lock file is the one chosen, and a provider already downloaded into `.terraform/` is used without being downloaded again. If only the lock file is left and `.terraform/` is missing, the recorded version is downloaded again.
 
 ```console
 $ terraform init
@@ -191,7 +191,7 @@ $ terraform plan
 ╵
 ```
 
-The message tells you to run `terraform init`. When you do, only the missing provider is downloaded.
+The message points to `terraform init -upgrade`, but only the newly added provider is missing, so a plain `terraform init` without `-upgrade` is enough. When you run it, only the missing provider is downloaded.
 
 ```console
 $ terraform init
@@ -235,7 +235,7 @@ These are the options of `init` that you will use most often.
 | `-reconfigure` | Ignores the saved backend settings and initializes again exactly as the configuration files say |
 | `-migrate-state` | When you change the backend, moves the existing state to the new location |
 | `-input=false` | Does not ask questions. If a question is needed, it stops with an error |
-| `-lockfile=readonly` | Does not rewrite the lock file. Fails with an error if the result disagrees with the record |
+| `-lockfile=readonly` | Does not rewrite the lock file. Stops with an error if a version that is not in the lock file is needed |
 | `-plugin-dir=DIR` | Uses only the providers in `DIR` and downloads nothing from the network |
 | `-from-module=SOURCE` | Copies the contents of a module into an empty directory before initializing |
 | `-get=false` | Does not download modules |

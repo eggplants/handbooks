@@ -27,7 +27,7 @@ Lists and maps written as literals are treated as a `tuple` or an `object`. They
 | Logical | `&&`, `\|\|`, `!` |
 | Conditional | `condition ? true_val : false_val` |
 
-Operator precedence is the same as in common languages. From highest to lowest, it is unary `-` and `!`, `*` `/` `%`, `+` `-`, comparisons, `==` `!=`, `&&`, `||`. When in doubt, wrap the expression in parentheses.
+Operator precedence is the same as in common languages. From highest to lowest, it is unary `-` and `!`, `*` `/` `%`, `+` `-`, comparisons, `==` `!=`, `&&`, `||`, and the conditional `?:`. When in doubt, wrap the expression in parentheses.
 
 ## Try expressions in `terraform console`
 

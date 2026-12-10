@@ -68,9 +68,9 @@ Plan: 2 to add, 1 to change, 2 to destroy.
 
 `terraform_data.b` became `must be replaced` even though we did not specify it. When `a` is replaced, its `id` changes (`known after apply`). `triggers_replace` is an attribute that demands replacement of the resource when its value changes, so `b` is replaced too.
 
-`terraform_data.d` is not replaced. The value of `input` changes, but `input` is an attribute that can be updated in place when its value changes. The replacement spreads to other resources only when the attribute that refers to it is one that demands replacement.
+`terraform_data.d` is not replaced. The value of `input` changes, but `input` is an attribute that can be updated in place when its value changes. Through references, the replacement spreads to other resources only when the attribute that refers to it is one that demands replacement. A resource that has `replace_triggered_by` is replaced when the resource it names is replaced, even if it refers to no attribute ([`lifecycle`: change how replacement and deletion behave](../resources/lifecycle.md)).
 
-`-replace` can be added to both `plan` and `apply`. To replace several resources, write `-replace` several times.
+`-replace` can be added to both `plan` and `apply`. However, an `apply` that takes a plan file ignores `-replace` even if you add it (with neither an error nor a warning). Add it to the `plan` that creates the plan file. To replace several resources, write `-replace` several times.
 
 ## Specify an instance
 
@@ -86,9 +86,9 @@ Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
 
 `random_pet.c["y"]` is left as it is. Only the one we specified was replaced.
 
-## A wrong address is not an error
+## An address that does not exist is not an error
 
-Even if you specify an address that does not exist, Terraform gives neither an error nor a warning. It simply makes a plan with nothing to replace.
+As long as the address is written correctly, Terraform gives neither an error nor a warning even if no such resource exists. It simply makes a plan with nothing to replace.
 
 ```console
 $ terraform plan -replace=random_pet.zzz -no-color | grep -E 'No changes|Plan:'
@@ -96,6 +96,8 @@ No changes. Your infrastructure matches the configuration.
 ```
 
 It ends with `No changes` and exit code 0. When you build this into automation, check in the output of `plan` that the replacement you intended is in the plan.
+
+An address that is itself written incorrectly (one that does not have the shape of a resource, such as `zzz`) is an error, `Invalid force-replace address`. When you name a `count` or `for_each` resource without a key, you get a warning, `Incompletely-matched force-replace resource instance`.
 
 ## It cannot be combined with other plan modes
 
@@ -151,4 +153,4 @@ $ terraform plan -no-color | grep -E 'No changes|^Plan:'
 No changes. Your infrastructure matches the configuration.
 ```
 
-`taint` rewrites the state on the spot. If the state is shared, the replacement is carried out even when someone else runs `apply` after you set the mark. `-replace` writes nothing to the state and takes effect only for that `plan` and `apply`. When you want the replacement to happen just once, at that time, use `-replace`.
+`taint` rewrites the state on the spot. If the state is shared, the replacement is carried out even when someone else runs `apply` after you set the mark. `-replace` leaves no mark in the state and takes effect only for that `plan` and `apply`. When you want the replacement to happen just once, at that time, use `-replace`.

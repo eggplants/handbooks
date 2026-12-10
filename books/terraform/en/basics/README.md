@@ -4,7 +4,7 @@ Working with Terraform is a round trip: you write a configuration file, run `ter
 
 ![The steps go in the order write, init, plan, apply, and return to the writing step when you want to make a change. When you no longer need the resources, destroy removes them](../images/workflow.svg)
 
-`terraform init` is a preparation you run once per working directory, at the start, and `plan` and `apply` are the center of your daily work. `plan` only shows a plan without changing anything, so it is safe to run as often as you like. Only two commands actually change anything: `apply` and `destroy`.
+`terraform init` is a preparation you run at the start of each working directory, and you run it again when you change the modules, providers, or backend configuration. `plan` and `apply` are the center of your daily work. `plan` only shows a plan without changing anything, so it is safe to run as often as you like. `apply` and `destroy` are what actually change the infrastructure, and `terraform test`, covered in a later chapter, also creates and removes real resources by default.
 
 ## Working directory
 
@@ -22,6 +22,6 @@ As you run commands, files accumulate in the working directory.
 
 ## Examples in this chapter
 
-This chapter uses `random_pet`, which makes a two-word name from random values, and `local_file`, which writes a sentence containing that name to a file. Both come from providers that `hashicorp` distributes, and both touch only local files. You need no cloud account, and nothing you create is something you would mind losing.
+This chapter uses `random_pet`, which makes a two-word name from random values, and `local_file`, which writes a sentence containing that name to a file (the page for `terraform init` also uses `time_static`, which records a time). Both come from providers that `hashicorp` distributes, and both touch only local files. You need no cloud account, and nothing you create is something you would mind losing.
 
 From the next page on, we go in this order: `terraform init` for preparation, `terraform fmt` and `terraform validate` for checking the configuration you wrote, `terraform plan` to see the plan, `terraform apply` to apply it, and `terraform destroy` to remove what you created.

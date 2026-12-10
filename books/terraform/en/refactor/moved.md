@@ -1,6 +1,6 @@
 # `moved`: rename a resource
 
-A `moved` block tells Terraform that "the resource at this address has moved to that address". At `apply`, Terraform changes only the address inside the state, without recreating the real thing.
+A `moved` block tells Terraform that "the resource at this address has moved to that address". At `apply`, Terraform changes only the address inside the state, without replacing the real thing.
 
 ![A moved block changes the address in the state from the old name to the new name. The real resource stays as it is](../images/moved.svg)
 
@@ -88,7 +88,7 @@ $ terraform output pet
 "sterling-cheetah"
 ```
 
-The output value is the same as before applying. The resource was not recreated, and only its name changed.
+The output value is the same as before applying. The resource was not replaced, and only its name changed.
 
 Keep the `moved` block in the configuration even after you apply it. Then, if an environment that still has the old state (another developer or another workspace) uses this configuration later, the same restructuring takes place there. Once you know that every environment sharing the configuration has applied it, you may delete it. In a configuration that you distribute as a module, keep it for good, because users' state may still hold the old name.
 
@@ -230,7 +230,7 @@ Plan: 0 to add, 0 to change, 0 to destroy.
 
 ## Change the type of a resource
 
-If the provider supports it, `moved` can also change the type of a resource. `null_resource` of the `null` provider has been superseded by `terraform_data`, and `terraform_data` supports migration from `null_resource`.
+If the provider supports it, `moved` can also change the type of a resource. `null_resource` of the `null` provider can be replaced by `terraform_data`, and `terraform_data` supports migration from `null_resource`.
 
 ```console
 $ cd ..

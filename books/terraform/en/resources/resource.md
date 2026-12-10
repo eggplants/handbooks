@@ -1,6 +1,6 @@
 # `resource`: declare what to manage
 
-A `resource` block declares one thing for Terraform to manage. You write the type and the label in the form `resource "<type>" "<name>"`. The type starts with the name of the provider that offers the resource (`local` for `local_file`).
+A `resource` block declares one thing for Terraform to manage. You write the type and the name in the form `resource "<type>" "<name>"`. The type starts with the name of the provider that offers the resource (`local` for `local_file`).
 
 ## Declare a resource
 
@@ -33,7 +33,7 @@ resource "local_file" "greeting" {
 }
 ```
 
-`random_pet.name` is referred to by the `content` of `local_file.greeting`. When you refer to a resource's value, write `<type>.<name>.<attribute>`.
+`random_pet.name` is referred to by the `content` of `local_file.greeting`. When you refer to a resource's value, write `<type>.<name>.<attribute>`. We go on as if this configuration had been applied with `terraform init` and `terraform apply`.
 
 ## Arguments and attributes
 
@@ -63,13 +63,13 @@ resource "local_file" "greeting" {
 }
 ```
 
-`length` and `separator` of `random_pet.name` are arguments, and `id` is an attribute decided after creation. We did not write `separator`, but the provider filled in the default `"-"` and records it as an attribute. `content_sha1` and `id` of `local_file.greeting` are also attributes decided after creation.
+`length` and `separator` of `random_pet.name` are arguments, and `id` is an attribute decided after creation. We did not write `separator`, but the provider filled in the default `"-"` and records it as an attribute. `content_sha1` (omitted from the output) and `id` of `local_file.greeting` are also attributes decided after creation.
 
 When you use an attribute of another resource as an argument, `terraform` treats the side that refers as depending on the side that is referred to, and decides the order of creation accordingly ([References and dependencies](dependencies.md)).
 
 ## Resource addresses
 
-The state file, and options such as `-target` and `-replace`, refer to a resource by its **address**. An address is the names in the configuration, lined up as they are.
+The state file, and options such as `-target` and `-replace`, refer to a resource by its **address**. An address is the names used in the configuration, written one after another.
 
 | Address | What it points to |
 |---|---|

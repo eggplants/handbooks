@@ -8,7 +8,7 @@ The working directory in which you run `terraform` is called the **root module**
 
 ## The shape of a module
 
-A module has no special syntax. Put ordinary `.tf` files, the same as in any configuration, in one directory, and that directory is a module. Files are generally split under these names.
+A module has no special syntax. Put ordinary `.tf` files, the same as in any configuration, in one directory, and that directory is a module. It is common to split the files by these names.
 
 | File | What to write |
 |---|---|

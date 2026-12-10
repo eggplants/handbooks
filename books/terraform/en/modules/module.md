@@ -54,7 +54,7 @@ output "path" {
 }
 ```
 
-Inside a module, `path.root` points to the directory of the root module. `path.module` is the directory of that module itself. Here we want to write the files to `out/` of the root module, so we used `path.root`.
+Inside a module, `path.root` points to the directory of the root module. `path.module` is the directory of that module itself. Here we want to write the files into the `out/` directory of the root module, so we used `path.root`.
 
 ## Call a module
 
@@ -215,7 +215,7 @@ Do not write a `provider` block inside a module you plan to reuse. The root modu
 
 ## `depends_on` and output values
 
-You can write `depends_on` on a whole module too. All the resources inside the module wait for changes in what it depends on. If what it depends on has pending changes, the reading of data sources inside the module is also delayed until `apply` ([`data`: read existing information](../resources/data.md)). Tie the dependencies you need together by referring to input variables and output values.
+You can write `depends_on` on a whole module too. All the resources inside the module wait for changes in what it depends on. If what it depends on has pending changes, the reading of data sources inside the module is also delayed until `apply` ([`data`: read existing information](../resources/data.md)). Express the dependencies you need through references to input variables and output values.
 
 Only output values can pass the attributes of resources inside a module to the caller. The caller cannot refer directly to resources inside the module.
 

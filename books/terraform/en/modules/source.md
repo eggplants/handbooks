@@ -1,6 +1,6 @@
 # `source`: where a module comes from
 
-`source` in a `module` block decides where the module is fetched from. `terraform init` fetches the module from the place written there and puts it in `.terraform/modules/`.
+`source` in a `module` block decides where the module is fetched from. `terraform init` fetches the module from the place written there and puts it in `.terraform/modules/`. A module at a local path is not fetched; the files in their original place are used as they are.
 
 ## Kinds of sources
 
@@ -14,7 +14,7 @@
 | HTTP URL | `https://example.com/network.zip` |
 | S3, GCS | `s3::https://s3.amazonaws.com/bucket/network.zip` |
 
-A local path starts with `./` or `../`. Any other string is interpreted as a registry address.
+A local path starts with `./` or `../`. A path written without them is not read as a local path, and if it is not in one of the other forms in the table, it is an error.
 
 The `version` argument works only for registry modules. For other sources, write the version inside `source` (for Git, specify a tag, branch, or commit with `?ref=`).
 
@@ -71,7 +71,7 @@ A registry module runs code that a third party wrote, as it is. Before you use o
 
 ## Modules from Git
 
-When you use a Git repository as `source`, write `git::` followed by the repository URL. Specify a tag, branch, or commit with `?ref=`. To point to a directory inside the repository, follow the URL with a double slash `//` and then that path.
+When you use a Git repository as `source`, write `git::` followed by the repository URL. Specify a tag, branch, or commit with `?ref=`. To point to a directory inside the repository, write the path after the repository URL and before `?ref=`, joined to it with a double slash `//`.
 
 Let's try it with a local Git repository. Prepare a repository and tag it `v1.0.0`.
 
@@ -129,7 +129,7 @@ message = "Hello again from git, Terraform!"
 
 ## Switch `source` with a `const` variable
 
-You cannot write variables or expressions in `source` and `version`, because the source must be decided at the stage where the configuration is loaded. However, a variable with `const = true` has a value known at that stage, so it can be used in `source`. This feature was added in Terraform 1.17.0. First, let's see what happens when you use a variable without `const`.
+You cannot write ordinary variables, or expressions that refer to the attributes of resources, in `source` and `version`, because the source must be decided at the stage where the configuration is loaded. However, a variable with `const = true`, and a local value built only from such variables, has a value known at that stage, so it can be used in `source` and `version` (`source` can also use things like `path.module`). This feature was added in Terraform 1.15.0. First, let's see what happens when you use a variable without `const`.
 
 ```console
 $ cd ..
@@ -200,7 +200,7 @@ Outputs:
 text = "hey"
 ```
 
-Change the value to switch to a different module. If you write it in `terraform.tfvars`, every command, `init` included, uses the same value.
+Change the value to switch to a different module. If you write it in `terraform.tfvars`, `init` and the `plan` and `apply` that follow use the same value.
 
 ```hcl
 flavor = "formal"

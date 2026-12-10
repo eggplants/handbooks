@@ -12,7 +12,9 @@ Write a string enclosed in double quotes. These escape sequences are available.
 | `\t` | Tab |
 | `\"` | Double quote |
 | `\\` | Backslash |
+| `\r` | Carriage return |
 | `\uNNNN` | A Unicode character (write the code point as four hexadecimal digits) |
+| `\UNNNNNNNN` | A Unicode character (write the code point as eight hexadecimal digits) |
 | `$${` | A literal `${` (not interpolation) |
 | `%%{` | A literal `%{` (not a directive) |
 
@@ -60,7 +62,7 @@ $ echo '"items: ${join(",", [1, 2])}"' | terraform console
 "items: 1,2"
 ```
 
-When a string consists of nothing but `${ ... }`, write `var.name` rather than `"${var.name}"`. Putting the expression in quotes adds an unneeded conversion to a string.
+When a string consists of nothing but `${ ... }`, write `var.name` rather than `"${var.name}"`. Putting the expression in quotes does not change the type of the value, but it is redundant.
 
 ## Heredocs
 
