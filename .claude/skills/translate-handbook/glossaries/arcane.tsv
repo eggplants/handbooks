@@ -94,8 +94,6 @@ Webhook	webhook	the inbound one (Part 7 webhooks page); title 'Trigger Arcane fr
 既定	default	
 画面	screen	on screen; 'the screen' not 'the UI'
 ソースで確かめた	confirmed in the source	standard hedge; also (confirmed on screen) for 画面で確かめた
-動かして確かめていない	not tested	standard hedge
-確かめていない	not checked	standard hedge, used when something was not looked at (not run)
 使い捨て	throwaway	verification-only value
 同期	sync	Git sync; Pull / Push / Pull and push are UI labels
 初回ログイン	first login	
