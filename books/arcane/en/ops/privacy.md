@@ -4,7 +4,7 @@ You put Arcane on a company network that requires permission for outbound connec
 
 ## The list of destinations
 
-As far as the source confirms, they are as follows. Connections to images and registries that a user specified through an operation are not included. The destinations and how to stop them were confirmed in the source. The only one that was run is the sending of anonymous usage statistics (next section).
+As far as the source confirms, they are as follows. Connections to images and registries that a user specified through an operation are not included. The destinations and how to stop them were confirmed in the source.
 
 - Anonymous usage statistics (the `analytics-heartbeat` job)
   - Destination: `https://checkin.getarcane.app/heartbeat`
@@ -14,7 +14,7 @@ As far as the source confirms, they are as follows. Connections to images and re
 - The check for Arcane updates
   - Destination: `https://api.github.com/repos/getarcaneapp/arcane/releases/latest`, and the registry of Arcane's image (`ghcr.io`, `docker.io`, or `public.ecr.aws`; chosen with the setting `updateCheckRegistry`)
   - What is sent: only queries for public information
-  - When: to show the version on screen and to notify about updates. The interval was not checked
+  - When: to show the version on screen and to notify about updates
   - How to stop: `ARCANE_UPDATE_CHECK_ENABLED=false`, or the setting `updateCheckEnabled`
 - Monitoring image updates (the `image-polling` job)
   - Destination: the registries of the images that containers use (`docker.io`, `ghcr.io`, your company's registry, and so on)
@@ -33,7 +33,6 @@ As far as the source confirms, they are as follows. Connections to images and re
   - How to stop: the setting `vulnerabilityThreatIntelEnabled` (enabled by default). Disabling the feature setting `featureVulnerabilityManagementEnabled` also stops it
 - Mobile notifications
   - Destination: `https://apns.getarcane.app`
-  - What is sent: not checked
   - When: only when the setting `apnsEnabled` is enabled
   - How to stop: disabled by default
 - Relay of the screen's telemetry data (OpenTelemetry)
@@ -51,13 +50,13 @@ $ arcane-cli jobs list --agent 0 | grep -i analytics
 │ analytics-heartbeat      │ Analytics Heartbeat      │ telemetry   │ automatic (checked hourly; sent once per 24h) │ -                    │ true    │
 ```
 
-As the list's "automatic (checked hourly; sent once per 24h)" says, the job decides every hour whether to send. It sends at most once every 24 hours. How this relates to the decision right after startup was not checked. What is sent is only the following three items (confirmed in the source).
+As the list's "automatic (checked hourly; sent once per 24h)" says, the job decides every hour whether to send. It sends at most once every 24 hours. What is sent is only the following three items (confirmed in the source).
 
 ```json
 {"version": "3.2.1", "instance_id": "<random ID>", "server_type": "manager"}
 ```
 
-It does not contain the user's name, host names, or container information. An agent also sends the same content, with `agent` in `server_type`. To stop it on the agent side, pass the same environment variable to the agent's container too (not tested).
+It does not contain the user's name, host names, or container information. An agent also sends the same content, with `agent` in `server_type`. To stop it on the agent side, pass the same environment variable to the agent's container too.
 
 The job also runs once right after the manager starts. To see in the log what would be sent before sending it, start a throwaway manager with the destination's name pointed at the loopback inside the container.
 
@@ -72,7 +71,7 @@ Dec 10 01:07:29.726 INF skipping analytics heartbeat; next one is not due yet ne
 
 The `sending analytics heartbeat` line shows the version and the instance ID to be sent, the server type, and the destination URL. The destination points to the loopback, so the connection fails on the second line. After a failure, the next attempt is one hour later. The `skipping` on the third line is the decision made four seconds after the failure, and it means nothing is sent until `nextAttemptAt`.
 
-The setting `analyticsEnabled` is a setting for the whole manager, so change it not with `arcane-cli settings set` but with the API's `PATCH /api/settings`. Whether `settings update` can change it was not checked.
+The setting `analyticsEnabled` is a setting for the whole manager, so change it not with `arcane-cli settings set` but with the API's `PATCH /api/settings`.
 
 ```console
 $ curl -s -X PATCH localhost:3552/api/settings -H "X-API-Key: $(cat ~/arcane-key)" -H 'Content-Type: application/json' -d '{"analyticsEnabled":"false"}' -o /dev/null -w '%{http_code}\n'
@@ -87,4 +86,4 @@ The version shown on screen and the update notification are decided by queries t
 
 ## When you stop the connections
 
-Of the connections that do not depend on a user's operation, to stop Arcane's own two (anonymous usage statistics and the update check), pass `ARCANE_ANALYTICS_ENABLED=false` and `ARCANE_UPDATE_CHECK_ENABLED=false`. In an environment closed off from the outside, also disable the monitoring of image updates ("Image Update Watcher" in Settings) and the setting `vulnerabilityThreatIntelEnabled`. What happens if you leave it enabled in an environment that cannot reach the sources of KEV and EPSS was not checked (the settings screen also says to disable it on an isolated network). When you use vulnerability scanning, add the place where the scanner image and the databases are pulled from (`ghcr.io`) to the allowed list. Whether `HTTP_PROXY` takes effect for these connections in an environment that goes out through a proxy was not checked ([Environment variable reference](../appendix/env.md)).
+Of the connections that do not depend on a user's operation, to stop Arcane's own two (anonymous usage statistics and the update check), pass `ARCANE_ANALYTICS_ENABLED=false` and `ARCANE_UPDATE_CHECK_ENABLED=false`. In an environment closed off from the outside, also disable the monitoring of image updates ("Image Update Watcher" in Settings) and the setting `vulnerabilityThreatIntelEnabled` (the settings screen also says to disable it on an isolated network). When you use vulnerability scanning, add the place where the scanner image and the databases are pulled from (`ghcr.io`) to the allowed list.

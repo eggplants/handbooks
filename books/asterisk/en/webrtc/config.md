@@ -197,13 +197,8 @@ $ bash -c "asterisk -rx 'pjsip show contacts' | grep -c webuser"
 
 Because the registration is tied to the WebSocket connection, closing the browser tab makes the phone absent.
 
-## What was not run
-
-- Actual outgoing and incoming calls with a browser (SIP.js, JsSIP).
-- The ICE (STUN, TURN) settings. For a browser and a PBX behind NAT to connect, `stunaddr` and `turnaddr` in `rtp.conf` are needed. The default of `icesupport` in the sample is `false`, but an endpoint with `webrtc=yes` gets `ice_support=true`.
-- Opus. `core show codecs` has Opus defined, but the environment of this book has no module that converts between Opus and G.711. Browsers can also use G.711 (PCMU, PCMA).
-
 ## Things to watch out for
 
 - **The certificate shown to browsers must be from a certificate authority that browsers trust.** With a private CA, the connection is refused unless the browser has been made to trust it beforehand. For a public PBX, use a certificate from Let's Encrypt or the like.
 - **If you expose the HTTPS port (8089) to the internet, it comes under brute-force attacks on SIP registration.** Protect the WebSocket way in, like UDP SIP, with strong passwords and a restriction on where connections come from ([Security](../security/README.md)).
+- **For a browser and a PBX behind NAT to connect, the ICE (STUN, TURN) settings, `stunaddr` and `turnaddr` in `rtp.conf`, are needed.** The default of `icesupport` in the sample is `false`, but an endpoint with `webrtc=yes` gets `ice_support=true`.

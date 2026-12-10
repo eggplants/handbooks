@@ -37,7 +37,7 @@ node1   Ready    control-plane   37s   v1.37.2+k3s1
 
 The example cluster is a single-node k3s cluster whose node is `node1` (IP address 192.168.100.11). Chapters that need more than one node say so at the start and add `node2` (192.168.100.12). The suffix at the end of a Pod name, IP addresses, and elapsed times (`AGE`) change on every run, so these values do not match the output on your machine. Examples that do not specify a namespace run in the `default` namespace.
 
-The examples in the Argo CD chapters keep their Git repository on a Gitea server that runs locally, at `http://192.168.100.30:3000/alice/config.git`. Gitea is the only service this book was verified against. Other services, such as GitHub, need authentication settings in addition to the URL.
+The examples in the Argo CD chapters keep their Git repository on a Gitea server that runs locally, at `http://192.168.100.30:3000/alice/config.git`. Other services, such as GitHub, need authentication settings in addition to the URL.
 
 ## Reading this book
 

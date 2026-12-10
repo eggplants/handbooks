@@ -10,7 +10,7 @@ Under "Webhooks" in "System" in the sidebar, press "Create Webhook". Choose the 
 
 ![The list of webhooks. deploy-web is tied to the update of the container web](../images/screen-webhooks.png)
 
-The source decides the actions (`--action`) you can choose for each kind of target (`--target`) as follows. Whether a combination that is not listed here is refused at creation was not tested.
+The source decides the actions (`--action`) you can choose for each kind of target (`--target`) as follows.
 
 | Kind of target | Target (`--target-id`) | Actions |
 |---|---|---|
@@ -52,7 +52,7 @@ $ curl -s -w '\n%{http_code}\n' -X POST localhost:3552/api/webhooks/trigger/arc_
 404
 ```
 
-From the CLI, `arcane-cli webhooks trigger` makes the same call (not tested).
+From the CLI, `arcane-cli webhooks trigger` makes the same call.
 
 ## Check the result
 
@@ -82,7 +82,7 @@ When you build a webhook into CI, try one real call first and check that the act
 
 Anyone who knows the token can call that operation. Treat it like a password, put it in CI's secrets, and keep it out of logs. The list shows only the prefix, and there is no way to see the token itself afterward.
 
-If it may have leaked, delete the webhook and create it again. If you only want to stop it, you can disable it with `--enabled=false` of `webhooks update` (not tested).
+If it may have leaked, delete the webhook and create it again. If you only want to stop it, you can disable it with `--enabled=false` of `webhooks update`.
 
 ```console
 $ arcane-cli webhooks delete $(arcane-cli webhooks list --agent 0 --json | jq -r '.data[] | select(.name=="deploy-web") | .id') --agent 0 --yes

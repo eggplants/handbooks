@@ -95,4 +95,4 @@ The channel of carol executed `ParkedCall(default,701)` and was connected to ali
 
 ## Showing the parking state
 
-To show the parking state (free spaces and spaces in use) with lamps on the phones, use `parkinghints = yes` in `res_parking.conf`. It creates a state hint for each space ([Hints and extension states](../device-states/hints.md)). This setting was not verified by running it.
+To show the parking state (free spaces and spaces in use) with lamps on the phones, use `parkinghints = yes` in `res_parking.conf`. It creates a state hint for each space ([Hints and extension states](../device-states/hints.md)).

@@ -169,5 +169,3 @@ aors = alice
 `type=friend` の一つの `[alice]` は `transport`、`aor`、`auth`、`endpoint` の、複数のセクションに分かれた（[「エンドポイント、AOR、認証: 内線を表す三つの設定」](../pjsip/objects.md)）。`nat=force_rport,comedia` は、`rtp_symmetric`、`force_rport`、`rewrite_contact` に対応づけられた。
 
 **変換できなかった項目は出力の先頭の `Non mapped elements` に、そのまま残る。** この例では、`qualify=yes`（生死の確認）が変換されなかった。PJSIP では `aor` の `qualify_frequency` で、確認する間隔を、秒で決める（[「登録の確認」](../pjsip/registration.md)）。変換スクリプトの出力は下書きとして使い、`Non mapped elements` を一つずつ読んで、手で直す。
-
-動かしていないもの: 変換した設定での、実際の電話機の登録と通話。

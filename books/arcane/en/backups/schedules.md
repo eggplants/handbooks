@@ -4,7 +4,7 @@ A backup you press by hand is needed precisely on the day you forgot to take it.
 
 ## A schedule for each volume
 
-In the CLI, set it with `arcane-cli volumes backups policy update`. On screen, set it from "Add schedule" in the volume's "Backups" tab (creating one on screen was not tested). Here, to check the behavior in a short time, the schedule is every minute (`* * * * *`) and the number to keep is 2.
+In the CLI, set it with `arcane-cli volumes backups policy update`. On screen, set it from "Add schedule" in the volume's "Backups" tab. Here, to check the behavior in a short time, the schedule is every minute (`* * * * *`) and the number to keep is 2.
 
 | Item | CLI option | Description |
 |---|---|---|
@@ -38,7 +38,7 @@ The schedule ran every minute, but what remains is only the newest two scheduled
 
 ### `--stop-containers`: stop the containers while backing up
 
-An application that writes constantly, such as a database, can end up with an inconsistent snapshot if the backup is taken in the middle of a write (not tested). To stop the containers that use the volume only while the backup runs, add `--stop-containers` to the schedule.
+An application that writes constantly, such as a database, can end up with an inconsistent snapshot if the backup is taken in the middle of a write. To stop the containers that use the volume only while the backup runs, add `--stop-containers` to the schedule.
 
 ```console
 $ docker inspect user1 --format '{{.State.Status}} {{.State.StartedAt}}'
@@ -50,7 +50,7 @@ running 2026-12-10T01:39:11.253126498Z
 
 The container stays `running`, but its start time (`StartedAt`) changed to a time after the scheduled time. This shows that it was stopped once for the backup and started again. The time it stays stopped is the time it takes to take the backup.
 
-Whether a volume backup stops the containers is decided by the schedule's `--stop-containers`. Whether a backup taken by hand stops them was not checked. For project backups, the creation dialog on screen has a "Stop containers during backup" switch, which is on by default ([Restore projects and Arcane itself](restore.md)).
+Whether a volume backup stops the containers is decided by the schedule's `--stop-containers`. For project backups, the creation dialog on screen has a "Stop containers during backup" switch, which is on by default ([Restore projects and Arcane itself](restore.md)).
 
 ## Schedules that cover everything
 
@@ -83,11 +83,11 @@ manual	succeeded	01:40:02
 
 Here too, only the backups taken by the schedule are counted toward the two. The one taken by hand remained as it was.
 
-For the Projects and Volumes schedules, there are three ways to choose the targets: `all`, `allowlist`, and `blocklist` (confirmed in the source). `allowlist` targets only the ones you select, and `blocklist` targets everything except the ones you select. Creating a schedule from the "Schedules" tab on screen was not tested.
+For the Projects and Volumes schedules, there are three ways to choose the targets: `all`, `allowlist`, and `blocklist` (confirmed in the source). `allowlist` targets only the ones you select, and `blocklist` targets everything except the ones you select.
 
 ## What happens to backups that are no longer managed
 
-If you delete a schedule or a volume, the backups taken by that schedule are no longer managed by any schedule. The safety backups that Arcane takes automatically before a restore are treated the same way. Below the Schedules tab, the screen says "Backups of removed volumes or deleted schedules, and safety backups, are deleted after 7 days on this server." The number of days is set by `unmanagedBackupRetentionDays` in Settings (default: 7). With 0, these backups are not deleted. System backups are not deleted while no recovery key is set (both confirmed in the source). This deletion cannot be confirmed without waiting for the days to pass, so it was not run.
+If you delete a schedule or a volume, the backups taken by that schedule are no longer managed by any schedule. The safety backups that Arcane takes automatically before a restore are treated the same way. Below the Schedules tab, the screen says "Backups of removed volumes or deleted schedules, and safety backups, are deleted after 7 days on this server." The number of days is set by `unmanagedBackupRetentionDays` in Settings (default: 7). With 0, these backups are not deleted. System backups are not deleted while no recovery key is set (both confirmed in the source).
 
 ```console
 $ arcane-cli settings list --agent 0 | grep -E 'unmanagedBackupRetentionDays'

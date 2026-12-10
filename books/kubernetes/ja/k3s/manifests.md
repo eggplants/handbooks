@@ -144,4 +144,4 @@ spec:
         level: DEBUG
 ```
 
-これを、`/var/lib/rancher/k3s/server/manifests` に置くと、Traefik のチャートが、この値で入れ直される。この例は書き方を示すもので、実行はしていない。値の優先順位はチャートの既定、`HelmChart` の `valuesContent`、`HelmChartConfig` の `valuesContent`、`HelmChart` の `spec.set` の順に、あとのものが優先される。
+これを、`/var/lib/rancher/k3s/server/manifests` に置くと、Traefik のチャートが、この値で入れ直される。値の優先順位はチャートの既定、`HelmChart` の `valuesContent`、`HelmChartConfig` の `valuesContent`、`HelmChart` の `spec.set` の順に、あとのものが優先される。

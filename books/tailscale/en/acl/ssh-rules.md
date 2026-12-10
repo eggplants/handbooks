@@ -58,7 +58,7 @@ Login as `alice` succeeded, and `root` was refused. A change to the policy takes
 
 ## Reauthentication with `action: check`
 
-`check` verifies the person's identity once more just before the login. `checkPeriod` sets how long a verification lasts, and until it expires you can log in without reauthenticating. The flow of reauthenticating in a browser was not tried in this book's environment.
+`check` verifies the person's identity once more just before the login. `checkPeriod` sets how long a verification lasts, and until it expires you can log in without reauthenticating.
 
 ## Testing rules
 

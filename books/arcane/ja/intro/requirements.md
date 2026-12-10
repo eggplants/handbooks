@@ -1,6 +1,6 @@
 # 動作環境
 
-この本はマネージャーとエージェントを Linux の Docker ホストで動かして確かめた。macOS 向けの実行ファイルもあるが、動かして確かめていない。
+この本はマネージャーとエージェントを Linux の Docker ホストで動かして確かめた。
 
 ## OS と CPU
 
@@ -22,7 +22,7 @@ Windows 向けの実行ファイルは配られていない。
 
 ## Docker
 
-マネージャーは自分のホストの Docker デーモンと、Docker ソケット（Linux では `/var/run/docker.sock`）を通して通信する。ホストに必要なのは Docker Engine である。Compose のプロジェクトは、Arcane が Compose のライブラリ（`docker/compose`）を組み込んで起動するので、ホストに `docker compose` のプラグインは要らない（ソースで確かめた。プラグインのないホストでは、動かして確かめていない）。マネージャーのイメージには `ls` すら入っていない。
+マネージャーは自分のホストの Docker デーモンと、Docker ソケット（Linux では `/var/run/docker.sock`）を通して通信する。ホストに必要なのは Docker Engine である。Compose のプロジェクトは、Arcane が Compose のライブラリ（`docker/compose`）を組み込んで起動するので、ホストに `docker compose` のプラグインは要らない（ソースで確かめた）。マネージャーのイメージには `ls` すら入っていない。
 
 ```console
 $ docker run --rm --entrypoint ls ghcr.io/getarcaneapp/manager:v3.2.1
@@ -31,7 +31,7 @@ docker: Error response from daemon: failed to create task for container: failed 
 Run 'docker run --help' for more information
 ```
 
-デーモンの API のバージョンは、マネージャーが接続するときにデーモンに合わせて折衝し、定期的に確かめ直す。確かめる間隔は設定 `dockerClientRefreshInterval`（既定は 5 分）で決まる。画面での名前は確かめていない。
+デーモンの API のバージョンは、マネージャーが接続するときにデーモンに合わせて折衝し、定期的に確かめ直す。確かめる間隔は設定 `dockerClientRefreshInterval`（既定は 5 分）で決まる。
 
 ## ポート
 

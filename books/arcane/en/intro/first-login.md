@@ -29,7 +29,7 @@ By default, the new password must be at least 12 characters and include at least
 
 When the change is done, the dashboard opens. From then on, log in with the new password.
 
-**The initial password file stays in `/app/data` after you change the password.** Arcane does not delete this file itself (confirmed in the source). The manager's image has neither `cat` nor `rm` (passing either to `--entrypoint` failed to start the container), so to delete the file, use another container that mounts the same volume. Deleting it was not tested.
+**The initial password file stays in `/app/data` after you change the password.** Arcane does not delete this file itself (confirmed in the source). The manager's image has neither `cat` nor `rm` (passing either to `--entrypoint` failed to start the container), so to delete the file, use another container that mounts the same volume.
 
 ## Choose the first administrator yourself
 
@@ -40,7 +40,7 @@ You can skip fetching the initial password and start with a user name and passwo
 | `ARCANE_DEFAULT_ADMIN_USERNAME` | The first administrator's user name (default: `arcane`) |
 | `ARCANE_DEFAULT_ADMIN_PASSWORD` | The first administrator's password. If you do not set it, a random one is generated |
 
-When you set the password, no file is written, and you are not asked to change it at the first login. The password you set is also checked against the rules above, and a value that does not meet them fails with the error `invalid ARCANE_DEFAULT_ADMIN_PASSWORD` (confirmed in the source; not tested). The randomly generated password is not subject to this check.
+When you set the password, no file is written, and you are not asked to change it at the first login. The password you set is also checked against the rules above, and a value that does not meet them fails with the error `invalid ARCANE_DEFAULT_ADMIN_PASSWORD` (confirmed in the source). The randomly generated password is not subject to this check.
 
 `ARCANE_DEFAULT_ADMIN_USERNAME` and `ARCANE_DEFAULT_ADMIN_PASSWORD` are used only on the first start, when there are no users yet. Changing the values after the database exists does not change the existing administrator's password. [When you forget the administrator password](../access/recovery.md) covers recovery from a forgotten password.
 

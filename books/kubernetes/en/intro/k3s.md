@@ -1,6 +1,6 @@
 # Setting up a cluster with k3s
 
-Without a cluster at hand, Kubernetes is something you can only read about. Every example in this book runs on a k3s cluster.
+Without a cluster at hand, Kubernetes is something you can only read about. The examples in this book run on a k3s cluster.
 
 k3s is a lightweight Kubernetes distribution. It packs the Kubernetes control plane components into one executable so that a single machine can run them. Development takes place at <https://github.com/k3s-io/k3s>. It is written in Go and licensed under the Apache License 2.0. Its README says that it is a distribution that satisfies Kubernetes conformance.
 
@@ -22,7 +22,7 @@ $ curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.37.2+k3s1 sh -
 
 The script registers k3s as a systemd (or openrc) service and starts it. If the machine reboots or the process dies, the service starts again automatically. The script also puts `kubectl`, `crictl`, `ctr`, `k3s-killall.sh`, and `k3s-uninstall.sh` in `/usr/local/bin` and writes the kubeconfig to `/etc/rancher/k3s/k3s.yaml`.
 
-Registering the service needs root and systemd, so this book did not run this procedure. The output from here on comes from connecting to a cluster that runs the same version of k3s (v1.37.2+k3s1).
+The output from here on comes from connecting to a cluster that runs the same version of k3s (v1.37.2+k3s1).
 
 ## Connecting with `kubectl`
 

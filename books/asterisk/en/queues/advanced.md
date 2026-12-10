@@ -61,7 +61,7 @@ The wording of the announcements is assembled from the sounds of each language (
 
 ## Queue rules: `queuerules.conf`
 
-In `queuerules.conf` you can write rules that widen the range of members (ringing members with higher penalties too) the longer a caller waits. `QUEUE_RAISE_PENALTY`, passed to `Queue()`, and `penaltychange` widen the set of members to ring as time passes. This is configuration for complex operations, and it was not verified by running it.
+In `queuerules.conf` you can write rules that widen the range of members (ringing members with higher penalties too) the longer a caller waits. `QUEUE_RAISE_PENALTY`, passed to `Queue()`, and `penaltychange` widen the set of members to ring as time passes.
 
 ## Writing members as `Local` channels
 

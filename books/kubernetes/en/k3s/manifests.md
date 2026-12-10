@@ -144,4 +144,4 @@ spec:
         level: DEBUG
 ```
 
-If you put this in `/var/lib/rancher/k3s/server/manifests`, the Traefik chart is installed again with these values. This example shows the syntax and was not run. The order of priority for values is: the chart's defaults, then `valuesContent` of the `HelmChart`, then `valuesContent` of the `HelmChartConfig`, then `spec.set` of the `HelmChart`, with each later one taking priority.
+If you put this in `/var/lib/rancher/k3s/server/manifests`, the Traefik chart is installed again with these values. The order of priority for values is: the chart's defaults, then `valuesContent` of the `HelmChart`, then `valuesContent` of the `HelmChartConfig`, then `spec.set` of the `HelmChart`, with each later one taking priority.

@@ -169,5 +169,3 @@ aors = alice
 The single `[alice]` with `type=friend` was split into several sections: `transport`, `aor`, `auth`, and `endpoint` ([Endpoints, AORs, and auths: the three sections that describe an extension](../pjsip/objects.md)). `nat=force_rport,comedia` was mapped to `rtp_symmetric`, `force_rport`, and `rewrite_contact`.
 
 **Options that could not be converted are left unchanged under `Non mapped elements` at the top of the output.** In this example, `qualify=yes` (the check that a location is alive) was not converted. In PJSIP, `qualify_frequency` in the `aor` sets the interval of the check in seconds ([Checking registration](../pjsip/registration.md)). Use the output of the conversion script as a draft, read `Non mapped elements` one by one, and fix them by hand.
-
-Not run: actual registration of phones and calls with the converted configuration.

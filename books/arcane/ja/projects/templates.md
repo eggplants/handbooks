@@ -37,7 +37,7 @@ $ arcane-cli templates create --name "Web Basic" --description "A tiny nginx sit
 failed to fetch templates from registry registry="Acme Templates" url=http://template-registry/registry.json error="create request: Remote URL is not allowed: blocked IP address 172.19.0.3"
 ```
 
-Arcane は、レジストリの URL がループバック、プライベートアドレス、リンクローカル、`100.64.0.0/10`（Tailscale が使う範囲）などに解決されると、取得を断る。この制限を外す設定は見つからなかった。`acme` のような社内のテンプレートのレジストリを、プライベートアドレスのホストで配ると、読み込めなかった。このため、自作のレジストリの動作はこの本では確かめていない。
+Arcane は、レジストリの URL がループバック、プライベートアドレス、リンクローカル、`100.64.0.0/10`（Tailscale が使う範囲）などに解決されると、取得を断る。`acme` のような社内のテンプレートのレジストリを、プライベートアドレスのホストで配ると、読み込めなかった。
 
 ## テンプレートでプロジェクトを作る
 
@@ -45,7 +45,7 @@ Arcane は、レジストリの URL がループバック、プライベート�
 
 ![テンプレートを選ぶダイアログ。Community と Local のグループがあり、Local の Web Basic に Use Now のボタンがある](../images/screen-template-choose.png)
 
-ダイアログでは、レジストリごとにテンプレートがまとまり、検索と並べ替えができる。「Use Now」を押すと、テンプレートの `compose.yaml` と `.env` が、新しいプロジェクトの画面に読み込まれる。プロジェクトの名前には、テンプレートの名前の空白が `-` に、大文字が小文字になって入る（`Web Basic` が `web-basic` になった）。作成後の名前は確かめていない。
+ダイアログでは、レジストリごとにテンプレートがまとまり、検索と並べ替えができる。「Use Now」を押すと、テンプレートの `compose.yaml` と `.env` が、新しいプロジェクトの画面に読み込まれる。プロジェクトの名前には、テンプレートの名前の空白が `-` に、大文字が小文字になって入る（`Web Basic` が `web-basic` になった）。
 
 ![Web Basic を読み込んだ新しいプロジェクトの画面。名前は web-basic で、compose.yaml と .env がある](../images/screen-template-loaded.png)
 

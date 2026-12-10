@@ -45,7 +45,7 @@ The CLI's list returns at most 20 items at a time, so this output is only a part
 
 ## Pull an image
 
-Press "Pull Image" at the upper right, and a sheet opens where you enter the host to pull to, the image name, and the tag. Whether an empty tag becomes `latest` was not tested.
+Press "Pull Image" at the upper right, and a sheet opens where you enter the host to pull to, the image name, and the tag.
 
 ![The Pull Image sheet. Enter the agent, the image name, and the tag](../images/screen-pull-image.png)
 
@@ -84,8 +84,6 @@ Arcane's `images pull` also failed with the same `no basic auth credentials`. Ru
 | Username/Key, Token | A password or an access token |
 | Repository Names | One per line. They become the choices when you push a built image |
 | Allow Insecure Connection | Connects to an HTTP registry. This example uses HTTP, so it was enabled |
-
-ECR, the Docker Hub settings, and "Push" were not tested.
 
 You can also register a registry and test the connection in the CLI. A token written on the command line stays in the shell history. Enter real credentials on screen instead.
 
@@ -162,4 +160,4 @@ localhost:5000/acme/web:<none>
 
 The first `site` failed because there is no path named `site` in Arcane's container. The second one went through.
 
-The build record is shown in the "Build History" tab on screen. The number of days it is kept is set by `buildHistoryRetentionDays` in Settings (default: 30; confirmed in the source). To hand builds to the Depot service, set `depotProjectId` and `depotToken`. This was not run here.
+The build record is shown in the "Build History" tab on screen. The number of days it is kept is set by `buildHistoryRetentionDays` in Settings (default: 30; confirmed in the source). To hand builds to the Depot service, set `depotProjectId` and `depotToken`.

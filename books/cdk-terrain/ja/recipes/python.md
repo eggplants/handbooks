@@ -121,6 +121,6 @@ $ jq .resource cdktf.out/stacks/hello-py/cdk.tf.json
 
 ## 言語ごとの前提
 
-Java、C#、Go のテンプレートも `cdktn init` にある。本書ではそれらを動かしていない。必要になるものはテンプレートごとに決まっている（[「`--template`: テンプレートを選ぶ」](../project/template.md)）。
+Java、C#、Go のテンプレートも `cdktn init` にある。必要になるものはテンプレートごとに決まっている（[「`--template`: テンプレートを選ぶ」](../project/template.md)）。
 
 TypeScript の `cdktn get` が生成するコードは、TypeScript のままで、`.gen/` に置かれる。TypeScript 以外の言語では、`jsii` で各言語に翻訳する手順が加わるので、`cdktn get` に時間がかかる。`--parallelism` は、この翻訳を同時にいくつ行うかを決める。

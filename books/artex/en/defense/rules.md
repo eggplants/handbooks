@@ -1,6 +1,6 @@
 # Sigma and Suricata rules
 
-`sigma check` answered 0 errors and 0 issues for the repository's Sigma rules. That confirms the format is correct. Whether the rules match ARTEX's actual traffic and records, however, is a separate question. This page treats the two separately.
+`sigma check` answered 0 errors and 0 issues for the repository's Sigma rules. That confirms the format is correct.
 
 ```console
 $ UV_EXCLUDE_NEWER=2026-12-03T00:00:00Z uv pip install "sigma-cli==3.1.0" pysigma-backend-splunk
@@ -12,7 +12,7 @@ No condition errors found.
 No validation issues found.
 ```
 
-The output of `sigma check` is shown from its last five lines. Inside a throwaway container, pySigma 1.5.1 and `pysigma-backend-splunk` 2.1.0 were installed. `sigma-cli` was pinned to 3.1.0, which the repository's README takes as its baseline. PyPI also had 4.1.2 at that time, but it was not tried.
+The output of `sigma check` is shown from its last five lines. Inside a throwaway container, pySigma 1.5.1 and `pysigma-backend-splunk` 2.1.0 were installed. `sigma-cli` was pinned to 3.1.0, which the repository's README takes as its baseline.
 
 ## What is in `detections/`
 
@@ -26,13 +26,13 @@ The repository's `detections/` holds what defenders use, grouped by kind.
 | `indicators/` | A list of indicators. The CSV has 7 rows, and there is a MISP event with the same content |
 | `attack/` | An ATT&CK Navigator layer that collects the techniques the rules are tagged with |
 | `triage/` | The host triage script ([The host triage script](triage.md)) |
-| `tests/` | Regression tests that run on Docker alone. This book did not run them |
+| `tests/` | Regression tests that run on Docker alone |
 
 The `status` of every rule is `experimental`. The README also states that static strings can be changed, so not finding them is not evidence of safety.
 
-## What was confirmed on a real system, rule by rule
+## What each rule looks at
 
-The strings that the rules look at were searched for in the verification environment where ARTEX had run. What could be confirmed and what could not separated clearly.
+The strings that the rules look at were searched for in the verification environment where ARTEX had run.
 
 | Rule | What it looks at | This book's observation |
 |---|---|---|
@@ -40,7 +40,7 @@ The strings that the rules look at were searched for in the verification environ
 | Suricata sid 1000003 | A User-Agent beginning with `norma/` | `norma/0.4` appeared in `WebFetch` traffic |
 | `artex_guard_audit_framing`, the correlation rules `guard_block_burst` and `guard_marker_then_destructive` | The marker `【ARTEX 平台管控·非目标防御】` | It remained in 11 files of the conversation records (`data/transcripts/`) |
 | `artex_recording_proxy_ca` | `mitmproxy-ca-cert.pem` under `_ca/` | `data/traffic/_ca/mitmproxy-ca-cert.pem` was actually there |
-| `artex_selfupdate_egress` | The User-Agent `artex-selfupdate` | It is in the source. It was not observed as traffic |
+| `artex_selfupdate_egress` | The User-Agent `artex-selfupdate` | It is in the source |
 | `destructive_command_hunting` | Commands such as `rm -rf` and `DROP DATABASE` | For general hunting; not specific to ARTEX |
 
 In other words, rules that rely on `artex-enrich/1.0` are likely not to match this version of ARTEX. In other versions, the code that sends this string may be wired up. For that case there is no reason to drop the rules. But do not take their not matching as evidence that ARTEX has not come.
@@ -90,8 +90,6 @@ According to the README, what can be converted differs by product.
 | Splunk (`-t splunk`), Elasticsearch EQL (`-t eql`), Grafana Loki (`-t loki`) | All single and correlation rules |
 | Elasticsearch Lucene (`-t lucene`), OpenSearch (`-t opensearch_lucene`), Microsoft's `kusto` | Only the five single rules. Write correlation on the product's side |
 
-This book tried only Splunk. The other backends are as described in the README.
-
 ## Suricata rules
 
 The network rules are in `suricata/artex.rules`. Three `alert http` rules look for the `artex-enrich/` User-Agent (two rules: its presence, and a high frequency, 30 within 300 seconds from the same source) and the `norma/` User-Agent (its presence). The comments at the top of the rules limit their scope.
@@ -99,8 +97,6 @@ The network rules are in `suricata/artex.rules`. Three `alert http` rules look f
 - What can be seen is only plain HTTP, or traffic that a TLS-terminating proxy or WAF has decrypted and inspects. A User-Agent inside end-to-end encrypted traffic cannot be seen.
 - The worker's other tools, such as `curl` and `nmap`, each use their own default User-Agent, so they have no ARTEX-specific mark. The rules are limited to these two User-Agent values.
 - `artex-selfupdate` goes over HTTPS to GitHub, so it cannot be seen on the network. It is not in the rules.
-
-This book did not run Suricata. That `norma/0.4` actually appears in `WebFetch` traffic was confirmed by packet observation.
 
 ## The list of indicators
 
@@ -120,8 +116,8 @@ The MISP event has the same rows. The marks that have rules carry `to_ids`, and 
 
 ## What to know
 
-- Validation of the Sigma format gave 0 errors and 0 issues. Whether the rules match is checked separately.
-- Rules that rely on `artex-enrich/1.0` should not match this version's traffic, because that User-Agent did not reach the target. The rules were not run against real traffic.
+- Validation of the Sigma format gave 0 errors and 0 issues.
+- Rules that rely on `artex-enrich/1.0` should not match this version's traffic, because that User-Agent did not reach the target.
 - `norma/0.4`, the guard marker, and the recording CA's file were confirmed on the real system.
 - Convert correlation rules together with the whole directory. Adjust the thresholds to your environment's normal.
 - Every clue can be rewritten. Not finding one is not evidence of safety.

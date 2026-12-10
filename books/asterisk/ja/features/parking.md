@@ -95,4 +95,4 @@ carol のチャンネルが `ParkedCall(default,701)` を実行して、alice �
 
 ## 駐車の状態を表示する
 
-電話機に、駐車の状態（空いているスペース、使用中のスペース）をランプで見せたいときは、`res_parking.conf` の `parkinghints = yes` を使う。スペースごとに、状態のヒントを作る（[「ヒントと内線の状態」](../device-states/hints.md)）。この設定は動かして確かめていない。
+電話機に、駐車の状態（空いているスペース、使用中のスペース）をランプで見せたいときは、`res_parking.conf` の `parkinghints = yes` を使う。スペースごとに、状態のヒントを作る（[「ヒントと内線の状態」](../device-states/hints.md)）。

@@ -1,6 +1,6 @@
 # k3s でクラスターを立てる
 
-クラスターが手元になければ、Kubernetes の話は読むだけで終わってしまう。本書では実行例をすべて k3s のクラスターで動かしている。
+クラスターが手元になければ、Kubernetes の話は読むだけで終わってしまう。本書の実行例は k3s のクラスターで動かしている。
 
 k3s は Kubernetes を軽くした Kubernetes ディストリビューションである。Kubernetes のコントロールプレーンの部品を一つの実行ファイルにまとめ、1 台のマシンで動かせるようにしている。開発は <https://github.com/k3s-io/k3s> で行われていて、Go で書かれ、ライセンスは Apache License 2.0 である。README は Kubernetes の適合性（conformance）を満たすディストリビューションだと説明している。
 
@@ -22,7 +22,7 @@ $ curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.37.2+k3s1 sh -
 
 スクリプトは k3s を systemd（または openrc）のサービスとして登録して起動する。マシンが再起動したときや、プロセスが落ちたときは、自動で起動し直される。あわせて `kubectl`、`crictl`、`ctr`、`k3s-killall.sh`、`k3s-uninstall.sh` が `/usr/local/bin` に入り、kubeconfig が `/etc/rancher/k3s/k3s.yaml` に書かれる。
 
-この手順は、サービスの登録に root と systemd が要るので、本書では実行していない。以降の出力は同じバージョンの k3s（v1.37.2+k3s1）のクラスターに接続して得たものである。
+以降の出力は同じバージョンの k3s（v1.37.2+k3s1）のクラスターに接続して得たものである。
 
 ## `kubectl` から接続する
 

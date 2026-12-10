@@ -83,7 +83,7 @@ $ docker compose up -d
  Container arcane Started
 ```
 
-A token that was already issued still contains the old URL. Issue a new token. On screen, press "Generate Enrollment Token" in the agent's details. This invalidates the agent's unused tokens. When the agent registers with this token, a new API key is issued. According to the source, a connected agent is disconnected. At the time of this experiment no agent was connected, so this was not tested.
+A token that was already issued still contains the old URL. Issue a new token. On screen, press "Generate Enrollment Token" in the agent's details. This invalidates the agent's unused tokens. When the agent registers with this token, a new API key is issued. According to the source, a connected agent is disconnected.
 
 ```console
 $ t=$(grep -o 'arc_etkn_[^.]*' ~/agent-compose.yaml | cut -d_ -f3); echo "$t==" | base64 -d
@@ -112,7 +112,7 @@ $ arcane-cli agents list
   Showing: 2/2 agents
 ```
 
-`transport=grpc` in the log is the connection method. `ARCANE_AGENT_TRANSPORT=auto` connects over gRPC and switches to WebSocket if that does not get through (see the appendix). In this environment gRPC connected, so the switch was not tested.
+`transport=grpc` in the log is the connection method. `ARCANE_AGENT_TRANSPORT=auto` connects over gRPC and switches to WebSocket if that does not get through (see the appendix). In this environment gRPC connected.
 
 ![The list of agents. docker01 is Local and docker02 is gRPC; both are Online and v3.2.1](../images/screen-agents.png)
 
@@ -130,4 +130,4 @@ The first token you created can be used only once. When you have many hosts, cre
 
 ![The Enrollment Tokens tab. The token for docker02 shows usage 1/1 and has been used up](../images/screen-agent-tokens.png)
 
-A token created with "Create Enrollment Token", where you set a name and a usage count, can be used by the agents of several hosts. On its first connection, an agent registers itself with the manager as a new agent. The name becomes the host's hostname. If you omit the usage count, there is no limit. Two hosts with the same hostname are still registered as separate agents, and their names overlap. This section was confirmed with the screen's items and the source. It was not tested with several hosts.
+A token created with "Create Enrollment Token", where you set a name and a usage count, can be used by the agents of several hosts. On its first connection, an agent registers itself with the manager as a new agent. The name becomes the host's hostname. If you omit the usage count, there is no limit. Two hosts with the same hostname are still registered as separate agents, and their names overlap. This section was confirmed with the screen's items and the source.

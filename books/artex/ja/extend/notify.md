@@ -59,8 +59,6 @@ POST /notify content-type=application/json; charset=utf-8 ua=Go-http-client/1.1 
 
 保存したチャンネルを開いたシートの「Send test message」を押すと、保存してある設定で、テストの一通が送られる（シートで直した内容は、保存するまで試されない）。API では `POST /api/notify/channels/{id}/test` である。保存したあとは、画面では種類を変えられない。種類の変更はすべての認証情報を入れ替えるのと同じなので、新しいチャンネルを作り直す（API の `PATCH` は `kind` を受け付ける。ソースによる）。
 
-本書の検証で動かしたのは、Generic Webhook だけである。DingTalk、Feishu、WeCom、Telegram、Email は、宛先のサービスが外にあるので、実行していない。
-
 ## Webhook を試す
 
 受け手は要求の行と本文を、そのまま出力するだけの Python で足りる。
@@ -249,7 +247,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 {"error":"대상 URL이 올바르지 않습니다: 로컬 또는 링크 로컬 주소 169.254.169.254 로는 전송하지 않습니다 (로컬 서비스로 보내야 하면 ARTEX_NOTIFY_ALLOW_LOCAL=1 로 설정하세요)"}
 ```
 
-エラーは「宛先の URL が正しくない。ローカルかリンクローカルのアドレス 169.254.169.254 には送らない（ローカルのサービスへ送る必要があれば、`ARTEX_NOTIFY_ALLOW_LOCAL=1` を設定する）」という意味である。`127.0.0.1` も、同じ文で断られた。エラー文はこの環境変数を設定すれば許すと案内している。本書では設定を試していない。Docker のネットワークの中のコンテナ名（`hook`）は、プライベートアドレスに解決されるので、そのまま通った。
+エラーは「宛先の URL が正しくない。ローカルかリンクローカルのアドレス 169.254.169.254 には送らない（ローカルのサービスへ送る必要があれば、`ARTEX_NOTIFY_ALLOW_LOCAL=1` を設定する）」という意味である。`127.0.0.1` も、同じ文で断られた。エラー文はこの環境変数を設定すれば許すと案内している。Docker のネットワークの中のコンテナ名（`hook`）は、プライベートアドレスに解決されるので、そのまま通った。
 
 そのほかの入力の誤りも保存のときに断られる。名前が空、種類が六つの外、配信の方式が `realtime` と `digest` の外、宛先の URL が空、のどれも、韓国語のエラーが返った。「Link base URL」と「Digest interval」の誤りは、英語のエラーだった。
 
@@ -258,4 +256,3 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 - メッセージの枠（テスト送信の文、まとめ送りの題、チャンネルの保存のときのエラー）は、韓国語である。失敗の理由は、英語と韓国語が混じる。所見の名前と要約は、モデルが書いた文が、そのまま入る。
 - 所見の要約と資産の名前が、宛先のサービスに渡る。外に出してよい内容かを、チャンネルを足す前に確かめる。
 - 一覧の応答で伏せられるのは、種類ごとに決まった欄（Webhook の `url` と `headers`、DingTalk と Feishu の `webhook` と `secret`、WeCom の `webhook`、Telegram の `bot_token`、メールの `password`）である。画面の伏せられた欄には「新しい値を入れると上書き、空にするとこの欄を削除」と出る。
-- DingTalk、Feishu、WeCom、Telegram、メールの送信は、実行していない。

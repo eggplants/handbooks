@@ -18,7 +18,7 @@ $ jq .terraform.backend cdktf.out/stacks/hello/cdk.tf.json
 }
 ```
 
-`--local` を付けずに、端末で `cdktn init` を実行すると、`Do you want to continue with Terraform Cloud remote state management?` と聞かれる。`Y` を選ぶと、ブラウザーを開いて HCP Terraform（旧 Terraform Cloud）にログインし、organization と workspace を選ぶ。そのときの `main.ts` には、`cdktn` の `CloudBackend` を使う次のようなコードが加わる。本書では HCP Terraform のアカウントを使わないので、この手順は動かしていない。ここまでの動作と、次のコードは、`cdktn` のソースを読んで確かめたものである。
+`--local` を付けずに、端末で `cdktn init` を実行すると、`Do you want to continue with Terraform Cloud remote state management?` と聞かれる。`Y` を選ぶと、ブラウザーを開いて HCP Terraform（旧 Terraform Cloud）にログインし、organization と workspace を選ぶ。そのときの `main.ts` には、`cdktn` の `CloudBackend` を使う次のようなコードが加わる。ここまでの動作と、次のコードは、`cdktn` のソースを読んで確かめたものである。
 
 ```ts
 const stack = new MyStack(app, "hello");

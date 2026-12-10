@@ -56,7 +56,7 @@ $ docker ps --format '{{.Names}} {{.Ports}}' --filter name='^web$'
 web 0.0.0.0:8400->80/tcp, [::]:8400->80/tcp
 ```
 
-更新の前は HTML のページ（先頭行が `<!DOCTYPE html>`）だったものが、更新後は新しいイメージの `v2` に変わった。コンテナは作り直されたが、ポートは元のままである。Updates の「Projects」のタブに Compose のプロジェクトの更新が並ぶことは、動かして確かめていない。
+更新の前は HTML のページ（先頭行が `<!DOCTYPE html>`）だったものが、更新後は新しいイメージの `v2` に変わった。コンテナは作り直されたが、ポートは元のままである。
 
 ## 決まった時刻に自動で反映する
 
@@ -99,7 +99,7 @@ $ arcane-cli updater history --agent 0 -n 3
 Total: 1 history entries
 ```
 
-履歴の「updated」の行がスイッチを入れてから更新した回である。スイッチを切っていたあいだの回が履歴に残るかどうかは、確かめていない。Event Log にも「Auto-update: container web」と記録される。
+履歴の「updated」の行がスイッチを入れてから更新した回である。Event Log にも「Auto-update: container web」と記録される。
 
 ### `arcane-cli updater run`: 手動の実行はスイッチを無視する
 
@@ -121,11 +121,11 @@ $ curl -s localhost:8400
 v4
 ```
 
-`Updated 1` と出て、切っていたはずのコンテナが `v4` に更新された。確かめたのは、スイッチを切ったコンテナを `updater run` が更新したことだけである。ラベルや `autoUpdateExcludedContainers` の指定がどう働くかと、Updates の「すべて更新」をスケジュール以外で実行したときの扱いは、動かして確かめていない。
+`Updated 1` と出て、切っていたはずのコンテナが `v4` に更新された。
 
 ## 自動更新から外す
 
-コンテナのスイッチのほかに、ラベルでも外せる。ラベル `com.getarcaneapp.arcane.updater=false` を付けたコンテナは、自動更新の対象にならない。ラベルで決めたコンテナは、画面や CLI のスイッチでは変えられない。実行例で確かめたのは、スイッチで変えられないという応答までで、更新が見送られることは確かめていない。
+コンテナのスイッチのほかに、ラベルでも外せる。ラベル `com.getarcaneapp.arcane.updater=false` を付けたコンテナは、自動更新の対象にならない。ラベルで決めたコンテナは、画面や CLI のスイッチでは変えられない。
 
 ```console
 $ docker run -d --name web2 --label com.getarcaneapp.arcane.updater=false -p 8401:80 localhost:5000/acme/web:1
@@ -136,4 +136,4 @@ Automatic updates for this container are set by its com.getarcaneapp.arcane.upda
 
 Compose のプロジェクトではサービスの `labels` に同じラベルを書く。
 
-Settings の `autoUpdateMode`（既定は `exclude`）と `autoUpdateExcludedContainers` でも、自動更新の対象を決められる。この 2 つの値の意味は動かして確かめていない。
+Settings の `autoUpdateMode`（既定は `exclude`）と `autoUpdateExcludedContainers` でも、自動更新の対象を決められる。

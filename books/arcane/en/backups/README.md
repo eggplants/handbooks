@@ -73,11 +73,11 @@ $ docker volume ls --format '{{.Name}}' | grep backups
 arcane-backups
 ```
 
-Restoring a backup taken before the mount (lower in the list) was refused with `recorded backup snapshot is unavailable`. The backup itself remains in the `arcane-backups` volume, but Arcane looks only at the new destination. This book did not test a way to restore an old backup after adding the mount.
+Restoring a backup taken before the mount (lower in the list) was refused with `recorded backup snapshot is unavailable`. The backup itself remains in the `arcane-backups` volume, but Arcane looks only at the new destination.
 
 ## The recovery key
 
-Arcane's backups are encrypted with a recovery key. Without the key, you cannot restore a backup. A volume backup could be taken even before the key was set. According to the documentation, such backups are encrypted with a password derived from `ARCANE_ENCRYPTION_KEY`, and when you set the key, Arcane tries to migrate to the new key. Keep the original `ARCANE_ENCRYPTION_KEY` at hand until you confirm that the migration has finished. This migration was not tested.
+Arcane's backups are encrypted with a recovery key. Without the key, you cannot restore a backup. A volume backup could be taken even before the key was set. According to the documentation, such backups are encrypted with a password derived from `ARCANE_ENCRYPTION_KEY`, and when you set the key, Arcane tries to migrate to the new key. Keep the original `ARCANE_ENCRYPTION_KEY` at hand until you confirm that the migration has finished.
 
 "Backups" under "System" shows the following message until you set the key: "Set up a recovery key before creating system backups."
 

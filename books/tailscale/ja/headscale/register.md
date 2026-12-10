@@ -10,7 +10,7 @@ headscale は、Tailscale と同じく、ノードを二種類に分ける。人
 
 ノードが `tailscale up --login-server <headscale の URL>` を実行すると、登録用の URL と ID が表示される。管理者がその ID を、所有者にするユーザーとともに `headscale auth register` に渡すと、ノードが登録される。実行例は[「ログインの方法」](../client/login.md)にある。
 
-`headscale auth` には、ほかに `approve` と `reject` がある。これらは認証の要求を、ノードの登録とは別に、許可または拒否する。ここでは動かして確かめていない。
+`headscale auth` には、ほかに `approve` と `reject` がある。これらは認証の要求を、ノードの登録とは別に、許可または拒否する。
 
 ## auth key
 

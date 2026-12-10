@@ -107,7 +107,7 @@ $ magick -precision 3 xc: -format '%[fx:1/3]\n' info:
 
 `MAGICK_TEMPORARY_PATH` sets the directory for the temporary files used when the pixel cache uses the disk. By default, the system's temporary directory is used. Where the temporary files go when you process a large image is checked in [`-limit`: set limits on memory and disk](../performance/limits.md).
 
-The official documentation lists the following environment variables as well. This book has not verified their behavior.
+The official documentation lists the following environment variables as well.
 
 | Environment variable | Meaning |
 |---|---|

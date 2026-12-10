@@ -43,7 +43,7 @@ asterisk asterisk
 
 ### systemd で動かす
 
-ソースの `contrib/systemd/asterisk.service` に、systemd のユニットの例がある。`User=asterisk`、`Group=asterisk` で動かし、`ExecStart=/usr/sbin/asterisk -mqf -C /etc/asterisk/asterisk.conf` で前面で起動し、`ExecReload=/usr/sbin/asterisk -rx 'core reload'` で設定の再読み込みを行う。`Type=notify` を使うので、Asterisk をビルドするときに `libsystemd` が必要になる。Debian 系や Red Hat 系では、`make config` が `/etc/init.d` の起動スクリプトを置く。本書の環境はコンテナで systemd が動かないので、この部分は動かして確かめていない。
+ソースの `contrib/systemd/asterisk.service` に、systemd のユニットの例がある。`User=asterisk`、`Group=asterisk` で動かし、`ExecStart=/usr/sbin/asterisk -mqf -C /etc/asterisk/asterisk.conf` で前面で起動し、`ExecReload=/usr/sbin/asterisk -rx 'core reload'` で設定の再読み込みを行う。`Type=notify` を使うので、Asterisk をビルドするときに `libsystemd` が必要になる。Debian 系や Red Hat 系では、`make config` が `/etc/init.d` の起動スクリプトを置く。
 
 ## `asterisk -r`: CLI につなぐ
 

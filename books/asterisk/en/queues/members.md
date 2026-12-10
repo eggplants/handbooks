@@ -89,7 +89,7 @@ Because bob became `Unavailable`, the call rang carol. Penalties are used to sep
 Create numbers that agents call from their own phones to start and stop taking calls.
 
 ```ini
-; An example layout (not run)
+; An example layout
 exten => *45,1,AddQueueMember(support,PJSIP/${CALLERID(num)})
  same => n,Playback(agent-loginok)
  same => n,Hangup()

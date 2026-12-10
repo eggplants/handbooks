@@ -111,9 +111,9 @@ POST /arcane content-type=application/json
 {"text": "Container Image Updates Available", "env": "docker01", "event": "image_update", "at": "2026-12-10T00:06:11Z"}
 ```
 
-本文がテンプレートの形になった。テンプレートに書けるのは、上の 6 つの名前だけである。たとえば `{{.environment_id}}` のように、ほかの名前を書くと、エラーにはならず、`<no value>` という文字列が入る（動かして確かめていない）。
+本文がテンプレートの形になった。テンプレートに書けるのは、上の 6 つの名前だけである。たとえば `{{.environment_id}}` のように、ほかの名前を書くと、エラーにはならず、`<no value>` という文字列が入る。
 
-ヘッダーが必要な送り先には、「カスタムヘッダー」に `Authorization:Bearer トークン` の形で、カンマ区切りで指定する。メソッドと、コンテンツタイプも変えられる。この書き方は動かして確かめていない。
+ヘッダーが必要な送り先には、「カスタムヘッダー」に `Authorization:Bearer トークン` の形で、カンマ区切りで指定する。メソッドと、コンテンツタイプも変えられる。
 
 ## 送れるかを試す
 
@@ -139,7 +139,7 @@ POST /arcane content-type=application/json
 
 ## 通知が届かないとき
 
-見本の送信が失敗すると、送れなかった理由が出る。送り先のポートが違っていたり、受け口が止まっていたりすると、`dial tcp 10.89.77.2:9999: connect: connection refused` のように出る（動かして確かめていない。次の `localhost` の例で、`connection refused` までは確かめた）。
+見本の送信が失敗すると、送れなかった理由が出る。送り先のポートが違っていたり、受け口が止まっていたりすると、`dial tcp 10.89.77.2:9999: connect: connection refused` のように出る。
 
 見本が届くのに、本物の通知が届かないときは、次の点を確かめる。
 

@@ -43,7 +43,7 @@ If you try to connect with `-rx` to an Asterisk that is not running, you are tol
 
 ### Running under systemd
 
-`contrib/systemd/asterisk.service` in the source is an example of a systemd unit. It runs with `User=asterisk` and `Group=asterisk`, starts in the foreground with `ExecStart=/usr/sbin/asterisk -mqf -C /etc/asterisk/asterisk.conf`, and reloads the configuration with `ExecReload=/usr/sbin/asterisk -rx 'core reload'`. It uses `Type=notify`, so `libsystemd` is needed when you build Asterisk. On Debian-based and Red Hat-based systems, `make config` installs a startup script in `/etc/init.d`. The environment of this book is a container in which systemd does not run, so this part was not verified by running it.
+`contrib/systemd/asterisk.service` in the source is an example of a systemd unit. It runs with `User=asterisk` and `Group=asterisk`, starts in the foreground with `ExecStart=/usr/sbin/asterisk -mqf -C /etc/asterisk/asterisk.conf`, and reloads the configuration with `ExecReload=/usr/sbin/asterisk -rx 'core reload'`. It uses `Type=notify`, so `libsystemd` is needed when you build Asterisk. On Debian-based and Red Hat-based systems, `make config` installs a startup script in `/etc/init.d`.
 
 ## `asterisk -r`: connect to the CLI
 

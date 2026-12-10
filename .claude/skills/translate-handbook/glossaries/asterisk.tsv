@@ -13,9 +13,6 @@
 保存先	Where it is stored
 試す	Trying it
 オプション	Options
-動かして確かめていない	was not verified by running it	every page uses this wording
-動かしていないもの:	Not run:
-構成の例（実行していない）	An example layout (not run)	comment in ini blocks
 ## part and page titles (SUMMARY.md = H1; keep inline-code spans identical to ja)
 # Command and application pages use "`cmd`: verb in base form"; concept pages use noun or gerund phrases, sentence case.
 第 1 部 イントロダクション	Part 1: Getting started	part

@@ -135,7 +135,7 @@ ARI can also originate calls. When you give `POST /channels` an endpoint and the
 POST /ari/channels?endpoint=PJSIP/alice&app=hello
 ```
 
-Examples not run: more complex control, such as creating a bridge and connecting two channels, recording, and putting a conference together. The reference is in the ARI section of the official Asterisk documentation.
+The reference for more complex control, such as creating a bridge and connecting two channels, recording, and putting a conference together, is in the ARI section of the official Asterisk documentation.
 
 ## Things to watch out for
 

@@ -2,7 +2,7 @@
 
 導入の方法は四つある。Docker Compose で公式のイメージを動かす方法、ソースからイメージを作る方法、配布のバイナリを直接動かす方法、導入スクリプトに任せる方法である。どれで始めても、起動したあとの手順は同じになる。
 
-本書の実行例はソースからビルドしたイメージで動かした。公式のイメージ `ghcr.io/jiwoochris/artex-global` は第三者が公開するバイナリで、本書の検証では取得していない。上流の Docker Hub のイメージ `autumn27/artex` は取り下げられたので、`docker compose up -d` の手順が使えるのは、global edition のイメージを指す Compose ファイルだけである。
+本書の実行例はソースからビルドしたイメージで動かした。公式のイメージ `ghcr.io/jiwoochris/artex-global` は第三者が公開するバイナリである。上流の Docker Hub のイメージ `autumn27/artex` は取り下げられたので、`docker compose up -d` の手順が使えるのは、global edition のイメージを指す Compose ファイルだけである。
 
 ## Docker Compose
 
@@ -132,7 +132,7 @@ $ CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
 
 `install.sh` は、まず「すべて Docker」と「ローカルでコンパイルして実行」のどちらかを選ばせる。「すべて Docker」を選んだとき（「ローカルでコンパイルして実行」で、データベースを Docker で起動するときも）、Docker と Docker Compose があるかを調べる。Linux で見つからなければ、確認を取ったうえで `https://get.docker.com` のスクリプトを実行して Docker を入れ、`sudo` でユーザーを `docker` グループに加える。macOS では Docker Desktop を入れるよう促して終わる。
 
-「すべて Docker」を選ぶと、`.env` がなければ作って、PostgreSQL のパスワード（空欄なら無作為に生成する）と Anthropic の API キー（空欄でもよい）を尋ね、イメージを取得して起動する。`.env` が既にあれば、そのまま使い、何も尋ねない。「ローカルでコンパイルして実行」を選ぶと、データベースに既存の PostgreSQL を使うか、Docker で一つ起動するかを選び、接続先を `config.json` に書く。Go が入っていなければ、ここで止まる。Go のバージョンは調べないが、1.26 以降が要る。Go が入っていれば、`npm` があるときは画面を埋め込んだバイナリを、ないときは API だけのバイナリをビルドし、`./artex` を直接起動する。`start.sh` を通さないので、画面からの更新のあとに起動し直されない。質問の文言は韓国語である。ホストに Docker を入れて `sudo` を使う処理を含むので、本書ではこのスクリプトを実行していない。
+「すべて Docker」を選ぶと、`.env` がなければ作って、PostgreSQL のパスワード（空欄なら無作為に生成する）と Anthropic の API キー（空欄でもよい）を尋ね、イメージを取得して起動する。`.env` が既にあれば、そのまま使い、何も尋ねない。「ローカルでコンパイルして実行」を選ぶと、データベースに既存の PostgreSQL を使うか、Docker で一つ起動するかを選び、接続先を `config.json` に書く。Go が入っていなければ、ここで止まる。Go のバージョンは調べないが、1.26 以降が要る。Go が入っていれば、`npm` があるときは画面を埋め込んだバイナリを、ないときは API だけのバイナリをビルドし、`./artex` を直接起動する。`start.sh` を通さないので、画面からの更新のあとに起動し直されない。質問の文言は韓国語である。
 
 ## 起動を確かめる
 

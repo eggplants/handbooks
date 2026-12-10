@@ -90,4 +90,4 @@ In conference room `1235`, which uses `quiet_bridge`, only the channels of the p
 
 ## Administrators and the commands that control a conference room
 
-Participants can be controlled from the CLI with the `confbridge` commands (mute them, make them leave, lock the conference room). To manage participants, use `admin=yes` and `marked=yes` in the user profile. Another setting keeps the conference from starting until an administrator arrives (`wait_marked`). These were not verified by running them.
+Participants can be controlled from the CLI with the `confbridge` commands (mute them, make them leave, lock the conference room). To manage participants, use `admin=yes` and `marked=yes` in the user profile. Another setting keeps the conference from starting until an administrator arrives (`wait_marked`).

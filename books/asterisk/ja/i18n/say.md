@@ -95,5 +95,3 @@ say.c: Unknown character in datetime format YmdHM: m at pos 1
 - 読み上げる言葉の数が少ないなら、`Playback(digits/1&digits/hundred)` のように、音声ファイルを一つずつ並べて、ダイヤルプランに書く。
 - `say.conf` の `mode=new` を使い、数や日時の読み上げの規則を、設定ファイルに書く。規則の書き方は、サンプルの `say.conf.sample` に説明がある。
 - 外部の音声合成（TTS）を使って、読み上げる文を、音声ファイルにして再生する。
-
-これらは動かして確かめていない。

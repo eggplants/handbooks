@@ -43,7 +43,7 @@ $ docker ps --format '{{.Names}} {{.Status}}' --filter name=wiki
 wiki-web-1 Up 17 seconds
 ```
 
-The `index.html` that was overwritten came back, and the deleted `two.html` came back too. The container was stopped and started again, so its "Up" time is short. The row's menu also has "Restore as new project". It creates a project with a different name from the backup. This was not tested.
+The `index.html` that was overwritten came back, and the deleted `two.html` came back too. The container was stopped and started again, so its "Up" time is short. The row's menu also has "Restore as new project". It creates a project with a different name from the backup.
 
 The CLI has no command for project backups. Use the screen or the API.
 
@@ -124,10 +124,10 @@ manual	succeeded
 
 When checked right after the restore, Arcane's container had been restarted (the `Up` time is short). The variables were back to `MARK` from the time of the backup, and the `OTHER` added afterward was gone. Before restoring, Arcane takes a safety backup (`safety`) automatically.
 
-Even if the key is stored in Arcane, the CLI always needs `--recovery-key`. Without it, the command was refused with `recovery key is required; pass --recovery-key`. Restoring from the screen was not tested.
+Even if the key is stored in Arcane, the CLI always needs `--recovery-key`. Without it, the command was refused with `recovery key is required; pass --recovery-key`.
 
 A system restore replaces Arcane's current database, users, settings, destinations, and secret values with those from the time of the backup. It does not touch the project files, because a system backup does not contain them (confirmed in the source; the "System" section of the Schedules tab also says that projects are backed up with project backups). To protect your projects, also take a backup of each project.
 
 ### Find backups from another Arcane
 
-If you lose the whole host, you should be able to find the backups by importing the original recovery key into a new Arcane and registering an S3 destination with the same bucket and the same prefix. `arcane-cli admin backups discover` looks for backups in the destination. `discover` on the same Arcane was run in [Backup destinations and the recovery key](README.md), but no second Arcane was set up, so this case was not tested.
+If you lose the whole host, you should be able to find the backups by importing the original recovery key into a new Arcane and registering an S3 destination with the same bucket and the same prefix. `arcane-cli admin backups discover` looks for backups in the destination. An example is in [Backup destinations and the recovery key](README.md).

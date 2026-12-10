@@ -2,7 +2,7 @@
 
 You have written a filter expression but cannot tell whether the position is right. Encoding each time to check, and then opening the resulting file in a player, is a lot of trouble. `ffplay` is a simple player that comes with FFmpeg. It uses the same libraries as `ffmpeg`, so it can play anything `ffmpeg` can read, and it applies filters with the same syntax.
 
-`ffplay` opens a window and plays sound, so it does not work in an environment without a display. The environment used for this book has no display, so the commands on this page were not run. They show only the syntax.
+`ffplay` opens a window and plays sound, so it does not work in an environment without a display.
 
 ```console
 $ ffplay input.mp4

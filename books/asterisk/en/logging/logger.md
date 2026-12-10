@@ -175,5 +175,3 @@ Removed dynamic logger channel '/var/log/asterisk/extra.log'
 - **Do not leave `debug` and `trace` on all the time on a production PBX.** The output is heavy and fills the disk in a short time. Enable them with `core set debug N` only while you investigate, and put them back when you finish.
 - Passwords and the content of calls do not normally appear in the logs. With SIP messages in `debug` output, though, authentication information can be included. Check the output before handing it to anyone else.
 - Log writing goes through one queue. When the output outpaces the processing, messages beyond `logger_queue_limit` (default 1000) are discarded.
-
-Not run: output to syslog, such as `syslog.local0`. The environment of this book has no syslog.

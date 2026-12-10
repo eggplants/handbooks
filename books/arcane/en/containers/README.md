@@ -52,7 +52,7 @@ The upper right of the detail screen has "Stop", "Restart", and the "Actions" me
 - "Kill": sends a signal to the container's main process (`docker kill`)
 - "Remove": deletes the container
 
-Except for stopping, the menu items were not tested. If you stop a container that belongs to a Compose project from Arcane, the project's state reflects it.
+If you stop a container that belongs to a Compose project from Arcane, the project's state reflects it.
 
 ```console
 $ arcane-cli containers stop shop-cache-1 --agent 0

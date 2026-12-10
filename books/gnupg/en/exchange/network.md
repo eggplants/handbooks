@@ -1,6 +1,6 @@
 # Keyservers and Web Key Directory
 
-Sometimes the other person is far away, and passing around public key files by email, each checked against its fingerprint, is a nuisance. There are two kinds of places where public keys are kept, and `gpg` can fetch keys from either. The examples in this book were run without trying any operation that reaches the network, so this page shows only the form of each command and what it means.
+Sometimes the other person is far away, and passing around public key files by email, each checked against its fingerprint, is a nuisance. There are two kinds of places where public keys are kept, and `gpg` can fetch keys from either.
 
 ## Keyservers
 

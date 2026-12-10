@@ -197,13 +197,8 @@ $ bash -c "asterisk -rx 'pjsip show contacts' | grep -c webuser"
 
 登録が WebSocket の接続と結びついているので、ブラウザーのタブを閉じると、電話が不在になる。
 
-## 動かしていないもの
-
-- ブラウザー（SIP.js、JsSIP）による、実際の発信と着信。
-- ICE（STUN、TURN）の設定。NAT の内側にある、ブラウザーと PBX がつながるには、`rtp.conf` の `stunaddr` と `turnaddr` が要る。サンプルの `icesupport` の既定は `false` だが、`webrtc=yes` のエンドポイントは `ice_support=true` になる。
-- Opus。`core show codecs` に Opus は定義されているが、本書の環境には、Opus と G.711 を相互に変換するモジュールがない。ブラウザーは G.711（PCMU、PCMA）も使える。
-
 ## 気をつけること
 
 - **ブラウザーに見せる証明書は、ブラウザーが信頼する認証局のものにする。** 自前の CA はブラウザーに、あらかじめ信頼させない限り、接続が拒否される。公開の PBX には Let's Encrypt などの証明書を使う。
 - **HTTPS のポート（8089）を、インターネットに公開すると、SIP の登録の総当たりの攻撃を受ける。** WebSocket の入口も UDP の SIP と同じく、パスワードの強さと接続元の制限で守る（[「セキュリティ」](../security/README.md)）。
+- **NAT の内側にある、ブラウザーと PBX がつながるには、ICE（STUN、TURN）の設定として、`rtp.conf` の `stunaddr` と `turnaddr` が要る。** サンプルの `icesupport` の既定は `false` だが、`webrtc=yes` のエンドポイントは `ice_support=true` になる。

@@ -97,8 +97,6 @@ In "Tool runs", this refusal remains as a success row, not a failure. `errors` i
 
 ## Where the rules do not take effect
 
-The things outside the check were confirmed on the real system. In the last item, though, the rows that are added automatically alongside `insert_assets` and what "Asset sync" imports come only from reading the source.
-
 - Command traffic. With a rule that blocks `acme-shop` by partial match left in place, a task was run with a plan that had no `asset_ids`. The plan was created, and the worker's `curl http://acme-shop:8080/` received `HTTP/1.1 200 OK`. The rules do not stop command traffic.
 - Registration from the API. Although there was a rule blocking `blocked.example.com` by exact match, registering `blocked.example.com` with `POST /api/assets` went in as it was.
 
@@ -109,7 +107,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 ```
 
 - Rows of assets that already exist. Adding a rule does not remove them. After the rule that blocks `acme-shop` was added, `acme-shop` stayed in the list.
-- Registration done by ARTEX itself. When a task is created, ARTEX takes the target from the text of the description and the goal and registers it as an asset without passing the check (the `[seed]` log line). In the verification environment, with the built-in `.gov` rule still enabled, creating a task whose description said `http://seedtest.example.gov/` added a `seedtest.example.gov` Service row and an `example.gov` Root domain row. Reading the source shows other registrations that skip the check, too. The parent Root domain and the IPs in the `record_value` A / AAAA records, which are added automatically when a Subdomain is registered with `insert_assets`, are not examined, and neither is what "Asset sync" imports. These two were not run.
+- Registration done by ARTEX itself. When a task is created, ARTEX takes the target from the text of the description and the goal and registers it as an asset without passing the check (the `[seed]` log line). In the verification environment, with the built-in `.gov` rule still enabled, creating a task whose description said `http://seedtest.example.gov/` added a `seedtest.example.gov` Service row and an `example.gov` Root domain row. Reading the source shows other registrations that skip the check, too. The parent Root domain and the IPs in the `record_value` A / AAAA records, which are added automatically when a Subdomain is registered with `insert_assets`, are not examined, and neither is what "Asset sync" imports.
 
 The phrase "no task runs against them" in the on-screen description cannot be read as meaning that everything is stopped, including these. Asset blocking is a mechanism that cleans up the asset list and the entrance to planning, and it is not a mechanism that blocks traffic. To stop traffic, do not rely only on writing constraints as sentences (as seen in [Creating a task: goals, scope, constraints](../tasks/create.md), constraints are not a technical block). Layer on the rules that stop tool runs ([Intercept rules: stop a tool run and check it](../safety/intercept-rules.md)) and a test environment that closes the route itself ([Build a closed lab with `docker network create --internal`](../recipes/isolated-lab.md)).
 

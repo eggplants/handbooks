@@ -175,5 +175,3 @@ Removed dynamic logger channel '/var/log/asterisk/extra.log'
 - **`debug` と `trace` を、本番の PBX で、常時出さない。** 出力が多く、ディスクを短時間で満たす。調べるときだけ、`core set debug N` で有効にして、終わったら戻す。
 - ログに、パスワードや通話の内容は、通常は出ない。ただし、`debug` で SIP のメッセージを出すと、認証の情報が含まれうる。出力を、他人に渡す前に、確かめる。
 - ログの書き出しは一つの待ち行列を通る。出力が処理を追い越すと、`logger_queue_limit`（既定 1000）を超えたメッセージは、捨てられる。
-
-動かしていないもの: `syslog.local0` のような、syslog への出力。本書の環境には、syslog の仕組みがない。

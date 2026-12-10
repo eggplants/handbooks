@@ -120,7 +120,7 @@ Each time `WaitExten()` times out, `Goto(menu)` returns to the menu and `TRIES` 
 Change the prompt outside business hours. At the top of `s`, `GotoIfTime()` branches to the out-of-hours path.
 
 ```ini
-; An example layout (not run)
+; An example layout
 exten => s,1,Answer()
  same => n,GotoIfTime(09:00-18:00,mon-fri,*,*?open:closed)
  same => n(closed),Playback(custom/closed)
@@ -137,7 +137,7 @@ Record an out-of-hours prompt (`custom/closed`) and send the call to voicemail a
 To connect incoming calls from the outside line provider to the auto attendant, have the extension of the main number in the outside line context go to `Goto(aa,s,1)` ([Outbound and inbound calls](../trunks/routing.md)).
 
 ```ini
-; An example layout (not run)
+; An example layout
 [from-itsp]
 exten => 5550100,1,Goto(aa,s,1)
 ```

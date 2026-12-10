@@ -45,7 +45,7 @@ $ wc -c artex.dump data.tgz
 
 The verification environment's database was 51 tables and 25 MB. The largest is the LLM records (`llm_records`), at about 8.4 MB. `pg_dump -Fc` shrinks the whole 25 MB database to about 4.5 MB. `data/` was about 130 KB as a tar.gz, because only small tasks had been run.
 
-If you run with Compose, the same operations are `docker compose stop artex`, `docker compose exec postgres pg_dump -U artex -Fc artex`, and `docker compose start artex`. This book did not run a Compose setup. `./data` and `./skills` are host-side directories, so they can be taken as they are with tar or `cp`.
+If you run with Compose, the same operations are `docker compose stop artex`, `docker compose exec postgres pg_dump -U artex -Fc artex`, and `docker compose start artex`. `./data` and `./skills` are host-side directories, so they can be taken as they are with tar or `cp`.
 
 ## Restore
 
@@ -104,7 +104,7 @@ As far as the source was searched, no mechanism that deletes automatically over 
 | Tasks' working files and records | "Delete" or "Archive" in the list ([Pause, resume, delete, and archive](../tasks/control.md)) |
 | Traffic records | "Purge all" in Traffic, and deletion per host ([Traffic: record traffic as evidence](../results/traffic.md)) |
 | LLM records | If you turn off "Recording" under "LLM records", no new ones accumulate. Delete the remaining ones with "Delete task conversations" or with the "LLM request/response records" checkbox when you delete a task. Records of conversation calls are not tied to a task, so neither removes them ([Tool runs and LLM records: investigate what happened afterwards](../results/audit.md)) |
-| The server's log | "Clear" on the screen only clears the display, and the database's `server_logs` does not shrink. Delete old lines yourself (this book did not try it) ([Logs: read the server log](../system/logs.md)) |
+| The server's log | "Clear" on the screen only clears the display, and the database's `server_logs` does not shrink. Delete old lines yourself ([Logs: read the server log](../system/logs.md)) |
 
 ## What to know
 

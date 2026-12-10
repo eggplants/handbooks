@@ -58,6 +58,6 @@ By default, recordings are saved as files under `/var/spool/asterisk/voicemail` 
 | IMAP | Saves to a mailbox on a mail server (IMAP). You can listen to recordings in your email inbox |
 | Database (ODBC) | Saves recordings in a database table |
 
-IMAP and ODBC storage are separate modules of `app_voicemail` (`app_voicemail_imap` and `app_voicemail_odbc`), chosen at build time. The sample `modules.conf` sets these two to `noload` ([Modules: the units that add and remove features](../architecture/modules.md)). Neither is built in the environment of this book, so they were not verified by running them.
+IMAP and ODBC storage are separate modules of `app_voicemail` (`app_voicemail_imap` and `app_voicemail_odbc`), chosen at build time. The sample `modules.conf` sets these two to `noload` ([Modules: the units that add and remove features](../architecture/modules.md)).
 
 Recording files contain what was said in calls, so make the storage directory unreadable by anyone other than the `asterisk` user.

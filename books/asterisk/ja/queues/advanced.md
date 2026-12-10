@@ -61,7 +61,7 @@ $ grep -E 'Executing' /var/log/asterisk/full | sed 's/.*Executing //; s/("PJSIP[
 
 ## 待ち行列のルール: `queuerules.conf`
 
-待たせる時間が長くなるほど、メンバーの範囲を広げる（ペナルティの高いメンバーも鳴らす）、というルールを、`queuerules.conf` に書ける。`Queue()` に渡す `QUEUE_RAISE_PENALTY` や、`penaltychange` で、時間経過とともに、鳴らす対象を広げる。複雑な運用の設定なので、動かして確かめていない。
+待たせる時間が長くなるほど、メンバーの範囲を広げる（ペナルティの高いメンバーも鳴らす）、というルールを、`queuerules.conf` に書ける。`Queue()` に渡す `QUEUE_RAISE_PENALTY` や、`penaltychange` で、時間経過とともに、鳴らす対象を広げる。
 
 ## `Local` チャンネルでメンバーを書く
 

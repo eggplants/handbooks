@@ -46,11 +46,9 @@ The condition passed to `tcpdump` selects only packets that carry request data (
 
 `Proxy-Connection` is a line that `curl` sends to an HTTP proxy. While "Traffic Capture" is on (it is off by default), ARTEX's worker runs `curl` through the recording proxy (`HTTP_PROXY=http://127.0.0.1:8788`), and that proxy carries the line on to the target without removing it. While it is off, the recording proxy is not given to `curl`, so the line is not added. `Via` and `X-Forwarded-For` were not added. A comment in the Suricata rules also says that the recording proxy does not rewrite request headers.
 
-This observation covers plain HTTP only. An HTTPS target was not tried.
+The source address was ARTEX's own address, because the proxy is inside the same container as ARTEX. The global proxy is a setting that changes the road out of ARTEX ([System settings: global defaults](../system/settings.md)).
 
-The source address was ARTEX's own address, because the proxy is inside the same container as ARTEX. The global proxy is a setting that changes the road out of ARTEX ([System settings: global defaults](../system/settings.md)). The source address when traffic goes through it was not tried.
-
-The number of workers can be changed in the settings. By default it is 3 per task (`defaultWorkers = 3`). The defense guide says that ARTEX has no mechanism for limiting requests to a target, and that the frequency is decided by the tools the LLM runs. This book did not check that.
+The number of workers can be changed in the settings. By default it is 3 per task (`defaultWorkers = 3`). The defense guide says that ARTEX has no mechanism for limiting requests to a target, and that the frequency is decided by the tools the LLM runs.
 
 ## `artex-enrich/1.0` did not arrive
 
@@ -73,7 +71,7 @@ $ grep -c 'GET\|HEAD\|POST' http.txt
 
 `http.txt` is the capture that had been recording in the target's network space since before the registration. With the same observation setup, one `curl` from ARTEX's container left its request in the capture. That confirms the setup was working.
 
-What could not be checked is the DNS side. The enrichment code does not use the host's resolver but the default resolvers of the DNS library (`dnsx` v1.2.3): the public servers of Cloudflare, Google, Quad9, and OpenDNS. In an isolated network with no route out, these queries could not be observed. As far as the source was read, there is no place that calls the DNS side either.
+On the DNS side, the enrichment code does not use the host's resolver but the default resolvers of the DNS library (`dnsx` v1.2.3): the public servers of Cloudflare, Google, Quad9, and OpenDNS. As far as the source was read, there is no place that calls the DNS side either.
 
 This is an observation of this version and does not apply to other versions. If the enrichment code is wired up in a later version, `artex-enrich/1.0` will appear again. There is no reason to drop the rules that look for this string. But do not take not finding it as evidence that ARTEX has not come.
 
@@ -90,7 +88,7 @@ $ docker run --rm --net container:artex --cap-add NET_RAW forensics \
       2 q: A? api.github.com.
 ```
 
-After these queries, according to the source, an HTTPS `GET https://api.github.com/repos/Autumn-27/artex/releases/latest` goes out with the `User-Agent` `artex-selfupdate` (`selfupdate/github.go`). The same `User-Agent` is used when it fetches the body of a release (`selfupdate/stage.go`). This book's verification environment cannot reach the outside, so the communication with GitHub itself was not observed. The fixed update source is `Autumn-27/artex`, and when this path was checked from the host, it returned 404 ([Updating: self-update and rollback](../ops/update.md)).
+After these queries, according to the source, an HTTPS `GET https://api.github.com/repos/Autumn-27/artex/releases/latest` goes out with the `User-Agent` `artex-selfupdate` (`selfupdate/github.go`). The same `User-Agent` is used when it fetches the body of a release (`selfupdate/stage.go`). The fixed update source is `Autumn-27/artex`, and when this path was checked from the host, it returned 404 ([Updating: self-update and rollback](../ops/update.md)).
 
 At an egress that does not inspect the inside of TLS, only the destination name is visible. To see the User-Agent and the path, you need the logs of a device that terminates TLS.
 

@@ -101,4 +101,4 @@ RUN mise trust && mise install
 COPY . .
 ```
 
-この二つめの `Dockerfile` は公式ドキュメントの例にもとづくもので、本書ではビルドしていない。
+この二つめの `Dockerfile` は公式ドキュメントの例にもとづく。

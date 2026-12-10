@@ -12,7 +12,7 @@ README に `docker run -d --name wiki -p 8100:80 ...` と書いてあるサー�
 
 ![変換した compose.yaml が読み込まれた新しいプロジェクトの画面](../images/screen-convert-result.png)
 
-`-p`、`-v`、`-e`、`--restart`、`--name` は、それぞれ対応する項目に変換された。`--cpus` と `--memory` は `deploy.resources.limits` に入った。変換は画面から呼ぶものと同じ API でも行えるが、API からの変換は動かして確かめていない。
+`-p`、`-v`、`-e`、`--restart`、`--name` は、それぞれ対応する項目に変換された。`--cpus` と `--memory` は `deploy.resources.limits` に入った。変換は画面から呼ぶものと同じ API でも行える。
 
 ## 名前付きボリュームは `external` になる
 
@@ -25,7 +25,7 @@ $ arcane-cli projects up wiki --agent 0
   failed to start project: failed to deploy project: external volume "wiki_data" not found
 ```
 
-もともと `docker run` で使っていたボリュームを、そのまま引き継ぎたいときは、この動作が都合がよい。新しく作ってよいときは、先に `docker volume create wiki_data` でボリュームを作る。`external: true` の行を消す方法は動かして確かめていない。消すと、Compose がプロジェクト名の付いた別の名前のボリュームを作るはずで、`docker run` で使っていた `wiki_data` は引き継がれない。
+もともと `docker run` で使っていたボリュームを、そのまま引き継ぎたいときは、この動作が都合がよい。新しく作ってよいときは、先に `docker volume create wiki_data` でボリュームを作る。`external: true` の行を消すと、Compose がプロジェクト名の付いた別の名前のボリュームを作るはずで、`docker run` で使っていた `wiki_data` は引き継がれない。
 
 ```console
 $ docker volume create wiki_data

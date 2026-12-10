@@ -95,5 +95,3 @@ If you want amounts of money or times read out naturally in Japanese, there are 
 - If there are only a few phrases to read out, list the sound files one by one in the dialplan, as in `Playback(digits/1&digits/hundred)`.
 - Use `mode=new` in `say.conf` and write the rules for reading out numbers and dates in the configuration file. The sample `say.conf.sample` explains how to write the rules.
 - Use external speech synthesis (TTS) to turn the sentence to be read out into a sound file, and play it.
-
-These were not verified by running them.

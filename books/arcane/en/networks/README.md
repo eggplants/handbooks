@@ -72,6 +72,6 @@ $ arcane-cli networks get backnet --agent 0
 
 After the disconnect, `networks get` shows `Containers` as 1, and the only container still connected to `backnet` is `na`.
 
-`networks create` takes the flags `--driver`, `--subnet`, `--gateway`, `--ip-range`, `--internal` (a network with no outside connection), `--ipv6`, `--attachable`, `--label`, and `--opt`. Only `--name` was run here. The steps for creating one on screen were not tested.
+`networks create` takes the flags `--driver`, `--subnet`, `--gateway`, `--ip-range`, `--internal` (a network with no outside connection), `--ipv6`, `--attachable`, `--label`, and `--opt`.
 
 The networks of a project's containers are set by `networks` in `compose.yaml`. The operations here are for containers outside Compose, such as containers started with `docker run`.

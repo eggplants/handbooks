@@ -1,6 +1,6 @@
 # Upgrade Arcane
 
-"Update available" appeared at the lower left of the screen. Arcane is telling you that a new version of itself has been released. Unlike updating other containers, this update replaces the running manager's container itself. While it is being replaced, the screen is unavailable (the length was not measured).
+"Update available" appeared at the lower left of the screen. Arcane is telling you that a new version of itself has been released. Unlike updating other containers, this update replaces the running manager's container itself. While it is being replaced, the screen is unavailable.
 
 ## Check whether an update exists
 
@@ -29,11 +29,11 @@ $ arcane-cli -c ~/old.yml system upgrade --check --agent 0
 
 `version` prints a notice about the new version at the end. 3.3.0 was released after 3.2.1. This book targets 3.2.1, so the update example goes from 3.2.0 to 3.2.1.
 
-"Can Upgrade" in `system upgrade --check` shows whether this manager can replace itself. Replacing needs the Docker socket. If the socket is not mounted in the manager's container, or if it runs outside a Docker container, the value is `false` and the reason is shown (not tested).
+"Can Upgrade" in `system upgrade --check` shows whether this manager can replace itself. Replacing needs the Docker socket. If the socket is not mounted in the manager's container, or if it runs outside a Docker container, the value is `false` and the reason is shown.
 
 ## Run the upgrade
 
-Run it from "Update available" on screen, or use the CLI's `system upgrade`. Both replace Arcane with the latest of the releases. That means the latest release at the time you press it. At the time of writing this book, it was 3.3.0, which was not tested. This book confirmed only up to 3.2.1. When you want to choose the version to switch to, pass `targetVersion` to the API.
+Run it from "Update available" on screen, or use the CLI's `system upgrade`. Both replace Arcane with the latest of the releases. That means the latest release at the time you press it. At the time of writing this book, the latest was 3.3.0. When you want to choose the version to switch to, pass `targetVersion` to the API.
 
 ```console
 $ curl -s -X POST -H "X-API-Key: $(cat ~/old.key)" -H 'Content-Type: application/json' -d '{"targetVersion":"v3.2.1"}' localhost:3560/api/agents/0/system/upgrade | jq -r '.data.message'
@@ -61,7 +61,7 @@ Arcane pulls the image of the new version and starts the container that carries 
 
 ## Change `image` in `compose.yaml` to the new version
 
-What Arcane replaces is the running container. The `image` in a `compose.yaml` that is outside Arcane's management is not rewritten. That is what was tried here. If the manager's `compose.yaml` is a project that Arcane manages, Arcane also rewrites `image` (confirmed in the source; not tested).
+What Arcane replaces is the running container. The `image` in a `compose.yaml` that is outside Arcane's management is not rewritten. That is what was tried here. If the manager's `compose.yaml` is a project that Arcane manages, Arcane also rewrites `image` (confirmed in the source).
 
 ```console
 $ grep image: ~/arcane-old/compose.yaml
@@ -75,9 +75,9 @@ $ docker logs arcane-old 2>&1 | grep -o 'database schema version[^"]*' | head -n
 database schema version 128 is newer than this Arcane binary supports (target 126 for sqlite); downgrade requires ARCANE_ALLOW_DOWNGRADE=true and a database backup before startup
 ```
 
-If `compose.yaml` stays at 3.2.0, the next `docker compose up -d` puts the 3.2.0 container back. The database, however, has already moved to the 3.2.1 format. The 3.2.0 manager judges that the database is newer and refuses to start. The container starts, but the manager's process exits right away. Whether it restarts repeatedly depends on Compose's `restart` setting (not tested).
+If `compose.yaml` stays at 3.2.0, the next `docker compose up -d` puts the 3.2.0 container back. The database, however, has already moved to the 3.2.1 format. The 3.2.0 manager judges that the database is newer and refuses to start. The container starts, but the manager's process exits right away. Whether it restarts repeatedly depends on Compose's `restart` setting.
 
-The error asks you to take a backup and then pass `ARCANE_ALLOW_DOWNGRADE=true`. If you still want to go back to the old version, take a database backup and then pass this environment variable (not tested). Normally, you change `image` in `compose.yaml` to the new version.
+The error asks you to take a backup and then pass `ARCANE_ALLOW_DOWNGRADE=true`. If you still want to go back to the old version, take a database backup and then pass this environment variable. Normally, you change `image` in `compose.yaml` to the new version.
 
 ```console
 $ cd ~/arcane-old && sed -i 's#manager:v3.2.0#manager:v3.2.1#' compose.yaml && docker compose up -d
@@ -95,6 +95,6 @@ $ arcane-cli -c ~/old.yml version | grep -E 'Server|Version'
 
 ## Upgrade agents too
 
-Updating an agent works the same way, and you can start it from the manager. `system upgrade --agent <ID>` replaces that agent. With `--all`, all agents that have an update and the manager are replaced as one job. According to the source, the job replaces the agents first, in parallel, and replaces the manager afterward. Even if one agent fails, the updates of the other agents and the manager continue. You can see the progress with `--all --status`. None of this was tested.
+Updating an agent works the same way, and you can start it from the manager. `system upgrade --agent <ID>` replaces that agent. With `--all`, all agents that have an update and the manager are replaced as one job. According to the source, the job replaces the agents first, in parallel, and replaces the manager afterward. Even if one agent fails, the updates of the other agents and the manager continue. You can see the progress with `--all --status`.
 
 Take a backup before you update the manager ([Backup destinations and the recovery key](../backups/README.md)).

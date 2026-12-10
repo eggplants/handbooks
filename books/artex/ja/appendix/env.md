@@ -40,7 +40,7 @@
 | `ARTEX_CONFIG` | `config.json` のパス | 空なら、カレントの `config.json`、実行ファイルの隣の `config.json` の順に探す |
 | `ARTEX_SKILL_DIR` | スキルのディレクトリ | 空なら、`config.json` の `skill_dir`、なければ実行ファイルの隣の `skills` |
 | `ARTEX_BTW_MAX_OUTPUT_TOKENS` | 横からの質問（`/btw`）の出力の上限（トークン） | 256 から 32768 の整数。範囲の外や、数でない値は無視する。ソースの文書によると、既定は 8192 |
-| `ARTEX_NOTIFY_ALLOW_LOCAL` | `1` か `true` にすると、通知の宛先に、ローカルとリンクローカルのアドレスを許す | 既定では断る。本書では試していない（[「Notifications: 結果を外へ知らせる」](../extend/notify.md)） |
+| `ARTEX_NOTIFY_ALLOW_LOCAL` | `1` か `true` にすると、通知の宛先に、ローカルとリンクローカルのアドレスを許す | 既定では断る（[「Notifications: 結果を外へ知らせる」](../extend/notify.md)） |
 
 ## 公式の Compose が読むもの
 
@@ -67,7 +67,7 @@
 
 ## ビルドの変数
 
-`build.sh` が読む。本書ではビルドを動かしていない。
+`build.sh` が読む。
 
 | 変数 | 働き |
 |---|---|

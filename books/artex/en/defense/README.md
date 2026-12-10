@@ -8,9 +8,9 @@ Traces remain in three places: the target's access logs, the traffic that leaves
 
 The `Proxy-Connection` header in the figure and the process environment variables (the proxy and CA variables) are what appears when you investigate with "Traffic Capture" in System settings turned on. It is off by default, and while it is off, neither appears.
 
-This chapter is written for those who investigate, in an environment they manage, whether ARTEX has run, or whether their environment has been read by ARTEX. The source materials are the repository's `docs/defense-en.md` (the defense guide) and the rules in `detections/`. This book divides their claims into those that could be confirmed on a real system and those that could not.
+This chapter is written for those who investigate, in an environment they manage, whether ARTEX has run, or whether their environment has been read by ARTEX. The source materials are the repository's `docs/defense-en.md` (the defense guide) and the rules in `detections/`.
 
-1. [What ARTEX leaves on a target](traces.md): the clues that remain on the target's side and in the egress traffic. It separates what was confirmed with packets from what could not be confirmed.
+1. [What ARTEX leaves on a target](traces.md): the clues that remain on the target's side and in the egress traffic.
 2. [Sigma and Suricata rules](rules.md): what the repository's rules look at, and how far they match. The conversion and validation runs are here too.
 3. [The host triage script](triage.md): a read-only script that checks, on a suspect host, whether ARTEX has run.
 

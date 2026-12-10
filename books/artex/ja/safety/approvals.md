@@ -12,7 +12,7 @@
 
 - サイドバーの「Approvals」。待っている件数が橙色の数字で出る。
 - タスクの詳細の「Intercept approval」タブ。そのタスクの分だけが出る。「Sessions」の左の一覧でも、待っているワーカーの行に、盾のアイコンが付く。
-- チャットの途中で出た要求は、会話の中のカードになる（ソースの記述による。本書の検証では、チャットでは試していない）。
+- チャットの途中で出た要求は、会話の中のカードになる（ソースの記述による）。
 
 ![タスクの詳細の Intercept approval タブ。見出しは Interception Approval で、Awaiting action に Bash の一件が Pending で並ぶ](../images/screen-task-approval-tab.png)
 

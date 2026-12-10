@@ -45,7 +45,7 @@ $ wc -c artex.dump data.tgz
 
 検証環境のデータベースは 51 のテーブルで 25 MB だった。いちばん大きいのは LLM の記録（`llm_records`）の約 8.4 MB である。`pg_dump -Fc` は、データベース全体の 25 MB を、約 4.5 MB に縮める。`data/` は、小さなタスクしか動かしていないので、tar.gz で約 130 KB だった。
 
-Compose で動かしているなら、同じ形の操作は `docker compose stop artex`、`docker compose exec postgres pg_dump -U artex -Fc artex`、`docker compose start artex` である。本書では、Compose の構成は動かしていない。`./data` と `./skills` はホスト側のディレクトリなので、tar や `cp` で、そのまま採れる。
+Compose で動かしているなら、同じ形の操作は `docker compose stop artex`、`docker compose exec postgres pg_dump -U artex -Fc artex`、`docker compose start artex` である。`./data` と `./skills` はホスト側のディレクトリなので、tar や `cp` で、そのまま採れる。
 
 ## 戻す
 
@@ -104,7 +104,7 @@ $ curl -s -H "Authorization: Bearer $NEW_TOKEN" http://127.0.0.1:8787/api/skills
 | タスクの作業ファイルと、記録 | 一覧の「削除」か、「アーカイブ」（[「一時停止、再開、削除、アーカイブ」](../tasks/control.md)） |
 | 通信の記録 | Traffic の「Purge all」と、ホストごとの削除（[「Traffic: 通信を記録して証拠にする」](../results/traffic.md)） |
 | LLM の記録 | 「LLM records」の「Recording」をオフにすると、新しく増えない。残っている記録は、「Delete task conversations」か、タスクを消すときの「LLM request/response records」のチェックボックスで消す。会話の呼び出しの記録は、タスクに結びつかないので、どちらでも消えない（[「Tool runs と LLM records: 起きたことを後から調べる」](../results/audit.md)） |
-| サーバーのログ | 画面の「Clear」は、表示を消すだけで、データベースの `server_logs` は減らない。古い行は、自分で消す（本書では、試していない）（[「Logs: サーバーのログを読む」](../system/logs.md)） |
+| サーバーのログ | 画面の「Clear」は、表示を消すだけで、データベースの `server_logs` は減らない。古い行は、自分で消す（[「Logs: サーバーのログを読む」](../system/logs.md)） |
 
 ## 知っておくこと
 

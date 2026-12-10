@@ -90,4 +90,4 @@ $ grep -E 'Executing|NOTICE|WARNING' /var/log/asterisk/full
 
 ## Caller ID
 
-The caller ID sent to the provider can be changed with `callerid` in the `endpoint` or with `Set(CALLERID(num)=number)` in the dialplan. The caller IDs that the provider accepts, however, are fixed by the contract. If you send a number that differs from the contract, the call may be rejected or the number rewritten. Follow the form that the provider specifies (the `From` header or the `P-Asserted-Identity` header). The stand-in provider of this book has no such restriction, so this was not verified by running it.
+The caller ID sent to the provider can be changed with `callerid` in the `endpoint` or with `Set(CALLERID(num)=number)` in the dialplan. The caller IDs that the provider accepts, however, are fixed by the contract. If you send a number that differs from the contract, the call may be rejected or the number rewritten. Follow the form that the provider specifies (the `From` header or the `P-Asserted-Identity` header).

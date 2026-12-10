@@ -40,7 +40,7 @@ A setting passed through environment variables does not appear on the screen as 
 | `ARTEX_CONFIG` | The path of `config.json` | If empty, ARTEX looks for `config.json` in the current directory and then for `config.json` next to the executable |
 | `ARTEX_SKILL_DIR` | The skills directory | If empty, `skill_dir` in `config.json`; if that is absent too, `skills` next to the executable |
 | `ARTEX_BTW_MAX_OUTPUT_TOKENS` | The upper limit (in tokens) of the output of a side question (`/btw`) | An integer from 256 to 32768. A value outside the range, or one that is not a number, is ignored. According to the documentation in the source, the default is 8192 |
-| `ARTEX_NOTIFY_ALLOW_LOCAL` | With `1` or `true`, local and link-local addresses are allowed as notification destinations | Refused by default. Not tried in this book ([Notifications: tell the outside world about results](../extend/notify.md)) |
+| `ARTEX_NOTIFY_ALLOW_LOCAL` | With `1` or `true`, local and link-local addresses are allowed as notification destinations | Refused by default ([Notifications: tell the outside world about results](../extend/notify.md)) |
 
 ## What the official Compose file reads
 
@@ -67,7 +67,7 @@ You do not set these yourself.
 
 ## Build variables
 
-Read by `build.sh`. This book did not run the build.
+Read by `build.sh`.
 
 | Variable | What it does |
 |---|---|

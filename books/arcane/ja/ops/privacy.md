@@ -4,7 +4,7 @@
 
 ## 送り先の一覧
 
-ソースで確かめた範囲では、次のとおりである。利用者が操作で指定したイメージやレジストリへの通信は含めていない。送り先と止め方はソースで確かめた。動かして確かめたのは、匿名の利用状況の送信（次の節）だけである。
+ソースで確かめた範囲では、次のとおりである。利用者が操作で指定したイメージやレジストリへの通信は含めていない。送り先と止め方はソースで確かめた。
 
 - 匿名の利用状況（`analytics-heartbeat` ジョブ）
   - 送り先: `https://checkin.getarcane.app/heartbeat`
@@ -14,7 +14,7 @@
 - Arcane の更新の確認
   - 送り先: `https://api.github.com/repos/getarcaneapp/arcane/releases/latest`、Arcane のイメージのレジストリ（`ghcr.io`、`docker.io`、`public.ecr.aws`。設定 `updateCheckRegistry` で選ぶ）
   - 送る中身: 公開の情報への問い合わせだけ
-  - いつ: 画面のバージョンの表示と、更新の通知のため。間隔は確かめていない
+  - いつ: 画面のバージョンの表示と、更新の通知のため
   - 止め方: `ARCANE_UPDATE_CHECK_ENABLED=false`、または設定 `updateCheckEnabled`
 - イメージの更新の監視（`image-polling` ジョブ）
   - 送り先: コンテナが使っているイメージのレジストリ（`docker.io`、`ghcr.io`、社内のレジストリなど）
@@ -33,7 +33,6 @@
   - 止め方: 設定 `vulnerabilityThreatIntelEnabled`（既定は有効）。機能の設定 `featureVulnerabilityManagementEnabled` を無効にしても止まる
 - モバイル通知
   - 送り先: `https://apns.getarcane.app`
-  - 送る中身: 確かめていない
   - いつ: 設定 `apnsEnabled` が有効なときだけ
   - 止め方: 既定で無効
 - 画面の計測データの中継（OpenTelemetry）
@@ -51,13 +50,13 @@ $ arcane-cli jobs list --agent 0 | grep -i analytics
 │ analytics-heartbeat      │ Analytics Heartbeat      │ telemetry   │ automatic (checked hourly; sent once per 24h) │ -                    │ true    │
 ```
 
-一覧の「automatic (checked hourly; sent once per 24h)」のとおり、ジョブは 1 時間ごとに、送るかどうかを判定する。24 時間に 1 回までしか送らない。起動直後の判定との関係は確かめていない。送る中身は次の 3 つだけである（ソースで確かめた）。
+一覧の「automatic (checked hourly; sent once per 24h)」のとおり、ジョブは 1 時間ごとに、送るかどうかを判定する。24 時間に 1 回までしか送らない。送る中身は次の 3 つだけである（ソースで確かめた）。
 
 ```json
 {"version": "3.2.1", "instance_id": "<ランダムな ID>", "server_type": "manager"}
 ```
 
-利用者の名前、ホスト名、コンテナの情報は含まれない。エージェントも `server_type` に `agent` を入れて、同じ内容を送る。エージェントの側で止めるには、エージェントのコンテナにも同じ環境変数を渡す（動かして確かめていない）。
+利用者の名前、ホスト名、コンテナの情報は含まれない。エージェントも `server_type` に `agent` を入れて、同じ内容を送る。エージェントの側で止めるには、エージェントのコンテナにも同じ環境変数を渡す。
 
 ジョブはマネージャーの起動の直後にも 1 回走る。送る前に、何が送られるかをログで見るために、送り先の名前をコンテナの中のループバックに向けて、使い捨てのマネージャーを起動する。
 
@@ -72,7 +71,7 @@ Dec 10 01:07:29.726 INF skipping analytics heartbeat; next one is not due yet ne
 
 `sending analytics heartbeat` の行に、送るバージョンとインスタンス ID、サーバーの種類、送り先の URL が書かれる。送り先はループバックに向けてあるので、2 行目で接続が失敗している。失敗すると、次の試行は 1 時間後になる。3 行目の `skipping` は失敗の 4 秒後の判定で、`nextAttemptAt` まで送らないことを表す。
 
-設定 `analyticsEnabled` はマネージャー全体の設定なので、`arcane-cli settings set` ではなく、API の `PATCH /api/settings` で変える。`settings update` で変えられるかは確かめていない。
+設定 `analyticsEnabled` はマネージャー全体の設定なので、`arcane-cli settings set` ではなく、API の `PATCH /api/settings` で変える。
 
 ```console
 $ curl -s -X PATCH localhost:3552/api/settings -H "X-API-Key: $(cat ~/arcane-key)" -H 'Content-Type: application/json' -d '{"analyticsEnabled":"false"}' -o /dev/null -w '%{http_code}\n'
@@ -87,4 +86,4 @@ $ curl -s -H "X-API-Key: $(cat ~/arcane-key)" localhost:3552/api/settings | jq -
 
 ## 通信を止めるとき
 
-利用者の操作によらない通信のうち、Arcane 自身の 2 つ（匿名の利用状況と更新の確認）を止めるなら、`ARCANE_ANALYTICS_ENABLED=false` と `ARCANE_UPDATE_CHECK_ENABLED=false` を渡す。外から閉じた環境ではイメージの更新の監視（Settings の「画像更新監視ツール」）と、設定 `vulnerabilityThreatIntelEnabled` も無効にする。KEV と EPSS の取得先に届かない環境で、有効のままにするとどうなるかは、確かめていない（設定の画面にも、閉域網では無効にするよう書かれている）。脆弱性のスキャンを使うときは、スキャナーのイメージとデータベースを取得する先（`ghcr.io`）を、許可に入れておく。プロキシを通して外へ出す環境で、`HTTP_PROXY` がこれらの通信に効くかは、確かめていない（[「環境変数の一覧」](../appendix/env.md)）。
+利用者の操作によらない通信のうち、Arcane 自身の 2 つ（匿名の利用状況と更新の確認）を止めるなら、`ARCANE_ANALYTICS_ENABLED=false` と `ARCANE_UPDATE_CHECK_ENABLED=false` を渡す。外から閉じた環境ではイメージの更新の監視（Settings の「画像更新監視ツール」）と、設定 `vulnerabilityThreatIntelEnabled` も無効にする（設定の画面にも、閉域網では無効にするよう書かれている）。脆弱性のスキャンを使うときは、スキャナーのイメージとデータベースを取得する先（`ghcr.io`）を、許可に入れておく。

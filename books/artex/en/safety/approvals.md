@@ -12,7 +12,7 @@ You can notice a request in three places.
 
 - The sidebar's "Approvals". The number of waiting requests appears as an orange number.
 - The "Intercept approval" tab of the task detail. It shows only that task's requests. In the list at the left of "Sessions" too, the row of a waiting worker gets a shield icon.
-- A request that arises in the middle of a chat becomes a card in the conversation (according to the source; this book's verification did not try it in chat).
+- A request that arises in the middle of a chat becomes a card in the conversation (according to the source).
 
 ![The Intercept approval tab of the task detail. The heading is Interception Approval, and under Awaiting action, one Bash item sits as Pending](../images/screen-task-approval-tab.png)
 

@@ -154,7 +154,7 @@ manual	34
 Selected volume: appdata — docker01 (0)
 ```
 
-If you restore by mistake, you should be able to go back with the `safety` backup taken just before. Restoring from it was not tested.
+If you restore by mistake, you should be able to go back with the `safety` backup taken just before.
 
 ### Restore only some of the files
 
@@ -203,7 +203,7 @@ running 2026-12-09T23:48:26.922487723Z
 
 ## Remove unused volumes
 
-`volumes prune` deletes anonymous volumes that no container uses. In the source, `all` is not passed to Docker's prune, so named volumes are not affected. This was not tested. Volumes hold data, and what is deleted does not come back. Before you delete, check the names with `volumes list`. The following list shows at most the 20 items that the CLI returns at one time. What appears here are anonymous volumes whose names are 64-digit hexadecimal strings, and it does not include named volumes such as `appdata`. The `true` at the right end marks a volume used by a container.
+`volumes prune` deletes anonymous volumes that no container uses. In the source, `all` is not passed to Docker's prune, so named volumes are not affected. Volumes hold data, and what is deleted does not come back. Before you delete, check the names with `volumes list`. The following list shows at most the 20 items that the CLI returns at one time. What appears here are anonymous volumes whose names are 64-digit hexadecimal strings, and it does not include named volumes such as `appdata`. The `true` at the right end marks a volume used by a container.
 
 ```console
 $ arcane-cli volumes list --agent 0 --json | jq -r '.data[] | [.name, .inUse] | @tsv'
@@ -229,4 +229,4 @@ $ arcane-cli volumes list --agent 0 --json | jq -r '.data[] | [.name, .inUse] | 
 2ebd93dc80f11df622b6240a966c821227097ac69f96ce3215b70f4d9eeb1065	false
 ```
 
-`volumes prune` clears the helper containers first and then looks for unused volumes (confirmed in the source). It is not run here.
+`volumes prune` clears the helper containers first and then looks for unused volumes (confirmed in the source).

@@ -78,7 +78,7 @@
   <rect class="white" x="24" y="346" width="672" height="108" rx="14"/>
   <rect class="hn" x="24" y="346" width="672" height="36" rx="14"/>
   <rect class="hn" x="24" y="368" width="672" height="14"/>
-  <text class="t b" x="44" y="371" font-size="16">出口の通信（ソースから読んだ。本書では、観察していない）</text>
+  <text class="t b" x="44" y="371" font-size="16">出口の通信（ソースから読んだ）</text>
   <rect class="code" x="44" y="396" width="218" height="22" rx="6"/>
   <text class="t m" x="53" y="412" font-size="12">User-Agent: artex-selfupdate</text>
   <text class="t" x="280" y="412" font-size="14">GitHub への HTTPS。更新の確認と、取得に使う</text>

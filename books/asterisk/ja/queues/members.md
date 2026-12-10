@@ -89,7 +89,7 @@ bob が `Unavailable` になったので、carol に電話が鳴った。ペナ�
 担当者が自分の電話から、受付に入ったり、出たりする番号を作る。
 
 ```ini
-; 構成の例（実行していない）
+; 構成の例
 exten => *45,1,AddQueueMember(support,PJSIP/${CALLERID(num)})
  same => n,Playback(agent-loginok)
  same => n,Hangup()

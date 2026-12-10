@@ -10,6 +10,8 @@ ERROR lines must be fixed. WARN lines need a look; some are fine as they are.
   template      no {{ }} / {% %} that honkit would render as a Nunjucks template
   link          relative links and images point to existing files
   crossref      「another page's title」 written without a link to that page
+  untried       no note on what the writer did not run, test or verify ("動かしていない。",
+                "本書では確かめていない", "(not run)"); write only what was run
   privacy       no real home directory, e-mail address, token or scratchpad path
   svg           figures are well-formed, have role="img" and <title>, and are used
   publish       book.json says "Unofficial" and has the plugins and the project URL,
@@ -67,6 +69,17 @@ TOKEN_RE = re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 PLACEHOLDER_RE = re.compile(r"__[A-Z_]+__")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+# the writer's own notes on what was not run, tested or verified; a book states only what was run
+_NOT_DONE = r"(?:動かして|確かめて|試して|実行して|検証して|ビルドして|確認して)(?:い)?ない"
+UNTRIED_ERROR_RES = [
+    re.compile(_NOT_DONE + r"(?:ので|ため|が)?[、。]?\s*$"),  # "…動かしていない。" at the end of a sentence
+    re.compile(r"(?:本書|この本|この環境|検証環境|手元)(?:の|では|は|に|で)[^。]{0,60}" + _NOT_DONE),
+    re.compile(r"動かして確かめて|動かしていないもの|[（(]実行していない[）)]|動かせないので"),
+    re.compile(r"\((?:not run|not tested|not verified)\)|\bNot run:|was not verified by running it", re.I),
+    re.compile(r"\b(?:this book|we|I)\s+(?:did not|didn't|have not|haven't|has not)\s+"
+               r"(?:run|test|try|verify|check|confirm|build)\b", re.I),
+]
+UNTRIED_WARN_RES = [re.compile(r"未検証|未確認|未実行|未テスト|\buntested\b|\bunverified\b", re.I)]
 # the plugins every handbook needs: search in Japanese, the language menu, the site, and the PDF
 REQUIRED_PLUGINS = ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"]
 
@@ -353,6 +366,14 @@ def main() -> int:
                     target = titles.get(norm(m.group(1)))
                     if target and target != rel and not linked:
                         rep.warn(rel, ln.no, "crossref", f"link 「{m.group(1)}」 to {target}")
+
+    # ---- untried: what the writer did not run is left out, not announced
+    for rel in order:
+        for no, raw in enumerate((root / rel).read_text(encoding="utf-8").splitlines(), 1):
+            if any(r.search(raw) for r in UNTRIED_ERROR_RES):
+                rep.error(rel, no, "untried", "remove the note on what was not run or verified: " + raw.strip()[:60])
+            elif any(r.search(raw) for r in UNTRIED_WARN_RES):
+                rep.warn(rel, no, "untried", "a note on what was not verified? " + raw.strip()[:60])
 
     # ---- privacy
     home = str(Path.home())

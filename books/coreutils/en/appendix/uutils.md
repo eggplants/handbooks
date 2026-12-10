@@ -35,7 +35,7 @@ The uutils project states in its README that differences from GNU are treated as
 
 Within the range of this book's examples, the following produced the same output: exit statuses (2 from `ls`, 124 from `timeout`, 1 and 2 from `expr`, and so on), the `sort` options (`-n`, `-h`, `-V`, `-k`), `cut`, `paste`, `tr`, `wc`, `uniq`, `comm`, and `join`, relative dates in `date -d`, hash values and `-c` verification, and the `stat -c` format. The behavior in which `tr` corrupts Japanese text is also the same.
 
-**Producing the same output here does not mean producing the same output for every input.** This book tried only a typical use of each command. When you migrate a script, try each option you use, one at a time, with your own input.
+**Producing the same output here does not mean producing the same output for every input.** When you migrate a script, try each option you use, one at a time, with your own input.
 
 ## References
 

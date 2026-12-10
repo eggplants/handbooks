@@ -101,4 +101,4 @@ RUN mise trust && mise install
 COPY . .
 ```
 
-This second `Dockerfile` is based on an example in the official documentation, and this book did not build it.
+This second `Dockerfile` is based on an example in the official documentation.

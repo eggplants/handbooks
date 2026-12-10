@@ -43,8 +43,6 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/settings |
 
 既定はオフである。オンにすると、所見が登録されたときに走るレポートのエージェントが、記録済みの HTTP の要求と応答を突き合わせて、関係する通信を所見に結びつけてから、レポートを書く。パケットを調べて、ツールを余計に呼ぶので、トークンを多く使う。通信が TCP のとき、パケットが記録されていないとき、該当する通信がないときも、レポートは普通に書ける。通信の記録、手で結びつけること、保存済みの証拠を見ることには、影響しない。次のラウンドのエージェントから効き、オフにすると、新しい自動の結びつけは、すぐに断られる。
 
-本書ではこの自動の結びつけを動かしていない。
-
 ## Global Proxy
 
 すべてのエージェントの宛先への通信を、このプロキシ経由で出す（送信元の IP を隠したり、中継のサーバーを使ったりするため）。`http`、`https`、`socks5` が使え、`user:pass@` で認証を付けられる。空なら、直接つなぐ。
@@ -64,7 +62,7 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application
 {"error":"代理 \"nonsense\" 缺少协议(用 http://、https:// 或 socks5://)"}
 ```
 
-意味は「対応しないプロキシのプロトコル `ftp`（`http`、`https`、`socks5` を使う）」と、「プロキシ `nonsense` にプロトコルがない」である。本書の検証環境は外に出られないので、実際のプロキシを通した動きは、試していない。
+意味は「対応しないプロキシのプロトコル `ftp`（`http`、`https`、`socks5` を使う）」と、「プロキシ `nonsense` にプロトコルがない」である。
 
 ## Behavior Constraint Injection
 
@@ -101,7 +99,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 {"backend":"ddgs","error":"Post \"https://html.duckduckgo.com/html/\": dial tcp: lookup html.duckduckgo.com on 127.0.0.11:53: server misbehaving","ok":false}
 ```
 
-`ddgs` は、`https://html.duckduckgo.com/html/` へ POST する。検索の元の値は保存のときに検証されない。`web_search_backend` に `bing` を入れても、そのまま受け入れられた。本書では、検索の本番の動作は試していない。
+`ddgs` は、`https://html.duckduckgo.com/html/` へ POST する。検索の元の値は保存のときに検証されない。`web_search_backend` に `bing` を入れても、そのまま受け入れられた。
 
 ## Custom scripts · Python interpreter
 

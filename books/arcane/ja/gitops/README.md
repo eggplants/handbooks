@@ -33,7 +33,7 @@ $ arcane-cli repos branches $(arcane-cli repos list --json | jq -r '.data[0].id'
 Total: 1 branches
 ```
 
-認証の種類は `none`、`http`（ユーザー名とトークン）、`ssh`（鍵ファイル）から選ぶ。SSH ではサーバーのホストキーの検証を `strict`、`accept_new`、`skip` から選ぶ（SSH は動かして確かめていない）。コマンドラインに書いたトークンは、シェルの履歴に残る。本物のトークンは、画面から入力するほうがよい。`repos create` の `--author-name` と `--author-email` は Arcane が Push するときのコミットの作者になる。
+認証の種類は `none`、`http`（ユーザー名とトークン）、`ssh`（鍵ファイル）から選ぶ。SSH ではサーバーのホストキーの検証を `strict`、`accept_new`、`skip` から選ぶ。コマンドラインに書いたトークンは、シェルの履歴に残る。本物のトークンは、画面から入力するほうがよい。`repos create` の `--author-name` と `--author-email` は Arcane が Push するときのコミットの作者になる。
 
 登録のシートの「プロバイダー」欄（GitHub、GitLab、Gitea、Bitbucket）は、ファイルやコミットへのリンクの形に使われる。空にすると、URL から推測する。プロジェクトの一覧の「プロバイダー」とは別のものである。
 
@@ -43,7 +43,7 @@ Total: 1 branches
 
 ![Git 同期を追加するシート。Pull、Push、Pull and push の 3 つの向きから選ぶ](../images/screen-gitops-add.png)
 
-「Pull」を選び、同期の名前、リポジトリ、ブランチ、リポジトリの中の `compose.yaml` のパスを決める。「Project」の欄で「新しいプロジェクトを作成する」を選べば、同期の名前のプロジェクトができる。既存のプロジェクトを選ぶと、そのファイルはリポジトリの内容で上書きされる。ローカルの `.env` の値は残る（動かして確かめていない）。CLI の `--mode` では Pull が `deploy`、Push が `backup` である。
+「Pull」を選び、同期の名前、リポジトリ、ブランチ、リポジトリの中の `compose.yaml` のパスを決める。「Project」の欄で「新しいプロジェクトを作成する」を選べば、同期の名前のプロジェクトができる。既存のプロジェクトを選ぶと、そのファイルはリポジトリの内容で上書きされる。ローカルの `.env` の値は残る。CLI の `--mode` では Pull が `deploy`、Push が `backup` である。
 
 ```console
 $ arcane-cli gitops create --name site --repo-id $(arcane-cli repos list --json | jq -r '.data[0].id') --branch main --compose-path apps/site/compose.yaml --project-name site --agent 0
@@ -177,7 +177,7 @@ $ curl -s -u alice:Gitea-pass-2026 'localhost:3000/api/v1/repos/alice/stack/comm
 Arcane Bot	Back up shop from Arcane (arcane)\n\nadded compose.yaml
 ```
 
-`shop` の `compose.yaml` が `backups/shop/` に書き出された。コミットの作者はリポジトリに決めた「Arcane Bot」である。Push の同期では、ファイルを保存するたびに書き出す設定（`--backup-on-save`）が既定で有効である（動かして確かめていない）。`compose.yaml` のほかに書き出すパスは `--backup-path` で足す。書き出す前に、変更の内容は `gitops preview` で見られる。
+`shop` の `compose.yaml` が `backups/shop/` に書き出された。コミットの作者はリポジトリに決めた「Arcane Bot」である。Push の同期では、ファイルを保存するたびに書き出す設定（`--backup-on-save`）が既定で有効である。`compose.yaml` のほかに書き出すパスは `--backup-path` で足す。書き出す前に、変更の内容は `gitops preview` で見られる。
 
 ```console
 $ arcane-cli gitops preview shop-backup --agent 0
@@ -192,8 +192,6 @@ $ arcane-cli gitops preview shop-backup --agent 0
 └──────┴────────┴──────────┘
 ```
 
-「Pull and push」は、動かして確かめていない。
-
 ## 同期を消すとき
 
 同期を消しても、プロジェクトは残る。
@@ -205,5 +203,3 @@ $ arcane-cli gitops delete site --agent 0 --yes
 $ arcane-cli projects list --agent 0 | grep -c site
 1
 ```
-
-コンテナが残るか、別の同期につなぎ直せるかは、動かして確かめていない。

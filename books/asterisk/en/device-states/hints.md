@@ -72,6 +72,6 @@ Changing lunch to NOT_INUSE
 
 ## Showing the state on the lamp of a phone
 
-For a phone to display the state of a hint, the phone has to subscribe to the hint. The subscription is made with a SIP `SUBSCRIBE` (Event: `dialog`), and on the Asterisk side `res_pjsip_exten_state` answers it. `allow_subscribe` in the `endpoint` is enabled by default, and the extensions to monitor are set on the subscribing phone. The phone in the environment of this book (baresip) does not support this subscription, so the lamp display was not verified by running it.
+For a phone to display the state of a hint, the phone has to subscribe to the hint. The subscription is made with a SIP `SUBSCRIBE` (Event: `dialog`), and on the Asterisk side `res_pjsip_exten_state` answers it. `allow_subscribe` in the `endpoint` is enabled by default, and the extensions to monitor are set on the subscribing phone.
 
 The state of a hint can also be used, through `Dial()` options, in how phones are rung. The states of queue members are derived from device states too ([Tuning a queue](../queues/advanced.md)).

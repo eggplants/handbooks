@@ -99,6 +99,6 @@ This check does not find every mistake. It did not flag `image` misspelled as `i
 
 ## Add files and the "Workspace" switch
 
-The buttons above the list let you create a "New File" or "New Folder" and "Upload File". `compose.yaml` has a lock mark (its meaning was not checked). When you create a `.env`, it is added to the list ([Environment variables and variable files](variables.md)). The largest file the editor can open is set by the `projectWorkspaceMaxFileSizeMb` setting (default: 10 MB; its name in the interface was not checked).
+The buttons above the list let you create a "New File" or "New Folder" and "Upload File". `compose.yaml` has a lock mark. When you create a `.env`, it is added to the list ([Environment variables and variable files](variables.md)). The largest file the editor can open is set by the `projectWorkspaceMaxFileSizeMb` setting (default: 10 MB).
 
 If you turn off the "Workspace" switch on the "Configuration" tab, the screen changes to one without the file list. Below the `compose.yaml` editor, fields appear for "Add override file" and "Add .env file". The screen reads the files on disk every time it opens, so changes you made in an editor on the host are displayed as they are.

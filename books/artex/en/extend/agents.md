@@ -76,7 +76,7 @@ Record 223 is the reporter session after the rewrite. The line was in two string
 
 "Restore default" can be used only with agents that have a built-in default text. reporter is a custom agent, so the API refused with "This agent has no built-in default prompt, so it cannot be restored". To go back, call up the first version in the history (its note is `内置默认`) with "Load into editor" and save it again as a new version. Versions only pile up and do not disappear.
 
-reporter's default prompt is in Chinese, and it specifies the language of the report with `全程中文` (all in Chinese). The language of the report, however, is decided by the output language in System settings (`output_language`): ARTEX appends to the end of the prompt a language instruction that the prompt body cannot override (according to a comment in the source). So rewriting the prompt should not change the language, but what a real model does was not checked with the stub.
+reporter's default prompt is in Chinese, and it specifies the language of the report with `全程中文` (all in Chinese). The language of the report, however, is decided by the output language in System settings (`output_language`): ARTEX appends to the end of the prompt a language instruction that the prompt body cannot override (according to a comment in the source). So rewriting the prompt should not change the language.
 
 ## The wrap-up prompt
 

@@ -122,6 +122,6 @@ That is, with the default settings, a call for which the model went down or answ
 
 - Rules look at the command string. They do not look at the result of running it or at where the network leads. To stop traffic itself, layer a closed route on top.
 - Tools outside the scope pass through. Rules do not apply to MCP tools. They do not apply to custom tools or ARTEX's own system tools by default (they do if you turn them on with "Adjust scope").
-- Only the calls of workers and conversation agents go through interception. The planner and the Main agent also have base tools such as `Bash`, but their calls do not go through interception (from reading the source; not run).
+- Only the calls of workers and conversation agents go through interception. The planner and the Main agent also have base tools such as `Bash`, but their calls do not go through interception (from reading the source).
 - The built-in rules can be deleted or turned off. If a rule you added has a high priority, the rules of lower priority are not looked at.
 - When you delete a rule, the history rows lose their tie to that rule (`rule_id`). The screen's "Matched rule" then shows "The rule was not recorded or has been deleted".

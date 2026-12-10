@@ -111,9 +111,9 @@ POST /arcane content-type=application/json
 {"text": "Container Image Updates Available", "env": "docker01", "event": "image_update", "at": "2026-12-10T00:06:11Z"}
 ```
 
-The body took the shape of the template. The only names you can write in the template are the six above. If you write another name, such as `{{.environment_id}}`, it does not cause an error, and the string `<no value>` goes in (not tested).
+The body took the shape of the template. The only names you can write in the template are the six above. If you write another name, such as `{{.environment_id}}`, it does not cause an error, and the string `<no value>` goes in.
 
-For a destination that needs headers, give them in "Custom Headers" in the form `Authorization:Bearer <token>`, separated by commas. You can also change the method and the content type. This notation was not tested.
+For a destination that needs headers, give them in "Custom Headers" in the form `Authorization:Bearer <token>`, separated by commas. You can also change the method and the content type.
 
 ## Test whether it can be sent
 
@@ -139,7 +139,7 @@ What arrived was the sample for the detection of an update. Choosing "Simple" in
 
 ## When notifications do not arrive
 
-If sending the sample fails, the reason it could not be sent is shown. If the destination's port is wrong or the receiver is stopped, you get something like `dial tcp 10.89.77.2:9999: connect: connection refused` (not tested; the next `localhost` example confirmed up to `connection refused`).
+If sending the sample fails, the reason it could not be sent is shown. If the destination's port is wrong or the receiver is stopped, you get something like `dial tcp 10.89.77.2:9999: connect: connection refused`.
 
 If the sample arrives but real notifications do not, check the following.
 

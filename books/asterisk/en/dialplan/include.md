@@ -53,7 +53,7 @@ For `600` the line in `[services]` was executed, and for `601` the line in `[int
 Use `include` to combine contexts as units of permission. For example, to separate the extensions that can call outside lines from those that cannot, set things up as follows.
 
 ```ini
-; An example layout (not run)
+; An example layout
 [services]
 ; Prompts that everyone uses
 

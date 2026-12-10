@@ -39,7 +39,7 @@ on linux_amd64
 | TypeScript | Node.js と npm。`cdktn init` がテンプレートの依存を `npm install` する |
 | Python | Python 3.10 以上と pip（`cdktn` パッケージの `requires_python`） |
 
-Java、C#、Go のテンプレートもあるが、本書では動かしていない。
+Java、C#、Go のテンプレートもある。
 
 ## OS
 

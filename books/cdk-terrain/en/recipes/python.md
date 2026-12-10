@@ -121,6 +121,6 @@ The synthesized JSON has the same shape as in the TypeScript example. From here 
 
 ## Prerequisites by language
 
-Templates for Java, C#, and Go also exist in `cdktn init`. This book did not run them. What each one needs is fixed by the template ([`--template`: choose a template](../project/template.md)).
+Templates for Java, C#, and Go also exist in `cdktn init`. What each one needs is fixed by the template ([`--template`: choose a template](../project/template.md)).
 
 The code that `cdktn get` generates for TypeScript stays TypeScript and goes into `.gen/`. For languages other than TypeScript, a step that translates the code to each language with `jsii` is added, so `cdktn get` takes longer. `--parallelism` decides how many of these translations run at the same time.

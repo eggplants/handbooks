@@ -35,7 +35,7 @@ This node's tailnet-lock key: tlpub:90c8cd661a40bd76fbce5fe3a0f182dbe0bdc7a8452f
 
 ## `tailscale drive`: Taildrive
 
-Taildrive is a feature that shares directories over the tailnet. If you put `drive:share` and `drive:access` in `nodeAttrs` in the policy, the sharing setup goes through, but in this book's environment, access from another node was refused with `taildrive not permitted`. How to write the grants that would allow the access was not tested.
+Taildrive is a feature that shares directories over the tailnet. If you put `drive:share` and `drive:access` in `nodeAttrs` in the policy, the sharing setup goes through, but in this book's environment, access from another node was refused with `taildrive not permitted`.
 
 ## Features that differ only in display
 

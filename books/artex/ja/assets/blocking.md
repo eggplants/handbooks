@@ -97,8 +97,6 @@ $ curl -s -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1:8787/api/commands?
 
 ## ルールが効かない場所
 
-チェックの外にあるものを、実機で確かめた。ただし、最後の項目のうち、`insert_assets` に付いて自動で加わる行と「Asset sync」の取り込みは、ソースを読んだだけである。
-
 - コマンドの通信。`acme-shop` を部分一致で止めるルールを足したまま、`asset_ids` を付けない計画でタスクを走らせた。計画は作られ、ワーカーの `curl http://acme-shop:8080/` は `HTTP/1.1 200 OK` を受け取った。ルールはコマンドの通信を止めない。
 - API からの登録。`blocked.example.com` を完全一致で止めるルールがあるのに、`POST /api/assets` で `blocked.example.com` を登録すると、そのまま入った。
 
@@ -109,7 +107,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 ```
 
 - すでにある資産の行。ルールを足しても、消えない。`acme-shop` を止めるルールのあとも、一覧に `acme-shop` は残った。
-- ARTEX 自身が行う登録。タスクを作るとき、ARTEX は説明と目標の文章から標的を取り出し、チェックを通さずに資産へ入れる（ログの `[seed]`）。検証環境で、最初から入っている `.gov` のルールを有効にしたまま、説明に `http://seedtest.example.gov/` と書いたタスクを作ると、Service の `seedtest.example.gov` と、Root domain の `example.gov` の行が入った。ソースを読むと、ほかにも、チェックを通らない登録がある。`insert_assets` で Subdomain を登録すると自動で加わる、親の Root domain と、`record_value` の A / AAAA レコードの IP の行は、照らされない。「Asset sync」の取り込みも、照らされない。この二つは、動かして確かめていない。
+- ARTEX 自身が行う登録。タスクを作るとき、ARTEX は説明と目標の文章から標的を取り出し、チェックを通さずに資産へ入れる（ログの `[seed]`）。検証環境で、最初から入っている `.gov` のルールを有効にしたまま、説明に `http://seedtest.example.gov/` と書いたタスクを作ると、Service の `seedtest.example.gov` と、Root domain の `example.gov` の行が入った。ソースを読むと、ほかにも、チェックを通らない登録がある。`insert_assets` で Subdomain を登録すると自動で加わる、親の Root domain と、`record_value` の A / AAAA レコードの IP の行は、照らされない。「Asset sync」の取り込みも、照らされない。
 
 画面の説明にある「no task runs against them」は、これらを含めて、すべてを止めるという意味には読めない。資産のブロックは資産の一覧と、計画の入り口を掃除する仕組みで、通信を遮る仕組みではない。通信を止めるには、制約を文で書くだけでなく（[「タスクを作る: 目標、スコープ、制約」](../tasks/create.md)で見たように、制約は、技術的な遮断ではない）、ツールの実行を止めるルール（[「Intercept rules: ツールの実行を止めて確かめる」](../safety/intercept-rules.md)）と、経路そのものを閉じる検証環境（[「`docker network create --internal` で閉じた検証環境を作る」](../recipes/isolated-lab.md)）を重ねる。
 

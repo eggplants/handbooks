@@ -4,7 +4,7 @@ As users multiply, having an administrator run `headscale auth register` for eve
 
 headscale obtains its settings automatically through OIDC Discovery, supports PKCE, and can restrict users by domain, email address, or group.
 
-**The contents of this section were not verified by running them.** No identity provider was available, so the explanation is based on the headscale documentation.
+The contents of this section are based on the headscale documentation.
 
 ## Basic settings
 

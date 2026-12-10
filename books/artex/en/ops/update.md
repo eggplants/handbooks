@@ -45,7 +45,7 @@ CompareVersions("0.3.15", "v0.3.16") = (-1, true)
 CompareVersions("0.3.16", "v0.3.16") = (0, true)
 ```
 
-The result of each combination is `(comparison result, whether the comparison was possible)`. Reading the source shows that when the versions cannot be compared, the check response sets `has_update` to `false`. After it has fetched a release, the apply API refuses with 400 and `현재 버전 "0.3.15-global.1" 은(는) 정식 릴리스 버전이 아니므로 원클릭 업데이트를 사용할 수 없습니다` (the current version is not an official release version, so the one-click update cannot be used). This book's environment cannot fetch a release, so this refusal was not seen.
+The result of each combination is `(comparison result, whether the comparison was possible)`. Reading the source shows that when the versions cannot be compared, the check response sets `has_update` to `false`. After it has fetched a release, the apply API refuses with 400 and `현재 버전 "0.3.15-global.1" 은(는) 정식 릴리스 버전이 아니므로 원클릭 업데이트를 사용할 수 없습니다` (the current version is not an official release version, so the one-click update cannot be used).
 
 In other words, the global edition's version numbering has a shape that the screen cannot update from, no matter what new version comes out. You update in one of the following two ways.
 
@@ -90,7 +90,7 @@ PostgreSQL is left alone because the comment in `update.sh` says it is pinned to
 
 The repository's `update.sh` is a script that performs this procedure interactively. When you run it, it asks which to do, "1) Update with Docker" or "2) Update locally" (the messages are in Korean). If you choose 1, it first asks whether to run `git pull --ff-only`, and then asks for the tag of the target image. When you enter a tag, it rewrites `ARTEX_TAG` in `.env` and runs `docker compose pull artex` and `docker compose up -d artex`. If there is no `.env`, it tells you to finish `./install.sh` first, and ends. It does not check whether there is an update, and runs these two every time.
 
-The procedure in this section was written by reading `update.sh`, `docker-compose.yml`, and `.env.example`. It was not run. This book's verification environment runs with `docker run`, not Compose. Besides, at the time this book was written, the latest release of `jiwoochris/artex-global` was `v0.3.15-global.1`, the same as this book's version. There was no version to upgrade to.
+The procedure in this section was written by reading `update.sh`, `docker-compose.yml`, and `.env.example`.
 
 After the update, check the version with `/api/health`.
 

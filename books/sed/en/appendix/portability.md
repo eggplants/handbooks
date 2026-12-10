@@ -42,7 +42,7 @@ sed: can't read s/apple/X/: No such file or directory
 2
 ```
 
-GNU sed reads `''` as an (empty) script and `'s/apple/X/'` as an input file name, so it fails. A script that must run on both GNU and BSD should write the suffix right after `-i`, as in `-i.bak`, keep the backup, and delete it afterward. Alternatively, avoid `-i`, as in `sed ... > tmp && mv tmp file`. The BSD version was not run in this environment, so when you port a script, check the manual of the target sed.
+GNU sed reads `''` as an (empty) script and `'s/apple/X/'` as an input file name, so it fails. A script that must run on both GNU and BSD should write the suffix right after `-i`, as in `-i.bak`, keep the backup, and delete it afterward. Alternatively, avoid `-i`, as in `sed ... > tmp && mv tmp file`. As for the behavior of the BSD version, check the manual of the target sed when you port a script.
 
 ## Locales and character encodings
 

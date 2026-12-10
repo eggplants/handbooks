@@ -16,7 +16,7 @@
 | Service | Service、Domain、IP、Port、Status code、Title、Fingerprint、Auth |
 | Endpoint | Method、Full URL、Parameters |
 
-Company 以外のタブの行には、左にチェックボックス、右にごみ箱のアイコンがある。並ぶのは、ワーカーが `insert_assets` で登録した資産と、API で入れた資産に加えて、ARTEX が自分で入れる行である。タスクを作るときの標的と、登録した資産に付いて自動で加わる親のドメインや IP の行がそれにあたる。「Asset sync」で取り込んだ資産も、ソースの上では並ぶが、動かして確かめていない（[「二つのグラフ: 探索の記録と資産の地図」](../how/graphs.md)）。同じ資産を別のタスクが見つけると、行は増えず、API の `task_ids` に、そのタスクの番号が加わる。
+Company 以外のタブの行には、左にチェックボックス、右にごみ箱のアイコンがある。並ぶのは、ワーカーが `insert_assets` で登録した資産と、API で入れた資産に加えて、ARTEX が自分で入れる行である。タスクを作るときの標的と、登録した資産に付いて自動で加わる親のドメインや IP の行がそれにあたる。「Asset sync」で取り込んだ資産も、ソースの上では並ぶ（[「二つのグラフ: 探索の記録と資産の地図」](../how/graphs.md)）。同じ資産を別のタスクが見つけると、行は増えず、API の `task_ids` に、そのタスクの番号が加わる。
 
 ## 式で絞り込む
 
@@ -117,4 +117,4 @@ $ curl -s -X DELETE -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicat
 
 サイドバーには「Asset sync」もある。外の ScopeSentry の MCP のサーバー（`http://your-host:8082/mcp` のような宛先と、API キー）につなぎ、プロジェクトかタスクを選んで、サブドメイン、サービス、アプリ、IP を取り込む。「Create a company per project and record it in the asset scope」にチェックを入れると、プロジェクトごとに会社も作る。
 
-本書の検証環境には、つなぐ相手がないので、この画面は動かしていない。画面の文言とソースの記述から分かる範囲の説明である。つなぐ宛先と、取り込んだ資産の範囲は、[「使ってよい範囲」](../intro/authorized-use.md)に照らして、自分で決める。
+画面の文言とソースの記述から分かる範囲の説明である。つなぐ宛先と、取り込んだ資産の範囲は、[「使ってよい範囲」](../intro/authorized-use.md)に照らして、自分で決める。

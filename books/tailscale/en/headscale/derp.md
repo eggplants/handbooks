@@ -46,4 +46,4 @@ regions:
 
 This removes the DERP with region ID `1` from the list that is distributed.
 
-The settings in this section assume a headscale exposed over HTTPS, so they were not run in this book's environment (the `hs` container over HTTP). The content is based on the headscale documentation.
+The settings in this section assume a headscale exposed over HTTPS. The content is based on the headscale documentation.

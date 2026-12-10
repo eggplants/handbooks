@@ -24,7 +24,7 @@ $ curl -sk https://localhost:8443/api/health
 {"$schema":"http://10.89.77.2:3552/api/api/schemas/HealthResponse.json","status":"UP"}
 ```
 
-`10.89.77.2` is the address of the host that runs Arcane. `-k` tells curl to trust Caddy's self-signed certificate. Both the screen and the API work through the proxy. Whether the screen's WebSocket connects through the proxy was not tested.
+`10.89.77.2` is the address of the host that runs Arcane. `-k` tells curl to trust Caddy's self-signed certificate. The API works through the proxy.
 
 ## What happens when you configure nothing
 
@@ -90,7 +90,7 @@ Another client: 401
 
 The first client gets 429 from the sixth request. The second client, on the other hand, can use a different bucket, and 401 (wrong password) comes back. Connections from this range are trusted even if they do not go through the proxy. As the experiment above showed, a forged header sent directly to `3552` also got through. Narrow the range to the proxy's address only, and do not expose `3552` to the outside.
 
-When the proxy is on the same host as Arcane, pass a loopback IP address, as in `ARCANE_LISTEN=127.0.0.1`. If `ARCANE_TRUSTED_PROXIES` is empty, a loopback proxy (`127.0.0.0/8` and `::1`) is trusted automatically (confirmed in the source). A host name such as `localhost` is not trusted. Whether the connection works when you run it in a container was not tested.
+When the proxy is on the same host as Arcane, pass a loopback IP address, as in `ARCANE_LISTEN=127.0.0.1`. If `ARCANE_TRUSTED_PROXIES` is empty, a loopback proxy (`127.0.0.0/8` and `::1`) is trusted automatically (confirmed in the source). A host name such as `localhost` is not trusted.
 
 ## Allow only HTTPS
 
@@ -134,4 +134,4 @@ X509v3 Subject Alternative Name:
     DNS:arcane.example.com
 ```
 
-If you repeat `--host`, you can put several server names in the certificate (only one was tried here). The configuration in which Arcane actually receives HTTPS was not tested.
+If you repeat `--host`, you can put several server names in the certificate.

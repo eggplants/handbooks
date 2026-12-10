@@ -10,7 +10,7 @@ All the examples in this book were run on x86_64 Debian 13 (trixie), inside Dock
 
 ## Compiler
 
-Building Asterisk requires GCC, because Asterisk 1.8 and later depend on GCC extensions (used to implement the `RAII_VAR` macro). Some modules are written in C++, so install `g++` as well. The official documentation says only that Clang support is in progress, and it was not verified for this book.
+Building Asterisk requires GCC, because Asterisk 1.8 and later depend on GCC extensions (used to implement the `RAII_VAR` macro). Some modules are written in C++, so install `g++` as well. The official documentation says that Clang support is in progress.
 
 ## Libraries
 

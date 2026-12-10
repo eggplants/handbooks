@@ -81,5 +81,3 @@ $ bash -c "asterisk -rx 'pjsip show endpoint dave' | grep -E '^ context'"
 ## What it suits and what it does not
 
 **With realtime configuration, when the database stops, the authentication of extensions stops too.** Write the extensions that must work even when the database is down (reception, emergency contacts) in `pjsip.conf`. Even the dialplan can be written in realtime (`pbx_realtime`), but the official sample recommends reading with `func_odbc` for the dialplan. If you want to manage complex configuration in a database, make realtime only the parts that change often, like PJSIP.
-
-Not run: storing registrations in the PJSIP `ps_contacts` table (in the examples of this book, registered locations are stored in AstDB), and the definitions of all the columns of the `ps_*` tables and their creation with Alembic.

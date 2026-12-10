@@ -46,4 +46,4 @@ regions:
 
 これは、地域 ID が `1` の DERP を、配る一覧から外す指定である。
 
-この節の設定は、HTTPS で公開した headscale が前提なので、本書の環境（HTTP の `hs` コンテナ）では動かしていない。内容は headscale のドキュメントにもとづく。
+この節の設定は、HTTPS で公開した headscale が前提である。内容は headscale のドキュメントにもとづく。

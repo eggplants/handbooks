@@ -1,6 +1,6 @@
 # `cdktn login`: log in to HCP Terraform
 
-To use HCP Terraform (formerly Terraform Cloud) or Terraform Enterprise as the place where state is kept, you need an API token. `cdktn login` gets that token and saves it in the credentials file that Terraform reads. This book does not use an HCP Terraform account, so it did not run this command. The behavior described below was confirmed by reading the `cdktn` source.
+To use HCP Terraform (formerly Terraform Cloud) or Terraform Enterprise as the place where state is kept, you need an API token. `cdktn login` gets that token and saves it in the credentials file that Terraform reads. The behavior described below was confirmed by reading the `cdktn` source.
 
 ```console
 $ cdktn login

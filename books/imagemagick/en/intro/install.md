@@ -29,7 +29,7 @@ $ brew install imagemagick
 $ brew install ghostscript
 ```
 
-The Homebrew `imagemagick` is 7.1.2-36 at the time of writing (December 2026). We did not run the examples in this book on Homebrew.
+The Homebrew `imagemagick` is 7.1.2-36 at the time of writing (December 2026).
 
 ## Windows
 
@@ -41,7 +41,7 @@ Besides the official installer, you can install it with a package manager. The p
 > choco install imagemagick
 ```
 
-The name of an installer, such as `ImageMagick-7.1.2-36-Q16-HDRI-x64-dll.exe` on the release page, contains the pixel precision (`Q8`, `Q16`, or `Q16-HDRI`), the CPU, and `dll` or `static`. We did not run the Windows commands in this book.
+The name of an installer, such as `ImageMagick-7.1.2-36-Q16-HDRI-x64-dll.exe` on the release page, contains the pixel precision (`Q8`, `Q16`, or `Q16-HDRI`), the CPU, and `dll` or `static`.
 
 ## Official executables: AppImage and the portable tarball
 

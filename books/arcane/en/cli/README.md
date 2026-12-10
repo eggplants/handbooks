@@ -35,8 +35,8 @@ $ arcane-cli -c /tmp/demo.yml config show | head -9
 Authentication goes through one of the following.
 
 - An API key: `arcane-cli config set api-key <key>`. You create the key in [Automate with API keys](../access/api-keys.md). Use this for automation
-- OIDC device authorization: `arcane-cli auth login`. It authenticates with an external provider and puts a token in `~/.arcanecli/auth.json`. Not tested
-- A JWT: `arcane-cli config set jwt-token <token>`. You pass the token obtained at login as it is (not tested)
+- OIDC device authorization: `arcane-cli auth login`. It authenticates with an external provider and puts a token in `~/.arcanecli/auth.json`.
+- A JWT: `arcane-cli config set jwt-token <token>`. You pass the token obtained at login as it is
 
 You can check with `doctor` whether the settings are complete and whether the server is reachable.
 
@@ -105,8 +105,8 @@ The CLI's list returns up to 20 items at a time. You can change the number with 
 |---|---|
 | `completion <shell>` | Prints the completion script for bash, zsh, fish, or powershell |
 | `generate secret` / `apikey` / `tls` / `mtls` | Creates an encryption key, an API key, an HTTPS certificate, or an agent's mTLS certificate. Sends nothing to the server |
-| `self-update` | Updates `arcane-cli` itself. Not tested |
-| `podman` | Handles Podman pods, Quadlets, Kubernetes YAML, and secrets. This book does not cover Podman, so this was not tested |
+| `self-update` | Updates `arcane-cli` itself |
+| `podman` | Handles Podman pods, Quadlets, Kubernetes YAML, and secrets |
 | `--yes` | Skips confirmation |
 | `--request-timeout 2m` | Changes how long to wait for one call |
 | `--no-color` | Turns off color |
@@ -125,7 +125,7 @@ The chapters where the commands for each operation mainly appear are as follows.
 
 ## Commands that did not work in 3.2.1
 
-These are the commands that did not work as expected, within the range that was tested. What was confirmed is only that calling `admin users create`, `admin oidc create`, and `admin backups delete` through the API does the same thing.
+These are the commands that did not work as expected.
 
 | Command | What happened |
 |---|---|

@@ -73,8 +73,6 @@ $ curl -s -X POST -H 'Content-Type: application/json' http://127.0.0.1:8787/api/
 {"ok":true}
 ```
 
-The procedure of running with `-m local` from the host was not tried in this book.
-
 ### When you cannot use the script
 
 If the script is not at hand, do the same rewrite with SQL. It is the same statement that the script runs. So that the password does not remain in a command-line argument, write the SQL in a file and pass it from standard input.

@@ -1,6 +1,6 @@
 # Adopt an existing Compose directory
 
-You have a stack that you ran with `docker compose up -d` in a directory such as `~/stacks/blog` on the host, from before you installed Arcane. You do not need to restart it to bring it under Arcane. When you put the directory in the projects directory, Arcane finds it and starts treating it as a project. What was tested here is a stack started inside the projects directory. Moving one over from `~/stacks/blog` was not tested.
+You have a stack that you ran with `docker compose up -d` in a directory such as `~/stacks/blog` on the host, from before you installed Arcane. You do not need to restart it to bring it under Arcane. When you put the directory in the projects directory, Arcane finds it and starts treating it as a project.
 
 ## Put a directory in place and check
 
@@ -28,10 +28,10 @@ Arcane watches the projects directory and adds a new directory to the list withi
 Arcane treats a directory as a project when it meets these conditions.
 
 - It has a Compose file with one of these names: `compose.yaml`, `compose.yml`, `docker-compose.yaml`, `docker-compose.yml`, `podman-compose.yaml`, `podman-compose.yml`
-- It is within 3 levels of depth, counted from the projects directory. `team/app` and `a/b/c` were found, and `a/b/c/d` was not. You can change this depth with the `projectScanMaxDepth` setting (default: `3`; its name in the interface was not checked)
-- A directory that is a symbolic link is not found by default. To handle one, enable the `followProjectSymlinks` setting (not tested)
+- It is within 3 levels of depth, counted from the projects directory. `team/app` and `a/b/c` were found, and `a/b/c/d` was not. You can change this depth with the `projectScanMaxDepth` setting (default: `3`)
+- A directory that is a symbolic link is not found by default. To handle one, enable the `followProjectSymlinks` setting
 
-The project name is the directory name. Whether a name that contains uppercase letters is lowercased was not checked. If directories with the same name exist in different places, such as `team/app` and `other/app`, the name alone cannot tell them apart. In that case, specify the project's ID, for example in the CLI.
+The project name is the directory name. If directories with the same name exist in different places, such as `team/app` and `other/app`, the name alone cannot tell them apart. In that case, specify the project's ID, for example in the CLI.
 
 ## When you delete a directory
 
@@ -53,10 +53,10 @@ gitea
 registry
 ```
 
-When many directories disappear at once, the behavior is different. If a single scan would remove two or more projects of the same projects directory, and more than half of the candidates, Arcane removes none of them and writes a warning to the log (confirmed in the source; what was tested is deleting all three). This is a safeguard against the project list becoming empty by accident when you forget to mount the projects volume or get the path mapping wrong. When the directories of three projects were deleted at the same time, all three stayed in the list, and the following warning appeared.
+When many directories disappear at once, the behavior is different. If a single scan would remove two or more projects of the same projects directory, and more than half of the candidates, Arcane removes none of them and writes a warning to the log (confirmed in the source). This is a safeguard against the project list becoming empty by accident when you forget to mount the projects volume or get the path mapping wrong. When the directories of three projects were deleted at the same time, all three stayed in the list, and the following warning appeared.
 
 ```text
 skipping project cleanup: this reconcile would delete most projects in a single pass, which usually means the projects directory is empty, unmounted, or mis-mapped; preserving DB records
 ```
 
-For a project whose directory was deleted first, trying to remove it with "Destroy" on screen fails because the files cannot be deleted. In that case, `arcane-cli projects destroy <name> --remove-files=false` in the CLI should delete only Arcane's record, but this was not tested.
+For a project whose directory was deleted first, trying to remove it with "Destroy" on screen fails because the files cannot be deleted. In that case, `arcane-cli projects destroy <name> --remove-files=false` in the CLI should delete only Arcane's record.

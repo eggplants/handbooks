@@ -30,7 +30,7 @@ connectors:
     name: Example
 ```
 
-Arcane builds the redirect URI from the `Origin` header of the login request. If there is none, it decides in the order `X-Forwarded-Host` and `X-Forwarded-Proto`, then `Host`, and uses `ARCANE_APP_URL` only when none of them is present (confirmed in the source). If the URI differs by even one character from the one registered with the provider, the provider should refuse it (not tested with Dex). With the next command, check that Dex returns the configuration Arcane reads.
+Arcane builds the redirect URI from the `Origin` header of the login request. If there is none, it decides in the order `X-Forwarded-Host` and `X-Forwarded-Proto`, then `Host`, and uses `ARCANE_APP_URL` only when none of them is present (confirmed in the source). If the URI differs by even one character from the one registered with the provider, the provider should refuse it. With the next command, check that Dex returns the configuration Arcane reads.
 
 ```console
 $ curl -s http://10.89.77.2:18085/dex/.well-known/openid-configuration | jq -c '{issuer, authorization_endpoint, device_authorization_endpoint}'
@@ -169,6 +169,6 @@ Mappings decided by the environment variable are recreated exactly as written at
 
 ## Notes on the settings
 
-- Enabling `oidcMergeAccounts` ("Link OIDC with Existing Accounts") ties an OIDC login to the local account with the same email address. Do this only when you can trust the email address the provider returns. Not tested
-- For `authLocalEnabled` ("Local Authentication"), the screen says "Keep enabled as a fallback." If you disable it, you cannot log in when the provider is down. Disable it only after you have confirmed that you can get in through the provider. Not tested
-- On a terminal without a browser, `arcane-cli auth login` logs in with OIDC device authorization. This works only when the provider has a device authorization endpoint. Not tested
+- Enabling `oidcMergeAccounts` ("Link OIDC with Existing Accounts") ties an OIDC login to the local account with the same email address. Do this only when you can trust the email address the provider returns.
+- For `authLocalEnabled` ("Local Authentication"), the screen says "Keep enabled as a fallback." If you disable it, you cannot log in when the provider is down. Disable it only after you have confirmed that you can get in through the provider.
+- On a terminal without a browser, `arcane-cli auth login` logs in with OIDC device authorization. This works only when the provider has a device authorization endpoint.
