@@ -177,7 +177,7 @@ $ TF_VAR_env=s3cret TF_LOG=info terraform plan -no-color 2>&1 | grep 'CLI args' 
 |---|---|
 | `TF_CLI_CONFIG_FILE` | CLI 設定ファイルの場所（[「CLI 設定ファイル」](cli-config.md)） |
 | `TF_PLUGIN_CACHE_DIR` | プラグインキャッシュのディレクトリ（[「プラグインキャッシュで `terraform init` を速くする」](../recipes/plugin-cache.md)） |
-| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | 空でも `0` でもない値で、キャッシュをロックファイルの検査より優先する。`false` でも有効になる（同上） |
+| `TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE` | 空でも `0` でもない値で、ロックファイルに記録のないプロバイダーに、キャッシュのパッケージをそのまま使う。`false` でも有効になる（同上） |
 | `TF_TOKEN_ホスト名` | レジストリのトークン。ホスト名の `.` を `_` に、`-` を `__` に置き換える（[「CLI 設定ファイル」](cli-config.md)） |
 | `CHECKPOINT_DISABLE` | 空でない値で、バージョン確認の問い合わせを止める（[「動作環境」](../intro/requirements.md)） |
 | `TF_REGISTRY_CLIENT_TIMEOUT` | レジストリへの問い合わせの待ち時間（秒）。既定は 10 |

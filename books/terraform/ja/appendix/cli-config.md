@@ -63,7 +63,7 @@ There are some problems with the CLI configuration:
 | 項目 | 働き |
 |---|---|
 | `plugin_cache_dir` | プロバイダーの共有キャッシュのディレクトリ（[「プラグインキャッシュで `terraform init` を速くする」](../recipes/plugin-cache.md)） |
-| `plugin_cache_may_break_dependency_lock_file` | キャッシュを、ロックファイルの検査より優先する（同上） |
+| `plugin_cache_may_break_dependency_lock_file` | ロックファイルに記録のないプロバイダーに、キャッシュのパッケージをそのまま使う（同上） |
 | `provider_installation` | プロバイダーの取得元（この章で見る） |
 | `credentials "ホスト名"` | レジストリのトークン（この章で扱う） |
 | `credentials_helper "名前"` | トークンを、外部のコマンドから受け取る |
