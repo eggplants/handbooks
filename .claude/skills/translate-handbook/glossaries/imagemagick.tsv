@@ -1,0 +1,214 @@
+# ImageMagick handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## structure and fixed section names (same in all books)
+はじめに	Introduction	README.md; sections Audience / Version / Conventions / Reading this book
+対象読者	Audience
+対象バージョン	Version	"based on ImageMagick 7.1.2-36, released on November 16, 2026"
+表記	Conventions
+読み方	Reading this book
+第 N 部	Part N: ...
+付録	Appendix
+## part and page titles (SUMMARY.md = H1; keep inline-code spans identical to ja)
+# Option pages use "`-option`: verb in base form"; concept pages use noun or gerund phrases, sentence case. Cross-link text equals the target H1 (no quotation marks in en).
+はじめに	Introduction	README.md
+第 1 部 イントロダクション	Part 1: Getting started	part
+イントロダクション	Overview	intro/README.md; renamed because the README is already "Introduction"
+ImageMagick とはなにか	What ImageMagick is	intro/what-is-imagemagick.md
+動作環境	Operating environment	intro/requirements.md
+ImageMagick の導入	Installing ImageMagick	intro/install.md
+基本的な使い方	Basic usage	basics/README.md
+`magick identify`: 画像の情報を見る	`magick identify`: show information about an image	basics/identify.md
+`magick`: 形式を変換する	`magick`: convert formats	basics/convert.md
+`-resize`: 大きさを変える	`-resize`: change the size	basics/resize.md
+`magick mogrify`: 複数の画像をまとめて処理する	`magick mogrify`: process many images at once	basics/mogrify.md
+第 2 部 コマンドラインの考え方	Part 2: Thinking in command lines	part
+コマンドラインの仕組み	How the command line works	cli/README.md
+入力と出力のファイル名	Input and output file names	cli/filenames.md
+オプションの順番: 設定と操作	Option order: settings and operations	cli/order.md
+画像リストと丸括弧	The image list and parentheses	cli/image-list.md
+`-format`: パーセントエスケープで情報を取り出す	`-format`: extract information with percent escapes	cli/escapes.md
+ジオメトリの書き方	Writing geometry	cli/geometry.md
+色の書き方	Writing colors	cli/colors.md
+第 3 部 加工する	Part 3: Editing images	part
+大きさと形	Size and shape	geometry/README.md
+`-filter` / `-thumbnail` / `-sample`: 縮小の質と速さを選ぶ	`-filter` / `-thumbnail` / `-sample`: choose the quality and speed of shrinking	geometry/resize.md
+`-crop` / `-trim` / `+repage`: 切り抜く	`-crop` / `-trim` / `+repage`: crop an image	geometry/crop.md
+`-rotate` / `-flip` / `-flop`: 回す、裏返す	`-rotate` / `-flip` / `-flop`: rotate and mirror	geometry/rotate.md
+`-extent` / `-border` / `-gravity`: キャンバスと余白	`-extent` / `-border` / `-gravity`: canvas and margins	geometry/canvas.md
+色	Color	color/README.md
+`-colorspace` / `-profile`: 色空間とプロファイル	`-colorspace` / `-profile`: color spaces and profiles	color/colorspace.md
+`-depth` / `-colors` / `-dither`: ビット深度と減色	`-depth` / `-colors` / `-dither`: bit depth and color reduction	color/depth.md
+`-alpha` / `-background` / `-flatten`: 透明を扱う	`-alpha` / `-background` / `-flatten`: handle transparency	color/alpha.md
+画質の調整	Adjusting image quality	adjust/README.md
+`-level` / `-gamma` / `-brightness-contrast`: 明るさとコントラスト	`-level` / `-gamma` / `-brightness-contrast`: brightness and contrast	adjust/levels.md
+`-blur` / `-sharpen` / `-unsharp`: ぼかしとシャープ	`-blur` / `-sharpen` / `-unsharp`: blurring and sharpening	adjust/blur-sharpen.md
+`-channel` / `-evaluate` / `-fx`: チャンネルと式	`-channel` / `-evaluate` / `-fx`: channels and expressions	adjust/channels.md
+描画と文字	Drawing and text	draw/README.md
+`-draw`: 図形を描く	`-draw`: draw shapes	draw/shapes.md
+`-font` / `-pointsize`: フォントを選ぶ	`-font` / `-pointsize`: choose a font	draw/fonts.md
+`-annotate` / `label:` / `caption:`: 文字を描く	`-annotate` / `label:` / `caption:`: draw text	draw/text.md
+`gradient:` / `xc:` / `pattern:`: 画像を生成する	`gradient:` / `xc:` / `pattern:`: generate images	draw/generate.md
+合成	Compositing	compose/README.md
+`-composite` / `-compose`: 画像を重ねる	`-composite` / `-compose`: overlay images	compose/composite.md
+`-append` / `+append`: 画像を並べる	`-append` / `+append`: line up images	compose/append.md
+`magick montage`: コンタクトシートを作る	`magick montage`: make a contact sheet	compose/montage.md
+アニメーションと複数ページ	Animation and multi-page files	frames/README.md
+`-delay` / `-loop` / `-layers`: アニメーション GIF を作る	`-delay` / `-loop` / `-layers`: make an animated GIF	frames/animated-gif.md
+PDF と SVG を読む	Read PDF and SVG	frames/pdf-svg.md
+形式ごとの設定	Format-specific settings	formats/README.md
+JPEG	JPEG	formats/jpeg.md
+PNG	PNG	formats/png.md
+WebP と AVIF	WebP and AVIF	formats/webp-avif.md
+メタデータと比較	Metadata and comparison	meta/README.md
+EXIF と向き	EXIF and orientation	meta/exif.md
+`magick compare`: 画像の差を測る	`magick compare`: measure the difference between images	meta/compare.md
+第 4 部 設定と運用	Part 4: Configuration and operation	part
+設定ファイル	Configuration files	config/README.md
+`policy.xml`: 何を許すかを決める	`policy.xml`: decide what to allow	config/policy.md
+環境変数	Environment variables	config/environment.md
+速度と資源	Speed and resources	performance/README.md
+`-limit`: メモリとディスクの上限を決める	`-limit`: set limits on memory and disk	performance/limits.md
+大きな画像を速く処理する	Process large images quickly	performance/large-images.md
+プログラムから使う	Use ImageMagick from programs	api/README.md
+Magick++: C++ から使う	Magick++: use it from C++	api/magickpp.md
+第 5 部 レシピ	Part 5: Recipes	part
+レシピ	Recipes	recipes/README.md
+ブログ用の写真を整える	Prepare photos for a blog	recipes/blog-photos.md
+サムネイルを一括で作る	Make thumbnails in bulk	recipes/thumbnails.md
+スクリーンショットに影と余白を付ける	Add a shadow and margin to a screenshot	recipes/screenshot.md
+文字入りの OGP 画像を作る	Make an OGP image with text	recipes/ogp.md
+付録	Appendix	part
+オプションの分類	Option categories	appendix/options.md
+`-compose` の演算子	`-compose` operators	appendix/compose.md
+ImageMagick 6 からの移行	Migrating from ImageMagick 6	appendix/migration.md
+見本の画像	Sample images	appendix/samples.md
+エラーメッセージの読み方	Reading error messages	appendix/errors.md
+## vocabulary
+画像リスト	image list	the list of images in memory that options act on
+設定	setting	paired with 操作 = operation (the two kinds of options)
+操作	operation
+オプション	option
+丸括弧	parentheses	\( ... \)
+キャンバス	canvas	the page geometry record, not the image itself
+ジオメトリ	geometry	e.g. 100x80+10+20
+画素	pixel	ピクセル is also pixel
+ピクセルキャッシュ	pixel cache
+色空間	color space
+プロファイル	profile	ICC profile
+減色	color reduction
+ビット深度	bit depth
+ディザ	dither
+アルファ	alpha	the alpha channel
+透明	transparency
+チャンネル	channel
+合成	compositing
+重ねる	overlay	lay one image over another
+演算子	operator	in prose; the 79 operators of -compose (the placeholder inside inline code is OPERATOR)
+コーダー	coder	the per-format reader/writer
+delegate	delegate	an external library or program
+ひな形	template	policy.xml templates
+上限	limit
+資源	resources	policy.xml resource
+縮小	shrinking	the operation is called resize
+切り抜く	crop
+余白	margin
+回す	rotate
+裏返す	mirror	-flip is vertical and -flop is horizontal
+ぼかし	blurring
+シャープ	sharpening
+明るさ	brightness
+コントラスト	contrast
+コンタクトシート	contact sheet
+サムネイル	thumbnail
+OGP 画像	OGP image
+見本の画像	sample images
+組み込みの画像	built-in images	rose: logo: wizard: granite: netscape:
+パーセントエスケープ	percent escape	%w %h and so on
+終了コード	exit status
+警告	warning
+失敗	failure	error
+致命的な失敗	fatal failure	fatal
+標準エラー出力	standard error output
+標準出力	standard output
+向き	orientation	EXIF orientation
+移行	migration
+フレーム	frame
+最適化	optimization	-layers optimize
+差の部分	difference	the changed part of a frame
+基準の位置	reference position	-gravity
+読み込む	read
+書き出す	write out
+## placeholders (Japanese words inside inline code; upper-case English, hyphens for two words)
+列x行	COLUMNSxROWS
+幅x高さ	WIDTHxHEIGHT
+入力	INPUT
+出力	OUTPUT
+入力ファイル	INPUT-FILE
+出力ファイル	OUTPUT-FILE
+加工の指定	OPTIONS
+画像	IMAGE
+重ねる画像	TOP-IMAGE
+下の画像	BOTTOM-IMAGE
+差の画像	DIFFERENCE-IMAGE
+形式:	FORMAT:	cli/filenames, basics/convert and appendix/errors all use the upper-case form
+形式:引数	FORMAT:ARGUMENT
+@リスト	@LIST
+名前	NAME
+値	VALUE
+色	COLOR	inside inline code only: xc:COLOR, canvas:COLOR; gradient:COLOR1-COLOR2
+内側-外側	INNER-OUTER
+文字	TEXT
+半径xシグマ	RADIUSxSIGMA
+半径xシグマ+ゲイン+しきい値	RADIUSxSIGMA+GAIN+THRESHOLD
+演算	OPERATION
+黒点,白点	BLACK,WHITE
+明るさxコントラスト	BRIGHTNESSxCONTRAST
+明るさ,彩度,色相	BRIGHTNESS,SATURATION,HUE
+演算子	OPERATOR	inside inline code only: magick dst.png src.png -compose OPERATOR -composite
+[x下の割合]	[xBOTTOM-RATIO]
+Xの倍率[xYの倍率][!][%]	X-SCALE[xY-SCALE][!][%]
+最大の反復回数x歪み	MAX-ITERATIONSxDISTORTION
+タグ名=値	TAG-NAME=VALUE
+方式	METHOD	-grayscale METHOD
+始点角,終点角	start-angle,end-angle	lower case, like cx,cy rx,ry in the same line
+不透明度の割合xぼかしの大きさ+横のずれ+縦のずれ	OPACITY-PERCENTxBLUR-SIZE+X-OFFSET+Y-OFFSET
+[番号]	[NUMBER]	three.gif[NUMBER]
+IPA ゴシック	IPA Gothic	the font name in prose
+## Japanese in code blocks (output labels are translated in pairs; Japanese kept where it is the subject)
+最小=	min=
+最大=	max=
+平均=	mean=
+角=	corner=
+中央=	center=
+左=	left=
+右=	right=
+上端=	top=
+外=	outside=
+左上=	top-left=
+遅延=	delay=
+バイト	bytes
+ビット	bits
+色	colors	in -format output, after a number (700 colors); not the COLOR placeholder
+推定品質	estimated quality
+読み込まれた大きさ:	loaded size:
+元:	original:
+何も決めない:	no -channel:
+重なる部分:	overlap:
+元の画像:	original:
+高さを省く:	height omitted:
+高さを 600 にする:	height 600:
+上端 / 下端	top / bottom	appendix/errors, truncated JPEG
+警告が出た	a warning appeared
+同じ	same	cmp output in appendix/samples
+使い方: thumb.sh 入力ファイル（par/ に同じ名前の .jpg を書く）	Usage: thumb.sh INPUT-FILE (writes a .jpg with the same name to par/)
+使い方: ogp.sh タイトル 出力ファイル（カレントディレクトリの logo.png を使う）	Usage: ogp.sh TITLE OUTPUT-FILE (uses logo.png in the current directory)
+使い方: frame.sh 入力 出力	Usage: frame.sh INPUT OUTPUT
+、	, 	a Japanese comma inside an -format or echo string becomes comma plus space
+日本語の見出し (draw/fonts)	kept as is	Japanese is the subject of the example; the image ja-fonts.png stays Japanese
+caption:'日本語の文章も、…' (draw/text)	kept as is	the Japanese caption demonstrates wrapping without spaces; captions.png stays Japanese
+ogp.sh のタイトル (recipes/ogp)	kept as is	ogp-short.png and ogp-long.png stay Japanese; alt text and prose say what they show
+## decisions made while translating
+図 (SVG)	all 14 figures re-lettered in English	title and desc translated; the .t font stack is Latin-first; labels shortened where English ran wider than the Japanese box
+図 (PNG)	kept	the PNG figures are command output; only four show Japanese text (captions, ja-fonts, ogp-short, ogp-long)
+「…」 (cross-links)	[H1 of the target page](path)	no quotation marks in en; the text equals the H1
+終了コード	exit status	not exit code
+ja corrections made while translating	four passages	basics/README input format (e6522fa); animated-gif frame index, webp-avif heading, large-images sigma (8745fca)

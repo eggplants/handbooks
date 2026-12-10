@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="720" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">Where the pixel cache is kept</title>
+  <desc id="desc">ImageMagick keeps pixels in one of three places: memory, memory map, and disk, with the limits memory, map, and disk. When one overflows, pixels move to the next place, and when the disk limit is also exceeded, processing stops with an error. An image larger than the area limit is not kept in memory.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,"Noto Sans",sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .blue{fill:#2f64c0}
+    .green{fill:#23805a}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .box{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .boxb{fill:#dce9ff;stroke:#3f7bdc;stroke-width:2.5}
+    .boxg{fill:#d9f2e6;stroke:#2f9e6e;stroke-width:2.5}
+    .boxy{fill:#fff1c2;stroke:#d9a43a;stroke-width:2.5}
+    .dash{fill:none;stroke:#3f7bdc;stroke-width:3;stroke-dasharray:9 7}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .arrowb{fill:none;stroke:#3f7bdc;stroke-width:4;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <symbol id="photo" viewBox="0 0 56 42">
+      <rect x="1" y="1" width="54" height="40" rx="5" fill="#dce9ff" stroke="#9db8e0" stroke-width="2"/>
+      <circle cx="40" cy="13" r="6" fill="#ffd23f"/>
+      <path d="M2 36V30L16 19L26 27L35 21L54 33V36Q54 40 50 40H6Q2 40 2 36Z" fill="#6fb37e"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 40 52">
+      <path d="M4 4a3 3 0 0 1 3-3h19l12 12v35a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffffff" stroke="#b9b9b9" stroke-width="2.5"/>
+      <path d="M26 1v12h12" fill="#ececec" stroke="#b9b9b9" stroke-width="2.5"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="300" rx="20"/>
+  <text class="t b" x="360" y="36" font-size="17" text-anchor="middle">Pixels are placed in this order: memory, memory map, disk</text>
+  <rect class="boxg" x="36" y="66" width="192" height="124" rx="14"/>
+  <text class="t b" x="132" y="96" font-size="18" text-anchor="middle">Memory</text>
+  <text class="t mute" x="132" y="120" font-size="12" text-anchor="middle">identify shows: Memory</text>
+  <text class="t m b" x="132" y="150" font-size="15" text-anchor="middle">-limit memory</text>
+  <text class="t" x="132" y="174" font-size="12" text-anchor="middle">Fast</text>
+  <rect class="boxb" x="264" y="66" width="192" height="124" rx="14"/>
+  <text class="t b" x="360" y="96" font-size="18" text-anchor="middle">Memory map</text>
+  <text class="t mute" x="360" y="120" font-size="12" text-anchor="middle">identify shows: Map</text>
+  <text class="t m b" x="360" y="150" font-size="15" text-anchor="middle">-limit map</text>
+  <text class="t" x="360" y="174" font-size="12" text-anchor="middle">Maps a file into memory</text>
+  <rect class="boxy" x="492" y="66" width="192" height="124" rx="14"/>
+  <text class="t b" x="588" y="96" font-size="18" text-anchor="middle">Disk</text>
+  <text class="t mute" x="588" y="120" font-size="12" text-anchor="middle">identify shows: Disk</text>
+  <text class="t m b" x="588" y="150" font-size="15" text-anchor="middle">-limit disk</text>
+  <text class="t" x="588" y="174" font-size="12" text-anchor="middle">Slow</text>
+  <path class="arrow" d="M232 128 L260 128"/>
+  <path class="arrow" d="M460 128 L488 128"/>
+  <text class="t mute" x="246" y="214" font-size="12" text-anchor="middle">If it overflows</text>
+  <text class="t mute" x="474" y="214" font-size="12" text-anchor="middle">If it overflows</text>
+  <text class="t" x="360" y="252" font-size="14" text-anchor="middle">area: an image larger than this area (width × height) is not kept in memory</text>
+  <text class="t" x="360" y="280" font-size="14" text-anchor="middle">If disk is exceeded too, processing stops with a cache resources exhausted error</text>
+</svg>
