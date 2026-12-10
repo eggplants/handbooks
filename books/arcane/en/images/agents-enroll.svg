@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Until the agent connects to the manager</title>
+  <desc id="desc">The manager issues an enrollment token that has ARCANE_APP_URL embedded in it. A person hands that token to the agent on the second host. The agent connects by itself to the URL in the token.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .mgr{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .agent{fill:#e3f4e6;stroke:#4aa35a;stroke-width:3}
+    .tok{fill:#fff3cc;stroke:#e0a82e;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+    .conn{fill:none;stroke:#3f7bdc;stroke-width:5;stroke-linecap:round;marker-end:url(#ahb)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f7bdc"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="296" rx="20"/>
+
+  <rect class="mgr" x="28" y="40" width="230" height="140" rx="14"/>
+  <text class="t b" x="143" y="72" font-size="18" text-anchor="middle">docker01</text>
+  <text class="t mute" x="143" y="94" font-size="14" text-anchor="middle">Manager</text>
+  <text class="t m" x="143" y="126" font-size="13" text-anchor="middle">ARCANE_APP_URL=</text>
+  <text class="t m b" x="143" y="150" font-size="14" text-anchor="middle">http://10.89.77.2:3552</text>
+
+  <rect class="agent" x="462" y="40" width="230" height="140" rx="14"/>
+  <text class="t b" x="577" y="72" font-size="18" text-anchor="middle">docker02</text>
+  <text class="t mute" x="577" y="94" font-size="14" text-anchor="middle">Agent (no port to open)</text>
+  <text class="t m" x="577" y="130" font-size="13" text-anchor="middle">ARCANE_AGENT_TOKEN=</text>
+  <text class="t m b" x="577" y="152" font-size="14" text-anchor="middle">arc_etkn_…</text>
+
+  <path class="conn" d="M456 110H270"/>
+  <text class="t b" x="363" y="96" font-size="15" text-anchor="middle">③ Connects by itself</text>
+  <text class="t mute" x="363" y="132" font-size="13" text-anchor="middle">To the token's URL</text>
+
+  <rect class="tok" x="120" y="218" width="240" height="56" rx="12"/>
+  <text class="t b" x="240" y="242" font-size="15" text-anchor="middle">① Issue an enrollment token</text>
+  <text class="t mute" x="240" y="262" font-size="13" text-anchor="middle">Contains the manager's URL</text>
+  <path class="arrow" d="M170 186V212"/>
+
+  <path class="arrow" d="M366 246H492"/>
+  <rect class="white" x="498" y="218" width="190" height="56" rx="12"/>
+  <text class="t b" x="593" y="242" font-size="15" text-anchor="middle">② Hand over the token</text>
+  <text class="t mute" x="593" y="262" font-size="13" text-anchor="middle">Written in compose.yaml</text>
+</svg>

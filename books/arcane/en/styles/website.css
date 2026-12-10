@@ -1,0 +1,24 @@
+.markdown-section img[src$=".svg"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+}
+
+/* 表のセルが長いときに、横にあふれずに折り返す */
+.markdown-section table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+}
+
+.markdown-section table td,
+.markdown-section table th {
+  overflow-wrap: anywhere;
+}
+
+/* 先頭の列は、短い語を途中で切らない */
+.markdown-section table td:first-child,
+.markdown-section table th:first-child {
+  overflow-wrap: break-word;
+}

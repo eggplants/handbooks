@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">The order in which a variable's value is looked up</title>
+  <desc id="desc">For a variable in compose.yaml, Arcane looks for a value in this order: the project's .env, the global variables, and the default written in compose.yaml. It uses the first one it finds.</desc>
+  <style>
+    .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
+    .t{font-family:system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3b3b3b}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono",monospace}
+    .b{font-weight:700}
+    .mute{fill:#7d7d7d}
+    .white{fill:#ffffff;stroke:#cfcfcf;stroke-width:2}
+    .first{fill:#dce9ff;stroke:#3f7bdc;stroke-width:3}
+    .arrow{fill:none;stroke:#b0b0b0;stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0b0b0"/></marker>
+  </defs>
+  <rect class="card" x="2" y="2" width="716" height="266" rx="20"/>
+  <text class="t m b" x="360" y="44" font-size="19" text-anchor="middle">"${NGINX_HOST_PORT:-8080}:80"</text>
+
+  <rect class="first" x="24" y="76" width="170" height="124" rx="14"/>
+  <text class="t mute" x="109" y="102" font-size="14" text-anchor="middle">1st</text>
+  <text class="t b" x="109" y="128" font-size="17" text-anchor="middle">The project's</text>
+  <text class="t m b" x="109" y="152" font-size="17" text-anchor="middle">.env</text>
+  <text class="t m" x="109" y="184" font-size="16" text-anchor="middle">8090</text>
+
+  <path class="arrow" d="M200 138H246"/>
+  <text class="t mute" x="224" y="124" font-size="13" text-anchor="middle">If none</text>
+
+  <rect class="white" x="254" y="76" width="170" height="124" rx="14"/>
+  <text class="t mute" x="339" y="102" font-size="14" text-anchor="middle">2nd</text>
+  <text class="t b" x="339" y="128" font-size="17" text-anchor="middle">Global variables</text>
+  <text class="t m" x="339" y="184" font-size="16" text-anchor="middle">8085</text>
+
+  <path class="arrow" d="M430 138H476"/>
+  <text class="t mute" x="454" y="124" font-size="13" text-anchor="middle">If none</text>
+
+  <rect class="white" x="484" y="76" width="212" height="124" rx="14"/>
+  <text class="t mute" x="590" y="102" font-size="14" text-anchor="middle">3rd</text>
+  <text class="t b" x="590" y="128" font-size="17" text-anchor="middle">Default value</text>
+  <text class="t b" x="590" y="152" font-size="17" text-anchor="middle">in compose.yaml</text>
+  <text class="t m" x="590" y="184" font-size="16" text-anchor="middle">8080</text>
+
+  <text class="t mute" x="360" y="242" font-size="15" text-anchor="middle">Uses the first value found (8090 in this example)</text>
+</svg>
