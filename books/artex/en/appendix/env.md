@@ -19,7 +19,7 @@ How to set it on the screen is described in [First-time setup: set the administr
 
 ## Connecting to the LLM
 
-A setting passed through environment variables does not appear on the screen as a profile ([LLM: register a model connection](../basics/llm.md)).
+A setting passed through environment variables does not appear on the screen as a profile ([LLM: register a model connection](../basics/llm.md)). The variables are read only once, at startup, and if an active profile with an API key exists, the profile takes precedence.
 
 | Variable | What it does | Default and cautions |
 |---|---|---|
@@ -27,7 +27,7 @@ A setting passed through environment variables does not appear on the screen as 
 | `ANTHROPIC_API_KEY` | The key for the `anthropic` format | None |
 | `OPENAI_API_KEY` | The key for the `openai` and `openai-responses` formats | None. Do not leave it empty, even for a server that does not check keys ([Connect an OpenAI-compatible local model](../recipes/local-llm.md)) |
 | `ARTEX_LLM_MODEL` | The model name | If empty, the default for each format: `claude-opus-4-8` for `anthropic`, `gpt-4o` for `openai`, and `gpt-5` for `openai-responses` |
-| `ARTEX_LLM_BASE_URL` | The endpoint | Optional. Used to point at another OpenAI-compatible service or at a local model. `/v1` is not added |
+| `ARTEX_LLM_BASE_URL` | The endpoint | Optional. Used to point at another OpenAI-compatible service or at a local model. For the OpenAI formats (`openai` and `openai-responses`), `/v1` is not added (`anthropic` appends `/v1/messages`) |
 | `ARTEX_LLM_PROXY` | A proxy that only the traffic to the LLM goes through: `http`, `https`, or `socks5` | If empty, ARTEX connects directly. Standard variables such as `HTTPS_PROXY` are not looked at |
 | `ARTEX_LLM_STREAM` | Switches streaming | The default is streaming. Any of `0`, `false`, `off`, and `no` turns it off. It has to be turned off for a peer that does not answer SSE, such as the stub ([Check the screens and the flow without a model](../recipes/stub-llm.md)) |
 
@@ -45,6 +45,8 @@ A setting passed through environment variables does not appear on the screen as 
 ## What the official Compose file reads
 
 The following variables are read not by ARTEX itself but by the official `docker-compose.yml`. Write them in `.env`.
+
+The official `docker-compose.yml` passes only 11 environment variables to the `artex` container: `ARTEX_PG_DSN`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `ARTEX_LLM_PROVIDER`, `ARTEX_LLM_MODEL`, `ARTEX_LLM_BASE_URL`, `ARTEX_LLM_PROXY`, `ARTEX_SETUP_TOKEN`, `ARTEX_ADMIN_PASSWORD`, `ARTEX_CORS_ORIGINS`, and `ARTEX_LANG`. If you write any other variable in `.env`, such as `ARTEX_LLM_STREAM` or `ARTEX_NOTIFY_ALLOW_LOCAL`, it does not reach ARTEX unless you add it to `environment:` in `docker-compose.yml`.
 
 | Variable | What it does | Default and cautions |
 |---|---|---|
@@ -72,7 +74,7 @@ Read by `build.sh`. This book did not run the build.
 | `ARTEX_TARGET_OS`, `ARTEX_TARGET_ARCH` | The OS and the CPU type of a single target |
 | `ARTEX_TARGETS` | Several targets, listed like `linux/amd64,windows/amd64` |
 | `ARTEX_RELEASE` | With `1`, builds the default combinations (amd64 and arm64 for Linux and macOS, and amd64 for Windows). `--release` also makes zip files in addition |
-| `ARTEX_BUILD_VERSION` | The version embedded in the names of the executable and the archive |
+| `ARTEX_BUILD_VERSION` | The version embedded in the binary and used in the name of the zip file |
 | `ARTEX_OUTPUT`, `ARTEX_OUTPUT_DIR` | The output path and the default location (the default is `dist`) |
 | `ARTEX_PACKAGE`, `ARTEX_PACKAGE_DIR` | With `1`, makes a zip for each target. The location of the zip files |
 | `ARTEX_COMPRESS`, `ARTEX_UPX_ARGS` | How UPX is used (`off`, `auto`, or `required`) and its arguments (the default is `--best --lzma`) |

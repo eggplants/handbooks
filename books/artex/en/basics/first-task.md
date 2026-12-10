@@ -24,7 +24,7 @@ Name is a label for telling tasks apart later, and you can leave it out. The oth
 
 Press "Create", and the task is created and appears in the list. Right after that, ARTEX does two things.
 
-1. It extracts the target from the description text and registers it as an asset. It uses the first URL it finds, or an IP address if there is no URL, or a domain if there is no IP address. If it finds none, the log gets a line saying that it could not read a host or IP address for the target and that you should set the scope by hand.
+1. It extracts the target from the text of the description and the goal and registers it as an asset. It uses the first URL it finds, or an IP address if there is no URL, or a domain if there is no IP address. If it finds none, the log gets a line saying that it could not read a host or IP address for the target and that you should set the scope by hand.
 2. It splits the Goal you entered into the investigation's goals (shown as Goal on the screen). The LLM decides how to split it. If the LLM cannot split it, the Goal text you entered becomes a single goal as it is.
 
 ## Watch it work

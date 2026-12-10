@@ -6,7 +6,7 @@ How a task turns out is decided almost entirely by its first two sentences. The 
 
 The required inputs are "Description" and "Goal".
 
-- Description: the target and its background. ARTEX extracts the target's URL, IP address, and domain from this text and makes them the first asset. If there are several, it prefers URLs, then IP addresses, then domains, and uses the first one.
+- Description: the target and its background. ARTEX extracts the target's URL, IP address, and domain from this text and the goal text and makes them the first asset. If there are several, it prefers URLs, then IP addresses, then domains, and uses the first one.
 - Goal: what you want to achieve. The LLM splits it into several goals that can each be verified independently (shown as Goal on the screen).
 
 The planner shows evidence (a fact or a finding) that satisfies a goal and sets that goal to `Met`. When all goals are `Met`, the task becomes `Done`. If you write a goal in a form that evidence can confirm, the judgment of when it is finished is less likely to waver.
@@ -36,7 +36,7 @@ The "New task" sheet has other fields as well. All of them can be left out.
 | Upload files | If you choose files, their absolute paths are added to the end of the description, and workers can open them with `Read` and `Bash` |
 | Linked tasks | Links up to 8 earlier tasks. The new task takes over their records, asset scope, and related traffic as read-only, and writes only to its own records |
 | Linked company asset scope | If you choose a registered company, the assets that company owns are added to "Test assets", and its domains, IP addresses, CIDRs, ICP entries, and keywords are passed to the agents as context for the scope. It does not create intents automatically |
-| Per-task asset block / allow rules | Asset rules for this task only. A target that matches a block rule (including the global ones) cannot be investigated. If it matches none, it must match one of the allow rules, but only when this task has allow rules. If there are none, the allow list is not used |
+| Per-task asset block / allow rules | Asset rules for this task only. An asset that matches a block rule (including the global ones) is not registered, and no intent tied to it is created. Traffic itself is not stopped ([Asset blocking: exclude targets you must not touch](../assets/blocking.md)). If it matches none, it must match one of the allow rules, but only when this task has an enabled allow rule. If there is no enabled allow rule, the allow list is not used |
 | LLM profile chain | Lines up the models this task uses, in order. The first is the current model, and ARTEX moves to the next one only when the quota is used up |
 | Task timeout | Specified in minutes. If empty, there is no limit. When the time comes, each agent records its results, and the planner makes a final judgment on whether the goals are met. If they are met, the task ends as `Done`, and if not, as `Timed out` |
 | Planner heartbeat | The planning interval (minutes). The default is 10, and the minimum is also 10 |
@@ -49,7 +49,7 @@ The on or off setting of "Asset coverage feature" is decided only when you creat
 
 In "Overview" you can change the following.
 
-- Add, edit, and delete goals. A change notifies the planner, and the task resumes.
+- Add, edit, and delete goals. Adding or editing a goal notifies the planner, and the task resumes. Deleting a goal also notifies the planner, but the task does not resume.
 - Add, edit, and delete constraints. A change takes effect from the next planning round.
 - Add and delete scope entries.
-- Add and delete the per-task asset rules (`Intercept` and `Allow`).
+- Add, edit, and delete the per-task asset rules (`Intercept` and `Allow`), and switch each rule on or off.

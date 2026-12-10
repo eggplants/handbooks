@@ -4,7 +4,7 @@ A worker has put together a `curl` to the target. Before it runs, you want a per
 
 ## The interception scope
 
-At the top of the screen is the "Interception scope" band. Only the tools listed here go through the rules and the model's judgment, and other tools pass straight through. Eight tools are included at first.
+At the top of the screen is the "Interception scope" band. Only the tools listed here go through the rules and the model's judgment, and other tools pass straight through. Only the calls of workers and conversation agents are subject to interception (from reading the source; described under "What to know"). Eight tools are included at first.
 
 | Dialog group | Included in the scope at first | Not in the scope |
 |---|---|---|
@@ -85,7 +85,7 @@ Every one of them is a regular expression against the command string. They do no
 
 ## Timeout, and the model's judgment
 
-For an `Ask the user` rule, you can decide what happens when no answer comes. Turn on "Use approval timeout", and choose the number of seconds to wait and the action after the timeout (`Auto-deny` or `Auto-allow`). If you turn it off, the rule waits forever until a person answers or the worker is stopped.
+For an `Ask the user` rule, you can decide what happens when no answer comes. Turn on "Use approval timeout", and choose the number of seconds to wait and the action after the timeout (`Auto-deny` or `Auto-allow`). If you turn it off, the rule waits forever until a person answers or the worker is stopped. When you create a new rule on the screen, this field starts turned on, with 60 seconds and `Auto-deny`. If you omit the timeout fields in the API, it is off (from reading the source).
 
 When a task was run with a rule that auto-denies after 8 seconds, the worker's `Bash` received the following sentence after an 8-second wait.
 
@@ -121,6 +121,7 @@ That is, with the default settings, a call for which the model went down or answ
 ## What to know
 
 - Rules look at the command string. They do not look at the result of running it or at where the network leads. To stop traffic itself, layer a closed route on top.
-- Tools outside the scope pass through. Rules do not apply to MCP, custom tools, or ARTEX's own tools.
+- Tools outside the scope pass through. Rules do not apply to MCP tools. They do not apply to custom tools or ARTEX's own system tools by default (they do if you turn them on with "Adjust scope").
+- Only the calls of workers and conversation agents go through interception. The planner and the Main agent also have base tools such as `Bash`, but their calls do not go through interception (from reading the source; not run).
 - The built-in rules can be deleted or turned off. If a rule you added has a high priority, the rules of lower priority are not looked at.
 - When you delete a rule, the history rows lose their tie to that rule (`rule_id`). The screen's "Matched rule" then shows "The rule was not recorded or has been deleted".

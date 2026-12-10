@@ -31,7 +31,7 @@ The requests are bigger than you might expect. From the stub's record (`requests
 
 The planner's first request has about 35,000 characters in messages and tool definitions together. The system prompt alone is 5,400 characters, of which 2,952 were Chinese characters. How tokens are counted differs by model. Even so, a window of a few thousand tokens cannot hold even the first call. Expect well over 10,000 tokens and choose a model with room to spare. As the conversation goes on, the messages grow further.
 
-In the profile's "Context window (K)", enter the model's actual window. If it stays at 0, it is treated as 200K, and for a model with a small window the server refuses the request before conversation compaction starts (the field is described in [LLM profiles: a connection per model](../llm/profiles.md)).
+In the profile's "Context window (K)", enter the model's actual window. If it stays at 0, it is treated as 200K, and for a model with a small window the server refuses the request before conversation compaction starts (the field is described in [LLM profiles: a connection per model](../llm/profiles.md)). Values below 32 are raised to 32 (32K), so for a model whose window is under 32K, compaction starts later than it should. There is no environment variable for this setting: with environment variables alone it is always 200K, so for a model with a small window, create a profile on the screen or through the API.
 
 ## Put the model on the same network
 
@@ -74,7 +74,7 @@ $ time jq -n '{provider:"openai", model:"m", base_url:"http://slow:9100/v1",
 30.008 s
 ```
 
-The slow server was made by adding `time.sleep(40)` at the beginning of the stub's `do_POST`.
+The slow server was made by adding `time.sleep(40)` at the beginning of the stub's `do_POST`, changing the port to 9100, and running it as a container named `slow`.
 
 With a server that loads the model on the first request, the first test can fail this way. Retry after the server has finished loading. Whether ARTEX has a timeout on its own side for the agents' actual calls was not checked in this book. It was only confirmed in the source that no overall timeout is set on the HTTP client.
 
@@ -92,7 +92,7 @@ If the name cannot be resolved, either the model's container is not on the same 
 
 With ARTEX, the planning role, the investigating role (3 in parallel by default), and the report-writing role call the model at the same time. `workers=3` in the startup log is the number of investigating roles. If your local server cannot handle concurrent requests, there are two ways to cope.
 
-- Reduce the number of workers. With `workers` in "System settings", the change takes effect from the next task that starts.
+- Reduce the number of workers. With "Task parallelism" in "System settings" (`workers` in the API), the change takes effect from the next task that starts.
 - Limit the number of calls with the profile's "Rate limit per second" and "Rate limit per minute". They are shared by all the agents that use the same profile.
 
 This book did not measure the effect of either.
@@ -102,7 +102,7 @@ This book did not measure the effect of either.
 - ARTEX appends `/chat/completions` to the end of "Base URL". It does not add `/v1`.
 - The other side must support function calling (tool calling).
 - The first request alone has about 35,000 characters of messages and tool definitions together. A model with a small window cannot be used.
-- Enter the model's actual window in "Context window (K)".
+- Enter the model's actual window in "Context window (K)". Values below 32 are raised to 32, and there is no environment variable for this setting.
 - Do not leave "API Key" empty, even for a server that needs no key.
 - The connection test is cut off at 30 seconds.
 - This book did not run a real local model server.

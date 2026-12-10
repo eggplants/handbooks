@@ -96,7 +96,7 @@ This book tried only Splunk. The other backends are as described in the README.
 
 The network rules are in `suricata/artex.rules`. Three `alert http` rules look for the `artex-enrich/` User-Agent (two rules: its presence, and a high frequency, 30 within 300 seconds from the same source) and the `norma/` User-Agent (its presence). The comments at the top of the rules limit their scope.
 
-- What can be seen is only plain HTTP, or traffic in front of a device that terminates TLS. A User-Agent inside end-to-end encrypted traffic cannot be seen.
+- What can be seen is only plain HTTP, or traffic that a TLS-terminating proxy or WAF has decrypted and inspects. A User-Agent inside end-to-end encrypted traffic cannot be seen.
 - The worker's other tools, such as `curl` and `nmap`, each use their own default User-Agent, so they have no ARTEX-specific mark. The rules are limited to these two User-Agent values.
 - `artex-selfupdate` goes over HTTPS to GitHub, so it cannot be seen on the network. It is not in the rules.
 
@@ -121,7 +121,7 @@ The MISP event has the same rows. The marks that have rules carry `to_ids`, and 
 ## What to know
 
 - Validation of the Sigma format gave 0 errors and 0 issues. Whether the rules match is checked separately.
-- Rules that rely on `artex-enrich/1.0` did not match this version's traffic.
+- Rules that rely on `artex-enrich/1.0` should not match this version's traffic, because that User-Agent did not reach the target. The rules were not run against real traffic.
 - `norma/0.4`, the guard marker, and the recording CA's file were confirmed on the real system.
 - Convert correlation rules together with the whole directory. Adjust the thresholds to your environment's normal.
 - Every clue can be rewritten. Not finding one is not evidence of safety.

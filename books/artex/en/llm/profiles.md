@@ -32,14 +32,14 @@ The sheet that opens with "New" has the following fields besides Name, Format, M
 | Proxy (optional) | A proxy that only this connection goes through. `http`, `https`, and `socks5` can be used. You can write a user name and password as in `socks5://user:pass@host:port` (URL-encode special characters). If empty, ARTEX connects directly. Traffic to targets does not go through this proxy |
 | Custom session header (optional) | Attaches an HTTP header with the name you enter to every request. The value is the ID of the session that made the call, a string such as `conv-12` for chat and `exp3-worker-i87` for a worker. This field is for gateways that decide prompt caching or routing by session ID |
 | Rate limit per second, Rate limit per minute | An upper limit on the number of calls. 0 means unlimited. All agents that use the same profile share it |
-| Context window (K) | Enter, in thousands, the number of tokens the model can handle at once. 0 means 200K, and the maximum is 1000 (one million). If you enter too large a value, conversation compaction never starts |
+| Context window (K) | Enter, in thousands, the number of tokens the model can handle at once. 0 means 200K, values below 32 are raised to 32, and the maximum is 1000 (one million). If you enter too large a value, conversation compaction never starts |
 | Rotation priority | The larger it is, the earlier the profile is chosen. The active profile always comes first, regardless of this value. Profiles with the same value take turns at the front |
 | Exclude from rotation | If turned on, the profile is not used as a switching target. It can still be used when an agent or task specifies it by name. One use is to reserve an expensive profile for a specific agent |
 | Streaming output · streaming | On by default. It works by streaming, and you can see progress and token counts while it runs. If you turn it off, it uses non-streaming (`stream: false`), and the response returns all at once. This works around gateways with a broken SSE implementation (empty frames, frames without a thinking field), but you can no longer see progress while it runs |
 | Output cap · max tokens | The upper limit on the number of tokens generated in one response, attached to every request. If it is 0 (the default), ARTEX does not send this field and leaves it to the server's default. It is separate from "Context window", which is the model's total capacity |
 | Cap field name | The name of the field that holds the limit: `max_tokens` (the default) or `max_completion_tokens`. OpenAI's reasoning models (the o series and GPT-5) accept only `max_completion_tokens`. You can choose it only with the OpenAI format. The Anthropic format is fixed to `max_tokens` and the Responses API to `max_output_tokens` |
 | Thinking switch · thinking.type | Choose from `Don't send (default)`, `Off`, and `On`. It decides whether the thinking field is sent. For a model that does not support this field, such as MiniMax, set it to not send. It is independent of the next field |
-| Effort | OpenAI's `reasoning_effort` and Anthropic's `output_config.effort`. Some interfaces have no thinking field and enable reasoning with effort alone, so it can be set independently (`low`, `medium`, `high`, `xhigh`, `max`) |
+| Reasoning effort · reasoning_effort | OpenAI's `reasoning_effort` and Anthropic's `output_config.effort`. Some interfaces have no thinking field and enable reasoning with effort alone, so it can be set independently (`low`, `medium`, `high`, `xhigh`, `max`) |
 
 In "Retry override" at the end of the sheet, you can override, for this profile only, the connection retry, the empty-response retry, and the same-provider safe-window retry. If a field is empty, the global value applies. If you enter -1 for the count, retries of that layer are stopped. If you enter an interval, it is fixed instead of exponential. The breaker and the intent rerun exist once per process, so you can change them only on the global settings screen.
 
@@ -116,7 +116,7 @@ Only one profile is active globally, but you can make each task or agent use a d
 3. The active profile (`global_profile`).
 4. The setting passed in through environment variables (`environment`).
 
-The agent binding and the active profile move on to the next candidate when they are unusable (the key is empty or the settings are invalid). A task's list returns its own result even when it is unusable.
+The agent binding and the active profile move on to the next candidate when they are unusable (the key is empty or the settings are invalid). A task's list returns its own result even when it is unusable. When a profile in the list fails with quota or balance exhaustion (402 and similar), however, it moves on to the next profile (shown as "Backup"; from reading the source).
 
 At the top of the task screen, there is a "Follow default configuration" button. Press it, and the "Task LLM configuration chain" popover opens, and you can add profiles from the search field. If you specify no profile at all, the task follows the agent binding or the active profile. A change takes effect from the next LLM call.
 

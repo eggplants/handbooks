@@ -13,7 +13,7 @@ The table's columns are as follows, from the left. If the screen is too narrow, 
 | Column | Meaning |
 |---|---|
 | ID | The task number. Used in the API and when specifying links on the screen |
-| Name | The name. You can change it with the pencil. The star marks the task that is currently open on the screen. It is separate from the pin mark, and pinned tasks gather at the top of the list |
+| Name | The name. You can change it with the pencil. The star marks the task that ARTEX treats as the "active" one. A newly created task becomes active, and the star does not follow the task you open on the screen. It is separate from the pin mark, and pinned tasks gather at the top of the list |
 | Description, Goal | The beginning of the description and goal that you entered when creating the task |
 | Status | One of `Created`, `Queued`, `Running`, `Paused`, `Done`, `Failed`, and `Timed out` |
 | Goal progress | The number of goals that were met, and the total number of goals. If it is `1/1`, all are met |

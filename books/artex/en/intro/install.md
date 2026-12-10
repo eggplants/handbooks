@@ -108,7 +108,7 @@ $ unzip artex-0.3.15-global.1-linux-amd64.zip
 $ cd artex-0.3.15-global.1-linux-amd64
 ```
 
-The zip contains the `artex` binary, `start.sh` for starting it (`start.bat` on Windows), `skills/`, `config.example.json`, and `README.md`. Copy `config.example.json` to `config.json` and change the connection target in `database`. `config.json` accepts only three items: `database`, `skill_dir`, and `language`. You set the LLM on the screen or with environment variables. The example `port` in `database` is 5433, not 5432, so change it to match your PostgreSQL.
+The zip contains the `artex` binary, `start.sh` for starting it (`start.bat` on Windows), `skills/`, `config.example.json`, and `README.md`. Copy `config.example.json` to `config.json` and change the connection target in `database`. If you want to use the bundled `skills/`, delete the `skill_dir` line or leave it empty (the value in the example file, `/opt/artex/skills`, is a path inside the container). `config.json` accepts only three items: `database`, `skill_dir`, and `language`. You set the LLM on the screen or with environment variables. The example `port` in `database` is 5433, not 5432, so change it to match your PostgreSQL.
 
 ```console
 $ cp config.example.json config.json
@@ -130,13 +130,13 @@ If `NODE_ENV=production` is set in your shell, `npm ci` skips the development de
 
 ## The installation script
 
-`install.sh` checks whether Docker and Docker Compose are present. If it does not find them on Linux, it asks for confirmation, runs the script at `https://get.docker.com` to install Docker, and adds your user to the `docker` group with `sudo`. On macOS, it tells you to install Docker Desktop and exits. It then has you choose between running everything in Docker and compiling and running locally.
+`install.sh` first has you choose between running everything in Docker and compiling and running locally. On the Docker path (and on the local path, when you choose to start PostgreSQL in Docker), it checks whether Docker and Docker Compose are present. If it does not find them on Linux, it asks for confirmation, runs the script at `https://get.docker.com` to install Docker, and adds your user to the `docker` group with `sudo`. On macOS, it tells you to install Docker Desktop and exits.
 
-If you choose to run everything in Docker, it creates `.env`, asks for the PostgreSQL password (it generates a random one if you leave it blank) and an Anthropic API key (it can be left blank), pulls the image, and starts it. If you choose to compile and run locally, you choose between using an existing PostgreSQL and starting one in Docker, and it writes the connection target to `config.json`. If Go 1.26 or later is installed, it builds a binary with the screen embedded when `npm` is present and a binary with the API only when it is not, and starts `./artex` directly. It does not go through `start.sh`, so ARTEX is not restarted after an update from the screen. The prompts are in Korean. The script installs Docker on the host and uses `sudo`, so this book did not run it.
+If you choose to run everything in Docker, it creates `.env` if it does not exist yet, asks for the PostgreSQL password (it generates a random one if you leave it blank) and an Anthropic API key (it can be left blank), pulls the image, and starts it. An existing `.env` is used as it is, with no questions. If you choose to compile and run locally, you choose between using an existing PostgreSQL and starting one in Docker, and it writes the connection target to `config.json`. If Go is not installed, it stops there. It does not check the Go version, but 1.26 or later is required. If Go is installed, it builds a binary with the screen embedded when `npm` is present and a binary with the API only when it is not, and starts `./artex` directly. It does not go through `start.sh`, so ARTEX is not restarted after an update from the screen. The prompts are in Korean. The script installs Docker on the host and uses `sudo`, so this book did not run it.
 
 ## Check that it started
 
-When ARTEX starts, the log shows the setup token and the listening line. The token value is hidden here.
+When ARTEX starts, the log shows the setup token and the listening line. The token value is hidden here. If you started it with Compose, use `docker compose logs artex` instead of `docker logs artex`.
 
 ```console
 $ docker logs artex 2>&1 | grep -E 'Setup token:|backend listening'

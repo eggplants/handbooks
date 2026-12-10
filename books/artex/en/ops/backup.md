@@ -43,7 +43,7 @@ $ wc -c artex.dump data.tgz
 4627030 total
 ```
 
-The verification environment's database was 51 tables and 25 MB. The largest is the LLM records (`llm_records`), at about 8.4 MB. `pg_dump -Fc` shrinks it to about 4.5 MB. `data/` was about 130 KB as a tar.gz, because only small tasks had been run.
+The verification environment's database was 51 tables and 25 MB. The largest is the LLM records (`llm_records`), at about 8.4 MB. `pg_dump -Fc` shrinks the whole 25 MB database to about 4.5 MB. `data/` was about 130 KB as a tar.gz, because only small tasks had been run.
 
 If you run with Compose, the same operations are `docker compose stop artex`, `docker compose exec postgres pg_dump -U artex -Fc artex`, and `docker compose start artex`. This book did not run a Compose setup. `./data` and `./skills` are host-side directories, so they can be taken as they are with tar or `cp`.
 
@@ -90,20 +90,20 @@ The dump and the tar contain the following as they are.
 
 - The LLM API keys are in the database's `llm_profiles` in plain text. In the verification environment, the `api_key` column was the string that had been set, as it was.
 - The administrator's password is in as a bcrypt hash (60 characters beginning with `$2a$10$`).
-- The API returns the `env` and `headers` of MCP servers in plain text. The notification channels' secrets are in the database too.
+- The API returns the `env` of MCP servers (the request headers of an `http`-type server are stored there too) in plain text. The notification channels' secrets are in the database too.
 - `data/traffic/` and `data/evidence/` keep the traffic with targets without masking. `traffic/_ca/mitmproxy-ca.pem` holds the recording CA's private key.
 
 Keep backups encrypted. Restrict the permissions of where they are stored, and keep a copy at a place other than the host that runs ARTEX. They contain traffic with targets, so if your contract with the client sets deadlines for storing or deleting data, apply the same rules to the backups.
 
 ## Capacity, and what keeps growing
 
-As far as the source was searched, no mechanism that deletes automatically over time was found, either for the server's log (`server_logs`) or for the LLM records. The only processes that delete LLM records are per task: when a task is deleted, and when it is restored from an archive. What grows must be deleted by hand.
+As far as the source was searched, no mechanism that deletes automatically over time was found, either for the server's log (`server_logs`) or for the LLM records. Every process that deletes LLM records works per task: when a task is deleted (with the checkbox ticked), when a task is archived (the records move into the archive), and when you press "Delete task conversations" under "LLM records". What grows must be deleted by hand.
 
 | What grows | How to delete it |
 |---|---|
 | Tasks' working files and records | "Delete" or "Archive" in the list ([Pause, resume, delete, and archive](../tasks/control.md)) |
 | Traffic records | "Purge all" in Traffic, and deletion per host ([Traffic: record traffic as evidence](../results/traffic.md)) |
-| LLM records | If you turn off "Recording" under "LLM records", no new ones accumulate. Delete the remaining ones with the "LLM records" checkbox when you delete a task ([Tool runs and LLM records: investigate what happened afterwards](../results/audit.md)) |
+| LLM records | If you turn off "Recording" under "LLM records", no new ones accumulate. Delete the remaining ones with "Delete task conversations" or with the "LLM request/response records" checkbox when you delete a task. Records of conversation calls are not tied to a task, so neither removes them ([Tool runs and LLM records: investigate what happened afterwards](../results/audit.md)) |
 | The server's log | "Clear" on the screen only clears the display, and the database's `server_logs` does not shrink. Delete old lines yourself (this book did not try it) ([Logs: read the server log](../system/logs.md)) |
 
 ## What to know

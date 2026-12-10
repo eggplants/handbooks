@@ -11,4 +11,4 @@ Four pages explain them, in order of closeness to the findings.
 3. [Traffic: record traffic as evidence](traffic.md): recording the agents' HTTP traffic and tying it to findings.
 4. [Tool runs and LLM records: investigate what happened afterwards](audit.md): the records of tool runs and of exchanges with the LLM.
 
-Both the traffic records and the LLM records are off by default. Nothing is kept until you turn them on. The records of tool runs are always kept.
+Both the traffic records and the LLM records are off by default. Until you turn them on, neither the traffic records nor the bodies of the LLM requests and responses are kept. The records of tool runs are always kept. The token usage ledger (`llm_usage`) is also always written.

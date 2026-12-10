@@ -42,7 +42,7 @@ You can change the severity too, with the dropdown in the detail card. Change it
 
 ## The task's report
 
-The "Report" tab of the task detail shows a Markdown report that summarizes the findings and assets found in the task.
+The "Report" tab of the task detail shows a Markdown report that summarizes the findings found in the task and the number of assets per kind. The asset counts are not limited to the task; they are totals over all tasks.
 
 ![The Report tab of a task. The headings and item names are in Korean Markdown, and the report gathers the finding's name, overview, and PoC](../images/screen-task-report.png)
 

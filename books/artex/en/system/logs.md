@@ -14,9 +14,9 @@ The server's logs are emitted by Go's standard logger. ARTEX sends that output t
 |---|---|---|
 | Standard error | A one-line entry with the date and time. It can be read with `docker logs artex` | Collect it as Docker's or systemd's log |
 | An in-memory buffer | The newest 3,000 lines. The "Logs" screen reads this | Watching in real time on the screen |
-| PostgreSQL's `server_logs` | Every line that was emitted. Written asynchronously | Going back through old logs on the screen, even after a restart |
+| PostgreSQL's `server_logs` | Most of the lines that were emitted. Written asynchronously | Going back through old logs on the screen, even after a restart |
 
-All three hold the same lines. A line on standard error begins with a date and time such as `2026/12/09 23:02:59`.
+All three hold nearly the same lines. The database does not keep lines that arrive when its write queue is full, or lines emitted before the database is connected. A line on standard error begins with a date and time such as `2026/12/09 23:02:59`.
 
 ```console
 $ docker logs artex 2>&1 | tail -2
@@ -39,7 +39,7 @@ At the top are a filter field and level buttons.
 | The numbers at the top right | The number of lines loaded on the screen, and the numbers of warnings and errors |
 | "Load older logs" at the very top | Loads older lines from the database, 200 lines at a time |
 
-The circle at the head of a line is the color of the level. Gray is `info`, orange is `warn`, and red is `error`, and on a red line the body is also red. The tag is the `[…]` at the head of the line, taken out as a small label. The `[…]` does not remain in the body that follows the label. The time is shown in the browser's time zone. The `ts` in the API response is UTC.
+The circle at the head of a line is the color of the level. Gray is `info`, orange is `warn`, and red is `error`, and on a red line the body is also red. The tag is the `[…]` at the head of the line, taken out as a small label. The `[…]` does not remain in the body that follows the label. The time is shown in the browser's time zone. The `ts` in the API response is in RFC 3339 form, in the time zone of the machine that runs ARTEX (UTC by default in a container).
 
 ### The level is decided by the words
 
@@ -105,7 +105,7 @@ data: {"seq":518,"db_id":507,"ts":"2026-12-09T23:02:59Z","level":"info","tag":"p
 
 ## What to know
 
-- Logs all remain in the database's `server_logs`. As far as the source was searched, no process that deletes old lines was found. In the verification environment, the table grew to about 500 lines in roughly two and a half hours. In an environment that runs for a long time, the table grows large.
+- Almost all logs remain in the database's `server_logs` (the exceptions are those described above). As far as the source was searched, no process that deletes old lines was found. In the verification environment, the table grew to about 500 lines in roughly two and a half hours. In an environment that runs for a long time, the table grows large.
 - The in-memory buffer holds the newest 3,000 lines. When you open the screen, up to 1,000 of the newest lines arrive from it together. The lines that the screen keeps are normally up to the newest 3,000, and up to 5,000 after you add older lines with "Load older logs". Lines before that are fetched with the API's `/api/logs/history`.
 - Log lines can contain parts of the target's responses and of the agents' output. Anyone who is logged in can read them, on the screen and through the API.
-- Standard error and the database hold the same lines. If you already send `docker logs` to an external log platform, the "Logs" screen is enough as a check for emergencies.
+- Standard error and the database hold nearly the same lines. If you already send `docker logs` to an external log platform, the "Logs" screen is enough as a check for emergencies.

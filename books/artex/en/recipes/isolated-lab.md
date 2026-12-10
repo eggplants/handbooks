@@ -8,6 +8,8 @@ A network made with Docker's `--internal` has no route to the outside. If you pu
 
 The behavior was confirmed with Docker 29.10.1 in rootless mode. With rootful Docker, details of the output may differ.
 
+The image `artex:0.3.15-global.1` used below is the one built from `Dockerfile.local` in [Installing ARTEX](../intro/install.md).
+
 ## Create a closed network
 
 ```console
@@ -136,7 +138,7 @@ $ docker rm -f probe > /dev/null
 
 `docker port` displayed nothing.
 
-So a relay container, `gw`, is placed. `gw` is connected to both the default bridge and the internal network. The host's `-p` is received on the bridge side, and the traffic is relayed over TCP to the ARTEX on the inside. nginx's `stream` is used for the relay.
+So a relay container, `gw`, is placed. `gw` is connected to both the default bridge and the internal network. The host's `-p` is received on the bridge side, and the traffic is relayed over TCP to the ARTEX on the inside. nginx's `stream` is used for the relay. Save the following as `gw.conf` in the working directory.
 
 ```nginx
 events {}
@@ -214,7 +216,7 @@ $ docker rm -f gw artex llm acme-shop pg > /dev/null
 $ docker network rm artex-lab > /dev/null
 ```
 
-The database volume `artex-pgdata`, `data/`, and `lab/` remain. To delete them, run `docker volume rm artex-pgdata` and delete the directories separately.
+The database volume `artex-pgdata`, `data/`, `lab/`, and `gw.conf` remain. To delete them, run `docker volume rm artex-pgdata` and delete the directories separately.
 
 ## The limits of a closed environment
 

@@ -1,6 +1,6 @@
 # Check the screens and the flow without a model
 
-You want to look through ARTEX's screens before you have prepared an API key. Or you want to try, many times and at no cost, only the mechanisms around ARTEX, such as the API, notifications, and backups. In that case, seat a stub in the LLM's seat, one that answers according to a fixed script. Every example in this book was run with this stub.
+You want to look through ARTEX's screens before you have prepared an API key. Or you want to try, many times and at no cost, only the mechanisms around ARTEX, such as the API, notifications, and backups. In that case, seat a stub in the LLM's seat, one that answers according to a fixed script. The examples in this book were run with a script based on this stub.
 
 The stub is small. It is one HTTP server that answers OpenAI-compatible `POST /v1/chat/completions`, plus one script that holds the per-role answers, both in Python. The two files together are 235 lines, and no outside service is used. The code of the target `acme-shop`, and the procedure to start everything inside a closed network, are in [Build a closed lab with `docker network create --internal`](isolated-lab.md).
 
@@ -16,6 +16,8 @@ ARTEX changes the set of tools it hands over for each agent. The stub looks at t
 | Writing the report (reporter) | Has `update_finding_report` | 23 |
 
 The other roles (the Chat's main agent, and the retest) also have different sets of tools. They are not in this script. For a role that is not in the script, the stub returns just one sentence, `stub: acknowledged`.
+
+The examples in this book were run with an extended version of the script shown here. The extended script adds the roles for the finding retest and Chat (`retester` and `main`), and it names the finding `Server header discloses the implementation and its version`, which is longer than the name in the script shown here. The script shown here runs only the basic flow of goals, planning, investigation, and report, so if you run it as it is, the finding gets the shorter name.
 
 The stub remembers nothing. ARTEX sends the whole conversation with every call. The script reads the past calls and results in it and decides what to do next. The same request always gets the same answer.
 
@@ -325,7 +327,7 @@ planner   msgs=5 chars= 8349 tools=40 schema=27309
 reporter  msgs=7 chars= 5160 tools=23 schema=15899
 ```
 
-The goal role made 2 calls, the planning role 4, the investigating role 4, and the report role 3, for 13 calls in all. For calls of the same role, `msgs` grows by 2 each time. That is because ARTEX adds the tool's result and continues the same conversation.
+The goal role made 2 calls, the planning role 4, the investigating role 4, and the report role 3, for 13 calls in all. Within one conversation, `msgs` grows with each call, because ARTEX adds the previous answer and the tool results and continues the same conversation. One tool call adds 2; the goal role calls three tools at once, so it adds 4 (3 to 7). The planner's 4 calls are two conversations (3 to 5, twice).
 
 ## Turn off streaming
 
@@ -337,7 +339,7 @@ $ jq -n '{provider:"openai", model:"stub-model", base_url:"http://llm:9000/v1",
 {"error":"模型无回复内容（请求已通，但未返回任何文本）","ok":false}
 ```
 
-The error sentence means "the model's reply was empty: the request went through, but no text came back". The stub's side has a record of returning an HTTP 200 response, so the communication did go through. ARTEX tried to read it in the SSE form and got nothing.
+The error sentence means "the model's reply was empty: the request went through, but no text came back". The stub's side has a record of receiving the request (`POST /v1/chat/completions` in `docker logs llm`), and ARTEX's own log shows `HTTP 200`, so the communication did go through. ARTEX tried to read it in the SSE form and got nothing.
 
 If you create a task in this state, the task stays `running` and does not move forward. The server's log has a line saying that the goal decomposition was empty.
 
@@ -348,7 +350,7 @@ $ docker logs artex 2>&1 | grep goals
 
 It means "the goal decomposition returned nothing, so the original goal is used as a single goal". After that, the planning role cannot move forward either, for the same reason.
 
-To fix it, turn off streaming: `ARTEX_LLM_STREAM=false` if you pass the setting through an environment variable, or turn off "Streaming output" if you use a profile on the screen. If you save the profile again, it takes effect on running tasks immediately. The task that had stalled became `done` 8 seconds after the profile was saved again.
+To fix it, turn off streaming: if you pass the setting through an environment variable, add `ARTEX_LLM_STREAM=false` and re-create the `artex` container (environment variables are read only at startup, and an active profile takes precedence over them). If you use a profile on the screen, turn off "Streaming output" and save the profile again. If you save the profile again, it takes effect on running tasks immediately. The task that had stalled became `done` 8 seconds after the profile was saved again.
 
 ## Rewrite the script
 

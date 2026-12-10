@@ -42,9 +42,9 @@ The condition passed to `tcpdump` selects only packets that carry request data (
 | Source address | `172.19.0.5`, the address of ARTEX's container | Yes. But the address alone does not tell you it is ARTEX |
 | `WebFetch`'s `User-Agent` | `norma/0.4`, with `Accept-Encoding: gzip` | No. It is the name of an SDK that ARTEX uses, not ARTEX's name |
 | The `User-Agent` of Bash's `curl` | `curl/7.88.1`, the version of `curl` in ARTEX's image | No. It would appear even if it were not ARTEX |
-| `Proxy-Connection: Keep-Alive` | It appeared only on the `curl` traffic | No. But it is normally a line that does not reach an origin server |
+| `Proxy-Connection: Keep-Alive` | It appeared only on the `curl` traffic, while "Traffic Capture" was on | No. But it is normally a line that does not reach an origin server |
 
-`Proxy-Connection` is a line that `curl` sends to an HTTP proxy. ARTEX's worker runs `curl` through the recording proxy (`HTTP_PROXY=http://127.0.0.1:8788`), and that proxy carries the line on to the target without removing it. `Via` and `X-Forwarded-For` were not added. A comment in the Suricata rules also says that the recording proxy does not rewrite request headers.
+`Proxy-Connection` is a line that `curl` sends to an HTTP proxy. While "Traffic Capture" is on (it is off by default), ARTEX's worker runs `curl` through the recording proxy (`HTTP_PROXY=http://127.0.0.1:8788`), and that proxy carries the line on to the target without removing it. While it is off, the recording proxy is not given to `curl`, so the line is not added. `Via` and `X-Forwarded-For` were not added. A comment in the Suricata rules also says that the recording proxy does not rewrite request headers.
 
 This observation covers plain HTTP only. An HTTPS target was not tried.
 
@@ -79,7 +79,7 @@ This is an observation of this version and does not apply to other versions. If 
 
 ## When you open the screen, ARTEX queries GitHub
 
-A different clue appears at the egress of the host that runs ARTEX. The screen's header has a "New version" badge that appears only when a new version is found, and that badge calls the update-check API every time the screen is opened. The API asks GitHub for the latest release. The result is cached for 30 minutes on success and for 2 minutes on failure (according to a comment in the source). So each time the screen is opened, if the cache has expired, ARTEX queries GitHub. The fixed update source does not return a release, so the query counts as a failure, and the interval is at least 2 minutes.
+A different clue appears at the egress of the host that runs ARTEX. The screen's header has a "New version" badge that appears only when a new version is found, and that badge calls the update-check API every time the screen is opened. The API asks GitHub for the latest release. The result is cached for 30 minutes on success and for 2 minutes on failure (according to a comment in the source). So each time the screen is opened, if the cache has expired, ARTEX queries GitHub. The fixed update source does not return a release, so the query counts as a failure, and the interval of the automatic check is at least 2 minutes. When you press "Check for updates" in the "Version and Updates" card of System settings, ARTEX skips the cache and queries GitHub every time (according to the source).
 
 Right after the screen was opened, looking at the DNS inside ARTEX's container showed queries for `api.github.com`. It is an isolated network, so the resolution failed. Packet capture was started, the screen was opened, and after a short wait the capture was stopped with `Ctrl-C`.
 
@@ -101,7 +101,7 @@ No ARTEX-specific string was found on the target's side. The defense guide also 
 The clues for telling ARTEX's `curl` and WebFetch traffic apart on the target's side were, in this book's observation, the following three.
 
 - `User-Agent: norma/0.4` (WebFetch).
-- `Proxy-Connection: Keep-Alive`. It normally does not reach an origin server.
+- `Proxy-Connection: Keep-Alive`. It is added only while "Traffic Capture" is on. It normally does not reach an origin server.
 - The source address. It is the host that runs ARTEX.
 
 None of them is a mark that appears only with ARTEX. They appear in the traffic of other tools as well.
@@ -110,5 +110,5 @@ None of them is a mark that appears only with ARTEX. They appear in the traffic 
 
 - The name ARTEX did not appear on the target's side. What appeared were `curl/7.88.1`, `norma/0.4`, `Proxy-Connection: Keep-Alive`, and the source address.
 - `artex-enrich/1.0` did not reach the target in this version. The source has no place that calls it.
-- When the screen is opened, ARTEX queries GitHub if its cache has expired. At the host's egress, the `artex-selfupdate` User-Agent and the path of the fixed update source can be seen.
+- When the screen is opened, ARTEX queries GitHub if its cache has expired. At the host's egress you normally see only the name lookup. The `artex-selfupdate` User-Agent and the path of the fixed update source can be seen only in the logs of a device that terminates TLS.
 - Clues can be rewritten. Not finding them is not evidence of safety.

@@ -32,13 +32,13 @@ The limit is off by default. When you turn it on, the default limit is 5. Tasks 
 
 ## Bound a task by time
 
-If you enter minutes in "Task timeout" in "New task", the task's running time gets an upper limit. When the time comes, the task does not stop at once. First, the agents that are running record the results so far. Next, the planner, without adding new intents, judges once, as a last step, whether the goals are met. If the goals are met, the task ends as `Done`, and if not, as `Timed out`.
+If you enter minutes in "Task timeout" in "New task", the time elapsed since the task first ran gets an upper limit. Time spent paused counts too. When the time comes, the task does not stop at once. First, the agents that are running record the results so far. Next, the planner, without adding new intents, judges once, as a last step, whether the goals are met. If the goals are met, the task ends as `Done`, and if not, as `Timed out`.
 
 ## Archive
 
 When you want to take a finished task off the list while keeping the chance to look back at it later, archive it. Archiving compresses the task's graph, its related records, the assets and traffic that belong only to that task, its working files, and its LLM records into a local storage location.
 
-Only a paused task or a finished task can be archived. For `Running` and `Queued` tasks, the archive button in the list is gray. When another task directly takes over this task (linked with "Linked tasks"), archive the task that took over first.
+Only a paused task or a finished task can be archived. For `Running` and `Queued` tasks, the archive button in the list is gray. When another task directly takes over this task (linked with "Linked tasks"), archive that other task first.
 
 An archived task disappears from "Current tasks" and moves to the "Archived" tab.
 
@@ -66,7 +66,7 @@ If you delete without choosing anything, only the task's execution history and e
 | Associated findings | The findings that this task created, and the report for each finding |
 | LLM request/response records | The details of the LLM requests, responses, tokens, and errors recorded in this task |
 
-"Delete all" selects all five together.
+"Delete all" selects all five together. The token usage ledger (`llm_usage`) is not deleted whichever items you choose (according to a comment in the source).
 
 If you delete without choosing findings, the findings remain in the Findings list as findings that belong to no task. The response from the API when all five items were chosen was as follows.
 

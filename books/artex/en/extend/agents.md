@@ -43,7 +43,7 @@ The initial values are as follows. For all eight, Max turns is 0 and Web search 
 
 ## Rewrite the prompt
 
-The lower half of the sheet is the body of the prompt. Above the body are the variables you can use. If you click one, it is inserted at that place. At run time, ARTEX replaces each variable with its actual value. For `worker`, the following four can be used.
+The lower half of the sheet is the body of the prompt. Above the body are the variables you can use. If you click one, it is inserted at that place. At run time, ARTEX replaces each variable with its actual value. For `worker`, the following four can be used (of these, `WorkerName` is never filled in by ARTEX, according to the source, and comes out empty).
 
 ```text
 {{.ProxyAddr}}  {{.WorkerName}}  {{.Now}}  {{.DataDir}}
@@ -76,13 +76,13 @@ Record 223 is the reporter session after the rewrite. The line was in two string
 
 "Restore default" can be used only with agents that have a built-in default text. reporter is a custom agent, so the API refused with "This agent has no built-in default prompt, so it cannot be restored". To go back, call up the first version in the history (its note is `内置默认`) with "Load into editor" and save it again as a new version. Versions only pile up and do not disappear.
 
-reporter's default prompt is in Chinese, and it specifies the language of the report with `全程中文` (all in Chinese). If you want a report in another language, rewrite it with this method. Whether a real model follows the instruction after the rewrite, however, was not checked with the stub.
+reporter's default prompt is in Chinese, and it specifies the language of the report with `全程中文` (all in Chinese). The language of the report, however, is decided by the output language in System settings (`output_language`): ARTEX appends to the end of the prompt a language instruction that the prompt body cannot override (according to a comment in the source). So rewriting the prompt should not change the language, but what a real model does was not checked with the stub.
 
 ## The wrap-up prompt
 
 The "Wrap-up prompt" tab holds the sentence that the system inserts when an agent ends because of a timeout or because it used up its turns. After it is inserted, one final round runs. By default, the agent first writes back what it found but has not yet saved, and next produces a one-sentence summary. With "Wrap-up rounds", you can change the number of these final rounds. If it is 0, the built-in default number is used.
 
-There is also a separate sentence for when the whole task ends on a timeout ("Task timeout wrap-up"). According to the screen's description, this one can aim in the opposite direction from the per-turn sentence. For example, the planner is told by the per-turn sentence to "keep planning without stopping", but by the task timeout to "stop on time and make a final judgment".
+There is also a separate sentence for when the whole task ends on a timeout ("Task timeout wrap-up"; only `worker` and `planner` have it). According to the screen's description, this one can aim in the opposite direction from the per-turn sentence. For example, the planner is told by the per-turn sentence to "keep planning without stopping", but by the task timeout to "stop on time and make a final judgment".
 
 ## The MCP, Skill, and Tools tabs
 
@@ -90,7 +90,7 @@ The three tabs choose what to show to that agent.
 
 - "MCP": the MCP servers to show.
 - "Skill": the skills to show.
-- "Tools": the built-in tools to tie. The tool names and their Chinese descriptions line up, and only the tools you check are given to that agent. A tool with the "Traffic" badge cannot be used unless traffic recording is on ("Traffic capture must be enabled").
+- "Tools": the built-in tools to tie. The tool names and their Chinese descriptions line up, and only the tools you check are given to that agent (the base tools `Read`, `Write`, `Edit`, `MultiEdit`, `LS`, `Glob`, `Grep`, and `Bash` are always given, whether checked or not). A tool with the "Traffic" badge cannot be used unless traffic recording is on ("Traffic capture must be enabled").
 
 What each of them contains is explained in [Skills, MCP, and Tools: add tools](skills-mcp-tools.md).
 
@@ -136,10 +136,10 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 {"id":"9","key":"lab_helper","name":"Lab helper","description":"Answers questions about the lab target.","role":"assistant","builtin":false,"enabled":true,"max_turns":0,"run_seconds":1200,"web_search":false,"interactive_shell":false,"llm_profile_id":null,"trigger_run_mode":"serial","trigger_merge_mode":"all","trigger_max_parallel":5,"mcp_count":0,"skill_count":0,"tool_count":0}
 ```
 
-A newly created agent has no tools at all. Tie them in the "Tools" tab before you use it. An invalid key is refused with `key must start with a lowercase letter and may contain only lowercase letters, digits, and underscores`.
+A newly created agent still always has the base tools (`Read`, `Write`, `Edit`, `MultiEdit`, `LS`, `Glob`, `Grep`, `Bash`). The "Tools" tab ties only ARTEX's own tools (`add_intent`, `report_finding`, and so on), and the base tools cannot be removed there. An invalid key is refused with `key must start with a lowercase letter and may contain only lowercase letters, digits, and underscores`.
 
 ## What to know
 
 - A prompt rewrite takes effect from new sessions after you save.
 - The prompts of the built-in agents are in Chinese. When you rewrite one, write in a language the model can read.
-- A `pentest` agent with "Run time" set to 0 does not stop on time. To stop it, pause the task or set a timeout separately.
+- A `pentest` agent with "Run time" set to 0 does not stop on time. It runs from a conversation, not a task, so pausing a task does not stop it. To stop it, stop it from its conversation, or set a timeout separately.

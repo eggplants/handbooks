@@ -21,7 +21,7 @@ The stub behind this screen turns any sentence into a hint as it is and gives a 
 | What the person wants to say | What the Main agent does |
 |---|---|
 | Change direction, or put the emphasis on this kind of problem | Writes a hint for the planner with `add_hint`. The planner reads it the next time it plans |
-| Investigate this target now | Adds an intent of priority 8 to 10 with `add_intent`. For a finished task, the system starts it running again, and when that intent finishes, the task returns to its original finished state |
+| Investigate this target now | Adds an intent of priority 8 to 10 with `add_intent`. For a task that finished with all goals met, the system starts it running again, and when that intent finishes, the task returns to its original finished state (a task that finished with goals still open goes back into a planning round when it is started again; according to the source) |
 | Correct how a running worker proceeds | Adds an instruction to the running intent with `steer_work`. It does not stop the worker, and takes effect before its next action |
 | Add a goal to achieve | Adds goals with `set_goals`. A task that has finished or stopped starts moving, and the planner judges anew whether the added goals are met |
 | Add what is allowed and what is not | Adds constraints with `set_constraints`. They reach the planner and workers from the next planning round |

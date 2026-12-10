@@ -112,7 +112,7 @@ $ api $BASE/api/tasks | jq -c --arg id "$ID" '.tasks[]
 {"id":"50","status":"done","goals_met":1,"goals_total":1,"findings":{"critical":0,"high":0,"medium":0,"low":1}}
 ```
 
-The same fields are in the detail `GET /api/tasks/{id}` too, but for finished tasks they were always 0 in this book's verification. Read the counts from the list. The goals themselves can be read with `GET /api/tasks/{id}/goals`.
+The same fields are in the detail `GET /api/tasks/{id}` too, but the detail response does not fill them in: they are always 0, whatever the task's state. Read the counts from the list. The goals themselves can be read with `GET /api/tasks/{id}/goals`.
 
 ```console
 $ api $BASE/api/tasks/$ID/goals | jq -c '.goals[] | {id, state, text}'
@@ -131,7 +131,7 @@ $ api "$BASE/api/exploration/findings?task=$ID" \
 
 `id` is the ID of a node in the exploration record (the graph), and `finding_id` is the ID of the finding itself. Pass `finding_id` to the API that fetches one finding and to the `ids` of an export.
 
-If you use `task_id` instead of `task`, you can apply filters to the overall list. Pass `severity`, `status`, `vulnclass`, `q` (a search term), `sort`, and `page` and `limit`, and a paged object comes back.
+If you use `task_id` instead of `task`, you can filter the overall list by task. The filters (`task_id`, `severity`, `status`, `vulnclass`, `q` (a search term), and `sort`) work only when `page` or `limit` is also passed. Without either, the filters are ignored and the findings of all tasks come back as an array (the newest 500). With `page` or `limit`, a paged object comes back.
 
 ```console
 $ api "$BASE/api/exploration/findings?task_id=$ID&severity=low&page=1&limit=5" \
@@ -193,6 +193,8 @@ api "$BASE/api/report?task=$ID" > "report-$ID.md"
 echo "saved report-$ID.md" >&2
 ```
 
+The waiting loop in this script has no limit. A `paused` task never ends, so when you use it for real, put a time limit on the whole script, for example `timeout 3600 ./run-task.sh ...`.
+
 When it runs, it prints as follows. Only the findings lines are on standard output, and the rest is on standard error.
 
 ```console
@@ -232,7 +234,7 @@ When you want to read the body, send the same request on its own, without `-sS -
 
 - IDs come back as strings. When you compare them with `jq`, pass them with `--arg`, as in `select(.id == $id)`.
 - The ends are the three states `done`, `failed`, and `timeout`. `paused` is not an end, so put a limit on the waiting loop.
-- Read the counts of goals and findings from the list. In the detail response, they were 0 even for finished tasks.
+- Read the counts of goals and findings from the list. In the detail response, they were 0 whatever the task's state.
 - `timeout_seconds` is in seconds. The screen specifies minutes.
 - The report's headings are in Korean. When you hand the report over, rewrite the headings.
 - A token is valid for 7 days. A script that runs for a long time should log in again when the token expires.

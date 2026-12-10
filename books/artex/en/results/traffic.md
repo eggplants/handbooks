@@ -4,9 +4,9 @@ A finding says "the `Server` header reveals the name of the implementation". The
 
 ## Turn recording on
 
-Traffic recording is off by default. Turn on "Traffic Capture" in "System settings" in the sidebar ([System settings: global defaults](../system/settings.md)). When it is on, the HTTP traffic of all agents passes through the recording proxy and is saved, and the `traffic_search` and `traffic_get` tools and guidance about the proxy are given to the agents. When you switch it, the agents are re-created and the change takes effect immediately. While it is off, nothing is recorded, and the agents are not given the proxy or the traffic tools.
+Traffic recording is off by default. Turn on "Traffic Capture" in "System settings" in the sidebar ([System settings: global defaults](../system/settings.md)). When it is on, the HTTP traffic of the commands that workers run passes through the recording proxy and is saved, and the `traffic_search`, `traffic_get`, and `traffic_blob` tools and guidance about the proxy are given to the agents. When you switch it, the agents are re-created and the change takes effect immediately. While it is off, no agent traffic is recorded, and the agents are not given the proxy or the traffic tools.
 
-The recording proxy is go-mitmproxy built into ARTEX, and it has been listening on port 8788 since startup. When you turn the switch on, the agents start using it.
+The recording proxy is go-mitmproxy built into ARTEX, and it has been listening on port 8788 since startup. When you turn the switch on, the agents start using it. Even with the switch off, traffic that reaches this proxy is recorded ([Restricting access: bind address and CORS](../ops/network.md)).
 
 ```console
 $ docker logs artex 2>&1 | grep -E 'traffic\]|capture proxy'
@@ -97,7 +97,7 @@ The copies are placed in `data/evidence/blobs/`, in files named by the SHA-256 o
 
 ## What to know
 
-The records are saved in full, with nothing masked. Credentials contained in headers and bodies remain as they are (according to the source). The records are placed in `data/traffic/` and `data/evidence/`, so treat these two as data that contains secrets. The procedures for backup and handover are in [Data and backups](../ops/backup.md).
+The records are saved in full, with nothing masked. Credentials contained in headers and bodies remain as they are (according to the source). The records are placed in `data/traffic/` and `data/evidence/`. The headers of traffic tied to a finding are also stored in PostgreSQL, in `traffic_evidence_snapshots` (`req_head` and `resp_head`). Treat all of these as data that contains secrets. The procedures for backup and handover are in [Data and backups](../ops/backup.md).
 
 `data/traffic/_ca/` holds the recording CA's certificate and its private key (`mitmproxy-ca.pem`). Inside the container of the test environment, this key file had the permissions `-rw-r--r--`, readable by anyone. The source has no code that adds this CA to the OS trust store. It is passed through environment variables to the commands that workers start.
 

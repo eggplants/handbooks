@@ -11,7 +11,7 @@ On a host, you run the script as it is. In the verification environment, it was 
 | Argument | What it does |
 |---|---|
 | `--data-dir PATH` | ARTEX's data directory. It looks for the places where the recording CA, the index, and the bodies are kept (can be repeated) |
-| `--log PATH`, `--log-dir PATH` | Log files and directories in which to look for the marker. A directory is scanned recursively, and `.gz`, `.bz2`, and `.xz` are decompressed. `.zst` and `.lz4` cannot be read, so they are reported as "skipped" |
+| `--log PATH`, `--log-dir PATH` | Log files and directories in which to look for the marker. A directory is scanned recursively, and `.gz`, `.bz2`, and `.xz` are decompressed. `.zst` and `.lz4` cannot be read, so a note says that their contents were not scanned |
 | `--pg-dsn DSN` | The database connection. `ARTEX_PG_DSN` also works. If `psql` is present, it counts the tables |
 | `--ports-from FILE` | Reads a saved list of listening sockets instead of `ss` and the like |
 | `--proc-from FILE` | Reads a saved dump of process environment variables instead of `/proc` (for analyzing an image) |
@@ -65,10 +65,10 @@ The seven fall into three kinds.
 | Kind | Indicator | Strength |
 |---|---|---|
 | Ports | Listening on port 8788 (the recording proxy) and port 8787 (the screen and the API) | HIGH for 8788, MEDIUM for 8787. Both can be changed by startup options |
-| Process environment variables | The proxy variables and the variables that make a client trust the CA are in the same process | HIGH |
+| Process environment variables | The proxy variables and the variables that make a client trust the CA are in the same process (while "Traffic Capture" is on) | HIGH |
 | Files | The CA certificate in `traffic/_ca/`, `_index/index.sqlite`, and `_blobs/` | MEDIUM and LOW |
 
-The strongest is the process environment variables. ARTEX passes, to every tool that a worker starts, the proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`) and the variables that make clients trust the CA (`SSL_CERT_FILE`, `CURL_CA_BUNDLE`, and others). The variable names are written in the source, and only the values change with the settings (according to the script's README). Even if the executable's name or the ports are changed, this combination remains. It can be seen, though, only while a worker's tool is running. In the output above too, `bash` and `sleep` were processes in the wait before `curl`. An ARTEX configured not to use the recording proxy (such as `-proxy ''`) does not show this combination. The script's own caveat says so, too.
+The strongest is the process environment variables. When "Traffic Capture" in System settings is on (it is off by default), ARTEX passes the proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`) and the variables that make clients trust the CA (`SSL_CERT_FILE`, `CURL_CA_BUNDLE`, and others) to the commands that a worker's `Bash` starts (according to the source). The variable names are written in the source, and only the values change with the settings (according to the script's README). Even if the executable's name or the ports are changed, this combination remains. It can be seen, though, only while a worker's tool is running. In the output above too, `bash` and `sleep` were processes in the wait before `curl`. While "Traffic Capture" is off, neither the recording-proxy variables nor the CA variables are passed (if a global proxy is set, only that proxy's variables are). An ARTEX configured not to use the recording proxy (such as `-proxy ''`) does not show this combination either. The script's own caveat says so, too.
 
 ## Look for the marker in the conversation records
 
@@ -129,12 +129,13 @@ This example was run inside ARTEX's container. It does not match an ARTEX whose 
 
 ## Receive it as JSON
 
-With `--json`, the indicators come back as a `findings` array. Each element has `check` (the name of the check), `severity`, `title`, `detail`, `source` (the source file it is based on), and `caveat` (a caution). For example, for the CA certificate indicator, `check` was `recording-proxy-ca`, `severity` was `medium`, and `source` was `traffic/traffic.go`. Use it when you pass the results to another system.
+With `--json`, an object comes back with `findings` (an array of indicators) and `notes` (an array of notes). Each element of `findings` has `check` (the name of the check), `severity`, `title`, `detail`, `source` (the source file it is based on), and `caveat` (a caution). For example, for the CA certificate indicator, `check` was `recording-proxy-ca`, `severity` was `medium`, and `source` was `traffic/traffic.go`. Use it when you pass the results to another system.
 
 ## What to know
 
 - It is a read-only check that runs on the host. It installs nothing and writes nothing.
-- The strongest clue is the worker processes' environment variables. But they can be seen only while a worker is running.
+- The strongest clue is the worker processes' environment variables. But they can be seen only while "Traffic Capture" is on and a worker is running.
+- The environment variables of other users' processes can be read only when the script runs as root. The number of processes that could not be read appears in a note.
 - Even with 0 indicators, you cannot say the host is safe. The executable's name, the data directory, and the ports can be changed.
 - The indicators found are clues and are not grounds for deciding that it is ARTEX. The same variables appear with MITM testing tools.
 - A dump used with `--proc-from` contains the environment variables of every process. It can contain secrets, so handle it with care.

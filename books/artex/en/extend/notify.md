@@ -57,7 +57,7 @@ The fields common to every kind are as follows.
 | Enable this channel | If turned off, nothing is sent to this channel |
 | Filter rules | Which findings to send (described later) |
 
-Press "Send test message" in the sheet, and one test message is sent. With the API, it is `POST /api/notify/channels/{id}/test`. After saving, you cannot change a channel's kind. Changing the kind would be the same as replacing all the credentials, so create the channel anew.
+Press "Send test message" in the sheet of a saved channel, and one test message is sent using the saved configuration (changes you make in the sheet are not tested until you save). With the API, it is `POST /api/notify/channels/{id}/test`. After saving, you cannot change a channel's kind on the screen. Changing the kind would be the same as replacing all the credentials, so create the channel anew (the API's `PATCH` accepts `kind`, according to the source).
 
 In this book's verification, only Generic Webhook was run. DingTalk, Feishu, WeCom, Telegram, and Email have their destination services outside, so they were not run.
 
@@ -201,10 +201,10 @@ There are five states in the API.
 | `pending` | Waiting to be sent |
 | `sending` | Picked up by the delivery loop and being sent |
 | `sent` | Finished sending |
-| `failed` | Used up its retries. It can be resent by hand |
+| `failed` | Used up its retries, or failed in a way that retrying cannot fix (for example an HTTP 4xx response other than 408 and 429), in which case it stops after the first attempt. It can be resent by hand |
 | `skipped` | Not sent because the channel was disabled |
 
-A failed delivery is retried automatically. The waits are 1 second, 5 seconds, and 30 seconds, and there are at most three attempts, counting the first. When the receiver's container was stopped and then one finding was produced, `attempts` became 3 and the delivery stopped at `failed`.
+A delivery that fails for a temporary reason is retried automatically. The backoff table is 1 s, 5 s, 30 s, but the attempt counter is incremented when the delivery is claimed, so the waits actually used are 5 s and then 30 s (according to the source). There are at most three attempts, counting the first. When the receiver's container was stopped and then one finding was produced, `attempts` became 3 and the delivery stopped at `failed`.
 
 ```console
 $ docker stop hook
@@ -240,7 +240,7 @@ The setting's key is `notify_public_base_url`, and what you put in it is the add
 
 ## Restrictions on destinations
 
-A notification's destination is a request that goes out from ARTEX's server. So that the feature cannot be used for requests aimed at internal services, nothing is sent to loopback and link-local addresses.
+A notification's destination is a request that goes out from ARTEX's server. So that the feature cannot be used for requests aimed at internal services, nothing is sent to loopback and link-local addresses. Addresses of private networks (RFC 1918) are allowed. According to a comment in the source, this is deliberate, because sending to a service set up inside the organization is a common use. This restriction does not prevent every request to an internal service.
 
 ```console
 $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
@@ -255,7 +255,7 @@ Other input mistakes are also refused at save time. An empty name, a kind outsid
 
 ## What to know
 
-- The frame of the messages (the test message, the digest title, the failure reasons, and the errors when a channel is saved) is in Korean. The names and summaries of findings are the model's sentences, put in as they are.
+- The frame of the messages (the test message, the digest title, and the errors when a channel is saved) is in Korean. The failure reasons mix English and Korean. The names and summaries of findings are the model's sentences, put in as they are.
 - The summaries of findings and the names of assets go to the destination service. Before you add a channel, check that the content may leave your environment.
 - What is hidden in a list response is a set of fields fixed per kind: the Webhook's `url` and `headers`, the `webhook` and `secret` of DingTalk and Feishu, the `webhook` of WeCom, the `bot_token` of Telegram, and the `password` of email. A hidden field on the screen carries a hint saying that entering a new value overwrites it and leaving it empty deletes the field.
 - Sending to DingTalk, Feishu, WeCom, Telegram, and email was not run.

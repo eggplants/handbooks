@@ -4,7 +4,7 @@ When you think a finding's evidence is weak, what you want to know next is what 
 
 ## Tool runs: read the tool executions
 
-Open "Tool runs" in the sidebar, and under the heading "Tool execution", the executions of tools that agents called appear, newest first. Not just commands such as `Bash`, but all tools are covered, including the planner's `add_intent`, a worker's `record_fact` and `report_finding`, and the Main agent's `add_hint`.
+Open "Tool runs" in the sidebar, and under the heading "Tool execution", the executions of tools that agents called appear, newest first. Not just commands such as `Bash`, but all tools that were called within a task are covered, including the planner's `add_intent`, a worker's `record_fact` and `report_finding`, and the Main agent's `add_hint`. Tools that the report-writing agent or the retest agent called inside a conversation go into another table (`conversation_activities`) and are not listed here (according to the source).
 
 ![The Tool execution page. It has columns for time, task, worker, tool, input, and status, and calls by planner, work#3, and mainagent are listed](../images/screen-tool-runs.png)
 
@@ -32,7 +32,7 @@ A `Failed` mark is attached to a call for which the tool returned a failure. Thi
 
 This screen is the first clue when you doubt a finding. If a finding's evidence is only the string that the worker pasted, compare it here with the input and output of the `Bash` call at the same time. Did the worker actually run the command written in the evidence? Does the output match the string in the evidence?
 
-With the API, `GET /api/commands` (the list) and `GET /api/commands/stats` (the totals) return the same content. You can pass `task` (the task number), `q` (search), `page`, and `size`.
+With the API, `GET /api/commands` (the list) returns `{commands,total}` and `GET /api/commands/stats` (the totals) returns `{stats}`. You can pass `task` (the task number) and `q` (search) to both. Only the list reads `page` and `size`.
 
 ## LLM records: read the exchanges with the model
 
@@ -52,7 +52,7 @@ The table's columns are time, task, worker, profile, model, latency, tokens (inp
 
 The session identifier shows where a call came from. The task's planner is `exp17-planner`, and a worker is like `exp17-worker-i111`, one per intent. Calls from conversational agents, such as the agent that writes reports and the retest agent, take the conversation number, as in `conv-16`. Conversational calls are not tied to a task, so their "Task" and "Worker" columns show `-`.
 
-If you press a row, "Request" and "Response" appear below it. "Request" is the whole body sent to the model, and it holds the system prompt (`system`), the exchanges so far (`messages`), and the definitions of the tools available (`tools`). In a worker's call, there were 30 tool definitions. The system prompt is in Chinese. If you press "Raw" at the top right, the HTTP body actually exchanged with the model's provider appears. Records made before this feature was added have no "Raw" record.
+If you press a row, "Request" and "Response" appear below it. "Request" is the form that ARTEX normalizes and keeps, and it holds the system prompt (`system`), the exchanges so far (`messages`), and the names of the tools available (`tools`) with their count (`tools_count`). In a worker's call, there were 30 tool names. The tool definitions are not in "Request". The system prompt is in Chinese. If you press "Raw" at the top right, the HTTP body actually exchanged with the model's provider appears, and the tool definitions are there. Records made before this feature was added have no "Raw" record.
 
 For "Delete task conversations", you choose a task and then press it. The confirmation dialog says "Permanently deletes all LLM call records for this task (including raw requests/responses). This action can't be undone."
 
@@ -61,3 +61,5 @@ For "Delete task conversations", you choose a task and then press it. The confir
 The LLM records keep, as they are, the body that was sent to the model. Responses from the target, the contents of files that the worker read, and information about the assets found can be included. If you handle information that must not leave, do not turn recording on, or delete that task's records once you have finished checking. What is recorded is the HTTP body exchanged with the model's provider (according to a comment in the source), and the API key string of the test environment was not in any of the 5 records that were checked.
 
 The records are saved in the PostgreSQL table `llm_records`. When you archive a task, its records go into the archive too ([Pause, resume, delete, and archive](../tasks/control.md)). When you delete a task, if you tick the "LLM request/response records" checkbox, the records are deleted along with it.
+
+Records of conversation calls (Chat, report, retest) are not tied to a task, so neither "Delete task conversations" nor the checkbox for deleting a task removes them. As far as the source shows, no way to delete them from the screen or the API was found.

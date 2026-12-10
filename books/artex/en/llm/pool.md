@@ -4,7 +4,7 @@ If the active profile keeps returning 402, the task stays `running` and does not
 
 ## By default, it does not switch
 
-Rotation is off by default. While it is off, only the active profile is used, and a failure stays a failure. If no answer comes even after the five layers of retries (described later) are used up, the task does not move forward.
+Rotation is off by default. While it is off, only the active profile is used, and a failure stays a failure (a task's own LLM list is a separate mechanism and works even when rotation is off; described later). If no answer comes even after the five layers of retries (described later) are used up, the task does not move forward.
 
 ## Turn rotation on
 
@@ -12,15 +12,15 @@ Open "Rotation settings" at the top right of the [LLM](README.md) page and turn 
 
 ![The LLM rotation · failover sheet. Enable rotation is on, and below it are the setting to switch even when a pinned model fails and the Rotation order list](../images/screen-llm-rotation.png)
 
-When it is on, an agent that does not specify a model switches automatically to the next profile when the current one becomes unusable (an insufficient balance, an expired key, a rate limit, or a service error). The order is as follows.
+The switching targets of rotation are the other profiles that have an API key. Without at least two profiles that have keys, nothing switches (from reading the source). When it is on, an agent that does not specify a model switches automatically to the next profile when the current one becomes unusable (an insufficient balance, an expired key, a rate limit, or a service error). The order is as follows.
 
 - The active profile is always first.
 - The rest follow in descending order of each profile's "Rotation priority". Those with the same value take turns at the front.
 - Profiles with "Exclude from rotation" turned on do not become switching targets.
 - Profiles whose context window cannot hold the current request are skipped.
-- When a task or agent specifies a profile by name, it does not take part in rotation.
+- When a profile is bound to an agent, or a profile is chosen in a chat, it does not take part in rotation.
 
-If you want to switch even when the specified profile fails, turn on "Fall back even when a pinned model fails" (`llm_pool_bind_fallback`). By default, only the specified profile is used, and a failure stays a failure. ARTEX never switches to another model silently.
+If you want to switch even when the specified profile fails, turn on "Fall back even when a pinned model fails" (`llm_pool_bind_fallback`). When it is on, a profile bound to an agent and a profile chosen in a chat fall back to rotation when they fail. By default, only those profiles are used, and a failure stays a failure. The setting has no effect on a profile specified for a task. A task's list (Task LLM configuration chain) is a separate mechanism: when a profile fails with quota or balance exhaustion (402 and similar; 429, 401, 403, and 5xx do not count), the task moves on to the next profile in the list whatever the rotation settings (shown as "Backup"; from reading the source).
 
 ## How the switch looks
 
@@ -74,7 +74,7 @@ Each layer also has cases where it does not work.
 
 - Connection retry treats 400, 401, 403, 404, 413, 422, and so on as definite refusals and does not retry.
 - Safe-window retry does not retry on quota exhaustion (402, `insufficient_quota`), context overflow (413, context length), or definite refusals.
-- Intent re-run does not retry on quota exhaustion, leaving it to rotation. When the task enters the paused, stopped, or wrap-up stage, it gives way without waiting.
+- Intent re-run does not retry a quota exhaustion that the task's LLM list has already handled. It does retry a 402 returned by the active profile (twice, 3 seconds apart; according to the source). When the task enters the paused, stopped, or wrap-up stage, it gives way without waiting.
 
 You change counts and intervals in the "Retry & backoff" tab. An empty field is the default, and `-1` means the layer is not used (for the breaker, it does not cut off on transient failures). "Reset all to defaults" returns everything to the defaults. A save takes effect immediately. A call that is already in progress, however, keeps the old values.
 
@@ -91,6 +91,6 @@ A profile's "Rate limit per second" and "Rate limit per minute" are shared by al
 
 ## What to know
 
-- Rotation switches only calls that do not specify a model. A profile specified by a task or an agent stays a failure when it fails, unless you turn on "Fall back even when a pinned model fails".
-- When it switches, the provider changes. Put into the rotation only the parties that you may send information about targets to. You can also keep a profile out of it with "Exclude from rotation".
+- Rotation switches only calls that do not specify a model. A profile bound to an agent and a profile chosen in a chat stay a failure when they fail, unless you turn on "Fall back even when a pinned model fails". A task's list is separate: on quota exhaustion, it moves on to the next profile in the list.
+- When it switches, the provider changes. The same is true when a task moves along its list. Put into the rotation and into a task's list only the parties that you may send information about targets to. You can also keep a profile out of the rotation with "Exclude from rotation".
 - The logs of cut-offs and failovers are in Chinese. How to read logs is in [Logs: read the server log](../system/logs.md).

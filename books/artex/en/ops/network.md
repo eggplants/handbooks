@@ -14,10 +14,10 @@ In the verification environment, a container that forwards ports was placed in b
 
 ## There are three entrances
 
-| Entrance | Default exposure | What it protects |
+| Entrance | Default exposure | What guards it |
 |---|---|---|
 | Port 8787 | Only the host's `127.0.0.1` | The screen and the API. JWT. Before the first setup, the setup token |
-| Port 8788 | Only the host's `127.0.0.1` | The proxy that records traffic. **It protects nothing** |
+| Port 8788 | Only the host's `127.0.0.1` | The proxy that records traffic. **Nothing guards it** |
 | PostgreSQL | Not exposed | The connection DSN (user name and password) |
 
 The Compose definition publishes port 8787 as `${ARTEX_BIND:-127.0.0.1}:8787:8787` and port 8788 as `127.0.0.1:8788:8788`. Even if you change `ARTEX_BIND`, only port 8787 can be moved. PostgreSQL's port has no publish setting. This book's `docker run` example also published only port 8787, on `127.0.0.1` ([Installing ARTEX](../intro/install.md)).
@@ -45,11 +45,11 @@ The warning appears when the password is not set and `-addr` is neither `localho
 
 ## The proxy at port 8788
 
-The recording proxy receives the agents' traffic and records it. The same port is open in the same way to parties that are not agents. As in the example above, a request from a party that set `HTTP_PROXY` to port 8788 goes out from ARTEX to the target, the response comes back, and the exchange remains in Traffic (when traffic recording is on). A party that can reach port 8788 can use the network visible from ARTEX as a stepping stone.
+The recording proxy receives the agents' traffic and records it. The same port is open in the same way to parties that are not agents. As in the example above, a request from a party that set `HTTP_PROXY` to port 8788 goes out from ARTEX to the target, the response comes back, and the exchange remains in Traffic. This is so even when the "Traffic Capture" switch is off: in the verification environment, with the switch off, a request sent to port 8788 from the host added one record (`enabled` in `/api/traffic` stayed `false`). The switch only decides whether agents use the proxy, and the proxy records everything that reaches it from startup. A party that can reach port 8788 can use the network visible from ARTEX as a stepping stone.
 
 - Do not publish port 8788 on `0.0.0.0`. Keep Compose's default `127.0.0.1:8788:8788`.
 - Do not put untrusted containers on the same Docker network as ARTEX. Containers on the same network can connect directly to `artex:8788`, regardless of port publishing. In the verification environment too, another container (`acme-shop`) got `200` with `curl -x http://artex:8788`.
-- If you do not use recording, start ARTEX with `-proxy ''`. The listener on port 8788 disappears, and `/api/traffic` returns `{"enabled":false,"exchanges":[]}`. In that state, the "Traffic Capture" switch in the settings could still be turned on, and `traffic_capture` also became `true`, but `enabled` in `/api/traffic` stayed `false`.
+- If you do not use recording, start ARTEX with `-proxy ''`. Under Docker, the arguments replace the whole `CMD`, so pass both: `-addr :8787 -proxy ''`. With `-proxy ''` alone, `-addr` falls back to the default `127.0.0.1:8787` and the published port is unreachable. The listener on port 8788 disappears, and `/api/traffic` returns `{"enabled":false,"exchanges":[]}`. In that state, the "Traffic Capture" switch in the settings could still be turned on, and `traffic_capture` also became `true`, but `enabled` in `/api/traffic` stayed `false`.
 
 ## CORS
 

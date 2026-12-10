@@ -46,11 +46,11 @@ The README's "First-run protection" section also says that changing the password
 
 When you forget the password, use the repository's `reset-password.sh`. The script is not in the release zip. `git clone` the repository, or fetch the files at the release's tag.
 
-When you run it, it asks for the new password twice (you can also pass it with `-p`), confirms, and writes it to the database. The hash is made not by ARTEX but by PostgreSQL's `pgcrypto` extension inside the database. The format is bcrypt, compatible with ARTEX's login verification. The password is passed with an environment variable and `psql`'s `\getenv`, and does not appear in the process's arguments.
+When you run it, it asks for the new password twice (you can also pass it with `-p`, but then the password appears in the process list and the shell history), confirms, and writes it to the database. The hash is made not by ARTEX but by PostgreSQL's `pgcrypto` extension inside the database. The format is bcrypt, compatible with ARTEX's login verification. The password is passed with an environment variable and `psql`'s `\getenv`, and does not appear in the process's arguments.
 
 | What you choose | Option |
 |---|---|
-| The database is a Docker container | `-m docker`. It runs `psql` inside the container. Pass the container name with `-c`, `docker` or `docker compose` with `--exec`, and the user and database with `-U` and `-d`. If omitted, it reads `POSTGRES_*` from `.env` |
+| The database is a Docker container | `-m docker`. It runs `psql` inside the container. Pass the container name with `-c`, `compose` (`docker compose exec`) or `docker` (`docker exec`) with `--exec`, and the user and database with `-U` and `-d`. If omitted, it reads `POSTGRES_*` from `.env` |
 | The database is reachable from the host | `-m local`. It uses the host's `psql`. The connection is read from `--dsn`, or `ARTEX_PG_DSN`, or the `database` in `config.json` |
 | Skip the confirmation | `-y` |
 | Specify neither | The script decides: `local` if there is a connection setting, `ARTEX_PG_DSN`, or `config.json`, and `docker` if there is a `docker-compose.yml` and `docker` is usable |

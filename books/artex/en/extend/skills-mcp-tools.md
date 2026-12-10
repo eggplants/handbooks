@@ -49,7 +49,7 @@ You create one with "Create custom tool" at the top right of the "Custom tools" 
 | `script` | The body of a Python program. Arguments arrive as JSON on standard input, or in an environment variable named `TOOL_ARGUMENT_NAME` | Processing that is hard to write as a command |
 | `http` | An HTTP request. `{argument_name}` can be written anywhere in the URL, the headers, and the body | Calling an in-house API |
 
-A `shell` tool only adds its name and description to the description of the Bash tool, and it has no body to execute. An `http` tool requires a JSON schema for its arguments, and it is refused if the schema does not contain `properties`. A `script` tool runs on the Python interpreter that you set in [System settings: global defaults](../system/settings.md). Its arguments arrive in both ways: as JSON on standard input, and in an environment variable made of `TOOL_` followed by the argument name in uppercase (`TOOL_HOST` for `host`).
+A `shell` tool only adds its name and description to the description of the Bash tool, and it has no body to execute. An `http` tool requires a JSON schema for its arguments, and it is refused unless `properties` contains at least one argument. A `script` tool runs on the Python interpreter that you set in [System settings: global defaults](../system/settings.md). Its arguments arrive in both ways: as JSON on standard input, and in an environment variable made of `TOOL_` followed by the argument name in uppercase (`TOOL_HOST` for `host`).
 
 ```console
 $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
@@ -133,7 +133,7 @@ The sidebar's "MCP" lists the registered MCP servers as cards. Two come built in
 | Name | Transport | Contents |
 |---|---|---|
 | `ScopeSentry` | HTTP | The MCP server of ScopeSentry (a platform for collecting assets). The URL is empty, and you enter it yourself before use |
-| `browser` | STDIO | `npx @playwright/mcp --headless --proxy-server http://127.0.0.1:8788`. It turns browser operations into tools. It sends traffic through ARTEX's recording proxy and carries environment variables that make the browser trust that proxy's CA certificate |
+| `browser` | STDIO | `npx @playwright/mcp --headless`. It turns browser operations into tools. While "Traffic Capture" is on, ARTEX adds `--proxy-server http://127.0.0.1:8788` and the environment variable `NODE_EXTRA_CA_CERTS` (so that the browser trusts the recording proxy's CA certificate), and removes them when it is off. The default is off |
 
 The "Exposure scope" under a card is the choice of agents to show it to. The server's tools are handed to the agents that you check. In that list the agents' names appear as stored, in Chinese (`执行` for the worker, for example) and in Korean (`보고서 작성` for the reporter), not as the English names on the Agents page.
 
@@ -158,8 +158,8 @@ Press "Add MCP", and the "Add MCP server" sheet opens.
 | Command, Arguments | Only for stdio. Write the arguments separated by spaces |
 | Remote URL | Only for http and sse |
 | Skip TLS certificate verification | For a server that uses a self-signed certificate |
-| Request headers | `KEY=VALUE`, one per line, such as `Authorization=Bearer xxx` |
-| Environment variables | `KEY=VALUE`, one per line |
+| Request headers | `KEY=VALUE`, one per line, such as `Authorization=Bearer xxx`. This is the heading for http and sse; for stdio, the same field is called "Environment variables" |
+| Environment variables | `KEY=VALUE`, one per line. This is the heading for stdio; in the API, both are stored in `env` |
 
 For the verification, a Python program of about twenty lines that speaks JSON-RPC over standard input and output was written. It has exactly one tool, `echo`, which returns the string it is given unchanged.
 
@@ -214,7 +214,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/mcp | jq -
 
 ### How it looks to the agent
 
-According to the source, an MCP tool is not put into the agent's first prompt together with its schema. Only the name appears in a "deferred tools" section, and the agent looks up the contents with a search tool before calling the tool. When a server cannot be connected, ARTEX's log reports a connection failure, and the run continues without that server.
+According to the source, an MCP tool is not put into the agent's first prompt together with its schema. Only the name appears in a "deferred tools" section, and the agent looks up the contents with a search tool before calling the tool. When a server cannot be connected, ARTEX's log says `连接失败` (Chinese for "connection failed"), and the run continues without that server.
 
 If a skill points to a server with `mcps`, that server's tools stay locked until the skill is loaded, and loading the skill unlocks them. When a server is both shown directly and tied to a skill, the skill side takes priority. This part comes only from reading the source. It was not run with a real model.
 
@@ -242,11 +242,11 @@ An agent is handed one tool, `Skill`. Its description lists the names of the vis
 
 ### Create a skill
 
-Press "New skill", and a sheet with two tabs, "Basic info" and "Visibility", opens.
+Press "New skill", and a sheet with three tabs, "Basic info", "Linked MCP", and "Visibility", opens.
 
 | Field | Meaning |
 |---|---|
-| Name | 1 to 64 characters of lowercase letters, digits, and hyphens |
+| Name | 1 to 64 characters. It starts with a lowercase letter and is written with lowercase letters, digits, and hyphens. It cannot end with a hyphen or contain two hyphens in a row. Letters of other scripts, such as Chinese, are also accepted |
 | Description | What the skill does and when to use it. Required |
 | License, Compatibility | Optional. In Compatibility, write what is needed, such as `Requires sqlmap, python3` |
 | Body | The body of the procedure. If empty, a skeleton is created automatically |

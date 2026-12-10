@@ -38,7 +38,7 @@ The traffic that ARTEX itself initiates is listed by destination. Traffic to tar
 | Destination | When | Observation in this book |
 |---|---|---|
 | The LLM's Base URL | When an agent runs | Traffic to the stub was observed |
-| `api.github.com` (HTTPS) | When the screen is opened; in the update check, if the cache has expired; and when an update is run | The name lookup was observed. The traffic itself could not get out, so it was not observed |
+| `api.github.com` (HTTPS) | When the screen is opened (if the cache has expired); whenever "Check for updates" is pressed; and when an update is run (which may also contact `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, and `raw.githubusercontent.com`) | The name lookup was observed. The traffic itself could not get out, so it was not observed |
 | `html.duckduckgo.com` (HTTPS) | When web search is turned on with `ddgs` and used | The destination was confirmed from the failure message of "Search Test" |
 | Notification destinations | When a finding becomes a target of notification | Observed on a local listener |
 | MCP servers | When MCP is enabled. The destination of an HTTP server is set by you | A STDIO MCP runs inside ARTEX's container |
@@ -77,7 +77,8 @@ In the verification environment's container, `/app/data` held the following dire
 | `traffic/` | The traffic records. `_index/index.sqlite` holds the index and the bodies up to 256 KiB. Large bodies go in `_blobs/`. `_ca/` holds the CA for recording |
 | `evidence/` | Copies of the traffic tied to findings |
 | `archives/tasks/` | Archived tasks (`.tar.zst`) |
-| `drafts/` | A temporary place for files attached in "New task". It did not exist in the verification environment |
+| `noa/` | The place for the raw compression output, created only when the experimental noa is on. It did not exist in the verification environment (according to the source) |
+| `drafts/` | The place for files attached in "New task". The path remains in the task's description. It did not exist in the verification environment |
 | `.tools/` | Temporary files of `script`-type custom tools |
 | `.delete-staging/` | A place used temporarily while a task is being deleted |
 
@@ -86,7 +87,7 @@ In the verification environment's container, `/app/data` held the following dire
 ## What to know
 
 - Only port 8787 is protected. Port 8788 is open to everyone who can reach it.
-- Whenever the screen is opened and the cache has expired, ARTEX looks up the name of GitHub. This is visible at the host's egress.
+- Whenever the screen is opened and the cache has expired, ARTEX resolves the host name `api.github.com`. This is visible at the host's egress.
 - The container runs as `root`. The owner of `data/` and `jwt.key` is also `root`, and `jwt.key` had permission 600 while the CA's private key had 644.
 - `jwt.key` is outside `data/`. If you mount only `data/`, login tokens become invalid when the container is recreated.
 - What you should keep is PostgreSQL, `data/`, and `skills/`. `jwt.key` is recreated if it is lost.

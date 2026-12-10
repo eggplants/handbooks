@@ -2,7 +2,7 @@
 
 The switches here fall into three groups: those that take effect as soon as you press them, those that take effect from the next run that starts, and those that take effect after the agents are recreated. The cards look alike on the same screen, yet they take effect differently. If you know in advance what takes effect when, you will not be at a loss when you touch a switch in the middle of a running task.
 
-Open "System settings" in the sidebar, and the cards line up in two columns. Every setting value can be read with `GET /api/settings` and written with `PUT /api/settings`. The values in the verification environment were as follows.
+Open "System settings" in the sidebar, and the cards line up in two columns. Most setting values can be read with `GET /api/settings` and written with `PUT /api/settings`. The Brave and Tavily keys can only be written and not read back (only whether they are saved is returned). The send key is kept only in the browser and does not go through the API. The display language is kept in the browser and also written to `output_language`. The values in the verification environment were as follows.
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/settings | jq -c .
@@ -33,7 +33,7 @@ The red error appeared because the verification environment could not reach the 
 
 ## Traffic Capture
 
-When it is on, the HTTP traffic of every agent passes through the recording proxy and is all saved. At the same time, the `traffic_search` and `traffic_get` tools and the proxy settings are handed to the agents, and the prompts get an explanation of the proxy. While it is off (the default), traffic is not recorded, and neither the proxy settings nor the traffic tools are handed to the agents. The prompts contain no sentences about the proxy either. Switching it recreates the agents.
+When it is on, the HTTP traffic of the commands that workers run passes through the recording proxy and is saved (according to the source, the same settings are also passed to the browser tools). Commands that ignore the environment variables, and traffic that is not HTTP, are not recorded ([Traffic: record traffic as evidence](../results/traffic.md)). At the same time, the three tools `traffic_search`, `traffic_get`, and `traffic_blob` and the proxy settings are handed to the agents, and the prompts get an explanation of the proxy. While it is off (the default), traffic is not recorded, and neither the proxy settings nor the traffic tools are handed to the agents. The prompts contain no sentences about the proxy either. Switching it recreates the agents.
 
 How to read and use the records is explained in [Traffic: record traffic as evidence](../results/traffic.md).
 
@@ -74,7 +74,7 @@ How to write constraints is explained in [Creating a task: goals, scope, constra
 
 ## Experimental Features
 
-This is under validation and is off by default. The only item now is "noa context compression". In it, the model compresses a long conversation history directly (norma v0.4.0). When it is on, four kinds of sessions, the planner, the worker, the main agent, and the conversation, hand their context to noa instead of using the built-in compression. The raw output of the compression is left in the task's working directory and can be checked later. It is read only once per run, so it takes effect from runs that start later. The screen's description says that it can affect the agents' behavior and stability, and asks you to turn it on only after you understand the effects.
+This is under validation and is off by default. The only item now is "noa context compression". In it, the model compresses a long conversation history directly (norma v0.4.0). When it is on, four kinds of sessions, the planner, the worker, the main agent, and the conversation, hand their context to noa instead of using the built-in compression. The raw output of the compression is left in `noa/<session ID>/` under the data directory and can be checked later. It is not placed in the task's working directory. It is read only once per run, so it takes effect from runs that start later. The screen's description says that it can affect the agents' behavior and stability, and asks you to turn it on only after you understand the effects.
 
 ## Web Search
 
@@ -153,5 +153,5 @@ The Chat screen and the main agent's input box in the task detail share the send
 ## What to know
 
 - Many of the cards' descriptions touch on the agents' behavior. If you switch traffic recording, the global proxy, or web search in the middle of a running task, the agents are recreated, and the premises of the calls after that change.
-- How values are validated differs by setting. The proxy, the number of workers, and the display language are refused at save time. The Python path and the search source are accepted as they are.
+- How values are validated differs by setting. The global proxy, the number of workers, and the output language are refused at save time. The search proxy, the Python path, and the search source are accepted as they are.
 - The error sentences are a mix of Chinese, Korean, and English.

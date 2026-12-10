@@ -20,8 +20,9 @@ Directly under the root, the contents divide into three groups by who writes the
 | `traffic/` | Traffic records. `_index/index.sqlite` holds the index and bodies up to 256 KiB. Bodies larger than that are placed at `_blobs/sha256/<first 2 digits>/<hash>.bin`, with duplicates removed by hash. `_ca/` holds the recording CA's certificate and private key |
 | `evidence/` | Copies of traffic tied to findings. They are placed at `blobs/<first 2 digits>/<hash>.bin` |
 | `archives/tasks/` | A set of archived tasks: `task-<task number>-<archive number>.tar.zst` |
-| `drafts/` | Files attached in the "New task" dialog. A temporary place until the task gets a number |
-| `.tools/` | Temporary files written each time a `script` custom tool runs |
+| `noa/` | Created only when the experimental "noa context compression" is on. It keeps the raw compression output in a directory per session ID, directly under the data directory and apart from the tasks' working places |
+| `drafts/` | Files attached in the "New task" dialog. Before the task gets a number, they are placed in a directory whose ID the dialog decides. That path is appended to the task's description, so the files are read from here even after the task is created |
+| `.tools/` | Temporary files written each time a `script` custom tool runs and removed when it ends. It is created under the run's working directory, and it is directly under the root only when that working directory is the root (for example, `POST /api/tools/custom/test`) |
 | `.delete-staging/` | A place where the working files and records are moved temporarily while a task is being deleted. It becomes empty when the deletion finishes |
 
 `drafts/` appears only when you have used an attachment in the dialog. That is why it was not visible in the root on the first screen. `.tools/` and `.delete-staging/` begin with a dot, but they do appear on the screen.
@@ -66,6 +67,7 @@ According to a comment in the source, an agent's working directory is the per-ta
 The "New task" dialog and the Chat input box also have an attachment button. An attachment is sent not to the Workspace's `upload` but to `/api/chat/upload`. The place where it is kept is decided by `scope`, and the response carries an absolute path (`abs`) to hand to the agent. According to a comment in the source, the dialog appends that path to the task's description, and the agent opens the file with Read or Bash, relying on the path.
 
 ```console
+$ printf 'target: http://acme-shop:8080/\nscope: top page only\n' > scope.txt
 $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -F file=@scope.txt \
     'http://127.0.0.1:8787/api/chat/upload?scope=staging&id=d1-lab'
 {"attachments":[{"name":"scope.txt","path":"uploads/scope.txt","size":52,"abs":"/app/data/drafts/d1-lab/uploads/scope.txt"}]}
@@ -128,7 +130,7 @@ Content-Type: text/plain; charset=utf-8
 
 The size that can be read is up to 2 MiB. An upload is up to 512 MiB per request, and of a file's name, the path part is discarded and only the last name is used.
 
-You cannot get out of the root. If you try to go up with `..`, you are pushed back to directly under the root. `../../etc/passwd` is treated not as the container's `/etc/passwd` but as `/app/data/etc/passwd`, and since that does not exist, it is not found. The root itself cannot be deleted. The error sentences came back in English, following the output language (the default is `en`).
+You cannot get out of the root by the way you write a path. If you try to go up with `..`, you are pushed back to directly under the root. `../../etc/passwd` is treated not as the container's `/etc/passwd` but as `/app/data/etc/passwd`, and since that does not exist, it is not found. The root itself cannot be deleted. This check works on the path string and does not look at where a symbolic link inside the root points. Whether a link can be used to get out was not tried in this book. The error sentences came back in English, following the output language (the default is `en`).
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1:8787/api/workspace/read?path=../../etc/passwd'
@@ -156,4 +158,4 @@ $ curl -s -H "Authorization: Bearer $TOKEN" \
 - What happens when you rewrite or delete here the directories that ARTEX itself uses (`traffic/`, `evidence/`, `transcripts/`, `archives/`) was not checked. Delete tasks with "Delete" or "Archive" in the list, and delete traffic with "Purge all" in Traffic ([Pause, resume, delete, and archive](../tasks/control.md)).
 - Uploading a file with the same name overwrites it without confirmation.
 - Folders can be neither uploaded nor downloaded; only files can. There is also no way to select several rows in the table, no search, and no renaming.
-- The screen does not show files outside the data directory. The files that should be included in a backup, and the procedure, are explained in [Data and backups](../ops/backup.md).
+- The screen does not show files whose path is outside the data directory. The files that should be included in a backup, and the procedure, are explained in [Data and backups](../ops/backup.md).

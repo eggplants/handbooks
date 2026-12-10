@@ -141,7 +141,7 @@ ID,이름,유형,심각도,상태,소속 작업,발견 시각,개요,트래픽 �
 
 `tail -c +4` skips the BOM (3 bytes) at the start. `scope` is one of `selected` (list finding numbers in `ids`, separated by commas), `filtered`, and `all`, and `format` is one of `md-single`, `md-zip`, `csv`, and `json`. With `scope=filtered`, you can pass `severity`, `status`, `vulnclass`, `task_id`, `q` (search), `sort`, and `asset_scope`, which mean the same as the filters on the screen.
 
-The JSON has the following 16 fields.
+The JSON in this example has 16 fields. Some fields, such as `traffic_bindings` and `assets`, are added only when they have a value.
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" \

@@ -40,7 +40,7 @@ This book does not describe procedures for attacking real targets, or ways to ma
 ARTEX has three mechanisms that stop risky operations. Each one watches the operations that ARTEX runs and stops them; none of them blocks traffic itself.
 
 - Intercept rules: when a tool name or its input matches a string or regular expression you set, ARTEX rejects the run, waits for approval, or allows it. Twenty rules that reject destructive operations such as `rm -rf` and `DROP TABLE` come built in, and 19 of them are enabled by default.
-- Asset blocking: prevents the domains or IP addresses you specify from being registered as assets. A rule that blocks domains containing `.gov` and `.edu` is there from the start.
+- Asset blocking: refuses it when an agent tries to register the domains or IP addresses you specify as assets with `insert_assets`. Four rules that block domains containing `.gov`, `.gov.cn`, `.edu`, and `.edu.cn` are there from the start.
 - Approvals: when an operation matches a rule that is set to wait for approval, a person decides whether to allow or reject it.
 
 [Safeguards against risky operations](../safety/README.md) explains the details. These are fences around agents that act on the LLM's judgment. They do not limit, on the network side, whom ARTEX probes. To limit its targets, narrow where the network of the container that runs ARTEX can reach.

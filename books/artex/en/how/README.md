@@ -1,6 +1,6 @@
 # How an investigation proceeds
 
-A few seconds after you create a task, it becomes `Done`. In that time, behind the screen, agents with different roles ran in turn: one that splits the goals, one that decides the next direction to investigate, one that actually investigates that direction, and one that turns what was found into a report. The agent that takes a person's instructions runs when a person talks to it.
+In this book's lab, a task became `Done` a few seconds after it was created (the model was a stub, which answers without waiting; with a real model, it takes longer because ARTEX waits for the model's responses). In that time, behind the screen, agents with different roles ran in turn: one that splits the goals, one that decides the next direction to investigate, one that actually investigates that direction, and one that turns what was found into a report. The agent that takes a person's instructions runs when a person talks to it.
 
 ![Around the exploration graph, the planner adds directions, and workers take them, investigate, and write the results back. Each time a worker finishes, the planner wakes up](../images/agent-loop.svg)
 

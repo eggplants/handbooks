@@ -9,4 +9,4 @@ Two pages explain this.
 1. [Assets: list what was found](assets.md): how to read the list, the search expressions, companies and scope, and deletion.
 2. [Asset blocking: exclude targets you must not touch](blocking.md): the rules that refuse registration and planning, rules for a single task, and where the rules do not take effect.
 
-Asset blocking is not a network block. It takes effect only when an agent registers an asset and when it creates a plan tied to an asset. If you really do not want traffic to leave, close the route itself, as in [Build a closed lab with `docker network create --internal`](../recipes/isolated-lab.md).
+Asset blocking is not a network block. It takes effect only when an agent registers an asset with `insert_assets` and when it creates a plan tied to an asset. It does not apply to the target that ARTEX registers when a task is created. If you really do not want traffic to leave, close the route itself, as in [Build a closed lab with `docker network create --internal`](../recipes/isolated-lab.md).

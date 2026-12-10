@@ -7,8 +7,8 @@ ARTEX has mechanisms that bind the agents' behavior in four layers. What each la
 | Layer | Where it takes effect | Does it technically stop? |
 |---|---|---|
 | Task constraints | The agents' prompts | No. Whether the model follows them is up to the model's judgment ([Creating a task: goals, scope, constraints](../tasks/create.md)) |
-| Asset check (Asset blocking) | Registering assets, and plans tied to assets | It stops only registration and planning. It does not stop traffic ([Asset blocking: exclude targets you must not touch](../assets/blocking.md)) |
-| Tool interception (Intercept rules) | Right before a tool runs | Yes, but only for the tools in the scope you set |
+| Asset check (Asset blocking) | Assets that agents register with `insert_assets`, and plans tied to assets | It stops only registration and planning. It does not stop traffic ([Asset blocking: exclude targets you must not touch](../assets/blocking.md)) |
+| Tool interception (Intercept rules) | Right before a tool runs | Yes, but only for the tools in the scope you set, and only for calls made by workers and conversation agents (calls by the planner and the Main agent do not go through interception; from reading the source) |
 | A closed route | The network | Yes ([Build a closed lab with `docker network create --internal`](../recipes/isolated-lab.md)) |
 
 This chapter covers the third layer. It has a part decided mechanically by rules, a part that a person answers, and a part left to the model.

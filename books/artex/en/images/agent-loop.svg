@@ -41,7 +41,7 @@
   <path class="person" d="M34 204a18 18 0 0 1 36 0v8H34z"/>
   <rect class="white" x="86" y="150" width="130" height="56" rx="12"/>
   <text class="t b" x="151" y="174" font-size="15" text-anchor="middle">Main</text>
-  <text class="t mute" x="151" y="194" font-size="13" text-anchor="middle">Relays hints</text>
+  <text class="t mute" x="151" y="194" font-size="13" text-anchor="middle">Relays instructions</text>
 
   <!-- ワーカー -->
   <rect class="white" x="520" y="150" width="180" height="76" rx="12"/>

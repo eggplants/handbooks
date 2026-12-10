@@ -18,7 +18,7 @@ The descriptions and examples in this book are based on ARTEX global edition 0.3
 
 ## Conventions
 
-Command input lines start with `$`, which distinguishes them from output. ARTEX runs in a container named `artex`, and the URL of the screen is `http://127.0.0.1:8787`.
+Command input lines start with `$`, which distinguishes them from output. ARTEX runs in a container named `artex` (when started with `docker run --name artex`; with Compose, use the service name `artex`, as in `docker compose logs artex`), and the URL of the screen is `http://127.0.0.1:8787`.
 
 ```console
 $ docker logs artex 2>&1 | grep 'backend listening'

@@ -26,7 +26,7 @@ Following its default prompt, the agent works in this order.
 
 The structure that the default prompt asks for is: summary, impact and harm, scope of impact, reproduction steps, evidence, PoC, root cause, and fix proposal. Of these, the evidence, reproduction steps, and fix proposal are indispensable. The prompt also includes, as discipline, not to write anything that the evidence does not support, and to mark anything not yet checked as unverified.
 
-The default prompt ends with `全程中文` (all in Chinese). If you use a real model, it is safest to assume that detailed reports are written in Chinese, regardless of the screen language. To receive them in another language, such as Japanese or English, rewrite the prompt of "보고서 작성" on the Agents page ([Agents: tune prompts and tools](../extend/agents.md)). In this book's examples, the stub's script wrote the reports, so Chinese reports were not verified.
+The default prompt ends with `全程中文` (all in Chinese). The language of the detailed report, however, follows the output language in System settings (`output_language`; the default is `en`): ARTEX appends to the end of the prompt a language instruction that the prompt body cannot override (according to a comment in the source). Where it conflicts with `全程中文`, the appended instruction takes priority by the source's design. Which of the two a real model follows was not checked in this book. `output_language` has no Japanese among its values, so this book found no reliable way to receive the report in Japanese ([System settings: global defaults](../system/settings.md)). In this book's examples, the stub's script wrote the reports, so the language of the reports was not verified.
 
 This agent is created only once, at first startup, and you can rewrite or delete it on the screen. After you delete it, it is not created again (according to the source). If you delete it, detailed reports are no longer written. The number of LLM conversations grows with the number of findings, so model usage charges grow too.
 
@@ -59,7 +59,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" \
 
 ## The task's report
 
-The "Report" tab of the task detail shows "Penetration Test Report (Markdown)". It is separate from the per-finding reports, and it summarizes that task's findings and assets. It is built from the records at that moment each time you open it, and the generation time changes each time too. With the API, `GET /api/report?task=<task number>` returns the same Markdown.
+The "Report" tab of the task detail shows "Penetration Test Report (Markdown)". It is separate from the per-finding reports, and it summarizes that task's findings and the counts of all assets registered in ARTEX. It is built from the records at that moment each time you open it, and the generation time changes each time too. With the API, `GET /api/report?task=<task number>` returns the same Markdown.
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1:8787/api/report?task=16' | head -n 11
@@ -76,7 +76,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1:8787/api/report?ta
 ## 취약점
 ```
 
-At the top are the task's description and goal, the time it was created, the number of findings, and the number of assets by kind. After that, the findings follow one by one, in the order of the severity mark (`[LOW]`), the name, the summary, and the evidence under "PoC / 증거". All of the task's findings are included, regardless of their status.
+At the top are the task's description and goal, the time it was created, the number of findings (this task's, up to 1,000), and the number of assets by kind (system-wide, all tasks together). After that, the findings follow one by one, in the order of the severity mark (`[LOW]`), the name, the summary, and the evidence under "PoC / 증거". All of the task's findings are included, regardless of their status.
 
 ## What the headings in the exports mean
 
@@ -97,6 +97,9 @@ The headings of the findings export and of the task's report are fixed in Korean
 | 심각도, 개수 | Severity, count. The rows 심각, 높음, 중간, 낮음 are Critical, High, Medium, Low | The findings export |
 | 취약점 상세 | Vulnerability details | The findings export |
 | 유형, 상태, 소속 작업, 발견 시각 | Type, status, the task it belongs to, the time it was found | The findings export |
-| 개요, 증거, 상세 보고서 | Summary, evidence, detailed report ("개요" appears only in the split export) | The findings export |
+| 개요, 증거, 상세 보고서 | Summary, evidence, detailed report ("개요" appears in the split export and in the CSV) | The findings export |
+| 이름 | Name (a column of the CSV) | The findings export |
+| 트래픽 증거 개수, 트래픽 증거 ID | The number of traffic evidence items, the IDs of the traffic evidence (columns of the CSV) | The findings export |
+| 관련 트래픽 증거 | Related traffic evidence (appears only when traffic is tied to the finding, or when the report is out of date) | The findings export |
 
-The contents under a heading can be in another language. The finding's name, summary, and evidence come out in the language the worker wrote them in, and the detailed report comes out in the language set by the `reporter` prompt. One export can mix Korean headings, summaries in the worker's language, and a detailed report in Chinese. Before you hand it to anyone, you need to bring it into a language that the reader can read.
+The contents under a heading can be in another language. The finding's name, summary, and evidence come out in the language the worker wrote them in, and the detailed report comes out in the output language (`output_language`). One export can mix Korean headings, summaries in the worker's language, and a detailed report in Chinese. Before you hand it to anyone, you need to bring it into a language that the reader can read.

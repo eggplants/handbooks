@@ -20,7 +20,7 @@ While it waits, the worker that issued the call stays stopped. In the verificati
 
 ## Answer it
 
-Press the arrow at the left of a row, and the row opens. On the left is the tool's request (for `Bash`, the JSON holding `command`), and on the right is "Review status". It lists the rule's name, the reason, the "Source" of the decision, the time of the request, and a copy of the rule at that time ("Rule snapshot"). At the bottom are "Allow" and "Deny".
+Press the arrow at the left of a row, and the row opens. On the left is the tool's request (for `Bash`, the JSON holding `command`), and on the right is "Review status". It lists the rule's name, the reason, the "Source" of the decision, the time of the request, and the rule's name at that time ("Rule snapshot"). At the bottom are "Allow" and "Deny".
 
 ![An Awaiting action row that has been opened. The tool request JSON is on the left, and Review status with a black Allow button and a red Deny button is on the right](../images/screen-approvals-pending.png)
 
@@ -72,7 +72,7 @@ The history contains not only the requests that waited for approval but also the
 | Status | `Pending`, `Allowed`, `Denied`, `Timed out` |
 | Requested at, Decided at | The time of the request, and the time it was decided |
 
-The API is `GET /api/intercept/history`, which returns `items`, `page`, `page_size`, and `total`.
+The API is `GET /api/intercept/history`. If you pass none of `page`, `size`, or the filter arguments, up to 200 records come back in a form with only `items` and `total`. If you pass them, `items`, `page`, `page_size`, and `total` come back (`size` is 1 to 100, and 20 by default).
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/intercept/history \
@@ -85,9 +85,9 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/intercept/
 {"id":1,"rule_id":null,"task_id":"24","status":"denied","decision_source":"rule"}
 ```
 
-A row whose `rule_id` is `null` is one where the matched rule was deleted afterwards. The "Matched rule" column on the screen shows "The rule was not recorded or has been deleted". Still, the `audit` in the record's detail (`GET /api/intercept/history/{id}`) keeps the rule's name from the time of the decision.
+A row whose `rule_id` is `null` is one of two kinds. A row whose `decision_source` is `model` is a model judgment and never had a matched rule. A row whose `decision_source` is `rule` is one where the matched rule was deleted afterwards. The "Matched rule" column on the screen shows "The rule was not recorded or has been deleted" for both. For a row whose rule was deleted afterwards, the `audit` in the record's detail (`GET /api/intercept/history/{id}`) keeps the rule's name from the time of the decision.
 
-If you open a row and press "View context and execution result", you can see what came before and after the call. The `audit` contains the rule's name, the first action (`initial_action`) and the final action (`effective_action`), the SHA-256 of the input, part of the conversation at that time, and the tool's output. The execution status appears as one of the following.
+If you open a row and press "View context and execution result", you can see what came before and after the call. The `audit` contains the rule's name, the first action (`initial_action`) and the final action (`effective_action`), the SHA-256 of the input, part of the conversation at that time (not kept for calls that were allowed; from reading the source), and the tool's output. The execution status appears as one of the following.
 
 | On screen | Meaning |
 |---|---|
@@ -102,4 +102,4 @@ The events before and after execution can be fetched with `GET /api/intercept/hi
 ## What to know
 
 - A reason sentence in the history is in the language you wrote it in, if you wrote it in the rule. The sentences that ARTEX creates are in Korean. The framing sentence that goes back to the worker is in Chinese.
-- The history is stored in the `intercept_pending` table of the database. Deleting a rule does not delete the records.
+- The history is stored in the `intercept_pending` table of the database. Deleting a rule does not delete the records. Deleting a conversation also deletes the approval records of that conversation (according to the source).

@@ -16,7 +16,7 @@ Below the heading are tabs for each kind. The number to the right of a tab is th
 | Service | Service, Domain, IP, Port, Status code, Title, Fingerprint, Auth |
 | Endpoint | Method, Full URL, Parameters |
 
-The rows in the tabs other than Company have a checkbox on the left and a trash icon on the right. What is listed are the assets that workers registered with `insert_assets` and the assets that were added through the API ([Two graphs: the exploration record and the asset map](../how/graphs.md)). When another task finds the same asset, no row is added, and that task's number is added to `task_ids` in the API.
+The rows in the tabs other than Company have a checkbox on the left and a trash icon on the right. What is listed are the assets that workers registered with `insert_assets` and the assets that were added through the API, plus rows that ARTEX adds by itself. These are the target registered when a task is created and the rows for the parent domain or IPs that are added automatically alongside a registered asset. Assets imported with "Asset sync" are also listed according to the source, but this was not run ([Two graphs: the exploration record and the asset map](../how/graphs.md)). When another task finds the same asset, no row is added, and that task's number is added to `task_ids` in the API.
 
 ## Narrow down with an expression
 
@@ -46,7 +46,7 @@ $ curl -s -G -H "Authorization: Bearer $TOKEN" \
 
 The next three are easy to miss after you have written an expression.
 
-- If you write a field name that does not exist, you do not get an error. You just get 0 results.
+- If you write a field name that does not exist, you do not get an error. `name=value` is searched for as plain text. For example, `id=1` matches a row whose URL contains `?id=1`. If no row matches, you get 0 results.
 - If you write a non-number for a numeric field, a Chinese error comes back, such as `字段 port 需要整数值: abc`.
 - A partial match such as `ip=198.51.100` also works on Subdomain rows, because those rows contain the IP that the name resolved to.
 
@@ -103,7 +103,7 @@ How to choose this company when you create a task is described under "Linked com
 
 ## Delete
 
-You can delete an asset row with the trash icon, or by ticking checkboxes and using "Delete selected (N)", which appears to the right of the heading. If you press the checkbox in the table header, you select every row of that tab. The confirmation dialog says "This permanently deletes N asset records. This action cannot be undone." With the API, you pass `{"ids":[…]}` to `DELETE /api/assets`.
+You can delete an asset row with the trash icon, or by ticking checkboxes and using "Delete selected (N)", which appears to the right of the heading. If you press the checkbox in the table header, you select the rows on the current page (50 by default). Rows on other pages are not selected. The confirmation dialog says "This permanently deletes N asset records. This action cannot be undone." With the API, you pass `{"ids":[…]}` to `DELETE /api/assets`.
 
 ```console
 $ curl -s -X DELETE -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \

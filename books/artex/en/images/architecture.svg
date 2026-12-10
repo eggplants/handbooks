@@ -51,9 +51,10 @@
   <!-- LLM -->
   <path class="arrow" d="M476 76H530"/>
   <text class="t mute" x="503" y="64" font-size="13" text-anchor="middle">Queries</text>
-  <rect class="white" x="536" y="44" width="160" height="64" rx="12"/>
+  <rect class="white" x="536" y="44" width="160" height="82" rx="12"/>
   <text class="t b" x="616" y="72" font-size="15" text-anchor="middle">LLM API</text>
-  <text class="t mute" x="616" y="94" font-size="13" text-anchor="middle">Anthropic / OpenAI APIs</text>
+  <text class="t mute" x="616" y="92" font-size="13" text-anchor="middle">Anthropic /</text>
+  <text class="t mute" x="616" y="110" font-size="13" text-anchor="middle">OpenAI-compatible</text>
 
   <!-- 標的 -->
   <path class="arrowb" d="M476 220H530"/>

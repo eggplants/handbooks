@@ -27,7 +27,7 @@ The lines that connect nodes have four meanings.
 | Line | What it connects |
 |---|---|
 | Spawns | From Start point to a Goal. Goals are born from the task's starting point |
-| Intent chain | From any of Start point, Fact, Finding, or Intent to the next Intent. This line shows what the intent was derived from |
+| Intent chain | From any of Start point, Fact, or Finding to the next Intent. This line shows what the intent was derived from |
 | Yields | From an Intent to the Fact and Finding that its worker wrote back |
 | Proves | From a Fact or Finding to a Goal. It is the basis for the judgment that the goal is met |
 

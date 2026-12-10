@@ -58,13 +58,13 @@ $ docker logs artex6 2>&1 | grep '\[auth\]'
 2026/12/09 21:04:43 [auth] initialised the admin password from environment variable ARTEX_ADMIN_PASSWORD (username ARTEX)
 ```
 
-This variable takes effect only while the password is not yet set. Even if you restart with a different value on the same database, the password does not change. A value shorter than 8 characters is ignored, the log says `ignoring ARTEX_ADMIN_PASSWORD because it is shorter than 8 characters; initialise with the setup token instead`, and ARTEX falls back to the setup token method. Anyone can read an environment variable's value with `docker inspect`, so once the password is set, you can remove the variable.
+This variable takes effect only while the password is not yet set. Even if you restart with a different value on the same database, the password does not change. A value shorter than 8 characters is ignored, the log says `ignoring ARTEX_ADMIN_PASSWORD because it is shorter than 8 characters; initialise with the setup token instead`, and ARTEX falls back to the setup token method. The value of an environment variable can be read with `docker inspect`, so once the password is set, you can remove the variable.
 
 ## How login works
 
 After you set the password, enter the username `ARTEX` and the password on the login screen. The login screen also has the checkbox for agreeing to the Usage Notice, which is covered in [Permitted use](../intro/authorized-use.md).
 
-When login succeeds, ARTEX issues a token (JWT), and the browser stores it in `localStorage` under `artex_token`. The token is valid for 7 days, and when it expires you return to the login screen. The signing key is stored in `jwt.key`, in the same place as the executable. In the container that is `/app/jwt.key`, which is outside the `data/` volume.
+When login succeeds, ARTEX issues a token (JWT), and the browser stores it in `localStorage` under `artex_token` and also writes the same value to a cookie of the same name for 7 days (the cookie is set from JavaScript, so it is not HttpOnly). The token is valid for 7 days, and when it expires you return to the login screen. The signing key is stored in `jwt.key`, in the same place as the executable. In the container that is `/app/jwt.key`, which is outside the `data/` volume.
 
 - If you restart the container with `docker restart`, the key stays and tokens keep working.
 - If you re-create the container (`docker rm` and then `docker run`), the key is regenerated and tokens already issued stop working. The password remains in PostgreSQL, so you do not need to set it again. Just log in again.

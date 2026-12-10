@@ -10,7 +10,7 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
 {"workers":3,"task_concurrency_limit":5}
 ```
 
-Every value in "System settings" on the screen is read and written through this one route. There are 22 keys to read and 22 keys to write, but two of them differ: the search API keys. When reading, only whether a key has been saved (`brave_key_set`, `tavily_key_set`) is returned. When writing, you pass the values in `brave_search_api_key` and `tavily_search_api_key`. If you omit one or pass `null`, the saved key does not change, and if you pass an empty string, it is erased. The response is the whole set of settings, the same as with `GET`. Only the keys you passed change.
+Most of the values in "System settings" on the screen are read and written through this one route (the send key is kept only in the browser; the display language is kept in the browser and also written to `output_language`; and the Python path is also written by `POST /api/settings/python/detect`). There are 22 keys to read and 22 keys to write, but two of them differ: the search API keys. When reading, only whether a key has been saved (`brave_key_set`, `tavily_key_set`) is returned. When writing, you pass the values in `brave_search_api_key` and `tavily_search_api_key`. If you omit one or pass `null`, the saved key does not change, and if you pass an empty string, it is erased. The response is the whole set of settings, the same as with `GET`. Only the keys you passed change (the exception is the limit on concurrent runs, described below).
 
 Explanations for each card on the screen are in [System settings: global defaults](../system/settings.md).
 
@@ -20,7 +20,7 @@ Explanations for each card on the screen are in [System settings: global default
 
 | Key | Default | Takes effect | What it does |
 |---|---|---|---|
-| `output_language` | `en`; the value of `ARTEX_LANG` if it is set | Immediately | The language of the screen and of the agents' reports, summaries, and replies: `en`, `ko`, `zh`, or `es` |
+| `output_language` | `en`; the value of `ARTEX_LANG` if it is set, otherwise the `language` in `config.json` | Immediately | The language of the screen and of the agents' reports, summaries, and replies: `en`, `ko`, `zh`, or `es` |
 | `traffic_capture` | `false` | When the agents are recreated | Records traffic |
 | `agent_traffic_binding` | `false` | From the next round | When a finding is registered, ties the recorded traffic to it automatically |
 | `llm_record` | `false` | Immediately | Records LLM requests and responses |
@@ -30,7 +30,7 @@ Explanations for each card on the screen are in [System settings: global default
 | `tavily_key_set` | `false` | None | Whether a Tavily key has been saved. Read-only |
 | `web_search_proxy` | Empty | When the agents are recreated | A proxy for the search traffic only: `http`, `https`, or `socks5` |
 | `global_proxy` | Empty | When the agents are recreated | A proxy for the egress of all agents. If empty, the agents connect directly. An invalid value gives 400 |
-| `python_interpreter` | Empty | From the next script run | The path of the Python that `script`-type custom tools use. If empty, it is searched for at run time and the value found is saved |
+| `python_interpreter` | Empty; at startup ARTEX fills in the Python it finds | From the next script run | The path of the Python that `script`-type custom tools use. If it stays empty, ARTEX only searches for one on each run and does not save it. `POST /api/settings/python/detect` searches and saves it |
 | `workers` | `3` | From the next task that starts | The number of workers to run in one task. At least 1 |
 | `task_concurrency_enabled` | `false` | Immediately | Limits the number of tasks that run at the same time |
 | `task_concurrency_limit` | `5` | Immediately | The upper limit on tasks that run at the same time. Works only when the switch is on |
@@ -64,8 +64,8 @@ The limit on concurrent runs has a quirk. While the switch is off, `task_concurr
 
 ## What to know
 
-- Reading and writing take just two routes, `GET /api/settings` and `PUT /api/settings`. Only the keys you pass change, and the response is the whole set of settings.
+- Reading and writing are done mainly with `GET /api/settings` and `PUT /api/settings` (there is also `POST /api/settings/python/detect`, which searches for the Python path and saves it). Only the keys you pass change, with one exception: sending only `task_concurrency_enabled` set to `true` overwrites the saved `task_concurrency_limit` with `5` (the quirk of the limit on concurrent runs, above). The response is the whole set of settings.
 - A key that does not exist is ignored without an error. After saving, check with `GET`.
 - The defaults of `traffic_capture` and `llm_record` are off. If you want the LLM record or the traffic record, turn them on.
 - The keys cannot be read back. You can only learn whether they have been saved.
-- Error messages are translated into the screen's language, but those that are not in the translation table come out in Korean as they are. The `workers` error is an example.
+- Error messages are translated into the server's output language, but those that are not in the translation table come out as they are in the source. The `workers` error is an example: it comes out in Korean.

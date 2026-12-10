@@ -6,9 +6,9 @@ Press the eye icon (View task details) on a row of the list to enter the detail.
 
 ## The header
 
-The strip at the top of the detail holds, from the left, the arrow back to the list, the task's name, its number, the LLM setting, its status, the archive button, and "Pause". For a stopped task, "Pause" becomes "Resume", and for a finished task it becomes a gray "Completed".
+The strip at the top of the detail holds, from the left, the arrow back to the list, the task's name, its number, the LLM setting, its status, the archive button, and "Pause". For a stopped task, "Pause" becomes "Resume". For a task that ended as `Done` it becomes a gray "Completed", and for a task that ended as `Failed` or `Timed out` it becomes "Ended".
 
-The LLM setting button is for viewing and changing the order of models this task uses. While you have changed nothing, it shows "Follow default configuration" and follows the system-wide active profile. If you change the order, it takes effect from the next LLM call.
+The LLM setting button is for viewing and changing the order of models this task uses. While you have changed nothing, it shows "Follow default configuration" and follows the system-wide active profile (if an agent is bound to a profile, that comes first). If you change the order, it takes effect from the next LLM call.
 
 ## The ten tabs
 
@@ -22,14 +22,14 @@ The LLM setting button is for viewing and changing the order of models this task
 | Retests | Start a retest of a finding and see the conclusions so far |
 | Test assets | The list of assets tied to this task. You can add to it with "Add test asset" |
 | Asset coverage graph | A diagram that colors the assets in the scope in three ways: examined, not yet examined, and outside the scope |
-| Intercept approval | The record of tool requests on which an approval decision was made |
-| Report | A report summarizing findings and assets. It appears with Korean headings ([Findings: read the findings and the report](../basics/read-results.md)) |
+| Intercept approval | The tool requests waiting for an approval decision, and the record of those on which a decision was made |
+| Report | A report summarizing this task's findings and the number of assets by kind (totals over all tasks). It appears with Korean headings ([Findings: read the findings and the report](../basics/read-results.md)) |
 
 ### Overview
 
 The "Overview" is one tall screen. From the top, it holds "Task description and goals", "Goal management", "Action constraints", "Task-level asset intercept / allow", "Asset test coverage", "LLM token usage", "Test scope", and "Heartbeat".
 
-You can add, edit, and delete goals, constraints, scope, and asset rules here. When you add or edit a goal, the planner is notified and the task resumes. A change to constraints takes effect from the next planning round.
+You can add, edit, and delete goals, constraints, and asset rules here. Scope entries can only be added or deleted. When you add or edit a goal, the planner is notified and the task resumes. When you delete one, the planner is notified, but the task does not resume. A change to constraints takes effect from the next planning round.
 
 The "LLM token usage" section shows, per model, the number of calls, the input, the output, the cache reads, and the hit rate. The "Heartbeat" section shows the engine's state (`Idle` if it is not running), the number of workers running, the time of the last activity, and the number of goals that were met. If the task has finished, the time it finished is added.
 
@@ -45,7 +45,7 @@ If you open a row with the arrow at its start, you see the node's number, kind, 
 
 ### The asset tabs
 
-The "Test assets" tab shows the assets tied to this task, divided by kind into tabs (Root domain, IP, Subdomain, App, Service, Endpoint). In the search field you can write expressions such as `domain=example AND status_code>=400`. The "Source" column shows how the asset was tied to the task. In this example, `acme-shop` was extracted from the description by ARTEX, so it shows "System association".
+The "Test assets" tab shows the assets tied to this task, divided by kind into tabs (Root domain, IP, Subdomain, App, Service, Endpoint). In the search field you can write expressions such as `domain=example AND status_code>=400`. The "Source" column shows how the asset was tied to the task. In this example, the `acme-shop` row in the Root domain tab, which opens first, shows "System association", because it was tied automatically. The Service row for the target that ARTEX extracted from the description shows "Task initialization".
 
 ![The Asset coverage graph tab. The acme-shop domain and its :8080 service are joined by a line. At the top left are the number in scope, the number examined, and the color legend](../images/screen-task-coverage.png)
 
