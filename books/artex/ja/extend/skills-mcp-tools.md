@@ -49,7 +49,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 | `script` | Python の本文。引数は、標準入力の JSON か、環境変数 `TOOL_引数名` で受け取る | 命令では書きにくい処理 |
 | `http` | HTTP の要求。URL、ヘッダー、本文のどこにも `{引数名}` を書ける | 社内の API を叩く |
 
-`shell` は、名前と説明が Bash ツールの説明に足されるだけで、実行の中身を持たない。`http` は、引数の JSON スキーマが必須で、`properties` を含めないと断られる。`script` は、[「System settings: 全体の既定値」](../system/settings.md)で決めた Python のインタープリターで動く。引数は標準入力の JSON と、環境変数 `TOOL_` に大文字の引数名を続けたもの（`host` なら `TOOL_HOST`）の両方で届く。
+`shell` は、名前と説明が Bash ツールの説明に足されるだけで、実行の中身を持たない。`http` は、引数の JSON スキーマが必須で、`properties` に引数を一つ以上入れないと断られる。`script` は、[「System settings: 全体の既定値」](../system/settings.md)で決めた Python のインタープリターで動く。引数は標準入力の JSON と、環境変数 `TOOL_` に大文字の引数名を続けたもの（`host` なら `TOOL_HOST`）の両方で届く。
 
 ```console
 $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
@@ -64,7 +64,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 
 `command` で `{host}` と書いた場所には、値が単一引用符で包まれて入る。値の中の `'` は `'\''` に直される。冒頭の例のように、`;` や `$(…)` を含む値も命令としては解釈されない。モデルが作った引数が、そのまま命令の区切りにならないための備えである。
 
-この備えはひな形の側に引用符を書かないときだけ働く。画面の「Command template」の見出しにある例は `nmap -p '{ports}' '{target}'` のように、プレースホルダーを引用符で囲んでいるが、同じ形にすると、ARTEX が足す引用符と打ち消し合って、値が引用符の外に出る。冒頭の命令の `{host}` を `'{host}'` に変えて、同じ引数で試した。
+この備えはひな形の側に引用符を書かないときだけ働く。画面の「Command template」の見出しにある例は `nmap -p '{ports}' '{target}'` のように、プレースホルダーを引用符で囲んでいるが、同じ形にすると、ARTEX が足す引用符と打ち消し合って、値が引用符の外に出る。冒頭の命令の `{host}` を `'{host}'` に変えて、同じ形の引数で試した。
 
 ```console
 $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
@@ -133,9 +133,9 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 | 名前 | 方式 | 中身 |
 |---|---|---|
 | `ScopeSentry` | HTTP | ScopeSentry（資産の収集の基盤）の MCP。URL は空で、使う前に自分で入れる |
-| `browser` | STDIO | `npx @playwright/mcp --headless --proxy-server http://127.0.0.1:8788`。ブラウザの操作をツールにする。通信を ARTEX の記録用プロキシに通し、その CA 証明書を信頼させる環境変数が付いている |
+| `browser` | STDIO | `npx @playwright/mcp --headless`。ブラウザの操作をツールにする。「Traffic Capture」がオンのあいだは、ARTEX が `--proxy-server http://127.0.0.1:8788` と、記録用プロキシの CA 証明書を信頼させる環境変数 `NODE_EXTRA_CA_CERTS` を自動で足す（オフにすると外す。既定はオフ） |
 
-カードの下の「Exposure scope」が、見せるエージェントの選択である。チェックを入れたエージェントに、そのサーバーのツールが渡る。名前の欄には、エージェントの名前が中国語や韓国語のまま出る。
+カードの下の「Exposure scope」が、見せるエージェントの選択である。チェックを入れたエージェントに、そのサーバーのツールが渡る。名前の欄には、エージェントの名前が保存された中国語（たとえば、ワーカーは `执行`）や韓国語（報告書を書くエージェントは `보고서 작성`）のまま出て、Agents のページの英語の名前にはならない。
 
 本書の検証で使ったイメージには、`node` と `npx` が入っていない。[「ARTEX の導入」](../intro/install.md)で書いたとおり、ソースからのビルドで、Node.js と Playwright を省いたためである。`browser` を有効にして更新すると、次の応答になった。
 
@@ -158,8 +158,8 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 | Command、Arguments | stdio のときだけ。引数は、空白で区切って並べる |
 | Remote URL | http と sse のときだけ |
 | Skip TLS certificate verification | 自己署名の証明書を使うサーバーのとき |
-| Request headers | `KEY=VALUE` を一行ずつ。`Authorization=Bearer xxx` のように |
-| Environment variables | `KEY=VALUE` を一行ずつ |
+| Request headers | `KEY=VALUE` を一行ずつ。`Authorization=Bearer xxx` のように。http と sse のときの見出しで、stdio では、同じ欄が「Environment variables」になる |
+| Environment variables | `KEY=VALUE` を一行ずつ。stdio のときの見出しで、API では、どちらも `env` に入る |
 
 検証には標準入力と標準出力で JSON-RPC を話す、二十行ほどの Python を書いた。`echo` というツールを一つだけ持ち、渡された文字列をそのまま返す。
 
@@ -214,7 +214,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/mcp | jq -
 
 ### エージェントには、どう見えるか
 
-ソースによると、MCP のツールは、エージェントの最初のプロンプトに、スキーマごとは載らない。名前だけが「後回しのツール」の欄に並び、エージェントが検索の道具で中身を引いてから呼ぶ。サーバーに接続できないときは、ARTEX のログに「接続失敗」と出て、そのサーバーを飛ばして続く。
+ソースによると、MCP のツールは、エージェントの最初のプロンプトに、スキーマごとは載らない。名前だけが「後回しのツール」の欄に並び、エージェントが検索の道具で中身を引いてから呼ぶ。サーバーに接続できないときは、ARTEX のログに `连接失败`（中国語で「接続失敗」）と出て、そのサーバーを飛ばして続く。
 
 スキルが `mcps` でサーバーを指していると、そのサーバーのツールは、そのスキルが読み込まれるまで、鍵がかかる。スキルを読み込んだ時点で、鍵が開く。直接見せる設定と、スキルに結びつける設定が重なっているときは、スキル側が優先される。ここは、ソースを読んだだけで、実際のモデルでは動かしていない。
 
@@ -242,11 +242,11 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/mcp | jq -
 
 ### スキルを作る
 
-「New skill」を押すと、「Basic info」と「Visibility」の二つのタブがあるシートが開く。
+「New skill」を押すと、「Basic info」と「Linked MCP」と「Visibility」の三つのタブがあるシートが開く。
 
 | 欄 | 内容 |
 |---|---|
-| Name | 小文字、数字、ハイフンで、1〜64 文字 |
+| Name | 1〜64 文字。小文字の英字で始まり、小文字の英字、数字、ハイフンで書く。ハイフンで終わる名前や、ハイフンが二つ続く名前は使えない。中国語のような英字以外の文字も使える |
 | Description | 何をして、いつ使うか。必須 |
 | License、Compatibility | 任意。Compatibility には、`Requires sqlmap, python3` のように、必要なものを書く |
 | Body | 手順の本文。空なら、骨組みを自動で作る |

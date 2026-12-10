@@ -108,7 +108,7 @@ $ unzip artex-0.3.15-global.1-linux-amd64.zip
 $ cd artex-0.3.15-global.1-linux-amd64
 ```
 
-zip には `artex` のバイナリ、起動用の `start.sh`（Windows は `start.bat`）、`skills/`、`config.example.json`、`README.md` が入っている。`config.example.json` を `config.json` にコピーして、`database` の接続先を書き換える。`config.json` に置けるのは、`database`、`skill_dir`、`language` の三つだけである。LLM の設定は環境変数か画面で行う。`database` の `port` の例は 5432 ではなく 5433 なので、自分の PostgreSQL に合わせて直す。
+zip には `artex` のバイナリ、起動用の `start.sh`（Windows は `start.bat`）、`skills/`、`config.example.json`、`README.md` が入っている。`config.example.json` を `config.json` にコピーして、`database` の接続先を書き換える。同梱の `skills/` を使うなら、`skill_dir` の行は消すか、空にする（例のファイルの値 `/opt/artex/skills` は、コンテナの中のパスである）。`config.json` に置けるのは、`database`、`skill_dir`、`language` の三つだけである。LLM の設定は環境変数か画面で行う。`database` の `port` の例は 5432 ではなく 5433 なので、自分の PostgreSQL に合わせて直す。
 
 ```console
 $ cp config.example.json config.json
@@ -130,13 +130,13 @@ $ CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
 
 ## 導入スクリプト
 
-`install.sh` は、Docker と Docker Compose があるかを調べる。Linux で見つからなければ、確認を取ったうえで `https://get.docker.com` のスクリプトを実行して Docker を入れ、`sudo` でユーザーを `docker` グループに加える。macOS では Docker Desktop を入れるよう促して終わる。そのあと、「すべて Docker」と「ローカルでコンパイルして実行」のどちらかを選ばせる。
+`install.sh` は、まず「すべて Docker」と「ローカルでコンパイルして実行」のどちらかを選ばせる。「すべて Docker」を選んだとき（「ローカルでコンパイルして実行」で、データベースを Docker で起動するときも）、Docker と Docker Compose があるかを調べる。Linux で見つからなければ、確認を取ったうえで `https://get.docker.com` のスクリプトを実行して Docker を入れ、`sudo` でユーザーを `docker` グループに加える。macOS では Docker Desktop を入れるよう促して終わる。
 
-「すべて Docker」を選ぶと、`.env` を作って PostgreSQL のパスワード（空欄なら無作為に生成する）と Anthropic の API キー（空欄でもよい）を尋ね、イメージを取得して起動する。「ローカルでコンパイルして実行」を選ぶと、データベースに既存の PostgreSQL を使うか、Docker で一つ起動するかを選び、接続先を `config.json` に書く。Go が 1.26 以降で入っていれば、`npm` があるときは画面を埋め込んだバイナリを、ないときは API だけのバイナリをビルドし、`./artex` を直接起動する。`start.sh` を通さないので、画面からの更新のあとに起動し直されない。質問の文言は韓国語である。ホストに Docker を入れて `sudo` を使う処理を含むので、本書ではこのスクリプトを実行していない。
+「すべて Docker」を選ぶと、`.env` がなければ作って、PostgreSQL のパスワード（空欄なら無作為に生成する）と Anthropic の API キー（空欄でもよい）を尋ね、イメージを取得して起動する。`.env` が既にあれば、そのまま使い、何も尋ねない。「ローカルでコンパイルして実行」を選ぶと、データベースに既存の PostgreSQL を使うか、Docker で一つ起動するかを選び、接続先を `config.json` に書く。Go が入っていなければ、ここで止まる。Go のバージョンは調べないが、1.26 以降が要る。Go が入っていれば、`npm` があるときは画面を埋め込んだバイナリを、ないときは API だけのバイナリをビルドし、`./artex` を直接起動する。`start.sh` を通さないので、画面からの更新のあとに起動し直されない。質問の文言は韓国語である。ホストに Docker を入れて `sudo` を使う処理を含むので、本書ではこのスクリプトを実行していない。
 
 ## 起動を確かめる
 
-起動すると、ログに設定トークンとリッスンの行が出る。トークンの値はここでは伏せた。
+起動すると、ログに設定トークンとリッスンの行が出る。トークンの値はここでは伏せた。Compose で起動したときは、`docker logs artex` の代わりに `docker compose logs artex` を使う。
 
 ```console
 $ docker logs artex 2>&1 | grep -E 'Setup token:|backend listening'

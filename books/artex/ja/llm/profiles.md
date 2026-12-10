@@ -32,14 +32,14 @@ Circuit tripped の動きは、[「プール、リトライ、レート制限」
 | Proxy (optional) | この接続だけが通るプロキシ。`http`、`https`、`socks5` が使える。`socks5://user:pass@host:port` のように、ユーザー名とパスワードも書ける（特殊な文字は URL エンコードする）。空なら直接つなぐ。標的への通信は、このプロキシを通らない |
 | Custom session header (optional) | 入れた名前の HTTP ヘッダーを、すべての要求に付ける。値は、呼び出したセッションの ID で、チャットなら `conv-12`、ワーカーなら `exp3-worker-i87` のような文字列になる。セッションの ID でプロンプトキャッシュや振り分けを決めるゲートウェイのための欄 |
 | Rate limit per second、Rate limit per minute | 呼び出しの回数の上限。0 は無制限。同じプロファイルを使うすべてのエージェントで共有する |
-| Context window (K) | モデルが一度に扱えるトークン数を、千の単位で入れる。0 は 200K で、上限は 1000（100 万）。大きく入れすぎると、会話の圧縮が始まらない |
+| Context window (K) | モデルが一度に扱えるトークン数を、千の単位で入れる。0 は 200K で、32 未満は 32 に引き上げられ、上限は 1000（100 万）。大きく入れすぎると、会話の圧縮が始まらない |
 | Rotation priority | 大きいほど先に選ばれる。有効なプロファイルは、この値にかかわらず先頭になる。同じ値のプロファイルは、交代で先頭に来る |
 | Exclude from rotation | オンにすると、切り替え先として使われない。エージェントやタスクが名前で指定したときには使える。高価なプロファイルを、特定のエージェントのために取っておく使い方がある |
 | Streaming output · streaming | 既定はオン。ストリーミングで動き、実行中の進み具合とトークン数が見える。オフにすると、非ストリーミング（`stream: false`）で、応答が一度に返る。SSE の実装が壊れたゲートウェイ（空のフレーム、thinking 欄のないフレーム）の回避になるが、実行中の進み具合は見えなくなる |
 | Output cap · max tokens | 一度の応答で生成するトークン数の上限で、毎回の要求に付く。0（既定）なら、この欄を送らず、サーバーの既定に任せる。「Context window」が、モデルの総量なのとは別である |
 | Cap field name | 上限を入れる欄の名前。`max_tokens`（既定）か `max_completion_tokens`。OpenAI の推論モデル（o シリーズと GPT-5）は、`max_completion_tokens` だけを受け付ける。選べるのは OpenAI 形式のときだけで、Anthropic 形式は `max_tokens`、Responses API は `max_output_tokens` に決まっている |
 | Thinking switch · thinking.type | `Don't send (default)`、`Off`、`On` から選ぶ。thinking の欄を送るかを決める。MiniMax のように、この欄に対応しないモデルでは、送らない設定にする。次の欄とは独立している |
-| Effort | OpenAI の `reasoning_effort` と、Anthropic の `output_config.effort`。thinking の欄を持たず、effort だけで推論を有効にするインターフェースがあるため、独立して入れられる（`low`、`medium`、`high`、`xhigh`、`max`） |
+| Reasoning effort · reasoning_effort | OpenAI の `reasoning_effort` と、Anthropic の `output_config.effort`。thinking の欄を持たず、effort だけで推論を有効にするインターフェースがあるため、独立して入れられる（`low`、`medium`、`high`、`xhigh`、`max`） |
 
 シートの最後の「Retry override」では、接続のリトライ、空の応答のリトライ、同じ提供元の安全な窓のリトライを、このプロファイルだけ上書きできる。空欄なら、全体の値に従う。回数に -1 を入れると、その層のリトライを止める。間隔を入れると、指数ではなく固定の間隔になる。ブレーカーと、意図の再実行は、プロセスに一つなので、全体の設定の画面でしか変えられない。
 
@@ -116,7 +116,7 @@ $ curl -s -X DELETE -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/
 3. 有効なプロファイル（`global_profile`）。
 4. 環境変数で渡した設定（`environment`）。
 
-エージェントの結びつけと、有効なプロファイルは、使えない（キーが空、設定が不正）ときに、次の候補へ進む。タスクの列は使えなくても、その結果が返る。
+エージェントの結びつけと、有効なプロファイルは、使えない（キーが空、設定が不正）ときに、次の候補へ進む。タスクの列は使えなくても、その結果が返る。ただし、列の中のプロファイルが、残高や割り当ての枯渇（402 など）で失敗したときは、次のプロファイルへ進む（画面では「Backup」と出る。ソースの読みによる）。
 
 タスクの画面の上には、「Follow default configuration」のボタンがある。押すと、「Task LLM configuration chain」のポップオーバーが開き、検索欄から、プロファイルを足せる。プロファイルを一つも指定しなければ、そのタスクはエージェントの結びつけか、有効なプロファイルに従う。変更は次の LLM の呼び出しから効く。
 

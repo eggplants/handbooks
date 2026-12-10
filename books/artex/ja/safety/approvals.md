@@ -20,7 +20,7 @@
 
 ## 答える
 
-行の左の矢印を押すと、行が開く。左には、ツールの要求（`Bash` なら、`command` を入れた JSON）が、右には、「Review status」が出る。ルールの名前、理由、出どころの「Source」、要求の時刻、その時点のルールの写し（「Rule snapshot」）が並び、いちばん下に「Allow」と「Deny」がある。
+行の左の矢印を押すと、行が開く。左には、ツールの要求（`Bash` なら、`command` を入れた JSON）が、右には、「Review status」が出る。ルールの名前、理由、出どころの「Source」、要求の時刻、その時点のルールの名前（「Rule snapshot」）が並び、いちばん下に「Allow」と「Deny」がある。
 
 ![Awaiting action の行を開いた状態。左にツールの要求の JSON、右に Review status と、黒い Allow と赤い Deny のボタンがある](../images/screen-approvals-pending.png)
 
@@ -72,7 +72,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 | Status | `Pending`、`Allowed`、`Denied`、`Timed out` |
 | Requested at、Decided at | 要求の時刻と、決まった時刻 |
 
-API は `GET /api/intercept/history` で、`items`、`page`、`page_size`、`total` を返す。
+API は `GET /api/intercept/history` である。`page`、`size`、絞り込みの引数を何も渡さないと、最大 200 件が、`items` と `total` だけの形で返る。渡すと、`items`、`page`、`page_size`、`total` が返る（`size` は 1〜100、既定は 20）。
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/intercept/history \
@@ -85,9 +85,9 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/intercept/
 {"id":1,"rule_id":null,"task_id":"24","status":"denied","decision_source":"rule"}
 ```
 
-`rule_id` が `null` の行は当たったルールを、あとで消した行である。画面の「Matched rule」の列には、「The rule was not recorded or has been deleted」と出る。ただ、記録の詳細（`GET /api/intercept/history/{id}`）の `audit` には、決まった時点のルールの名前が残る。
+`rule_id` が `null` の行は二通りある。`decision_source` が `model` の行は、モデルの判定で、もともと当たったルールがない。`decision_source` が `rule` の行は、当たったルールをあとで消した行である。画面の「Matched rule」の列には、どちらにも「The rule was not recorded or has been deleted」と出る。ルールをあとで消した行では、記録の詳細（`GET /api/intercept/history/{id}`）の `audit` に、決まった時点のルールの名前が残る。
 
-行を開いて「View context and execution result」を押すと、その呼び出しの前後が見える。`audit` には、ルールの名前、最初の動作（`initial_action`）と最後の動作（`effective_action`）、入力の SHA-256、そのときの会話の一部、ツールの出力が入る。実行の状態は次のどれかで出る。
+行を開いて「View context and execution result」を押すと、その呼び出しの前後が見える。`audit` には、ルールの名前、最初の動作（`initial_action`）と最後の動作（`effective_action`）、入力の SHA-256、そのときの会話の一部（許可した呼び出しには残らない。ソースの読みによる）、ツールの出力が入る。実行の状態は次のどれかで出る。
 
 | 画面の表示 | 意味 |
 |---|---|
@@ -102,4 +102,4 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/intercept/
 ## 知っておくこと
 
 - 履歴の理由の文はルールに自分で書いたものなら、その言語になる。ARTEX が作る文は、韓国語である。ワーカーに返る枠の文は中国語である。
-- 履歴はデータベースの `intercept_pending` のテーブルに入る。ルールを消しても、記録は消えない。
+- 履歴はデータベースの `intercept_pending` のテーブルに入る。ルールを消しても、記録は消えない。会話を消すと、その会話の承認の記録も一緒に消える（ソースによる）。

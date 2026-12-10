@@ -43,7 +43,7 @@ $ wc -c artex.dump data.tgz
 4627030 total
 ```
 
-検証環境のデータベースは 51 のテーブルで 25 MB だった。いちばん大きいのは LLM の記録（`llm_records`）の約 8.4 MB である。`pg_dump -Fc` は、これを約 4.5 MB に縮める。`data/` は、小さなタスクしか動かしていないので、tar.gz で約 130 KB だった。
+検証環境のデータベースは 51 のテーブルで 25 MB だった。いちばん大きいのは LLM の記録（`llm_records`）の約 8.4 MB である。`pg_dump -Fc` は、データベース全体の 25 MB を、約 4.5 MB に縮める。`data/` は、小さなタスクしか動かしていないので、tar.gz で約 130 KB だった。
 
 Compose で動かしているなら、同じ形の操作は `docker compose stop artex`、`docker compose exec postgres pg_dump -U artex -Fc artex`、`docker compose start artex` である。本書では、Compose の構成は動かしていない。`./data` と `./skills` はホスト側のディレクトリなので、tar や `cp` で、そのまま採れる。
 
@@ -90,20 +90,20 @@ $ curl -s -H "Authorization: Bearer $NEW_TOKEN" http://127.0.0.1:8787/api/skills
 
 - LLM の API キーはデータベースの `llm_profiles` に、平文で入っている。検証環境の `api_key` の列は設定した文字列そのままだった。
 - 管理者のパスワードは bcrypt のハッシュで入る（`$2a$10$` で始まる 60 文字）。
-- MCP の `env` と `headers` は、API が平文で返す。通知のチャンネルの秘密もデータベースに入る。
+- MCP の `env`（`http` 型のリクエストヘッダーもここに入る）は、API が平文で返す。通知のチャンネルの秘密もデータベースに入る。
 - `data/traffic/` と `data/evidence/` には、標的との通信が伏せ字なしで残る。`traffic/_ca/mitmproxy-ca.pem` には、記録用の CA の秘密鍵が入る。
 
 バックアップは暗号化して置く。置く場所の権限を絞り、ARTEX を動かしているホストとは、別の場所にも持つ。標的の通信を含むので、依頼元との契約がデータの保管や、削除の期限を決めているなら、バックアップにも同じ規則を当てる。
 
 ## 容量と、増え続けるもの
 
-時間がたつと自動で消える仕組みは、ソースを探した範囲では、サーバーのログ（`server_logs`）にも、LLM の記録にも見つからなかった。LLM の記録を消す処理は、タスクを消すときと、アーカイブから戻すときの、タスク単位だけである。増えるものは手で消す。
+時間がたつと自動で消える仕組みは、ソースを探した範囲では、サーバーのログ（`server_logs`）にも、LLM の記録にも見つからなかった。LLM の記録を消す処理は、すべてタスク単位で、タスクを消すとき（チェックボックスを入れたとき）、タスクをアーカイブするとき（記録はアーカイブに移る）、「LLM records」の「Delete task conversations」を押すときの三つである。増えるものは手で消す。
 
 | 増えるもの | 消し方 |
 |---|---|
 | タスクの作業ファイルと、記録 | 一覧の「削除」か、「アーカイブ」（[「一時停止、再開、削除、アーカイブ」](../tasks/control.md)） |
 | 通信の記録 | Traffic の「Purge all」と、ホストごとの削除（[「Traffic: 通信を記録して証拠にする」](../results/traffic.md)） |
-| LLM の記録 | 「LLM records」の「Recording」をオフにすると、新しく増えない。残っている記録は、タスクを消すときの「LLM records」のチェックボックスで消す（[「Tool runs と LLM records: 起きたことを後から調べる」](../results/audit.md)） |
+| LLM の記録 | 「LLM records」の「Recording」をオフにすると、新しく増えない。残っている記録は、「Delete task conversations」か、タスクを消すときの「LLM request/response records」のチェックボックスで消す。会話の呼び出しの記録は、タスクに結びつかないので、どちらでも消えない（[「Tool runs と LLM records: 起きたことを後から調べる」](../results/audit.md)） |
 | サーバーのログ | 画面の「Clear」は、表示を消すだけで、データベースの `server_logs` は減らない。古い行は、自分で消す（本書では、試していない）（[「Logs: サーバーのログを読む」](../system/logs.md)） |
 
 ## 知っておくこと

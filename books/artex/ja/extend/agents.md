@@ -43,7 +43,7 @@ reporter だけは、画面の名前と説明が韓国語である。プロン�
 
 ## プロンプトを書き換える
 
-シートの下半分がプロンプトの本文である。本文の上に、使える変数が並ぶ。クリックすると、その場所に差し込まれる。変数は実行のときに、ARTEX が実際の値に置き換える。`worker` では、次の四つが使える。
+シートの下半分がプロンプトの本文である。本文の上に、使える変数が並ぶ。クリックすると、その場所に差し込まれる。変数は実行のときに、ARTEX が実際の値に置き換える。`worker` では、次の四つが使える（このうち `WorkerName` は、ソースを読むと、ARTEX が値を入れず、空になる）。
 
 ```text
 {{.ProxyAddr}}  {{.WorkerName}}  {{.Now}}  {{.DataDir}}
@@ -76,13 +76,13 @@ $ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8787/api/llm/record
 
 「Restore default」は、組み込みの既定の文を持つエージェントでしか使えない。reporter はカスタムのエージェントなので、API が「This agent has no built-in default prompt, so it cannot be restored」と断った。元に戻すには、履歴の最初のバージョン（メモは「内置默认」）を「Load into editor」で呼び出し、新しいバージョンとして保存し直す。バージョンは、積み上がっていくだけで、消えない。
 
-reporter の既定のプロンプトは、中国語で、「全程中文」（すべて中国語で）と、レポートの言語を指定している。別の言語のレポートがほしいときは、この方法で書き換える。ただ、書き換えた結果、本物のモデルが指示に従うかまでは、スタブでは確かめていない。
+reporter の既定のプロンプトは、中国語で、「全程中文」（すべて中国語で）と、レポートの言語を指定している。ただし、レポートの言語は System settings の出力の言語（`output_language`）で決まる。ARTEX がプロンプトの末尾に、本文では上書きできない言語の指示を足すからである（ソースのコメントによる）。プロンプトを書き換えても、この指示が優先されるはずだが、本物のモデルがどうするかは、スタブでは確かめていない。
 
 ## ラップアップのプロンプト
 
 「Wrap-up prompt」のタブには、エージェントが時間切れや、ターンの使い切りで終わるときに、システムが差し込む文を置く。差し込んだあと、最後の回が走る。まず、見つけたのに、まだ保存していないものを書き戻し、次に、一文の要約を出す、というのが、既定の動きである。「Wrap-up rounds」で、この最後の回の数を変えられる。0 なら、組み込みの既定の回数になる。
 
-タスクの全体が時間切れで終わるときのための文も、別に持っている（「Task timeout wrap-up」）。画面の説明によると、こちらは、ターンごとの文と、狙いが逆になることがある。たとえば、プランナーはターンごとの文では「止まらずに計画を続けよ」と言われるが、タスクの時間切れでは「時間どおりに止まり、最終の判断をせよ」と言われる。
+タスクの全体が時間切れで終わるときのための文も、別に持っている（「Task timeout wrap-up」。持つのは `worker` と `planner` だけである）。画面の説明によると、こちらは、ターンごとの文と、狙いが逆になることがある。たとえば、プランナーはターンごとの文では「止まらずに計画を続けよ」と言われるが、タスクの時間切れでは「時間どおりに止まり、最終の判断をせよ」と言われる。
 
 ## MCP、Skill、Tools のタブ
 
@@ -90,7 +90,7 @@ reporter の既定のプロンプトは、中国語で、「全程中文」（�
 
 - 「MCP」: 見せる MCP サーバー。
 - 「Skill」: 見せるスキル。
-- 「Tools」: 結びつける組み込みのツール。ツールの名前と、中国語の説明が並び、チェックを入れたものだけが、そのエージェントに渡る。「Traffic」のバッジが付いたツールは、通信の記録がオンでないと使えない（「Traffic capture must be enabled」）。
+- 「Tools」: 結びつける組み込みのツール。ツールの名前と、中国語の説明が並び、チェックを入れたものだけが、そのエージェントに渡る（基本の道具の `Read`、`Write`、`Edit`、`MultiEdit`、`LS`、`Glob`、`Grep`、`Bash` は、チェックにかかわらず、いつも渡る）。「Traffic」のバッジが付いたツールは、通信の記録がオンでないと使えない（「Traffic capture must be enabled」）。
 
 それぞれの中身は [「Skills、MCP、Tools: 道具を足す」](skills-mcp-tools.md)で説明する。
 
@@ -136,10 +136,10 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 {"id":"9","key":"lab_helper","name":"Lab helper","description":"Answers questions about the lab target.","role":"assistant","builtin":false,"enabled":true,"max_turns":0,"run_seconds":1200,"web_search":false,"interactive_shell":false,"llm_profile_id":null,"trigger_run_mode":"serial","trigger_merge_mode":"all","trigger_max_parallel":5,"mcp_count":0,"skill_count":0,"tool_count":0}
 ```
 
-作ったばかりのエージェントはツールを一つも持たない。「Tools」のタブで結びつけてから使う。不正なキーは `key must start with a lowercase letter and may contain only lowercase letters, digits, and underscores` で断られる。
+作ったばかりのエージェントも基本の道具（`Read`、`Write`、`Edit`、`MultiEdit`、`LS`、`Glob`、`Grep`、`Bash`）はいつも持つ。「Tools」のタブで結びつけるのは、ARTEX 自身の道具（`add_intent`、`report_finding` など）だけで、基本の道具はこのタブでは外せない。不正なキーは `key must start with a lowercase letter and may contain only lowercase letters, digits, and underscores` で断られる。
 
 ## 知っておくこと
 
 - プロンプトの書き換えは保存したあとの、新しいセッションから効く。
 - 組み込みのエージェントのプロンプトは、中国語である。書き換えるときは、モデルが読める言語で書く。
-- 「Run time」を 0 にした `pentest` は時間で止まらない。止めるには、タスクを一時停止するか、タイムアウトを別に決める。
+- 「Run time」を 0 にした `pentest` は時間で止まらない。会話の側で動くので、タスクの一時停止では止まらない。止めるには、会話の側で止めるか、タイムアウトを別に決める。

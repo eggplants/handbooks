@@ -46,11 +46,11 @@ README の「First-run protection」の節にも、パスワードを変える�
 
 忘れたときは、リポジトリの `reset-password.sh` を使う。スクリプトはリリースの zip には入っていない。リポジトリを `git clone` するか、リリースのタグのファイルを取る。
 
-実行すると、新しいパスワードを二回聞いて（`-p` で渡すこともできる）、確認し、データベースに書く。ハッシュは ARTEX ではなく、PostgreSQL の拡張 `pgcrypto` がデータベースの中で作る。形式は bcrypt で、ARTEX のログインの検証と互換である。パスワードは環境変数と `psql` の `\getenv` で渡し、プロセスの引数には現れない。
+実行すると、新しいパスワードを二回聞いて（`-p` で渡すこともできるが、パスワードがプロセスの一覧とシェルの履歴に残る）、確認し、データベースに書く。ハッシュは ARTEX ではなく、PostgreSQL の拡張 `pgcrypto` がデータベースの中で作る。形式は bcrypt で、ARTEX のログインの検証と互換である。パスワードは環境変数と `psql` の `\getenv` で渡し、プロセスの引数には現れない。
 
 | 選ぶもの | 指定 |
 |---|---|
-| データベースが Docker のコンテナ | `-m docker`。コンテナの中で `psql` を動かす。コンテナ名を `-c`、`docker` か `docker compose` を `--exec`、ユーザーとデータベースを `-U` と `-d` で渡す。省くと、`.env` の `POSTGRES_*` を読む |
+| データベースが Docker のコンテナ | `-m docker`。コンテナの中で `psql` を動かす。コンテナ名を `-c`、`compose`（`docker compose exec`）か `docker`（`docker exec`）を `--exec`、ユーザーとデータベースを `-U` と `-d` で渡す。省くと、`.env` の `POSTGRES_*` を読む |
 | データベースにホストから届く | `-m local`。ホストの `psql` を使う。接続は `--dsn`、または `ARTEX_PG_DSN`、または `config.json` の `database` から読む |
 | 確認を省く | `-y` |
 | どちらも指定しない | 接続の指定や `ARTEX_PG_DSN`、`config.json` があれば `local`、`docker-compose.yml` があって `docker` が使えれば `docker` と、スクリプトが判定する |

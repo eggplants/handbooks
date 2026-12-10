@@ -6,7 +6,7 @@
 
 ## つなぎ方
 
-経路はすべて `/api/` の下にある。ベースの URL は画面と同じ `http://127.0.0.1:8787` である。認証が要らないのは、`/api/auth/` の下の四つと、`GET /api/health` だけである。画面の静的ファイル（`/` など）も認証なしで返る。守られるのは、API の呼び出しである。
+経路はすべて `/api/` の下にある。ベースの URL は画面と同じ `http://127.0.0.1:8787` である。トークンなしで呼べるのは、`GET /api/auth/status`、`POST /api/auth/init`、`POST /api/auth/login`、`GET /api/health` の四つだけである。`POST /api/auth/change-password` は共通の認証を通らないが、ハンドラー自身がトークンを調べ、なければ 401 を返す。画面の静的ファイル（`/` など）も認証なしで返る。守られるのは、API の呼び出しである。
 
 トークンは `POST /api/auth/login` で受け取る（[「`curl` と `jq` で API からタスクを作る」](../recipes/api-task.md)）。渡さないか、無効なトークンを渡すと、どちらも 401 になる。
 
@@ -31,7 +31,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' \
 200
 ```
 
-`?token=` は、ブラウザの SSE がヘッダーを付けられないための経路である（ソースのコメントによる）。URL に載るので、前にリバースプロキシを置くと、そのアクセスログにトークンが残りうる。`curl` では、ヘッダーで渡す。
+`?token=` は、SSE の接続のための経路である（ソースのコメントには `for SSE connections` とだけある）。ブラウザの `EventSource` はヘッダーを付けられないので、その代わりに使われる。URL に載るので、前にリバースプロキシを置くと、そのアクセスログにトークンが残りうる。`curl` では、ヘッダーで渡す。
 
 誤りの本文は `{"error":"…"}` の形である。本文が JSON として読めなければ、400 になる。
 
@@ -42,7 +42,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 {"error":"bad json: unexpected EOF"}
 ```
 
-存在しない `/api/` の経路は JSON ではなく、テキストの 404 が返る。誤りの文言はソースでは韓国語の原文で書かれていて、画面で選んだ言語（検証環境では `en`）の翻訳に置き換えて返る。翻訳の表にないものは韓国語のまま出る。番号は、文字列で渡し、文字列で返るものがある（タスクの `id`、`agent_id` など）。SSE で流れるのは、`/api/logs/stream`、`/api/update/stream`、`/api/exploration/activity/stream`、`/api/side-questions/{requestID}/events` の四つで、`curl -N` で読める。
+存在しない `/api/` の経路は JSON ではなく、テキストの 404 が返る。ソースにある誤りの文言の原文は韓国語、英語、中国語に分かれている。翻訳の表にあるものはサーバーの `output_language`（検証環境では `en`）の翻訳に置き換えて返る。翻訳の表にないものはソースの原文のまま出る（多くは英語で、韓国語や中国語のものもある）。番号は、文字列で渡し、文字列で返るものがある（タスクの `id`、`agent_id` など）。SSE で流れるのは、`/api/logs/stream`、`/api/update/stream`、`/api/exploration/activity/stream`、`/api/side-questions/{requestID}/events` の四つで、`curl -N` で読める。
 
 ## 認証と状態
 
@@ -72,7 +72,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 |---|---|
 | `GET /api/tasks` | タスクの一覧。`{"active", "tasks"}` で返る |
 | `POST /api/tasks` | タスクを作る |
-| `GET /api/tasks/{id}` | タスク一つの詳細。完了したタスクでは、目標と所見の件数が 0 になる（一覧は正しい） |
+| `GET /api/tasks/{id}` | タスク一つの詳細。目標と所見の件数（`goals_total`、`goals_met`、`findings`）は、どの状態のタスクでも 0 である（一覧は正しい） |
 | `PATCH /api/tasks/{id}` | 名前などの属性を直す |
 | `DELETE /api/tasks/{id}` | タスクを消す |
 | `POST /api/tasks/{id}/control` | 一時停止と再開 |
@@ -99,7 +99,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 
 ## タスクの目標、制約、範囲、LLM
 
-目標と制約の効き方は[「タスクの画面: 進み具合を見る」](../tasks/detail.md)、タスクごとのルールは[「Intercept rules: ツールの実行を止めて確かめる」](../safety/intercept-rules.md)にある。
+目標と制約の効き方は[「タスクの画面: 進み具合を見る」](../tasks/detail.md)、タスクごとの資産のルールは[「Asset blocking: 触れてはいけない対象を除く」](../assets/blocking.md)にある。
 
 | 経路 | 働き |
 |---|---|
@@ -114,11 +114,11 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 | `GET /api/tasks/{id}/scope` | 許可の範囲の一覧 |
 | `POST /api/tasks/{id}/scope` | 範囲を足す |
 | `DELETE /api/tasks/{id}/scope/{sid}` | 範囲を消す |
-| `GET /api/tasks/{id}/intercept-rules` | このタスクだけの Intercept rules の一覧 |
-| `POST /api/tasks/{id}/intercept-rules` | ルールを足す |
-| `PUT /api/tasks/{id}/intercept-rules/{rid}` | ルールを直す |
-| `DELETE /api/tasks/{id}/intercept-rules/{rid}` | ルールを消す |
-| `POST /api/tasks/{id}/intercept-rules/{rid}/toggle` | ルールのオンとオフを切り替える |
+| `GET /api/tasks/{id}/intercept-rules` | このタスクだけの、資産のブロックと許可のルールの一覧 |
+| `POST /api/tasks/{id}/intercept-rules` | 資産のルールを足す |
+| `PUT /api/tasks/{id}/intercept-rules/{rid}` | 資産のルールを直す |
+| `DELETE /api/tasks/{id}/intercept-rules/{rid}` | 資産のルールを消す |
+| `POST /api/tasks/{id}/intercept-rules/{rid}/toggle` | 資産のルールのオンとオフを切り替える |
 | `PUT /api/tasks/{id}/llm` | タスクに、LLM プロファイルを割り当てる |
 | `GET /api/tasks/{id}/llm/resolution` | タスクの各役割が、どのプロファイルに決まるか |
 
@@ -129,15 +129,15 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 | 経路 | 働き |
 |---|---|
 | `POST /api/tasks/{id}/intents/{iid}/control` | Intent を一時停止、再開、取り消す。`action` は `pause`、`resume`、`cancel`。取り消しには `reason` が要り、`mode` は `soft`（既定）か `hard` |
-| `POST /api/tasks/{id}/intents/{iid}/messages` | その Intent を担当するワーカーに、メッセージを送る |
+| `POST /api/tasks/{id}/intents/{iid}/messages` | その Intent を担当するワーカーに、メッセージを送る。Intent が一時停止中で、タスクが動いているときだけ受け付ける（そうでなければ 409）。本文は 4000 文字まで、`request_id` は 1〜128 文字（英数字と `-`、`_`、`.`、`:`） |
 | `POST /api/tasks/{id}/intents/{iid}/rerun` | `blocked`、`exhausted`、`stopped` の Intent を、もう一度走らせる |
 | `POST /api/tasks/{id}/intents/rerun-blocked` | `blocked` の Intent を、まとめてもう一度走らせる |
 | `GET /api/exploration/frontier` | 着手を待っている Intent。`task` と `limit` を取る |
 | `GET /api/exploration/intents` | Intent の一覧 |
 | `GET /api/exploration/graph` | 探索のグラフ |
 | `GET /api/exploration/nodes` | グラフのノードをページ分けで返す。つながる線と、隣のノードも付く |
-| `GET /api/exploration/activity` | タスクの動きの流れ。直近の分 |
-| `GET /api/exploration/activity/history` | 動きの流れの、過去の分 |
+| `GET /api/exploration/activity` | タスクの動きの記録。直近の分 |
+| `GET /api/exploration/activity/history` | 動きの記録の、過去の分 |
 | `GET /api/exploration/activity/stream` | 動きの流れを SSE で流す |
 | `GET /api/exploration/activity/{seq}` | 一つの動きの、詳しい中身 |
 | `GET /api/exploration/main-sessions` | メインのエージェントの会話の区切りの一覧 |
@@ -146,7 +146,7 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 
 ## 所見と報告書
 
-所見の読み方は[「Findings: 所見を整理する」](../results/findings.md)、報告書は[「レポート: 所見ごとの報告書」](../results/reports.md)にある。所見にはノードの番号（`id`）と、保存された番号（`finding_id`）がある。一件を読む経路と書き出しには、`finding_id` を渡す。
+所見の読み方は[「Findings: 所見を整理する」](../results/findings.md)、報告書は[「レポート: 所見ごとの報告書」](../results/reports.md)にある。所見にはノードの番号（`id`）と、保存された番号（`finding_id`）がある。所見を一件ずつ扱う経路（`/api/exploration/findings/{id}` の下のすべて）と書き出しには、`finding_id` を渡す。
 
 | 経路 | 働き |
 |---|---|
@@ -154,7 +154,7 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 | `GET /api/exploration/findings/groups` | タスクごとにまとめた所見 |
 | `GET /api/exploration/findings/asset-tree` | 資産ごとの木。所見のある資産と、その祖先 |
 | `GET /api/exploration/findings/stats` | 所見の集計 |
-| `GET /api/exploration/findings/export` | 所見の書き出し。`ids` に `finding_id` を渡す |
+| `GET /api/exploration/findings/export` | 所見の書き出し。`format` が要る。`scope=selected` のときだけ、`ids` に `finding_id` を渡す |
 | `GET /api/exploration/findings/{id}` | 所見一つの詳細 |
 | `GET /api/exploration/findings/{id}/lineage` | 所見にたどり着いた道すじ。根から所見までの部分グラフ |
 | `POST /api/exploration/findings/{id}/deepen` | 所見を掘り下げる、優先度の高い Intent を作る。終わったタスクは、動き出すか順番待ちになる |
@@ -213,7 +213,7 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 |---|---|
 | `GET /api/traffic` | 記録した通信の一覧 |
 | `GET /api/traffic/hosts` | ホストごとの集計 |
-| `DELETE /api/traffic` | 選んだ通信を消す |
+| `DELETE /api/traffic` | `host` に渡した文字列を含むホストの通信を、すべて消す。`host` は必須 |
 | `DELETE /api/traffic/hosts` | 選んだホストの通信を消す |
 | `DELETE /api/traffic/all` | すべての通信を消す |
 | `GET /api/traffic/exchange` | 一つの通信の、要求と応答 |
@@ -245,10 +245,10 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 | `DELETE /api/tasks/{id}/chat/side-questions` | 横からの質問の履歴を消し、答えている最中のものを止める |
 | `GET /api/tasks/{id}/intents/{iid}/side-questions` | ワーカーへの、横からの質問の履歴 |
 | `POST /api/tasks/{id}/intents/{iid}/side-questions` | ワーカーに、横から質問する |
-| `DELETE /api/tasks/{id}/intents/{iid}/side-questions` | ワーカーへの、横からの質問の履歴を消す |
+| `DELETE /api/tasks/{id}/intents/{iid}/side-questions` | ワーカーへの、横からの質問の履歴を消す。答えている途中のものも止める |
 | `GET /api/conversations/{id}/side-questions` | 会話への、横からの質問の履歴 |
 | `POST /api/conversations/{id}/side-questions` | 会話に、横から質問する |
-| `DELETE /api/conversations/{id}/side-questions` | 会話への、横からの質問の履歴を消す |
+| `DELETE /api/conversations/{id}/side-questions` | 会話への、横からの質問の履歴を消す。答えている途中のものも止める |
 | `GET /api/side-questions/{requestID}/events` | 横からの質問の答えを SSE で流す |
 | `POST /api/side-questions/{requestID}/cancel` | 横からの質問を取り消す |
 
@@ -271,9 +271,9 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 | `GET /api/llm/pool` | プールの状態 |
 | `POST /api/llm/pool/reset` | プールの状態を戻す |
 | `GET /api/llm/records` | LLM records の一覧 |
-| `DELETE /api/llm/records` | LLM records を消す |
+| `DELETE /api/llm/records` | `task` に渡したタスクの LLM records を消す。`task` は必須 |
 | `GET /api/llm/records/tasks` | LLM records があるタスクの一覧 |
-| `GET /api/llm/records/by-model` | モデルごとのトークンの集計 |
+| `GET /api/llm/records/by-model` | モデルごとのトークンの集計。`task` が要る |
 | `GET /api/llm/records/{id}` | LLM record 一つの詳細 |
 | `GET /api/tokens/daily` | 日ごとのトークンの使用量。日付は UTC。`days` で日数を決め、既定は 30 |
 | `GET /api/tokens/conversations` | 会話ごとのトークンの集計 |
@@ -316,7 +316,7 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 | `PUT /api/tools/custom/{key}` | カスタムの道具を直す |
 | `DELETE /api/tools/custom/{key}` | カスタムの道具を消す |
 | `GET /api/mcp` | MCP サーバーの一覧 |
-| `POST /api/mcp` | MCP サーバーを保存する。有効なら、その場でツールを探す |
+| `POST /api/mcp` | MCP サーバーを保存する。新しく足して、有効なときだけ、その場でツールを探す（更新では探さない） |
 | `DELETE /api/mcp/{id}` | MCP サーバーを消す |
 | `GET /api/mcp/{id}/tools` | サーバーが持つツールの一覧 |
 | `POST /api/mcp/{id}/refresh` | ツールの一覧を、探し直す |
@@ -397,11 +397,11 @@ Intent は次に調べる方向である（[「二つのグラフ: 探索の記�
 
 ## 知っておくこと
 
-- 認証が要らない経路は、`/api/auth/` の下の四つと `GET /api/health` である。画面の静的ファイルも認証なしで返る。
+- トークンなしで呼べる経路は、`GET /api/auth/status`、`POST /api/auth/init`、`POST /api/auth/login`、`GET /api/health` の四つだけである。`POST /api/auth/change-password` は、ハンドラー自身がトークンを調べ、なければ 401 を返す。画面の静的ファイルも認証なしで返る。
 - トークンは `Authorization: Bearer`、Cookie の `artex_token`、`?token=` のどれでも渡せる。`?token=` は URL に残るので、`curl` では使わない。
-- 所見には、番号が二種類ある（`id` と `finding_id`）。一件を読む経路と、書き出しには、`finding_id` を渡す。
+- 所見には、番号が二種類ある（`id` と `finding_id`）。所見を一件ずつ扱う経路（`/api/exploration/findings/{id}` の下のすべて）と書き出しには、`finding_id` を渡す。
 - `POST /api/assets` は、資産のブロックのルールを通らない（[「Asset blocking: 触れてはいけない対象を除く」](../assets/blocking.md)）。
 - `PUT /api/settings` は、存在しないキーに、エラーを返さない。無視して、設定の全体を返す。
-- 誤りの文言は、画面の言語に翻訳されるが、翻訳の表にないものは、韓国語のまま出る。
+- 誤りの文言はサーバーの出力の言語に翻訳されるが、翻訳の表にないものはソースの原文のまま出る（多くは英語で、韓国語や中国語のものもある）。
 - `POST /api/gc` は、何もしない。
 - 本書で入出力を確かめたのは、各章で触れた経路である。ほかの説明はソースから読み取ったものである。

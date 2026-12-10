@@ -8,6 +8,8 @@ Docker の `--internal` を付けたネットワークは、外へ出る経路�
 
 動作の確認は rootless モードの Docker 29.10.1 で行った。rootful の Docker では、細部の出力が違うことがある。
 
+以降で使うイメージ `artex:0.3.15-global.1` は、[「ARTEX の導入」](../intro/install.md)で、`Dockerfile.local` から作ったものである。
+
 ## 閉じたネットワークを作る
 
 ```console
@@ -136,7 +138,7 @@ $ docker rm -f probe > /dev/null
 
 `docker port` は、何も表示しなかった。
 
-そこで、中継のコンテナ `gw` を置く。`gw` は、既定のブリッジと内部ネットワークの両方につながる。ホストの `-p` はブリッジの側で受け、内部の ARTEX へ TCP で中継する。中継には nginx の `stream` を使う。
+そこで、中継のコンテナ `gw` を置く。`gw` は、既定のブリッジと内部ネットワークの両方につながる。ホストの `-p` はブリッジの側で受け、内部の ARTEX へ TCP で中継する。中継には nginx の `stream` を使う。次の設定を、作業のディレクトリに `gw.conf` として置く。
 
 ```nginx
 events {}
@@ -214,7 +216,7 @@ $ docker rm -f gw artex llm acme-shop pg > /dev/null
 $ docker network rm artex-lab > /dev/null
 ```
 
-データベースのボリューム `artex-pgdata` と、`data/` と `lab/` は残る。消すなら、`docker volume rm artex-pgdata` と、ディレクトリの削除を、別に行う。
+データベースのボリューム `artex-pgdata` と、`data/`、`lab/`、`gw.conf` は残る。消すなら、`docker volume rm artex-pgdata` と、ディレクトリの削除を、別に行う。
 
 ## 閉じた環境の限界
 

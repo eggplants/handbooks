@@ -27,7 +27,7 @@ ARTEX は調査の記録を、性格の違う二つのグラフに分けて持�
 | 線の名前 | つなぎ方 |
 |---|---|
 | Spawns | Start point から Goal へ。目標は、タスクの出発点から生まれる |
-| Intent chain | Start point、Fact、Finding、Intent のどれかから、次の Intent へ。この方向は、何から導かれたかを示す |
+| Intent chain | Start point、Fact、Finding のどれかから、次の Intent へ。この方向は、何から導かれたかを示す |
 | Yields | Intent から、そのワーカーが書き戻した Fact と Finding へ |
 | Proves | Fact か Finding から Goal へ。目標を満たしたという判断の根拠である |
 

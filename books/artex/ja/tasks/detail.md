@@ -6,9 +6,9 @@
 
 ## ヘッダー
 
-詳細の上の帯には左から、一覧に戻る矢印、タスクの名前、番号、LLM の設定、状態、アーカイブのボタン、「Pause」が並ぶ。止まっているタスクでは「Pause」が「Resume」になり、終わったタスクでは灰色の「Completed」になる。
+詳細の上の帯には左から、一覧に戻る矢印、タスクの名前、番号、LLM の設定、状態、アーカイブのボタン、「Pause」が並ぶ。止まっているタスクでは「Pause」が「Resume」になる。`Done` で終わったタスクでは灰色の「Completed」になり、`Failed` と `Timed out` で終わったタスクでは「Ended」になる。
 
-LLM の設定のボタンは、このタスクが使うモデルの並びを見て、変えるためのものである。何も変えていないあいだは「Follow default configuration」と出て、システム全体の有効なプロファイルに従う。並びを変えると、次の LLM の呼び出しから効く。
+LLM の設定のボタンは、このタスクが使うモデルの並びを見て、変えるためのものである。何も変えていないあいだは「Follow default configuration」と出て、システム全体の有効なプロファイルに従う（エージェントにプロファイルを結びつけてあれば、そちらが先になる）。並びを変えると、次の LLM の呼び出しから効く。
 
 ## 十のタブ
 
@@ -22,14 +22,14 @@ LLM の設定のボタンは、このタスクが使うモデルの並びを見�
 | Retests | 所見の再テストを起動し、これまでの結論を見る |
 | Test assets | このタスクに結びついた資産の一覧。「Add test asset」で足せる |
 | Asset coverage graph | 範囲の資産を、調べた、まだ調べていない、範囲の外、の三つに色分けした図 |
-| Intercept approval | 承認の判断が下されたツールの要求の記録 |
-| Report | 所見と資産をまとめた報告書。韓国語の見出しで出る（[「Findings: 所見とレポートを読む」](../basics/read-results.md)） |
+| Intercept approval | 承認の判断を待つツールの要求と、判断が下された要求の記録 |
+| Report | このタスクの所見と、資産の種類ごとの件数（全タスクの合計）をまとめた報告書。韓国語の見出しで出る（[「Findings: 所見とレポートを読む」](../basics/read-results.md)） |
 
 ### Overview
 
 「Overview」は縦に長い一枚の画面である。上から、「Task description and goals」、「Goal management」、「Action constraints」、「Task-level asset intercept / allow」、「Asset test coverage」、「LLM token usage」、「Test scope」、「Heartbeat」が並ぶ。
 
-目標、制約、範囲、資産のルールは、ここで足し、直し、消せる。目標を足したり直したりすると、プランナーに知らせが届き、タスクは再開する。制約の変更は次の計画の回から効く。
+目標、制約、資産のルールは、ここで足し、直し、消せる。範囲は、足すことと消すことだけができる。目標を足したり直したりすると、プランナーに知らせが届き、タスクは再開する。消したときは、知らせは届くが、再開しない。制約の変更は次の計画の回から効く。
 
 「LLM token usage」には、モデルごとの呼び出し回数と、入力、出力、キャッシュの読み出し、ヒット率が出る。「Heartbeat」にはエンジンの状態（動いていなければ `Idle`）、動いているワーカーの数、最後の活動の時刻、満たされた目標の数が出る。タスクが終わっていれば、終わった時刻も加わる。
 
@@ -45,7 +45,7 @@ LLM の設定のボタンは、このタスクが使うモデルの並びを見�
 
 ### 資産のタブ
 
-「Test assets」はこのタスクに結びついた資産を、種類（Root domain、IP、Subdomain、App、Service、Endpoint）のタブで分けて見せる。検索欄には `domain=example AND status_code>=400` のような式を書ける。「Source」の列は、その資産がどう結びついたかを示す。この例の `acme-shop` は、説明から ARTEX が取り出したので、「System association」と出る。
+「Test assets」はこのタスクに結びついた資産を、種類（Root domain、IP、Subdomain、App、Service、Endpoint）のタブで分けて見せる。検索欄には `domain=example AND status_code>=400` のような式を書ける。「Source」の列は、その資産がどう結びついたかを示す。この例では、最初に開く Root domain のタブの `acme-shop` の行が、自動で結びついた資産として「System association」と出る。説明から ARTEX が取り出した標的の Service の行は、「Task initialization」と出る。
 
 ![Asset coverage graph のタブ。acme-shop のドメインと、その :8080 のサービスが、線で結ばれている。左上に、範囲の数と調べた数、色の凡例がある](../images/screen-task-coverage.png)
 

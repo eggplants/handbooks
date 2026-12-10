@@ -18,7 +18,7 @@ ARTEX はこの繰り返しを LLM のエージェントに任せて、侵入テ
 
 ## 表記
 
-コマンドの入力行は `$` で始めて、出力と区別する。ARTEX はコンテナで動かし、コンテナの名前は `artex`、画面の URL は `http://127.0.0.1:8787` とした。
+コマンドの入力行は `$` で始めて、出力と区別する。ARTEX はコンテナで動かし、コンテナの名前は `artex`（`docker run --name artex` で起動した場合。Compose では、サービス名の `artex` を使い、`docker compose logs artex` のように呼ぶ）、画面の URL は `http://127.0.0.1:8787` とした。
 
 ```console
 $ docker logs artex 2>&1 | grep 'backend listening'

@@ -112,7 +112,7 @@ $ api $BASE/api/tasks | jq -c --arg id "$ID" '.tasks[]
 {"id":"50","status":"done","goals_met":1,"goals_total":1,"findings":{"critical":0,"high":0,"medium":0,"low":1}}
 ```
 
-同じ項目は詳細の `GET /api/tasks/{id}` にもあるが、終わったタスクでは本書の検証で、いつも 0 だった。件数は一覧から読む。目標そのものは `GET /api/tasks/{id}/goals` で読める。
+同じ項目は詳細の `GET /api/tasks/{id}` にもあるが、詳細の応答はこれらを埋めない。どの状態のタスクでも、いつも 0 である。件数は一覧から読む。目標そのものは `GET /api/tasks/{id}/goals` で読める。
 
 ```console
 $ api $BASE/api/tasks/$ID/goals | jq -c '.goals[] | {id, state, text}'
@@ -131,7 +131,7 @@ $ api "$BASE/api/exploration/findings?task=$ID" \
 
 `id` は、探索の記録（グラフ）の中のノードの ID で、`finding_id` は、所見そのものの ID である。一つの所見を取る API や、書き出しの `ids` には、`finding_id` を渡す。
 
-`task` の代わりに `task_id` を使うと、全体の一覧に絞り込みを掛けられる。`severity`、`status`、`vulnclass`、`q`（検索語）、`sort` と、`page`、`limit` を渡すと、ページ付きのオブジェクトが返る。
+`task` の代わりに `task_id` を使うと、全体の一覧をタスクで絞り込める。絞り込み（`task_id`、`severity`、`status`、`vulnclass`、`q`（検索語）、`sort`）が効くのは、`page` か `limit` も渡したときだけである。どちらも渡さないと、絞り込みは無視されて、全タスクの所見が新しい順に最大 500 件、配列で返る。`page` か `limit` を渡すと、ページ付きのオブジェクトが返る。
 
 ```console
 $ api "$BASE/api/exploration/findings?task_id=$ID&severity=low&page=1&limit=5" \
@@ -193,6 +193,8 @@ api "$BASE/api/report?task=$ID" > "report-$ID.md"
 echo "saved report-$ID.md" >&2
 ```
 
+このスクリプトの待つループには、上限を付けていない。`paused` のタスクでは終わらないので、実際に使うときは、`timeout 3600 ./run-task.sh ...` のように、全体に時間の上限を付ける。
+
 動かすと、次のように出る。所見の行だけが標準出力で、ほかは標準エラーである。
 
 ```console
@@ -232,7 +234,7 @@ saved report-48.md
 
 - ID は文字列で返る。`jq` で比べるときは、`select(.id == $id)` のように、`--arg` で渡す。
 - 終わりは `done`、`failed`、`timeout` の三つである。`paused` は終わりではないので、待つループには上限を付ける。
-- 目標と所見の件数は、一覧から読む。詳細の応答では終わったタスクでも 0 だった。
+- 目標と所見の件数は、一覧から読む。詳細の応答ではどの状態のタスクでも 0 だった。
 - `timeout_seconds` は秒である。画面は分で指定する。
 - 報告書の見出しは韓国語である。報告書として渡すときは、見出しを書き換える。
 - トークンの有効期間は 7 日である。長く動かすスクリプトは、期限が切れたら、ログインし直す。

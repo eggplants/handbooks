@@ -19,7 +19,7 @@
 
 ## LLM への接続
 
-環境変数で渡した設定は画面にプロファイルとして出ない（[「LLM: モデルへの接続を登録する」](../basics/llm.md)）。
+環境変数で渡した設定は画面にプロファイルとして出ない（[「LLM: モデルへの接続を登録する」](../basics/llm.md)）。環境変数は起動のときに一度だけ読まれ、API キーのある有効なプロファイルがあれば、そちらが優先する。
 
 | 変数 | 働き | 既定と注意 |
 |---|---|---|
@@ -27,7 +27,7 @@
 | `ANTHROPIC_API_KEY` | `anthropic` の形式の鍵 | なし |
 | `OPENAI_API_KEY` | `openai` と `openai-responses` の形式の鍵 | なし。鍵を確かめないサーバーでも、空にしない（[「OpenAI 互換のローカルモデルにつなぐ」](../recipes/local-llm.md)） |
 | `ARTEX_LLM_MODEL` | モデルの名前 | 空なら、形式ごとの既定。`anthropic` は `claude-opus-4-8`、`openai` は `gpt-4o`、`openai-responses` は `gpt-5` |
-| `ARTEX_LLM_BASE_URL` | エンドポイント | 任意。OpenAI 互換の別のサービスや、手元のモデルに向けるときに使う。`/v1` は補われない |
+| `ARTEX_LLM_BASE_URL` | エンドポイント | 任意。OpenAI 互換の別のサービスや、手元のモデルに向けるときに使う。OpenAI の形式（`openai`、`openai-responses`）では `/v1` は補われない（`anthropic` は `/v1/messages` を足して呼ぶ） |
 | `ARTEX_LLM_PROXY` | LLM への通信だけを通すプロキシ。`http`、`https`、`socks5` | 空なら直接つなぐ。`HTTPS_PROXY` のような標準の変数は見ない |
 | `ARTEX_LLM_STREAM` | ストリーミングの切り替え | 既定はストリーミング。`0`、`false`、`off`、`no` のどれかで切る。スタブのように SSE に答えない相手には、切る必要がある（[「モデルなしで画面と流れを確かめる」](../recipes/stub-llm.md)） |
 
@@ -45,6 +45,8 @@
 ## 公式の Compose が読むもの
 
 次の変数は ARTEX の本体ではなく、公式の `docker-compose.yml` が読む。`.env` に書く。
+
+公式の `docker-compose.yml` が `artex` のコンテナに渡す環境変数は、`ARTEX_PG_DSN`、`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`、`ARTEX_LLM_PROVIDER`、`ARTEX_LLM_MODEL`、`ARTEX_LLM_BASE_URL`、`ARTEX_LLM_PROXY`、`ARTEX_SETUP_TOKEN`、`ARTEX_ADMIN_PASSWORD`、`ARTEX_CORS_ORIGINS`、`ARTEX_LANG` の 11 個だけである。`ARTEX_LLM_STREAM` や `ARTEX_NOTIFY_ALLOW_LOCAL` のような、ほかの変数を `.env` に書いても、`docker-compose.yml` の `environment:` に足さなければ、ARTEX には届かない。
 
 | 変数 | 働き | 既定と注意 |
 |---|---|---|
@@ -72,7 +74,7 @@
 | `ARTEX_TARGET_OS`、`ARTEX_TARGET_ARCH` | 単一のターゲットの OS と、CPU の種類 |
 | `ARTEX_TARGETS` | 複数のターゲットを、`linux/amd64,windows/amd64` のように並べる |
 | `ARTEX_RELEASE` | `1` で、既定の組み合わせ（Linux、macOS の amd64 と arm64、Windows の amd64）をビルドする。`--release` は、これに加えて zip も作る |
-| `ARTEX_BUILD_VERSION` | 実行ファイルとアーカイブの名前に埋め込むバージョン |
+| `ARTEX_BUILD_VERSION` | バイナリに埋め込み、zip の名前にも使うバージョン |
 | `ARTEX_OUTPUT`、`ARTEX_OUTPUT_DIR` | 出力のパスと、既定の置き場（既定は `dist`） |
 | `ARTEX_PACKAGE`、`ARTEX_PACKAGE_DIR` | `1` で、ターゲットごとに zip を作る。zip の置き場 |
 | `ARTEX_COMPRESS`、`ARTEX_UPX_ARGS` | UPX の使い方（`off`、`auto`、`required`）と、その引数（既定は `--best --lzma`） |

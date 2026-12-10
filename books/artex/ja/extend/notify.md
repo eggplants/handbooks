@@ -57,7 +57,7 @@ POST /notify content-type=application/json; charset=utf-8 ua=Go-http-client/1.1 
 | Enable this channel | オフにすると、このチャンネルには送らない |
 | Filter rules | どの所見を送るか（後述） |
 
-シートの「Send test message」を押すと、テストの一通が送られる。API では `POST /api/notify/channels/{id}/test` である。保存したあとは、種類を変えられない。種類の変更はすべての認証情報を入れ替えるのと同じなので、新しいチャンネルを作り直す。
+保存したチャンネルを開いたシートの「Send test message」を押すと、保存してある設定で、テストの一通が送られる（シートで直した内容は、保存するまで試されない）。API では `POST /api/notify/channels/{id}/test` である。保存したあとは、画面では種類を変えられない。種類の変更はすべての認証情報を入れ替えるのと同じなので、新しいチャンネルを作り直す（API の `PATCH` は `kind` を受け付ける。ソースによる）。
 
 本書の検証で動かしたのは、Generic Webhook だけである。DingTalk、Feishu、WeCom、Telegram、Email は、宛先のサービスが外にあるので、実行していない。
 
@@ -201,10 +201,10 @@ $ curl -s -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1:8787/api/notify/de
 | `pending` | 送るのを待っている |
 | `sending` | 配信の担当が引き取り、送っている途中 |
 | `sent` | 送り終えた |
-| `failed` | 再試行を使い切った。手で再送できる |
+| `failed` | 再試行を使い切った。または、再試行しても直らない失敗（408 と 429 以外の HTTP の 4xx の応答など）で、一回目で止まった。手で再送できる |
 | `skipped` | チャンネルが無効になっていて、送らなかった |
 
-失敗した配信は自動で再試行する。待ち時間の表は、1 秒、5 秒、30 秒で、試行は、最初の一回を含めて三回までである。受け手のコンテナを止めてから所見を一つ出すと、`attempts` が 3 になって、配信は `failed` で止まった。
+配信が一時的な失敗に終わったときは、自動で再試行する。待ち時間の表は、1 秒、5 秒、30 秒だが、試行の回数を先に数えるので、実際の待ちは、5 秒と 30 秒の二回である（ソースによる）。試行は最初の一回を含めて三回までである。受け手のコンテナを止めてから所見を一つ出すと、`attempts` が 3 になって、配信は `failed` で止まった。
 
 ```console
 $ docker stop hook
@@ -240,7 +240,7 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application
 
 ## 宛先の制限
 
-通知の宛先は ARTEX のサーバーから出る要求である。内側のサービスを狙った要求に使われないように、ループバックとリンクローカルのアドレスには送らない。
+通知の宛先は ARTEX のサーバーから出る要求である。内側のサービスを狙った要求に使われないように、ループバックとリンクローカルのアドレスには送らない。プライベートネットワークのアドレス（RFC 1918）には送れる。社内に立てたサービスへ送る使い方があるので、ソースのコメントによると、わざと許している。この制限は内側のサービスへの要求をすべて防ぐものではない。
 
 ```console
 $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
@@ -255,7 +255,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 
 ## 知っておくこと
 
-- メッセージの枠（テスト送信の文、まとめ送りの題、失敗の理由、チャンネルの保存のときのエラー）は、韓国語である。所見の名前と要約は、モデルが書いた文が、そのまま入る。
+- メッセージの枠（テスト送信の文、まとめ送りの題、チャンネルの保存のときのエラー）は、韓国語である。失敗の理由は、英語と韓国語が混じる。所見の名前と要約は、モデルが書いた文が、そのまま入る。
 - 所見の要約と資産の名前が、宛先のサービスに渡る。外に出してよい内容かを、チャンネルを足す前に確かめる。
 - 一覧の応答で伏せられるのは、種類ごとに決まった欄（Webhook の `url` と `headers`、DingTalk と Feishu の `webhook` と `secret`、WeCom の `webhook`、Telegram の `bot_token`、メールの `password`）である。画面の伏せられた欄には「新しい値を入れると上書き、空にするとこの欄を削除」と出る。
 - DingTalk、Feishu、WeCom、Telegram、メールの送信は、実行していない。

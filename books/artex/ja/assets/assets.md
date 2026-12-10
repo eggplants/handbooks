@@ -16,7 +16,7 @@
 | Service | Service、Domain、IP、Port、Status code、Title、Fingerprint、Auth |
 | Endpoint | Method、Full URL、Parameters |
 
-Company 以外のタブの行には、左にチェックボックス、右にごみ箱のアイコンがある。並ぶのは、ワーカーが `insert_assets` で登録した資産と、API で入れた資産である（[「二つのグラフ: 探索の記録と資産の地図」](../how/graphs.md)）。同じ資産を別のタスクが見つけると、行は増えず、API の `task_ids` に、そのタスクの番号が加わる。
+Company 以外のタブの行には、左にチェックボックス、右にごみ箱のアイコンがある。並ぶのは、ワーカーが `insert_assets` で登録した資産と、API で入れた資産に加えて、ARTEX が自分で入れる行である。タスクを作るときの標的と、登録した資産に付いて自動で加わる親のドメインや IP の行がそれにあたる。「Asset sync」で取り込んだ資産も、ソースの上では並ぶが、動かして確かめていない（[「二つのグラフ: 探索の記録と資産の地図」](../how/graphs.md)）。同じ資産を別のタスクが見つけると、行は増えず、API の `task_ids` に、そのタスクの番号が加わる。
 
 ## 式で絞り込む
 
@@ -46,7 +46,7 @@ $ curl -s -G -H "Authorization: Bearer $TOKEN" \
 
 次の三つは、書いたあとで気づきにくい。
 
-- 知らない欄の名前を書いても、エラーにならない。0 件になるだけである。
+- 知らない欄の名前を書いても、エラーにならない。`名前=値` が、ふつうの文字列として探される。たとえば `id=1` は URL に `?id=1` を含む行に当たる。当たる行がなければ、0 件になる。
 - 数値の欄に数でない値を書くと、`字段 port 需要整数值: abc` のように、中国語のエラーが返る。
 - `ip=198.51.100` のような部分一致は Subdomain の行にも効く。行に、名前を解決した IP が入っているためである。
 
@@ -103,7 +103,7 @@ $ curl -s -X DELETE -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicat
 
 ## 消す
 
-資産の行は、ごみ箱のアイコン、またはチェックを入れて見出しの右に出る「Delete selected (N)」で消せる。表の見出しのチェックボックスを押すと、そのタブの全行を選べる。確認のダイアログには「This permanently deletes N asset records. This action cannot be undone.」と出る。API では `DELETE /api/assets` に、`{"ids":[…]}` を渡す。
+資産の行は、ごみ箱のアイコン、またはチェックを入れて見出しの右に出る「Delete selected (N)」で消せる。表の見出しのチェックボックスを押すと、いま表示しているページの行（既定で 50 行）を選べる。別のページの行は選ばれない。確認のダイアログには「This permanently deletes N asset records. This action cannot be undone.」と出る。API では `DELETE /api/assets` に、`{"ids":[…]}` を渡す。
 
 ```console
 $ curl -s -X DELETE -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \

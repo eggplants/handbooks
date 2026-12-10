@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 474" width="720" height="474" role="img" aria-labelledby="title desc">
   <title id="title">ARTEX の痕跡が残る場所</title>
-  <desc id="desc">痕跡の残る場所を三つに分けた図。標的の側には、ARTEX を動かすホストからの送信元、curl と norma/0.4 の User-Agent、Proxy-Connection のヘッダーが残る。artex-enrich/1.0 は、この版では届かなかった。ARTEX を動かしたホストには、8787 番と 8788 番のポート、記録用の CA 証明書と索引、会話の記録のガードの印、ワーカーのプロセスの環境変数、PostgreSQL のテーブルが残る。出口の通信には、artex-selfupdate の User-Agent が、ソースの上では残る。</desc>
+  <desc id="desc">痕跡の残る場所を三つに分けた図。標的の側には、ARTEX を動かすホストからの送信元、curl と norma/0.4 の User-Agent、Proxy-Connection のヘッダーが残る。artex-enrich/1.0 は、このバージョンでは届かなかった。ARTEX を動かしたホストには、8787 番と 8788 番のポート、記録用の CA 証明書と索引、会話の記録のガードの印、ワーカーのプロセスの環境変数、PostgreSQL のテーブルが残る。出口の通信には、artex-selfupdate の User-Agent が、ソースの上では残る。Proxy-Connection のヘッダーとプロセスの環境変数は、Traffic Capture がオンのときの姿である。</desc>
   <style>
     .card{fill:#fffaf0;stroke:#efe2c8;stroke-width:2}
     .t{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#3b3b3b}
@@ -38,7 +38,7 @@
   <rect class="code" x="122" y="184" width="218" height="22" rx="6"/>
   <text class="t m" x="131" y="200" font-size="12">Proxy-Connection: Keep-Alive</text>
 
-  <text class="t" x="44" y="238" font-size="14">この版では届かなかった</text>
+  <text class="t" x="44" y="238" font-size="14">このバージョンでは届かなかった</text>
   <rect x="44" y="246" width="288" height="22" rx="6" fill="#ffffff" stroke="#b0b0b0" stroke-width="2" stroke-dasharray="5 4"/>
   <text class="t m mute" x="53" y="262" font-size="12">User-Agent: artex-enrich/1.0</text>
 

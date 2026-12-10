@@ -20,8 +20,9 @@
 | `traffic/` | 通信の記録。`_index/index.sqlite` が索引と、256 KiB までの本文を持つ。それより大きい本文は、`_blobs/sha256/<先頭 2 桁>/<ハッシュ>.bin` に、ハッシュで重複を除いて置く。`_ca/` には、記録用の CA の証明書と秘密鍵が入る |
 | `evidence/` | 所見に結びつけた通信の控え。`blobs/<先頭 2 桁>/<ハッシュ>.bin` に置く |
 | `archives/tasks/` | アーカイブしたタスクの一式。`task-<タスク番号>-<アーカイブ番号>.tar.zst` |
-| `drafts/` | 「New task」のダイアログで添付したファイル。タスクに番号が付くまでの仮の置き場である |
-| `.tools/` | `script` 型のカスタムツールが走るたびに書く一時ファイル |
+| `noa/` | 実験機能の「noa context compression」をオンにしたときだけできる。圧縮の生の出力を、セッションの ID ごとのディレクトリに残す。タスクの作業場所とは別に、データのディレクトリの直下に置かれる |
+| `drafts/` | 「New task」のダイアログで添付したファイル。タスクに番号が付く前に、ダイアログが決めた ID のディレクトリに置く。そのパスがタスクの説明に書き足されるので、タスクを作ったあとも、ここから読まれる |
+| `.tools/` | `script` 型のカスタムツールが走るたびに書いて、終わると消す一時ファイル。実行の作業場所の下にできる。ルートの直下になるのは、作業場所がルートのとき（`POST /api/tools/custom/test` など）だけである |
 | `.delete-staging/` | タスクを削除する途中で、作業ファイルと記録をいったん移しておく場所。削除が終われば空になる |
 
 `drafts/` は、ダイアログで添付を使ったときにだけ現れる。最初の画面のルートに見えなかったのは、そのためである。`.tools/` と `.delete-staging/` はドットで始まるが、画面には出る。
@@ -66,6 +67,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: applicatio
 「New task」のダイアログと、Chat の入力欄にも、添付のボタンがある。添付は Workspace の `upload` ではなく、`/api/chat/upload` に送られる。置き場は、`scope` で決まり、応答には、エージェントに渡すための絶対パス（`abs`）が付く。ソースのコメントによると、ダイアログは、そのパスを、タスクの説明に書き足し、エージェントは、パスを頼りに Read や Bash で開く。
 
 ```console
+$ printf 'target: http://acme-shop:8080/\nscope: top page only\n' > scope.txt
 $ curl -s -X POST -H "Authorization: Bearer $TOKEN" -F file=@scope.txt \
     'http://127.0.0.1:8787/api/chat/upload?scope=staging&id=d1-lab'
 {"attachments":[{"name":"scope.txt","path":"uploads/scope.txt","size":52,"abs":"/app/data/drafts/d1-lab/uploads/scope.txt"}]}
@@ -128,7 +130,7 @@ Content-Type: text/plain; charset=utf-8
 
 読み込める大きさは 2 MiB までである。アップロードは、1 回のリクエストで 512 MiB までで、ファイルの名前は、パスの部分を捨てて、最後の名前だけを使う。
 
-ルートの外には出られない。`..` で上がろうとしても、ルートの直下に押し戻される。`../../etc/passwd` は、コンテナの `/etc/passwd` ではなく、`/app/data/etc/passwd` として扱われ、存在しないので、見つからない。ルート自身は消せない。エラーの文は出力の言語（既定は `en`）に合わせた英語で返った。
+パスの書き方でルートの外に出ることはできない。`..` で上がろうとしても、ルートの直下に押し戻される。`../../etc/passwd` は、コンテナの `/etc/passwd` ではなく、`/app/data/etc/passwd` として扱われ、存在しないので、見つからない。ルート自身は消せない。この検査はパスの文字列に対するもので、ルートの中のシンボリックリンクの先は調べない。リンクを使って外に出られるかは、本書では試していない。エラーの文は出力の言語（既定は `en`）に合わせた英語で返った。
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" 'http://127.0.0.1:8787/api/workspace/read?path=../../etc/passwd'
@@ -156,4 +158,4 @@ $ curl -s -H "Authorization: Bearer $TOKEN" \
 - ARTEX 自身が使っているディレクトリ（`traffic/`、`evidence/`、`transcripts/`、`archives/`）を、ここで書き換えたり消したりしたときの動きは、確かめていない。タスクは、一覧の「削除」か「アーカイブ」で、通信は、Traffic の「Purge all」で消す（[「一時停止、再開、削除、アーカイブ」](../tasks/control.md)）。
 - 同じ名前のファイルを Upload すると、確認なしで上書きする。
 - フォルダはアップロードもダウンロードもできない。ファイルだけである。表で複数の行を選ぶ、検索する、名前を変える、といった操作もない。
-- 画面は、データのディレクトリより外のファイルは見せない。バックアップに含めるべきファイルと、その手順は、[「データとバックアップ」](../ops/backup.md)で説明する。
+- 画面は、パスがデータのディレクトリより外にあるファイルは見せない。バックアップに含めるべきファイルと、その手順は、[「データとバックアップ」](../ops/backup.md)で説明する。

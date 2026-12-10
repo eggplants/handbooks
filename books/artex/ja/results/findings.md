@@ -141,7 +141,7 @@ ID,이름,유형,심각도,상태,소속 작업,발견 시각,개요,트래픽 �
 
 `tail -c +4` は、先頭の BOM（3 バイト）を飛ばしている。`scope` は `selected`（`ids` に所見の番号をコンマで並べる）、`filtered`、`all` のどれかで、`format` は `md-single`、`md-zip`、`csv`、`json` のどれかである。`scope=filtered` では、画面の絞り込みと同じ意味で、`severity`、`status`、`vulnclass`、`task_id`、`q`（検索）、`sort`、`asset_scope` を渡せる。
 
-JSON の項目は次の 16 個である。
+この例の JSON の項目は 16 個である。`traffic_bindings` や `assets` のように、値があるときだけ付く項目もある。
 
 ```console
 $ curl -s -H "Authorization: Bearer $TOKEN" \

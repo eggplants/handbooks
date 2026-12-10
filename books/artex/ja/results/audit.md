@@ -4,7 +4,7 @@
 
 ## Tool runs: ツールの実行を読む
 
-サイドバーの「Tool runs」を開くと、見出しは「Tool execution」で、エージェントが呼んだツールの実行が、新しい順に並ぶ。`Bash` のようなコマンドだけでなく、プランナーの `add_intent`、ワーカーの `record_fact` や `report_finding`、メインのエージェントの `add_hint` など、すべてのツールが対象である。
+サイドバーの「Tool runs」を開くと、見出しは「Tool execution」で、エージェントが呼んだツールの実行が、新しい順に並ぶ。`Bash` のようなコマンドだけでなく、プランナーの `add_intent`、ワーカーの `record_fact` や `report_finding`、メインのエージェントの `add_hint` など、タスクの中で呼ばれたすべてのツールが対象である。報告書を書くエージェントや再テストのエージェントが会話の中で呼んだツールは、別の表（`conversation_activities`）に入り、この一覧には並ばない（ソースによる）。
 
 ![Tool execution のページ。時刻、タスク、ワーカー、ツール、入力、状態の列があり、planner、work#3、mainagent の呼び出しが並ぶ](../images/screen-tool-runs.png)
 
@@ -32,7 +32,7 @@
 
 この画面は、所見を疑うときの最初の手がかりになる。所見の証拠が、ワーカーが貼った文字列だけなら、同じ時刻の `Bash` の入力と出力を、ここで照らし合わせる。証拠に書かれたコマンドを、ワーカーが実際に実行したのか。出力は証拠の文字列と合っているのか。
 
-API では、`GET /api/commands`（一覧）と `GET /api/commands/stats`（集計）が、同じ内容を返す。`task`（タスクの番号）、`q`（検索）、`page`、`size` を渡せる。
+API では、`GET /api/commands`（一覧）が `{commands,total}` を、`GET /api/commands/stats`（集計）が `{stats}` を返す。`task`（タスクの番号）と `q`（検索）は、どちらにも渡せる。`page` と `size` を読むのは、一覧だけである。
 
 ## LLM records: モデルとのやり取りを読む
 
@@ -52,7 +52,7 @@ API では、`GET /api/commands`（一覧）と `GET /api/commands/stats`（集�
 
 セッションの識別子は呼び出しの出どころを表す。タスクのプランナーは `exp17-planner`、ワーカーはインテントごとに `exp17-worker-i111` のようになる。報告書を書くエージェントや再テストのエージェントのような、会話型の呼び出しは `conv-16` のように、会話の番号になる。会話型の呼び出しはタスクに結びつかないので、「Task」と「Worker」の欄が `-` になる。
 
-行を押すと、下に「Request」と「Response」が並ぶ。「Request」はモデルに送った本文の全体で、システムのプロンプト（`system`）、これまでのやり取り（`messages`）、使えるツールの定義（`tools`）が入っている。ワーカーの呼び出しでは、ツールの定義が 30 個あった。システムのプロンプトは中国語である。右上の「Raw」を押すと、モデルの提供元と実際にやり取りした HTTP の本文が出る。「Raw」の記録は、この機能が入る前の記録には、ない。
+行を押すと、下に「Request」と「Response」が並ぶ。「Request」は、ARTEX が整えて残した形で、システムのプロンプト（`system`）、これまでのやり取り（`messages`）、使えるツールの名前（`tools`）とその数（`tools_count`）が入っている。ワーカーの呼び出しでは、ツールの名前が 30 個あった。ツールの定義は「Request」にはない。システムのプロンプトは中国語である。右上の「Raw」を押すと、モデルの提供元と実際にやり取りした HTTP の本文が出て、ツールの定義もここにある。「Raw」の記録は、この機能が入る前の記録には、ない。
 
 「Delete task conversations」は、タスクを選んでから押す。確認のダイアログには「Permanently deletes all LLM call records for this task (including raw requests/responses). This action can't be undone.」と出る。
 
@@ -60,4 +60,6 @@ API では、`GET /api/commands`（一覧）と `GET /api/commands/stats`（集�
 
 LLM の記録には、モデルに送った本文がそのまま残る。標的の応答、ワーカーが読んだファイルの中身、見つかった資産の情報が、含まれうる。外に出してはならない情報を扱うなら、記録はオンにしない、または、確かめ終わったら、そのタスクの記録を消す。記録されるのは、モデルの提供元と交換した HTTP の本文で（ソースのコメントによる）、検証環境の API キーの文字列は、確かめた 5 件のどれにも含まれていなかった。
 
-記録は PostgreSQL の `llm_records` に保存される。タスクをアーカイブするときは、そのタスクの記録もアーカイブに入る（[「一時停止、再開、削除、アーカイブ」](../tasks/control.md)）。タスクを消すときは、「LLM records」のチェックボックスを入れると、記録も一緒に消える。
+記録は PostgreSQL の `llm_records` に保存される。タスクをアーカイブするときは、そのタスクの記録もアーカイブに入る（[「一時停止、再開、削除、アーカイブ」](../tasks/control.md)）。タスクを消すときは、「LLM request/response records」のチェックボックスを入れると、記録も一緒に消える。
+
+会話（Chat、報告書、再テストなど）の呼び出しの記録は、タスクに結びつかないので、「Delete task conversations」でも、タスクを消すときのチェックボックスでも消えない。ソースを読むかぎり、画面と API から消す手段は見つからなかった。

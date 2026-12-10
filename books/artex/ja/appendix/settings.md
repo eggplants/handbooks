@@ -10,7 +10,7 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
 {"workers":3,"task_concurrency_limit":5}
 ```
 
-画面の「System settings」の値は、すべて、この一つの経路で読み書きする。読むときのキーは 22 個で、書くときのキーも 22 個だが、鍵の二つだけが違う。鍵は、読むときは保存済みかどうか（`brave_key_set`、`tavily_key_set`）だけが返り、書くときは `brave_search_api_key`、`tavily_search_api_key` に値を渡す。省くか `null` を渡すと、保存した鍵は変わらず、空の文字列を渡すと消える。応答は `GET` と同じ、設定の全体である。渡したキーだけが変わる。
+画面の「System settings」の値のほとんどはこの一つの経路で読み書きする（送信キーはブラウザの中だけに保存される。表示の言語は、ブラウザの中に保存するほか、`output_language` にも書かれる。Python のパスは、`POST /api/settings/python/detect` でも書かれる）。読むときのキーは 22 個で、書くときのキーも 22 個だが、鍵の二つだけが違う。鍵は、読むときは保存済みかどうか（`brave_key_set`、`tavily_key_set`）だけが返り、書くときは `brave_search_api_key`、`tavily_search_api_key` に値を渡す。省くか `null` を渡すと、保存した鍵は変わらず、空の文字列を渡すと消える。応答は `GET` と同じ、設定の全体である。渡したキーだけが変わる（例外は、下で述べる同時実行の上限である）。
 
 画面のカードごとの説明は [「System settings: 全体の既定値」](../system/settings.md)にある。
 
@@ -20,7 +20,7 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
 
 | キー | 既定 | 効くとき | 働き |
 |---|---|---|---|
-| `output_language` | `en`。`ARTEX_LANG` があれば、その値 | すぐ | 画面と、エージェントの報告、要約、返答の言語。`en`、`ko`、`zh`、`es` |
+| `output_language` | `en`。`ARTEX_LANG` があれば、その値。なければ `config.json` の `language` | すぐ | 画面と、エージェントの報告、要約、返答の言語。`en`、`ko`、`zh`、`es` |
 | `traffic_capture` | `false` | エージェントの作り直し | 通信を記録する |
 | `agent_traffic_binding` | `false` | 次のラウンドから | 所見が登録されたときに、記録した通信を自動で結びつける |
 | `llm_record` | `false` | すぐ | LLM の要求と応答を記録する |
@@ -30,7 +30,7 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
 | `tavily_key_set` | `false` | なし | Tavily の鍵が保存済みか。読み取り専用 |
 | `web_search_proxy` | 空 | エージェントの作り直し | 検索だけの出口のプロキシ。`http`、`https`、`socks5` |
 | `global_proxy` | 空 | エージェントの作り直し | すべてのエージェントの出口のプロキシ。空なら直接つなぐ。不正な値は 400 になる |
-| `python_interpreter` | 空 | 次のスクリプトの実行から | `script` 型のカスタムツールが使う Python のパス。空なら、実行のときに探して、見つかった値を保存する |
+| `python_interpreter` | 空。起動のときに、見つかった Python のパスが入る | 次のスクリプトの実行から | `script` 型のカスタムツールが使う Python のパス。空のままだと、実行のたびに探すだけで、保存はしない。`POST /api/settings/python/detect` で探して保存できる |
 | `workers` | `3` | 次に始まるタスクから | 一つのタスクで動かすワーカーの数。1 以上 |
 | `task_concurrency_enabled` | `false` | すぐ | 同時に動かすタスクの数を、制限する |
 | `task_concurrency_limit` | `5` | すぐ | 同時に動かすタスクの上限。スイッチがオンのときだけ働く |
@@ -64,8 +64,8 @@ $ curl -s -X PUT -H "Authorization: Bearer $TOKEN" \
 
 ## 知っておくこと
 
-- 読み書きは `GET /api/settings` と `PUT /api/settings` の二つだけである。渡したキーだけが変わり、応答は設定の全体である。
+- 読み書きは、`GET /api/settings` と `PUT /api/settings` が中心である（Python のパスを探して保存する `POST /api/settings/python/detect` もある）。渡したキーだけが変わる。ただし、`task_concurrency_enabled` だけを `true` にして送ると、保存してあった `task_concurrency_limit` が `5` に上書きされる（上の同時実行の上限の癖）。応答は設定の全体である。
 - 存在しないキーはエラーにならず、無視される。保存したあとで、`GET` で確かめる。
 - `traffic_capture` と `llm_record` の既定はオフである。LLM の記録も、通信の記録も、使うなら、オンにする。
 - 鍵は読み出せない。保存済みかどうかだけが分かる。
-- エラーの文言は、画面の言語に翻訳されるが、翻訳の表にないものは、韓国語のまま出る。`workers` のエラーがその例である。
+- エラーの文言はサーバーの出力の言語に翻訳されるが、翻訳の表にないものはソースの原文のまま出る。`workers` のエラーがその例で、韓国語のまま出る。
