@@ -129,7 +129,7 @@ add_book.py は次を書き、既にあるファイルは残す。
 
 | ファイル | 役割 |
 |---|---|
-| `books/<id>/book.json` | 題名（`<名前> handbook`）、英語の説明（`Unofficial <名前> Handbook`）、`language: en`、プラグイン（search-pro、lang-switch、handbooks、minitype）、`pluginsConfig.handbooks.project`（対象の URL） |
+| `books/<id>/book.json` | 題名（`<名前> handbook`）、英語の説明（`Unofficial <名前> Handbook`）、`language: en`、プラグイン（search-pro、lang-switch、handbooks、minitype）、`pluginsConfig.handbooks.project`（対象の URL）、`pluginsConfig.minitype.filename`（PDF の名前 `handbook-<id>.pdf`） |
 | `books/<id>/LANGS.md` | `- [日本語](ja/)` だけ |
 | `books/<id>/ja/book.json` | 日本語の説明 |
 | `books/<id>/ja/README.md`、`ja/SUMMARY.md` | 最初のビルドが通るだけの仮のページ |
@@ -202,11 +202,11 @@ eli5 の方針で、構造や流れを一目で見せる図を SVG で描く。�
        acme-cli/ja/index.html acme-cli/ja/run/index.html acme-cli/ja/run/dry-run.html
    ```
 
-7. PDF を見る。ビルドは日本語の本を `_site/<id>/ja/book.pdf` にも組む。ビルドの出力から `minitype:` の警告を読み、表紙、目次、図のあるページ、表やコードの多いページを PNG にして Read ツールで見る。警告の意味と直し方は references/honkit.md の「PDF」にある。
+7. PDF を見る。ビルドは日本語の本を `_site/<id>/ja/handbook-<id>.pdf` にも組む。ビルドの出力から `minitype:` の警告を読み、表紙、目次、図のあるページ、表やコードの多いページを PNG にして Read ツールで見る。警告の意味と直し方は references/honkit.md の「PDF」にある。
 
    ```console
    $ cd "$REPO" && mise run build acme-cli 2>&1 | grep minitype:
-   $ pdftoppm -r 75 -png -f 1 -l 8 _site/acme-cli/ja/book.pdf "$S/png/pdf"
+   $ pdftoppm -r 75 -png -f 1 -l 8 _site/acme-cli/ja/handbook-acme-cli.pdf "$S/png/pdf"
    ```
 
 ### 8. 報告する

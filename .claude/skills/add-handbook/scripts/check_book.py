@@ -14,7 +14,8 @@ ERROR lines must be fixed. WARN lines need a look; some are fine as they are.
                 "本書では確かめていない", "(not run)"); write only what was run
   privacy       no real home directory, e-mail address, token or scratchpad path
   svg           figures are well-formed, have role="img" and <title>, and are used
-  publish       book.json says "Unofficial" and has the plugins and the project URL,
+  publish       book.json says "Unofficial" and has the plugins, the project URL and the PDF
+                file name handbook-<id>.pdf,
                 LANGS.md lists the language, <lang>/book.json has a description,
                 README.md lists the handbook, no placeholders are left
   built         after `mise run build <id>`: code spans with {{ }} or <...>, headings
@@ -413,6 +414,10 @@ def main() -> int:
         if not conf.get("pluginsConfig", {}).get("handbooks", {}).get("project"):
             rep.warn(f"{book_id}:book.json", 1, "publish",
                      "set pluginsConfig.handbooks.project to the URL of the OSS (shown on the site)")
+        pdf = conf.get("pluginsConfig", {}).get("minitype", {}).get("filename")
+        if pdf != f"handbook-{book_id}.pdf":
+            rep.error(f"{book_id}:book.json", 1, "publish",
+                      f'set pluginsConfig.minitype.filename to "handbook-{book_id}.pdf" (it is "{pdf or "book.pdf"}")')
         style = conf.get("styles", {}).get("website")
         if style and not (root / style).exists():
             rep.warn(f"{book_id}:book.json", 1, "publish", f"styles.website {style} does not exist in {a.lang}/")
