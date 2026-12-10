@@ -1,0 +1,336 @@
+# Arcane handbook: ja -> en. Columns: ja <TAB> en <TAB> note (optional). A line without a TAB that starts with # is a comment or a section title.
+## structure and fixed section names
+はじめに	Introduction	README.md
+想定する読者	Who this book is for	README.md
+表記	Conventions	README.md
+対象バージョン	Target version	README.md
+## part and page titles (SUMMARY.md = H1)
+# Page titles keep ja's shape; sentence case; inline code is identical to ja. Parts are 'Part N: …'.
+はじめに	Introduction	README.md
+第 1 部 準備	Part 1: Getting ready	part
+Arcane とはなにか	What Arcane is	intro/README.md
+動作環境	System requirements	intro/requirements.md
+Arcane の導入	Installing Arcane	intro/install.md
+初回ログインと管理者パスワード	First login and the administrator password	intro/first-login.md
+第 2 部 基本的な使い方	Part 2: Basic usage	part
+画面の見かた	A tour of the interface	basics/README.md
+最初のプロジェクトを動かす	Run your first project	basics/first-project.md
+第 3 部 プロジェクトを使いこなす	Part 3: Working with projects	part
+プロジェクトの一覧と日々の操作	The project list and daily operations	projects/README.md
+ファイルを編集して反映する	Edit files and apply the changes	projects/edit.md
+環境変数と変数ファイル	Environment variables and variable files	projects/variables.md
+既存の Compose ディレクトリを取り込む	Adopt an existing Compose directory	projects/existing.md
+テンプレートから始める	Start from a template	projects/templates.md
+`docker run` を Compose に変換する	Convert `docker run` to Compose	projects/convert.md
+別のホストへ移す、書き出す	Move a project to another host, or export it	projects/transfer.md
+第 4 部 複数のホストを管理する	Part 4: Managing several hosts	part
+別のホストを管理する	Manage other hosts	agents/README.md
+第 5 部 Docker の資源を管理する	Part 5: Managing Docker resources	part
+コンテナを操作する	Operate containers	containers/README.md
+イメージを取得する、ビルドする	Pull and build images	images/README.md
+未使用のものを消す	Remove unused items	images/prune.md
+ボリュームの中身を見る、守る	Inspect and protect volume contents	volumes/README.md
+ネットワークとポートを調べる、つなぐ	Inspect and connect networks and ports	networks/README.md
+第 6 部 更新、同期、バックアップ	Part 6: Updates, sync, and backups	part
+イメージの更新を検出して、反映する	Detect image updates and apply them	updates/README.md
+Git のリポジトリと同期する	Sync with a Git repository	gitops/README.md
+バックアップの保存先とリカバリーキー	Backup destinations and the recovery key	backups/README.md
+決まった時刻にバックアップする	Back up on a schedule	backups/schedules.md
+プロジェクトと Arcane 自身を戻す	Restore projects and Arcane itself	backups/restore.md
+第 7 部 見張る、知らせる	Part 7: Monitoring and notifications	part
+何が起きたかを調べる	Find out what happened	events/README.md
+通知を受け取る	Receive notifications	notify/README.md
+Webhook で外から Arcane を動かす	Trigger Arcane from outside with webhooks	notify/webhooks.md
+第 8 部 人に使わせる	Part 8: Letting other people use Arcane	part
+ユーザーと権限	Users and permissions	access/README.md
+API キーで自動化する	Automate with API keys	access/api-keys.md
+OIDC でシングルサインオンにする	Single sign-on with OIDC	access/oidc.md
+管理者のパスワードを忘れたとき	When you forget the administrator password	access/recovery.md
+第 9 部 運用する	Part 9: Operations	part
+リバースプロキシの後ろに置く	Put Arcane behind a reverse proxy	ops/README.md
+Arcane が自分から出す通信	Connections Arcane makes on its own	ops/privacy.md
+脆弱性をスキャンする	Scan for vulnerabilities	ops/vulnerability.md
+Arcane を更新する	Upgrade Arcane	ops/upgrade.md
+第 10 部 CLI と API	Part 10: CLI and API	part
+CLI で操作する	Operate with the CLI	cli/README.md
+API を直接呼ぶ	Call the API directly	api/README.md
+付録	Appendix	part
+環境変数の一覧	Environment variable reference	appendix/env.md
+## terms
+マネージャー	manager	the Arcane server; the host that runs it is the manager's host (agent 0)
+エージェント	agent	
+プロジェクト	project	Compose project
+ホスト	host	Docker host
+環境	environment	per-agent environment; 'environmentId' stays as is
+ロール	role	
+役割	Roles	UI label (sidebar); en.json roles_title
+権限	permission	
+割り当て	assignment	
+マッピング	mapping	OIDC role mapping = 'Role Mapping'
+リカバリーキー	recovery key	UI: 'Set up recovery key' / 'Import recovery key'
+登録トークン	enrollment token	UI label is 'Enrollment Token'; use it everywhere (figure agents-enroll too)
+保存先	destination	backup / S3 destination; 目的地 (UI) = 'destination'
+残す数	number to keep	retention
+管理されなくなったバックアップ	backups that are no longer managed	unmanaged backups
+安全のためのバックアップ	safety backup	trigger 'safety'
+剪定	prune	
+自動更新	automatic update	UI 'Auto Update' when it is the label
+更新の検出	detecting updates / detection of an update	
+ダイジェスト	digest	
+出来事	event	
+ジョブ	job	
+アクティビティ	activity	
+アクティビティセンター	Activity Center	UI
+ペイロードテンプレート	payload template	UI 'Payload Template'
+一般的な Webhook	Generic Webhook	UI; a webhook Arcane sends out
+Webhook	webhook	the inbound one (Part 7 webhooks page); title 'Trigger Arcane from outside with webhooks'
+リバースプロキシ	reverse proxy	
+脆弱性	vulnerability	
+スキャン	scan	
+受け口	receiver	the small HTTP server that prints what it receives
+入れ替える	replace	self-upgrade of the manager
+引き継ぐ	carry over	data volume
+断られる	is refused	HTTP/API rejection
+既定	default	
+画面	screen	on screen; 'the screen' not 'the UI'
+ソースで確かめた	confirmed in the source	standard hedge; also (confirmed on screen) for 画面で確かめた
+動かして確かめていない	not tested	standard hedge
+確かめていない	not checked	standard hedge, used when something was not looked at (not run)
+使い捨て	throwaway	verification-only value
+同期	sync	Git sync; Pull / Push / Pull and push are UI labels
+初回ログイン	first login	
+## UI labels (ja screen label -> Arcane en.json value; the English screen quotes en.json)
+.env を貼り付ける	Paste .env	paste_env
+.env ファイルを追加する	Add .env file	add_env_file
+APIキー	API Keys | API keys	account_api_keys_title,api_key_page_title
+Add Registry	Add Registry	templates_add_registry_button
+All Unused	All Unused	all_unused
+Always	Always	common_always
+Check Updates	Check Updates	images_check_updates
+Configuration	Configuration	common_configuration
+Container Updated	Container Updated	notifications_event_container_update_label
+Containers Using This Volume	Containers Using This Volume	volumes_containers_using_title
+Convert from Docker Run	Convert from Docker Run	compose_convert_from_docker_run
+Convert to Compose	Convert to Compose	compose_convert_action
+Copy or Move	Copy or Move	copy_or_move
+Create Project	Create Project	compose_create_project
+Create Template	Create Template	templates_create_template
+Created	Created	common_created
+Dangling Only	Dangling Only	prune_images_mode_dangling
+Destroy	Destroy	compose_destroy
+Down	Down	common_down
+Download	Download	templates_download
+Edit Default	Edit Default	templates_edit_default
+Enabled	Enabled	common_enabled
+Env変数を自動的に注入する	Auto Inject Env Variables	docker_auto_inject_env_label
+Generate Agent Configuration	Generate Agent Configuration	environments_generate_config
+Git リポジトリ	Git Repositories | Git Repository	git_repositories_title,git_sync_repository
+Groups	Groups	groups
+HTTP Strict Transport Security	HTTP Strict Transport Security	hsts_label
+Image Update Detected	Image Update Detected	notifications_event_image_update_label
+In Use	In Use	common_in_use
+KEV	KEV	vuln_kev_badge
+Labels	Labels	common_labels
+Link OIDC with Existing Accounts	Link OIDC with Existing Accounts	security_oidc_merge_accounts_label
+Local	Local	local
+Local Authentication	Local Authentication	security_local_auth_label
+Manage Registries	Manage Registries	templates_manage_registries
+Name	Name	common_name
+OIDC	OIDC	common_oidc
+OIDC Authentication	OIDC Authentication	security_oidc_auth_label
+Or continue with	Or continue with	auth_or_continue
+Overview	Overview	common_overview
+Ports	Ports	common_ports
+Project	Project	project
+Projects	Projects	projects_title
+Prune Unused	Prune Unused	images_prune_unused
+Pull	Pull	pull
+Pull Image	Pull Image	images_pull_image
+Pull and push	Pull and push	pull_and_push
+Push	Push	push
+Redeploy	Redeploy	common_redeploy
+Remove	Remove	common_remove
+Reset	Reset	common_reset
+Restart	Restart	common_restart
+Restore as new project	Restore as new project	restore_as_new_project
+Running	Running	common_running
+S3 保存先	S3 Destinations	s3_destinations_title
+Save	Save	common_save
+Scan Images Before Updating	Scan Images Before Updating	scan_images_before_updating
+Schedules	Schedules	schedules
+Security	Security	security
+Services	Services	services
+Settings	Settings	settings
+Sign in to Arcane	Sign in to Arcane	auth_signin_button
+Status	Status	common_status
+Stop	Stop	common_stop
+Stopped	Stopped	common_stopped
+Tags	Tags	common_tags
+Template Registries	Template Registries	templates_registries_section_title
+Test Connection	Test Connection	test_connection
+Unused	Unused	common_unused
+Up	Up	common_up
+Update	Update	common_update
+Update Projects	Update Projects	compose_update_projects
+Update available	Update available	sidebar_update_available
+Updates	Updates	updates
+Use Now	Use Now	templates_use_now
+Use Template	Use Template	common_use_template
+Users	Users	users_title
+Working Directory	Working Directory	common_working_directory
+すべて	All | all	common_all,podman_pod_gpus_placeholder
+すべてのエージェント	All Agents	all_environments
+すべてのコンテナに注入する	Inject into all containers	inject_into_all_containers
+すべて更新	Update All	update_all
+アクション	Action | Actions	common_actions,webhook_col_action_type
+アクセス不可	No access	users_role_summary_none
+アクティビティ	Activity	activity
+アーカイブ	Archive | Archived	projects_archive,projects_archived_badge
+アーカイブを表示	Show archived	projects_show_archived
+インポート	Import	import
+ウェブフック	Webhooks	webhook_page_title
+ウェブフックURL	Webhook URL	webhook_url
+ウェブフックの作成	Create Webhook	create_webhook
+エクスポート	Export	images_export
+エージェント	Agent | Agents | agent	resource_environment,resource_environment_cap,environments_title
+エージェントごと	Per-agent	permissions_scope_env
+オンラインエージェント	Online agents	online_environments
+オーバーライドファイルを追加する	Add override file	compose_override_add
+グローバル	Global	global
+コミット	Commit	commit
+コンテナを強制的に再作成する	Force recreate containers	deploy_force_recreate
+システム	System	system
+システム削除レポート	System Prune Report	notifications_event_prune_report_label
+シンプル	Simple	notifications_email_test_simple
+ジェネリック（Docker / OCI）	Generic (Docker / OCI)	registries_type_generic
+スキャンされていない	Not scanned	vuln_no_scan
+スケジュールを追加	Add schedule	volume_backup_add_schedule
+ダッシュボードにピン留めする	Pin to Dashboard	pin_to_dashboard
+テストプロバイダー	Test Provider	notifications_test_notification
+テンプレート	Template	podman_quadlet_template
+デフォルトのネットワーク	Default networks	networks_topology_default_networks
+デフォルトのプルポリシー	Default Deploy Pull Policy	settings_default_deploy_pull_policy
+トップの思い出	Top memory	top_memory
+トポロジー	Topology	networks_topology_button
+トリガー	Trigger	volume_backup_trigger
+バックアップ	Backing up | Backup | Backups	volumes_nav_backups,volumes_workspace_backup,system_backups_title
+バックアップを作成	Create Backup	volumes_backup_create
+バックアップ中はコンテナを停止する	Stop containers during backup	volume_backup_stop_containers
+バックアップ先	Backup destination	backups_destination_label
+バックアップ済み	Backed up	backed_up
+ビルド	Build | Builds	builds,build
+ビルド履歴	Build History	build_history
+ファイルをアップロード	Upload File	upload_file
+フェデレーテッド認証情報	Federated Credentials	federated_credential_page_title
+フォルダを選択してください	Choose folder	choose_folder
+プルして出力を確認する	Pull and watch output	pull_and_watch_output
+プルの使用	Pull Usage	registries_pull_usage
+プロバイダー	Provider | Providers	projects_col_provider,notifications_providers_title
+プロバイダー表示名	Provider Display Name	oidc_provider_name_label
+ホスト・ポート	Host Port	ports_host_port
+マニュアル	Manual	backups_trigger_manual
+マネージャー	Manager | Managers	manager,environments_agent_path_manager,docker_info_swarm_managers_label
+リスクスコア	Risk score	risk_score
+レジストリ	Registries	registries_title
+ワークスペース	Workspace	workspace
+ワークスペースフォルダ	Workspace folder	workspace_folder
+一切なし	Never	common_never
+一時停止	Pause | Total pause	common_pause,diagnostics_gc_total_pause
+一般的な Webhook	Generic Webhook	notifications_generic_title
+今すぐバックアップしてください	Back up now	back_up_now
+今後の求人情報	Upcoming jobs	upcoming_jobs
+作曲する	Compose	compose
+保存されていない変更	Unsaved changes	common_unsaved_changes
+保存する前に、この接続が正常に機能することを確認してください。	Test this connection successfully before saving.	s3_destination_test_required
+修正可能な脆弱性のみを報告する	Only Report Fixable Vulnerabilities	security_trivy_ignore_unfixed_label
+公開済み	Published	published
+出典	Source	podman_pod_mount_source,source
+出力の監視	Watch output	watch_output
+剪定	Prune	events_action_prune,prune
+同期状態	Sync Status	git_sync_status
+団体による主張	Groups Claim	oidc_groups_claim_label
+地域限定	Local only	volume_backup_destination_local
+変数の作成	Create Variable	create_variable
+変更されたボリュームの再作成（データ損失）	Recreate changed volumes (data loss)	deploy_recreate_volumes
+失敗	Failures	failures
+孤立したコンテナを削除する	Remove orphan containers	deploy_remove_orphans
+定期的な剪定	Scheduled Prune	scheduled_prune
+対応が必要	Needs attention	jobs_status_needs_attention,needs_attention
+展開	Deployments | Deploys	deployments,deploys
+役割	Roles | role	resource_role,roles_title
+役割のマッピング	Role Mappings	oidc_role_mappings_title
+復元	Restore	vuln_bulk_restore,volumes_backups_restore,workspace_restore
+復元前の安全対策	Pre-restore safety	backups_trigger_safety
+復旧キー	Recovery key	system_backups_recovery_key
+復旧キーのインポート	Import recovery key	system_backups_import_recovery_key
+復旧キーの設定	Set Recovery Key | Set up recovery key	system_backups_setup_recovery_key,set_recovery_key
+新しいファイル	New File	workspace_new_file
+新しいフォルダ	New Folder	new_folder
+新しいプロジェクトを作成する	Create a new project	create_new_project
+最近の活動	Recent activity	recent_activity
+有効	Valid	environments_agent_mtls_certificate_status_valid
+有効活用可能なスペース	Reclaimable space	reclaimable_space
+未発表	Not published	ports_no_host_binding
+概要	General | Outline | Overview	sidebar_overview,common_general,outline
+殺す	Kill	common_kill
+特定の薬剤	Specific Agents	specific_environments
+画像タグ	Image Tags	image_tags
+画像パッチ処理	Image Patching	security_image_patching_heading
+画像更新監視ツール	Image Update Watcher	image_update_watcher
+登録トークン	Enrollment Token | Enrollment Tokens	enrollment_tokens,enrollment_token
+登録トークンの生成	Generate Enrollment Token	generate_enrollment_token
+目的地	Destination	workspace_file_move_destination_label,destination
+目的地を追加	Add destination	notifications_telegram_add_destination,s3_destination_add
+編集	Edit	common_edit
+脅威インテリジェンス	Threat Intelligence	security_threat_intel_enabled_label
+脆弱性	Vulnerabilities | Vulnerability	vuln_title,notifications_test_vulnerability_notification
+自動アップデート	Auto Update	auto_update
+自動化	Automations	automations
+自動同期	Auto Sync	git_sync_auto_sync
+自動回復再起動	Auto-Heal Restart	notifications_event_auto_heal_label
+自動更新	Auto-Update	auto_update_title
+行方不明	Missing	missing
+言語	Language	language
+言語と地域	Language & Region	language_and_region
+設定	Preferences | config	workspace_folder_name_placeholder,account_preferences
+設定の適用	Applying settings for	applying_settings_for
+認証	Authentication	authentication
+読み込み	Load	load
+通知	Notification | Notifications	events_category_notification,notifications_title
+露出	Exposed	ports_exposed_label
+## placeholders written in Japanese inside inline code (kept ASCII at the start and the end)
+<エージェント ID>	<agent ID>	
+<ロール ID>:<エージェント ID>	<role ID>:<agent ID>	
+リソース:操作	resource:action	
+<権限>@<エージェント ID>	<permission>@<agent ID>	
+<ユーザー名>	<user name>	
+<キー>	<key>	
+<トークン>	<token>	
+<シェル>	<shell>	
+<名前>	<name>	
+<値>	<value>	
+<コンテナのパス>:<ホストのパス>	<container-path>:<host-path>	
+Authorization:Bearer トークン	Authorization:Bearer <token>	
+<docker02 の ID>	<docker02's ID>	
+<エージェントの ID>	<agent ID>	in a json block
+## console / output lines that contain Japanese (replaced; the rest of the block is copied from ja)
+<エージェントの ID>	<agent ID>	
+<ランダムな ID>	<random ID>	
+CI から ci-demo を再デプロイする	Redeploy ci-demo from CI	
+curl は使わない	curl isn't used	
+再設定の前	Before the reset	
+再設定の直後	Right after the reset	
+70 秒後	After 70 seconds	
+別のクライアント	Another client	
+有効	enabled	
+無効	disabled	
+（画面に出たトークン）	(token shown on screen)	
+終了コード	exit code	
+## decisions made while translating
+# UI labels: the English screen quotes Arcane's own English UI strings (en.json); the Japanese screenshots stay Japanese and the Introduction says so.
+# Dropped from the ja: notes that a Japanese UI label is a mistranslation (e.g. 地域限定 = Local, 団体による主張 = Groups Claim); the English label already is the real one.
+# Hedges: 'confirmed in the source' and 'not tested' / 'not checked' are used as fixed phrases. Never strengthen or drop them.
+# Titles: sentence case; sidebar/H1 identical; part titles 'Part N: …'.
+# Per-agent vs global: 'Per-agent' / 'Global' (UI), 'agent 0' = the manager's own host.
+# Figures: .t font-family is Latin-first (system-ui, 'Helvetica Neue', Arial, sans-serif); labels shortened before touching coordinates; figtools in refs/arcane-en/figtools.
+# Screenshots (PNG) are Japanese on purpose (64 files); en.json has the English strings if they are ever retaken.
