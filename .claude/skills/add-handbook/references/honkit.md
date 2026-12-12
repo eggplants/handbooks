@@ -59,7 +59,7 @@ books/<id>/
 
 ## PDF
 
-honkit-plugin-minitype が、ビルドの最後に日本語の本を [minitype](https://typeset.jp) で組み、`_site/<id>/ja/book.pdf` に書く。日本語の本のツールバーには、PDF をダウンロードするボタンが出る。英語版の PDF は作らない（`pluginsConfig.minitype.languages` の既定が `["ja"]` である）。設定は書いていないので、用紙は A5、本文は 9 pt になる。
+honkit-plugin-minitype が、ビルドの最後に日本語の本を [minitype](https://typeset.jp) で組み、`_site/<id>/ja/handbook-<id>.pdf` に書く。ファイル名は親の `book.json` の `pluginsConfig.minitype.filename` で決まり、既定の `book.pdf` では、どの本の PDF も同じ名前になって、ダウンロードしたあとで見分けがつかない。日本語の本のツールバーには、PDF をダウンロードするボタンが出る。英語版の PDF は作らない（`pluginsConfig.minitype.languages` の既定が `["ja"]` である）。用紙と本文の大きさは書いていないので、用紙は A5、本文は 9 pt になる。
 
 - ページは `SUMMARY.md` の順に並び、表紙には `book.json` の `title` と `ja/book.json` の `description` が出る。SVG の図は PNG にして埋め込まれる。
 - コードブロックは、半角 66 桁（全角は 5/3 桁ぶん）を超えた行を折り返す。出力を載せた行は直さない。自分で書く設定やスクリプトの例は、収まるなら 66 桁までにする。
@@ -71,6 +71,6 @@ honkit-plugin-minitype が、ビルドの最後に日本語の本を [minitype](
 
 ## 出力
 
-`mise run build <id>` は `_site/<id>/` にビルドし、トップページ `_site/index.html` を作り直す。引数を付けなければ、`_site/` を空にしてからすべてのハンドブックをビルドする。日本語の本は `_site/<id>/ja/` に出て、その PDF は `_site/<id>/ja/book.pdf` になる。`README.md` は `index.html`、`dir/README.md` は `dir/index.html`、`x.md` は `x.html` になる。
+`mise run build <id>` は `_site/<id>/` にビルドし、トップページ `_site/index.html` を作り直す。引数を付けなければ、`_site/` を空にしてからすべてのハンドブックをビルドする。日本語の本は `_site/<id>/ja/` に出て、その PDF は `_site/<id>/ja/handbook-<id>.pdf` になる。`README.md` は `index.html`、`dir/README.md` は `dir/index.html`、`x.md` は `x.html` になる。
 
 `mise run serve <id>` は一冊だけを <http://localhost:4000> で配信し、原稿を変えるたびに作り直す（出力は `_book/<id>/`。PDF は作らない）。トップページから通して確かめるときは、`mise run preview` で全体をビルドして `_site/` を配信する。

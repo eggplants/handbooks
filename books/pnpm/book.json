@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/pnpm/pnpm"
+    },
+    "minitype": {
+      "filename": "handbook-pnpm.pdf"
     }
   },
   "styles": {

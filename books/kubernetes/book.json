@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/kubernetes/kubernetes"
+    },
+    "minitype": {
+      "filename": "handbook-kubernetes.pdf"
     }
   },
   "styles": {

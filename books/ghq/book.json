@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/x-motemen/ghq"
+    },
+    "minitype": {
+      "filename": "handbook-ghq.pdf"
     }
   },
   "styles": {

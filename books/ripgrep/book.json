@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://github.com/BurntSushi/ripgrep"
+    },
+    "minitype": {
+      "filename": "handbook-ripgrep.pdf"
     }
   },
   "styles": {

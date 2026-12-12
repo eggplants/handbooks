@@ -51,13 +51,16 @@ def slug_of(url: str) -> str:
     return path.strip("/").removesuffix(".git")
 
 
-def book_json(title: str, oss_name: str, oss_url: str) -> str:
+def book_json(book_id: str, title: str, oss_name: str, oss_url: str) -> str:
     conf = {
         "title": title,
         "description": f"Unofficial {oss_name} Handbook",
         "language": "en",
         "plugins": ["-lunr", "-search", "search-pro", "lang-switch", "handbooks", "minitype"],
-        "pluginsConfig": {"handbooks": {"project": oss_url}},
+        "pluginsConfig": {
+            "handbooks": {"project": oss_url},
+            "minitype": {"filename": f"handbook-{book_id}.pdf"},
+        },
         "styles": {"website": "styles/website.css"},
     }
     text = json.dumps(conf, ensure_ascii=False, indent=2)
@@ -110,7 +113,7 @@ def main() -> int:
     book = repo / "books" / a.id
 
     files = {
-        "book.json": book_json(title, oss_name, oss_url),
+        "book.json": book_json(a.id, title, oss_name, oss_url),
         "LANGS.md": "# Languages\n\n- [日本語](ja/)\n",
         "ja/book.json": json.dumps({"description": a.description}, ensure_ascii=False, indent=2) + "\n",
         "ja/README.md": "# はじめに\n",

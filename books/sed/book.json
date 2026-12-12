@@ -6,6 +6,9 @@
   "pluginsConfig": {
     "handbooks": {
       "project": "https://www.gnu.org/software/sed/"
+    },
+    "minitype": {
+      "filename": "handbook-sed.pdf"
     }
   },
   "styles": {
