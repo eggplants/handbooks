@@ -33,7 +33,7 @@ HonKit は Markdown を Nunjucks のテンプレートとして処理してか�
 
 ## バージョン
 
-`pnpm-workspace.yaml` の `minimumReleaseAge` により、pnpm は公開から 7 日以上たったバージョンだけを選ぶ。そのため、HonKit の新しいバージョンが出た直後は、一つ前のバージョンが入る。honkit-plugin-minitype だけは `minimumReleaseAgeExclude` に入れてあり、公開の直後でも入る。Dependabot が上げたときや、手で上げたときは、`mise run ci` と画面（検索、図、サイドバー）を確かめる。
+`pnpm-workspace.yaml` の `minimumReleaseAge` により、pnpm は公開から 7 日以上たったバージョンだけを選ぶ。そのため、HonKit の新しいバージョンが出た直後は、一つ前のバージョンが入る。honkit-plugin-minitype だけは `minimumReleaseAgeExclude` に入れてあり、公開の直後でも入る。Renovate が上げたときや、手で上げたときは、`mise run ci` と画面（検索、図、サイドバー）を確かめる。
 
 ## 多言語の本
 

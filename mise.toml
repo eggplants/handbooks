@@ -2,15 +2,17 @@
 minimum_release_age = "7d"
 
 [tools]
-actionlint = "latest"
-claude = "latest"  # [skip ci]
+actionlint = "1.7.12"
+claude = "2.1.354"  # [skip ci]
 node = "24"
-pinact = "latest"  # [skip ci]
+# https://github.com/yarnpkg/berry/issues/7182
+"npm:renovate" = { version = "45.47.1", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }  # [skip ci]
+pinact = "5.0.2"  # [skip ci]
 pnpm = "12"
-rumdl = "latest"
-shellcheck = "latest"
-tombi = "latest"
-usage = "latest"  # [skip ci]
+rumdl = "0.4.3"
+shellcheck = "0.12.0"
+tombi = "1.12.1"
+usage = "7.7.0"  # [skip ci]
 
 [tasks.init]
 description = "Install dependencies and the git pre-commit hook"
@@ -78,3 +80,13 @@ run = ["pnpm install --frozen-lockfile", "mise run lint", "mise run build"]
 [tasks.pinup]
 description = "Update the pinned action digests"
 run = "pinact run -u --min-age 7"
+
+[tasks.renovate-validate]
+description = "Validate .github/renovate.json"
+run = "renovate-config-validator --strict"
+env = { RENOVATE_X_IGNORE_RE2 = "true" }
+
+[tasks.renovate-dry-run]
+description = "Report what Renovate would raise, changing nothing"
+run = "renovate --platform=local --report-type=logging"
+env = { RENOVATE_X_IGNORE_RE2 = "true" }
