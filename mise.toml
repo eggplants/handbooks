@@ -4,7 +4,6 @@ minimum_release_age = "7d"
 [tools]
 arbitre = "3.1.0"
 node = "26"
-pinact = "5.0.2"  # [skip ci]
 pnpm = "12"
 rumdl = "0.4.4"
 shellcheck = "0.12.0"
@@ -73,7 +72,3 @@ depends = ["lint"]
 [tasks.ci]
 description = "Install dependencies, lint, then build the site (what CI runs)"
 run = ["pnpm install --frozen-lockfile", "mise run lint", "mise run build"]
-
-[tasks.pinup]
-description = "Update the pinned action digests"
-run = "pinact run -u --min-age 7"
