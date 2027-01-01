@@ -2,7 +2,7 @@
 minimum_release_age = "7d"
 
 [tools]
-actionlint = "1.7.12"
+arbitre = "3.1.0"
 claude = "2.1.358"  # [skip ci]
 node = "26"
 # https://github.com/yarnpkg/berry/issues/7182
@@ -66,8 +66,8 @@ description = "Check TOML formatting and lint against the mise schema with tombi
 run = ["tombi format --check", "tombi lint --error-on-warnings"]
 
 [tasks."lint:actions"]
-description = "Lint the GitHub Actions workflows with actionlint"
-run = "actionlint .github/workflows/*.yml"
+description = "Lint the GitHub Actions workflows with arbitre"
+run = "arbitre .github/workflows/*.yml"
 
 [tasks.pre-commit]
 description = "Run before every commit (git hook)"
