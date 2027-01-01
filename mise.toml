@@ -4,7 +4,7 @@ minimum_release_age = "7d"
 [tools]
 actionlint = "1.7.12"
 claude = "2.1.354"  # [skip ci]
-node = "24"
+node = "26"
 # https://github.com/yarnpkg/berry/issues/7182
 "npm:renovate" = { version = "45.47.1", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }  # [skip ci]
 pinact = "5.0.2"  # [skip ci]
